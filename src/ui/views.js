@@ -42,7 +42,7 @@ const spriteFile = (kind, key) => {
   };
   return aliases[key] || String(key).toUpperCase();
 };
-const im = (kind, key, fb, cls = '') => { const file = spriteFile(kind, key); return `<span class="av ${cls}">${fb}<img src="${BASE}${kind}/${esc(file)}.png" alt=""></span>`; };
+const im = (kind, key, fb, cls = '') => { const file = spriteFile(kind, key); return `<span class="av ${cls}"><img src="${BASE}${kind}/${esc(file)}.png" alt=""></span>`; };
 const av = (x, big) => im('trainers', x.sprite || x.id, emb(['Ghost', 'Dragon'], x.nombre[0], big), big ? 'big' : '');
 const pk = (sp, types, kind, big) => im(kind, spriteKey(sp), emb(types, sp.slice(0, 2), !!big), big === true ? 'big' : big || '');
 const ico = (item) => im('items', idOf(item), '', 'ico');
