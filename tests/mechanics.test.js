@@ -42,3 +42,37 @@ describe('regresión de mecánicas y reproducción visual', () => {
     expect(entry.txt).toMatch(/Desarme|Knock Off/i);
   });
 });
+
+
+describe('formato del historial y cálculo de daño', () => {
+  it('identifica al Pokémon rival con el nombre de su entrenador', () => {
+    const entries = translate([
+      '|switch|p2a: Alakazam|Alakazam, L50|100/100',
+      '|move|p2a: Alakazam|Psychic|p1a: Snorlax',
+    ], 'Azul');
+    expect(entries.find((entry) => entry.cls === 'rival-action').txt).toBe('Alakazam de Azul usó Psíquico.');
+  });
+
+  it('añade al movimiento el porcentaje de PS perdido por el objetivo', () => {
+    const entries = translate([
+      '|switch|p2a: Alakazam|Alakazam, L50|100/100',
+      '|switch|p1a: Snorlax|Snorlax, L50|200/200',
+      '|move|p2a: Alakazam|Psychic|p1a: Snorlax',
+      '|-damage|p1a: Snorlax|140/200',
+    ], 'Azul');
+    expect(entries.find((entry) => entry.cls === 'rival-action').txt).toContain('Quitó un 30% de PS.');
+  });
+
+  it('suma el daño de todos los impactos de un movimiento múltiple', () => {
+    const entries = translate([
+      '|switch|p2a: Cloyster|Cloyster, L50|100/100',
+      '|switch|p1a: Snorlax|Snorlax, L50|200/200',
+      '|move|p2a: Cloyster|Icicle Spear|p1a: Snorlax',
+      '|-damage|p1a: Snorlax|180/200',
+      '|-damage|p1a: Snorlax|160/200',
+      '|-damage|p1a: Snorlax|140/200',
+      '|-hitcount|p1a: Snorlax|3',
+    ], 'Azul');
+    expect(entries.find((entry) => entry.cls === 'rival-action').txt).toContain('Quitó un 30% de PS.');
+  });
+});
