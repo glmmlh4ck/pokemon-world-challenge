@@ -59,7 +59,7 @@ describe('auditoría de campo, estados y turnos', () => {
     );
     const log = turn(b);
     expect(log).toMatch(/\|-singleturn\|p1a: Aegislash\|Protect/);
-    expect(log).toMatch(/\|-activate\|p1a: Aegislash\|Protect/);
+    expect(log).toMatch(/\|-activate\|p1a: Aegislash\|move: Protect/);
     expect(b.sides[0].active[0].hp).toBe(b.sides[0].active[0].maxhp);
   });
 
