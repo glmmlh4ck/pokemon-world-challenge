@@ -54,8 +54,8 @@ const VIEWS = {
   trainers: () => `<h1>${t('tr.title')}</h1><div class="trainer-grid">${TRAINERS.map((x) => `<button class="trainer-card" data-act="pick:${x.id}" aria-label="Desafiar a ${esc(x.nombre)}" title="${esc(x.nombre)}">${av(x, true)}</button>`).join('')}</div>`,
   setup: () => {
     const x = S.trainer;
-    return `<h1>${t('set.title')}</h1><div class="card"><h3>${t('set.diff')}</h3><div class="lvls">${LEVELS.map((l) => `<button class="${l.id === 6 ? 'inf' : ''} ${l.id === S.level ? 'on' : ''}" data-act="lvl:${l.id}"><b>${t('lvl.' + l.id)}</b><br><small>${t('lvl.d' + l.id)}</small></button>`).join('')}</div><small>Todos los Pokémon combatirán al nivel 50. La dificultad modifica únicamente la IA.</small></div>
-    <div class="teams" style="margin-top:1rem"><div class="card"><div class="row"><h3 style="flex:1">${t('set.mine')}</h3><button class="btn sec" data-act="reroll">${t('set.reroll')}</button></div>${teamList(S.team)}</div><div class="card"><h3>${t('set.foe')}: ${esc(x.nombre)}</h3>${teamList(trainerTeam(x))}</div></div>
+    return `<h1>${t('set.title')}</h1><div class="card"><h3>${t('set.diff')}</h3><div class="lvls">${LEVELS.map((l) => `<button class="${l.id === 6 ? 'inf' : ''} ${l.id === S.level ? 'on' : ''}" data-act="lvl:${l.id}"><b>${t('lvl.' + l.id)}</b><br><small>${t('lvl.d' + l.id)}</small></button>`).join('')}</div><small>Todos los Pokémon combatirán al nivel 50. La dificultad modifica la IA y los IVs/EVs de ambos equipos.</small></div>
+    <div class="teams" style="margin-top:1rem"><div class="card"><div class="row"><h3 style="flex:1">${t('set.mine')}</h3><button class="btn sec" data-act="reroll">${t('set.reroll')}</button></div>${teamList(S.team)}</div><div class="card"><h3>${t('set.foe')}: ${esc(x.nombre)}</h3>${teamList(trainerTeam(x, S.level))}</div></div>
     <p style="text-align:center"><button class="btn" data-act="start">${t('set.go')}</button></p>`;
   },
   battle: () => {
@@ -188,8 +188,8 @@ function act(c) {
 }
 const cfgPanel = () => `<div class="card cfg"><b>Velocidad</b> ${[[1, 'Normal'], [2, 'Rápida (x2)'], [100, 'Sin animación']].map(([n, l]) => `<button class="btn sec${S.cfg.speed === n ? ' sel' : ''}" data-act="speed:${n}">${l}</button>`).join('')}<br><b>Tema</b> ${[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Oscuro']].map(([k, l]) => `<button class="btn sec${S.cfg.theme === k ? ' sel' : ''}" data-act="theme:${k}">${l}</button>`).join('')}</div>`;
 const ACTIONS = {
-  go, pick: (id) => { S.trainer = TRAINERS.find((x) => x.id === id); S.team = newPlayerTeam(); go('setup'); },
-  lvl: (n) => { S.level = +n; render(); }, reroll: () => { S.team = newPlayerTeam(); render(); },
+  go, pick: (id) => { S.trainer = TRAINERS.find((x) => x.id === id); S.team = newPlayerTeam(S.level); go('setup'); },
+  lvl: (n) => { S.level = +n; S.team = newPlayerTeam(S.level); render(); }, reroll: () => { S.team = newPlayerTeam(S.level); render(); },
   start: () => {
     S.background = randomBattleBackground(S.background);
     S.foeMovesUsed = {}; S.ashBond = { me: null, foe: null }; S.inspect = null;
@@ -201,7 +201,7 @@ const ACTIONS = {
   forfeit: () => finish(false), skip, cfg: () => { S.showCfg = !S.showCfg; render(); },
   speed: (n) => { S.cfg.speed = +n; saveSettings(S.cfg); render(); }, theme: (k) => { S.cfg.theme = k; saveSettings(S.cfg); applyTheme(k); render(); },
   result: () => { const s = S.battle.state(); finish(s.winner !== S.trainer.nombre); },
-  again: () => { S.team = newPlayerTeam(); go('setup'); },
+  again: () => { S.team = newPlayerTeam(S.level); go('setup'); },
 };
 function finish(win) {
   const s = S.battle.state();
