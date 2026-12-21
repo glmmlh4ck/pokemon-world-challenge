@@ -26,6 +26,52 @@ export const spriteKey = (name) => {
 };
 export const allSpriteKeys = () => [...new Set(dex.species.all().filter((s) => s.exists && s.num > 0 && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => spriteKey(s.name)))];
 export const rawRandomTeam = () => Teams.generate('gen9randombattle');
+/**
+ * Ajusta IVs/EVs según dificultad. Los sets se clonan para no modificar los datos originales.
+ * 1 Novato: rival sin EVs. 2 Aprendiz: EVs moderados. 3-5: competitivos.
+ * 6 Infernal: jugador sin IVs/EVs; rival competitivo.
+ */
+export function prepareTeamStats(sets, difficulty = 3, player = false) {
+  const hard = Number(difficulty) >= 3;
+  const infernalPlayer = player && Number(difficulty) === 6;
+  return sets.map((original) => {
+    const p = { ...original };
+    const sp = dex.species.get(p.species);
+    const base = sp.baseStats || {};
+    const moves = (p.moves || []).map((m) => dex.moves.get(m));
+    const physical = moves.filter((m) => m.exists && m.category === 'Physical').length;
+    const special = moves.filter((m) => m.exists && m.category === 'Special').length;
+    const offense = physical > special ? 'atk' : special > physical ? 'spa'
+      : (base.atk || 0) >= (base.spa || 0) ? 'atk' : 'spa';
+    const speed = (base.spe || 0) >= 60;
+    const defense = (base.def || 0) >= (base.spd || 0) ? 'def' : 'spd';
+    const evs = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
+    const ivs = { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 };
+    if (infernalPlayer) {
+      for (const stat of Object.keys(ivs)) ivs[stat] = 0;
+    } else if (!(player === false && Number(difficulty) === 1)) {
+      if (hard) {
+        const defensive = moves.every((m) => !m.exists || m.category === 'Status') || (base.atk || 0) < 65 && (base.spa || 0) < 65;
+        if (defensive) {
+          evs.hp = 252; evs[defense] = 252; evs[defense === 'def' ? 'spd' : 'def'] = 4;
+        } else {
+          evs[offense] = 252;
+          if (speed) { evs.spe = 252; evs.hp = 4; }
+          else { evs.hp = 252; evs.spe = 4; }
+        }
+      } else if (Number(difficulty) === 2) {
+        evs[offense] = 128;
+        if (speed) evs.spe = 128; else evs.hp = 128;
+        evs.hp += 128;
+        evs[defense] = 126;
+      }
+    }
+    p.ivs = ivs;
+    p.evs = evs;
+    return p;
+  });
+}
+
 
 /** Resumen de un equipo para la UI. `nfe` = aún puede evolucionar. */
 export const describeTeam = (sets) => sets.map((s) => {
