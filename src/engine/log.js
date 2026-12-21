@@ -31,7 +31,7 @@ export function translate(lines, foe) {
     else if (k === '-heal') push(`${who(a[0])} recuperó PS.`);
     else if (k === '-boost' || k === '-unboost') push(`${STAT[a[1]] || a[1]} de ${mon(a[0])} ${k === '-boost' ? 'sube' : 'baja'}.`);
     else if (k === 'cant') push(`${who(a[0])} no puede moverse.`);
-    else if (k === 'faint') push(`${who(a[0])} se debilitó.`, 'knockout');
+    else if (k === 'faint') push(`${mon(a[0])} ${a[0].startsWith('p1') ? 'de tu equipo' : `de ${foe}`} se debilitó.`, 'knockout');
     else if (k === 'turn') push(`— Turno ${a[0]} —`, 'turn');
     else if (['-damage', '-curestatus', '-sethp', 'detailschange', '-formechange'].includes(k)) push('');
     else if (k === 'win') push(`${a[0] === foe ? foe : 'Tú'} ganas el combate.`, 'turn');
