@@ -55,7 +55,8 @@ const spriteFile = (kind, key) => {
     'OINKOLOGNE-M': 'OINKOLOGNE',
     'BASCULEGION-F': 'BASCULEGION_female',
     'BASCULEGION-M': 'BASCULEGION',
-    'NECROZMA-DUSK-MANE': 'NECROZMA'
+    'NECROZMA-DUSK-MANE': 'NECROZMA',
+    'NECROZMA-DUSKMANE': 'NECROZMA'
   };
   const normalized = String(key).toUpperCase();
   return aliases[normalized] || normalized;
