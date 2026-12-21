@@ -13,7 +13,7 @@ export const spriteKey = (name) => {
   if (!s.exists) return toID(name).toUpperCase();
   const base = toID(s.baseSpecies).toUpperCase(), form = String(s.forme || '').toLowerCase();
   if (base === 'AEGISLASH') return form === 'blade' ? 'AEGISLASH_SWORD' : 'AEGISLASH_SHIELD';
-  if (base === 'EISCUE') return form === 'noice' ? 'EISCUE_Noice-Face' : 'EISCUE_Ice-face';
+  if (base === 'EISCUE') return form === 'noice' ? 'EISCUE_NOICE-FACE' : 'EISCUE_ICE-FACE';
   if (base === 'URSHIFU') return form.includes('rapid') ? 'URSHIFU_WATER' : 'URSHIFU_DARK';
   if (base === 'DEOXYS') return form && form !== 'normal' ? 'DEOXYS_' + form.toUpperCase() : 'DEOXYS';
   if (base === 'GRENINJA' && form === 'ash') return 'GRENINJA_ASH';\n  if (base === 'GRENINJA' && form === 'bond') return 'GRENINJA';
