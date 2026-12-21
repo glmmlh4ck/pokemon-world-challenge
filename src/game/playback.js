@@ -33,7 +33,7 @@ export function applyFx(D, fx, look) {
   } else if (k === '-end') {
     const label = String(a1 || '').replace(/^move: /, ''), perish = /^perish[0-3]$/i.test(label);
     const id = perish ? 'perish' : label.toLowerCase().replace(/[^a-z0-9]/g, '');
-    if (id === 'confusion' && cur.volatiles.confusion?.startedTurn === (D.turn || 0) && !/\\[from\\] item:/i.test(String(a2 || ''))) return;
+    if (id === 'confusion' && cur.volatiles.confusion?.startedTurn === (D.turn || 0) && !/\[from\] item:/i.test(String(a2 || ''))) return;
     delete cur.volatiles[id];
   } else if (k === '-enditem') {
     cur.removedItem = a1 || cur.item || '';
