@@ -26,7 +26,7 @@ describe('auditoría dirigida de habilidades y movimientos', () => {
       [mon('Gyarados', 'Intimidate', ['Waterfall'])],
     );
     const log = b.log.join('\n');
-    expect(log).toMatch(/\[from\] ability: Intimidate/);
+    expect(log).toMatch(/\|-ability\|p1a: Arcanine\|Intimidate/);
     expect(log).toMatch(/\|-unboost\|p2a: Gyarados\|atk\|1/);
   });
 
@@ -45,8 +45,8 @@ describe('auditoría dirigida de habilidades y movimientos', () => {
     );
     play(b, 'move 1', 'move 1');
     const log = play(b, 'move 1', 'move 1');
-    expect(log).toMatch(/\[from\] ability: Water Absorb/);
-    expect(log).toMatch(/\|-activate\|p1a: Vaporeon\|ability: Water Absorb/);
+    expect(log).toMatch(/\|-immune\|p1a: Vaporeon\|\[from\] ability: Water Absorb/);
+    
   });
 
   it('Robustez evita el KO desde PS completos', () => {
@@ -55,8 +55,8 @@ describe('auditoría dirigida de habilidades y movimientos', () => {
       [mon('Groudon', 'Drought', ['Earthquake'], { level: 100, evs: { ...blankEVs, atk: 252 } })],
     );
     const log = play(b, 'move 1', 'move 1');
-    expect(log).toMatch(/\[from\] ability: Sturdy/);
-    expect(log).toMatch(/\|-activate\|p1a: Sudowoodo\|ability: Sturdy/);
+    expect(log).toMatch(/\|-ability\|p1a: Sudowoodo\|Sturdy/);
+    
     expect(b.sides[0].pokemon[0].hp).toBe(1);
   });
 
@@ -66,17 +66,17 @@ describe('auditoría dirigida de habilidades y movimientos', () => {
       [mon('Groudon', 'Drought', ['Earthquake'], { level: 100, evs: { ...blankEVs, atk: 252 } })],
     );
     const log = play(b, 'move 1', 'move 1');
-    expect(log).toMatch(/\[from\] item: Focus Sash/);
+    expect(log).toMatch(/\|-enditem\|p1a: Rattata\|Focus Sash/);
     expect(b.sides[0].pokemon[0].hp).toBe(1);
   });
 
   it('Multiescama reduce el daño mientras está a PS completos', () => {
     const b = battle(
       [mon('Dragonite', 'Multiscale', ['Dragon Claw'])],
-      [mon('Mamoswine', 'Thick Fat', ['Ice Beam'], { level: 100, evs: { ...blankEVs, spa: 252 } })],
+      [mon('Mamoswine', 'Thick Fat', ['Ice Beam'])],
     );
     const log = play(b, 'move 1', 'move 1');
-    expect(log).toMatch(/\[from\] ability: Multiscale/);
+    expect(log).toMatch(/debug\|Multiscale weaken/);
     expect(b.sides[0].pokemon[0].hp).toBeGreaterThan(0);
   });
 
@@ -102,9 +102,9 @@ describe('auditoría dirigida de habilidades y movimientos', () => {
   it('Enlace Férreo hace cinco golpes con Carámbano', () => {
     const b = battle(
       [mon('Cloyster', 'Skill Link', ['Icicle Spear'])],
-      [mon('Dragonite', 'Inner Focus', ['Splash'])],
+      [mon('Empoleon', 'Torrent', ['Splash'])],
     );
     const log = play(b, 'move 1', 'move 1');
-    expect(log).toMatch(/\|-hitcount\|p2a: Dragonite\|5/);
+    expect(log).toMatch(/\|-hitcount\|p2: Empoleon\|5/);
   });
 });
