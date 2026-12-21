@@ -359,3 +359,14 @@ footer{text-align:center;padding:1rem}
  .difficulty-description{min-height:2.35rem}
  .difficulty-description>span{font-size:.72rem}
 }
+
+
+/* Los tipos siempre quedan dentro de la tarjeta de su Pokémon */
+.teams li{overflow:hidden;min-width:0}
+.teams li>div{width:100%;min-width:0;overflow:hidden}
+.teams li .team-types{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;width:100%;max-width:100%;min-width:0}
+.teams li .team-types i{display:inline-flex;align-items:center;justify-content:center;max-width:100%;margin:0;padding:.07rem .22rem;font-size:.52rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){
+ .teams li .team-types{gap:2px}
+ .teams li .team-types i{font-size:.43rem;padding:.06rem .13rem;letter-spacing:0}
+}
