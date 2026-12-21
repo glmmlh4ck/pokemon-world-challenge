@@ -389,3 +389,27 @@ footer{text-align:center;padding:1rem}
  .teams ul.team-preview>li .team-name{font-size:clamp(.48rem,2.1vw,.64rem)}
  .teams ul.team-preview>li .team-types{min-height:12px}
 }
+
+
+/* Previsualización: equipos con idéntica altura, nombres siempre en una línea y tipos compactos */
+.teams{align-items:stretch}
+.teams>.card{display:flex;flex-direction:column;min-width:0;height:100%}
+.teams ul.team-preview{width:100%;flex:1;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-items:stretch}
+.teams ul.team-preview>li{height:100%;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.1rem}
+.teams ul.team-preview>li>.av{width:48px;height:48px;flex:0 0 48px}
+.teams ul.team-preview>li>div{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.07rem}
+.teams ul.team-preview>li .team-name{display:block;width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:clip;overflow-wrap:normal;font-size:clamp(.4rem,1.65vw,.65rem);letter-spacing:-.035em;line-height:1.15}
+.teams ul.team-preview>li small{white-space:nowrap;line-height:1.05;font-size:.58rem}
+.teams ul.team-preview>li .team-types{display:flex;min-height:12px;max-width:100%;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;gap:1px}
+.teams ul.team-preview>li .team-types i{font-size:.39rem;line-height:1;padding:.04rem .11rem;margin:0;letter-spacing:-.025em}
+@media(max-width:640px){
+ .teams{align-items:stretch}
+ .teams>.card{padding:.4rem .3rem}
+ .teams ul.team-preview{grid-template-rows:repeat(2,minmax(88px,1fr));gap:.15rem}
+ .teams ul.team-preview>li{min-height:88px;padding:.15rem .02rem}
+ .teams ul.team-preview>li>.av{width:38px;height:38px;flex-basis:38px}
+ .teams ul.team-preview>li .team-name{font-size:clamp(.36rem,1.75vw,.57rem);letter-spacing:-.045em}
+ .teams ul.team-preview>li small{font-size:.52rem}
+ .teams ul.team-preview>li .team-types{min-height:10px}
+ .teams ul.team-preview>li .team-types i{font-size:.34rem;padding:.035rem .08rem}
+}
