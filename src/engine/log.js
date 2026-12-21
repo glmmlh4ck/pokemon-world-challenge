@@ -1,18 +1,67 @@
 import { nm } from '../i18n/index.js';
 const ST = { brn: 'quemado', par: 'paralizado', slp: 'dormido', frz: 'congelado', psn: 'envenenado', tox: 'gravemente envenenado' };
 const STAT = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
-/** Traduce líneas del protocolo de Showdown a mensajes en español. `foe` = nombre del rival. */
+const condition = (value) => {
+  const match = /^(\d+)\/(\d+)/.exec(String(value || ''));
+  return match ? { hp: +match[1], max: +match[2] } : null;
+};
+/** Traduce el protocolo de Showdown y calcula el daño directo acumulado de cada movimiento. */
 export function translate(lines, foe) {
-  const out = [];
+  const normalized = [];
   for (let i = 0; i < lines.length; i++) {
-    let l = lines[i];
-    if (l.startsWith('|split|')) { l = l.slice(7) === 'p1' ? lines[i + 1] : lines[i + 2]; i += 2; } // p1: versión con PS exactos
+    let line = lines[i];
+    if (line.startsWith('|split|')) {
+      line = line.slice(7) === 'p1' ? lines[i + 1] : lines[i + 2];
+      i += 2;
+    }
+    normalized.push(line);
+  }
+
+  // Precalcula el porcentaje real perdido por el objetivo, sumando todos los impactos.
+  const hp = new Map(), damageByMove = new Map();
+  let activeMove = null;
+  for (let i = 0; i < normalized.length; i++) {
+    const [, kind, ...a] = normalized[i].split('|');
+    if (kind === 'switch' || kind === 'drag') {
+      const current = condition(a[2]);
+      if (current) hp.set(a[0], current);
+      activeMove = null;
+    } else if (kind === 'move') {
+      activeMove = { target: a[2], line: i, damage: 0, max: hp.get(a[2])?.max || 0 };
+    } else if (kind === '-damage') {
+      const current = condition(a[1]);
+      const source = a.slice(2).join('|');
+      if (current) {
+        const previous = hp.get(a[0]);
+        if (activeMove && activeMove.target === a[0] && previous && !/\[from\]/i.test(source)) {
+          activeMove.damage += Math.max(0, previous.hp - current.hp);
+          activeMove.max = current.max || previous.max;
+          damageByMove.set(activeMove.line, activeMove.max ? Math.round(activeMove.damage * 100 / activeMove.max) : 0);
+        }
+        hp.set(a[0], current);
+      }
+    } else if (kind === '-heal' || kind === '-sethp') {
+      const current = condition(a[1]);
+      if (current) hp.set(a[0], current);
+    } else if (kind === 'turn' || kind === 'upkeep' || kind === 'faint') {
+      activeMove = null;
+    }
+  }
+
+  const out = [];
+  for (let i = 0; i < normalized.length; i++) {
+    const l = normalized[i];
     const [, k, ...a] = l.split('|');
     const who = (s = '') => (s.startsWith('p1') ? 'Tu ' : `${foe}: `) + s.replace(/^p\d[a-z]?: /, '');
     const mon = (s = '') => nm('species', s.replace(/^p\d[a-z]?: /, ''));
     const fx = [k, ...a], push = (txt, cls = '') => out.push({ txt, cls, fx });
     if (k === 'switch' || k === 'drag') push(`${a[0].startsWith('p1') ? 'Tú sacas' : `${foe} saca`} a ${nm('species', a[1].split(',')[0])}.`, 'sw');
-    else if (k === 'move') push(`${who(a[0])} usó ${nm('moves', a[1])}.`, a[0].startsWith('p1') ? 'player-action' : 'rival-action');
+    else if (k === 'move') {
+      const actor = a[0].replace(/^p\d[a-z]?: /, '');
+      const owner = a[0].startsWith('p1') ? 'tu equipo' : foe;
+      const damage = damageByMove.get(i);
+      push(`${actor} de ${owner} usó ${nm('moves', a[1])}.${damage ? ` Quitó un ${damage}% de PS.` : ''}`, a[0].startsWith('p1') ? 'player-action' : 'rival-action');
+    }
     else if (k === '-supereffective') push('¡Es muy eficaz!', 'good');
     else if (k === '-resisted') push('No es muy eficaz…');
     else if (k === '-immune') push(`No afecta a ${mon(a[0])}…`);
