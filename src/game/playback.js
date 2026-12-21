@@ -12,7 +12,7 @@ export function applyFx(D, fx, look) {
   const [k, who, a1, a2] = fx;
   if (k === 'turn') {
     for (const side of ['me', 'foe']) for (const [id, v] of Object.entries(D[side].volatiles || {})) {
-      if (v.turns > 0) { v.turns -= 1; if (!v.turns) delete D[side].volatiles[id]; }
+      if (v.turns > 0) { v.turns -= 1; if (v.count > 0) v.count -= 1; if (!v.turns) delete D[side].volatiles[id]; }
     }
     return;
   }
@@ -20,7 +20,7 @@ export function applyFx(D, fx, look) {
   cur.volatiles ||= {};
   if (k === 'switch' || k === 'drag') {
     const sp = a1.split(',')[0], info = look(side, sp) || {};
-    D[side] = { ...cur, ...info, species: sp, types: info.types || cur.types, ...parse(a2, cur), boosts: {} };
+    D[side] = { ...cur, ...info, species: sp, types: info.types || cur.types, ...parse(a2, { ...cur, status: info.status || '' }), boosts: {}, volatiles: {} };
   } else if (k === '-damage' || k === '-heal' || k === '-sethp') { const h = parse(a1, cur); cur.hp = h.hp; cur.max = h.max; if (h.status) cur.status = h.status; }
   else if (k === 'detailschange' || k === '-formechange') { const sp = a1.split(',')[0], info = look(side, sp) || {}; Object.assign(cur, { species: sp, types: info.types || cur.types }); }
   else if (k === '-status') cur.status = a1;
