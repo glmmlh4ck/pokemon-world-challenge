@@ -32,6 +32,12 @@ export function translate(lines, foe) {
       if (/^confusion$/i.test(v) && itemLabel) push(`La confusión de ${mon(a[0])} desapareció gracias a ${itemLabel}.`, 'good');
       else push(p ? `${who(a[0])} ya no está bajo Canto Mortal.` : `${labels[v.replace(/\s/g, '')] || `Terminó ${v} para`} ${mon(a[0])}.`, 'good');
     }
+    else if (k === '-enditem') {
+      const item = nm('items', a[1]) || a[1];
+      const source = a.find((part) => /^\\[from\\] move: /i.test(String(part)));
+      const move = source ? source.replace(/^\\[from\\] move: /i, '') : '';
+      push(`${who(a[0])} perdió ${item}${move ? ` por ${nm('moves', move) || move}` : ''}.`, 'good');
+    }
     else if (k === '-heal') push(`${who(a[0])} recuperó PS.`);
     else if (k === '-boost' || k === '-unboost') push(`${STAT[a[1]] || a[1]} de ${mon(a[0])} ${k === '-boost' ? 'sube' : 'baja'}.`);
     else if (k === 'cant') push(`${who(a[0])} no puede moverse.`);
