@@ -1,4 +1,5 @@
 name: Publicar Pokémon World Challenge
+# La batería dirigida de mecánicas forma parte de la validación obligatoria.
 
 on:
   push:
