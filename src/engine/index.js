@@ -107,6 +107,7 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
   let cursor = 0;
   const req = (i) => b.sides[i].activeRequest;
   const needs = (i) => { const r = req(i); return !b.ended && !!r && !r.wait && !b.sides[i].isChoiceDone(); };
+  const forced = (r) => Array.isArray(r?.forceSwitch) ? r.forceSwitch.some(Boolean) : !!r?.forceSwitch;
   const benched = (r) => r.side.pokemon.map((p, i) => ({ p, i })).filter(({ p }) => !p.active && !/fnt/.test(p.condition));
   // Puntuación de un ataque: usa solo tipos y estadísticas base del objetivo (información pública).
   const score = (m, user, tg) => {
@@ -123,7 +124,7 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
     const best = (c, tg, own) => Math.max(0, ...c.moveSlots.map((s) => score(dex.moves.get(s.id), c, tg)));
     const inc = (c) => (priv ? best(f, c) : 0);
     return {
-      forced: !!r.forceSwitch, priv, canSwitch: !r.active?.[0]?.trapped, activeIncoming: inc(u),
+      forced: forced(r), priv, canSwitch: !r.active?.[0]?.trapped, activeIncoming: inc(u),
       moves: (r.active?.[0]?.moves || []).map((m, i) => ({ slot: i + 1, disabled: !!m.disabled, score: score(dex.moves.get(m.id), u, f) })),
       switches: benched(r).map(({ i }) => ({ slot: i + 1, score: best(me.pokemon[i], f), incoming: inc(me.pokemon[i]) })),
     };
@@ -137,7 +138,7 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
     state() {
       const r = req(0), live = !!r && !r.wait, a = live && r.active?.[0];
       return {
-        turn: b.turn, ended: b.ended, winner: b.winner, me: side(0), foe: side(1), hazards: { me: hazardList(b.sides[0]), foe: hazardList(b.sides[1]) }, forced: live && !!r.forceSwitch, canAct: needs(0),
+        turn: b.turn, ended: b.ended, winner: b.winner, me: side(0), foe: side(1), hazards: { me: hazardList(b.sides[0]), foe: hazardList(b.sides[1]) }, forced: live && forced(r), canAct: needs(0),
         moves: a ? a.moves.map((m, i) => ({ slot: i + 1, name: m.move, pp: m.pp, max: m.maxpp, disabled: !!m.disabled, type: dex.moves.get(m.id).type, power: dex.moves.get(m.id).basePower, acc: dex.moves.get(m.id).accuracy === true ? 0 : dex.moves.get(m.id).accuracy, fx: effectText(dex.moves.get(m.id)) })) : [],
         canSwitch: live && !(a && a.trapped), switches: live ? benched(r).map(({ i }) => i + 1) : [],
       };
