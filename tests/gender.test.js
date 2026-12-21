@@ -24,8 +24,8 @@ describe('géneros Pokémon', () => {
 
   it('el estado que recibe la interfaz conserva el género y los datos de movimientos', () => {
     const b = createBattle({
-      playerTeam: prepareTeamStats([base('Nidorina', { gender: 'F' })], 3, true),
-      foeTeam: prepareTeamStats([base('Nidoking', { gender: 'M' })], 3, false),
+      playerTeam: prepareTeamStats([base('Nidorina', { gender: 'F', ability: 'Poison Point' })], 3, true),
+      foeTeam: prepareTeamStats([base('Nidoking', { gender: 'M', ability: 'Poison Point' })], 3, false),
       decide: () => 'move 1',
       level: { priv: false },
     });
