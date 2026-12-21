@@ -60,6 +60,10 @@ export function prepareTeamStats(sets, difficulty = 3, player = false) {
     if (genderForms && !sp.forme && genderForms[p.gender]) {
       p.species = genderForms[p.gender];
       sp = dex.species.get(p.species);
+      const allowedAbilities = Object.values(sp.abilities || {});
+      if (p.ability && allowedAbilities.length && !allowedAbilities.some((name) => toID(name) === toID(p.ability))) {
+        p.ability = allowedAbilities[0];
+      }
     }
     const base = sp.baseStats || {};
     const moves = (p.moves || []).map((m) => dex.moves.get(m));
