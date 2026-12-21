@@ -130,7 +130,7 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
   };
   const aiAct = () => { for (let g = 0; g < 8 && needs(1); g++) if (!b.choose('p2', decide(aiView(), level))) b.choose('p2', 'default'); };
   const hazardList = (s) => Object.entries(s.sideConditions || {}).filter(([id]) => ['stealthrock', 'spikes', 'toxicspikes', 'stickyweb'].includes(id)).map(([id, v]) => ({ id, layers: v.layers || 1 }));
-  const side = (i) => b.sides[i].pokemon.map((p) => ({ name: p.name, species: p.species.name, level: p.level, hp: p.hp, max: p.maxhp, status: p.status, fainted: p.fainted, active: p.isActive, types: p.getTypes(), stats: { hp: p.maxhp, ...p.storedStats }, boosts: { ...p.boosts }, ability: p.getAbility().name, item: p.item ? dex.items.get(p.item).name : '', moves: p.moveSlots.map((s) => { const m = dex.moves.get(s.id); return { name: m.name, type: m.type }; }) }));
+  const side = (i) => b.sides[i].pokemon.map((p) => ({ name: p.name, species: p.species.name, gender: p.gender || 'N', nature: p.set?.nature || '', evs: { ...(p.set?.evs || {}) }, ivs: { ...(p.set?.ivs || {}) }, level: p.level, hp: p.hp, max: p.maxhp, status: p.status, fainted: p.fainted, active: p.isActive, types: p.getTypes(), stats: { hp: p.maxhp, ...p.storedStats }, boosts: { ...p.boosts }, ability: p.getAbility().name, item: p.item ? dex.items.get(p.item).name : '', moves: p.moveSlots.map((s) => { const m = dex.moves.get(s.id); return { name: m.name, type: m.type, pp: s.pp, maxpp: s.maxpp }; }) }));
   return {
     act(choice) { if (!needs(0) || !b.choose('p1', choice)) return false; aiAct(); return true; },
     events() { const l = b.log.slice(cursor); cursor = b.log.length; return l; },
