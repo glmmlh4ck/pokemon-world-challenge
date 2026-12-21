@@ -26,7 +26,7 @@ export function applyFx(D, fx, look) {
   else if (k === 'detailschange' || k === '-formechange') { const sp = a1.split(',')[0], info = look(side, sp) || {}; Object.assign(cur, { species: sp, types: info.types || cur.types }); }
   else if (k === '-transform') {
     const targetSide = String(a1 || '').startsWith('p1') ? 'me' : 'foe';
-    const sp = String(a1 || '').replace(/^p\\d[a-z]?:\\s*/, '').split(',')[0];
+    const sp = String(a1 || '').replace(/^p\d[a-z]?:\s*/, '').split(',')[0];
     const info = look(targetSide, sp) || {};
     Object.assign(cur, { species: sp, types: info.types || cur.types, ability: info.ability || cur.ability, moves: info.moves || cur.moves, stats: info.stats || cur.stats });
   }
