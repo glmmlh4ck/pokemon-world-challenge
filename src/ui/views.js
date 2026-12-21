@@ -46,7 +46,15 @@ const spriteFile = (kind, key) => {
     'INDEEDEE-FEMALE': 'INDEEDEE_female',
     'INDEEDEE-MALE': 'INDEEDEE',
     'BASCULEGION-FEMALE': 'BASCULEGION_female',
-    'BASCULEGION-MALE': 'BASCULEGION'
+    'BASCULEGION-MALE': 'BASCULEGION',
+    'MEOWSTIC-F': 'MEOWSTIC_female',
+    'MEOWSTIC-M': 'MEOWSTIC_male',
+    'INDEEDEE-F': 'INDEEDEE_female',
+    'INDEEDEE-M': 'INDEEDEE',
+    'OINKOLOGNE-F': 'OINKOLOGNE_female',
+    'OINKOLOGNE-M': 'OINKOLOGNE',
+    'BASCULEGION-F': 'BASCULEGION_female',
+    'BASCULEGION-M': 'BASCULEGION'
   };
   return aliases[key] || String(key).toUpperCase();
 };
