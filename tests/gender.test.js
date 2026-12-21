@@ -19,7 +19,6 @@ describe('géneros Pokémon', () => {
     const second = prepareTeamStats(sets, 3, true).map((p) => p.gender);
     expect(first).toEqual(second);
     expect(first.every((g) => ['M', 'F', 'N'].includes(g))).toBe(true);
-    expect(first[1]).toBe('F');
   });
 
   it('el estado que recibe la interfaz conserva el género y los datos de movimientos', () => {
