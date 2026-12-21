@@ -9,14 +9,14 @@ const toID = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 /** Nombre de archivo de sprite (convención de Showdown): 'Aegislash-Blade' → 'aegislash-blade', 'Ho-Oh' → 'hooh'. */
 export const spriteKey = (name) => {
   const s = dex.species.get(name);
-  if (['greninjaash', 'greninjabond'].includes(toID(name))) return 'GRENINJA_ASH';
+  if (toID(name) === 'greninjaash') return 'GRENINJA_ASH';
   if (!s.exists) return toID(name).toUpperCase();
   const base = toID(s.baseSpecies).toUpperCase(), form = String(s.forme || '').toLowerCase();
   if (base === 'AEGISLASH') return form === 'blade' ? 'AEGISLASH_SWORD' : 'AEGISLASH_SHIELD';
   if (base === 'EISCUE') return form === 'noice' ? 'EISCUE_Noice-Face' : 'EISCUE_Ice-face';
   if (base === 'URSHIFU') return form.includes('rapid') ? 'URSHIFU_WATER' : 'URSHIFU_DARK';
-  if (base === 'DEOXYS') return form ? 'DEOXYS_' + form.toUpperCase() : 'DEOXYS';
-  if (base === 'GRENINJA' && ['ash', 'bond'].includes(form)) return 'GRENINJA_ASH';
+  if (base === 'DEOXYS') return form && form !== 'normal' ? 'DEOXYS_' + form.toUpperCase() : 'DEOXYS';
+  if (base === 'GRENINJA' && form === 'ash') return 'GRENINJA_ASH';\n  if (base === 'GRENINJA' && form === 'bond') return 'GRENINJA';
   if (form === 'therian') return base + '_TOTEM';
   if (form === 'hisui') return base + '_HISUI';
   if (form === 'alola') return base + '_ALOLA';
