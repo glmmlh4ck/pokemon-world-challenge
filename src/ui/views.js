@@ -35,7 +35,7 @@ const spriteFile = (kind, key) => {
     'AEGISLASH_SHIELD': kind === 'pokemon-back' ? 'AEGISLASH_shield' : 'AEGISLASH-SHIELD',
     'AEGISLASH_SWORD': kind === 'pokemon-back' ? 'AEGISLASH-sword' : 'AEGISLASH_SWORD',
     'EISCUE_ICE-FACE': kind === 'pokemon-back' ? 'EISCUE_Ice-face' : 'EISCUE',
-    'EISCUE_Noice-Face': 'EISCUE_Noice-Face'
+    'EISCUE_NOICE-FACE': 'EISCUE_Noice-Face'
   };
   return aliases[key] || String(key).toUpperCase();
 };
@@ -138,7 +138,7 @@ function applyPlaybackStep(P, st) {
     const winner = P.D[side];
     if (toID(winner.species) === 'greninja' && toID(winner.ability) === 'battlebond') S.ashBond[side] = winner.name;
   }
-  applyFx(P.D, st.fx, P.look);
+  applyFx(P.D, st.fx, P.look);\n  for (const side of ['me', 'foe']) if (S.ashBond[side] && P.D[side].name === S.ashBond[side]) P.D[side].ash = true;
 }
 function tick() {
   const P = S.play; if (!P) return;
