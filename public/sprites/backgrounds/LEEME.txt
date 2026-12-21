@@ -1,0 +1,5 @@
+Fondos de batalla de Pokémon World Challenge.
+
+Coloca aquí los fondos en formato PNG o WebP, preferiblemente a 1920 × 1080 píxeles (16:9).
+
+Ejemplos de nombres: bosque.png, cueva.png, playa.png, ciudad.png, campeon.png.
