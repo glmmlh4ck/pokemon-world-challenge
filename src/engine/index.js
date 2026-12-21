@@ -16,7 +16,8 @@ export const spriteKey = (name) => {
   if (base === 'EISCUE') return form === 'noice' ? 'EISCUE_NOICE-FACE' : 'EISCUE_ICE-FACE';
   if (base === 'URSHIFU') return form.includes('rapid') ? 'URSHIFU_WATER' : 'URSHIFU_DARK';
   if (base === 'DEOXYS') return form && form !== 'normal' ? 'DEOXYS_' + form.toUpperCase() : 'DEOXYS';
-  if (base === 'GRENINJA' && form === 'ash') return 'GRENINJA_ASH';\n  if (base === 'GRENINJA' && form === 'bond') return 'GRENINJA';
+  if (base === 'GRENINJA' && form === 'ash') return 'GRENINJA_ASH';
+  if (base === 'GRENINJA' && form === 'bond') return 'GRENINJA';
   if (form === 'therian') return base + '_TOTEM';
   if (form === 'hisui') return base + '_HISUI';
   if (form === 'alola') return base + '_ALOLA';
