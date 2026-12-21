@@ -66,7 +66,7 @@ describe('auditoría de campo, estados y turnos', () => {
   it('Recuperación restaura PS después de recibir daño', () => {
     const b = battle(
       [mon('Chansey', 'Natural Cure', ['Recover'])],
-      [mon('Machamp', 'Guts', ['Close Combat'])],
+      [mon('Machamp', 'Guts', ['Close Combat'], { level: 20 })],
     );
     turn(b);
     const damaged = b.sides[0].active[0].hp;
