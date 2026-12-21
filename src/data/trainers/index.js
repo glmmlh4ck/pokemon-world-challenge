@@ -11,10 +11,12 @@ import hau from './hau.json';
 import leon from './leon.json';
 import sagita from './sagita.json';
 
+import { prepareTeamStats } from '../../engine/index.js';
+
 // Campeones y campeones honoríficos de las nueve regiones.
 export const TRAINERS = [
   azul, lance, maximo, wallace, cintia, mirto, iris, dianta, kukui, hau, leon, sagita,
 ];
 
-/** Todos los combates usan equipos de seis Pokémon al nivel 50. La dificultad solo modifica la IA. */
-export const trainerTeam = (t) => JSON.parse(JSON.stringify(t.gen9.normal)).map((p) => ({ ...p, level: 50 }));
+/** Equipos de seis Pokémon al nivel 50, con IVs/EVs adaptados a la dificultad. */
+export const trainerTeam = (t, difficulty = 3) => prepareTeamStats(JSON.parse(JSON.stringify(t.gen9.normal)).map((p) => ({ ...p, level: 50 })), difficulty, false);
