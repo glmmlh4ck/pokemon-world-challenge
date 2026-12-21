@@ -72,7 +72,7 @@ describe('auditoría dirigida de habilidades y movimientos', () => {
 
   it('Multiescama reduce el daño mientras está a PS completos', () => {
     const b = battle(
-      [mon('Dragonite', 'Multiscale', ['Dragon Claw'])],
+      [mon('Dragonite', 'Multiscale', ['Splash'])],
       [mon('Mamoswine', 'Thick Fat', ['Ice Beam'], { level: 10 })],
     );
     const log = play(b, 'move 1', 'move 1');
@@ -105,6 +105,6 @@ describe('auditoría dirigida de habilidades y movimientos', () => {
       [mon('Empoleon', 'Torrent', ['Splash'])],
     );
     const log = play(b, 'move 1', 'move 1');
-    expect(log).toMatch(/\|-hitcount\|p2: Empoleon\|5/);
+    expect(log).toMatch(/\|-hitcount\|p2a: Empoleon\|5/);
   });
 });
