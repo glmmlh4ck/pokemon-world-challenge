@@ -54,7 +54,8 @@ const spriteFile = (kind, key) => {
     'OINKOLOGNE-F': 'OINKOLOGNE_female',
     'OINKOLOGNE-M': 'OINKOLOGNE',
     'BASCULEGION-F': 'BASCULEGION_female',
-    'BASCULEGION-M': 'BASCULEGION'
+    'BASCULEGION-M': 'BASCULEGION',
+    'NECROZMA-DUSK-MANE': 'NECROZMA'
   };
   const normalized = String(key).toUpperCase();
   return aliases[normalized] || normalized;
@@ -86,7 +87,7 @@ const VIEWS = {
   },
   battle: () => {
     const s = S.battle.state(), P = S.play, ac = (a) => a.find((p) => p.active) || a[0];
-    const activeMe = s.me.find((p) => p.active), me = P ? (!P.D.me.fainted || S.fainting === 'me' ? P.D.me : null) : (s.forced && activeMe?.fainted ? null : ac(s.me)), foe = P ? (!P.D.foe.fainted || S.fainting === 'foe' ? P.D.foe : null) : ac(s.foe), fb = P ? Object.values(P.D.fb) : s.foe.map((p) => p.fainted);
+    const activeMe = s.me.find((p) => p.active), activeFoe = s.foe.find((p) => p.active), me = P ? (!P.D.me.fainted || S.fainting === 'me' ? P.D.me : null) : (activeMe && !activeMe.fainted && activeMe.hp > 0 ? activeMe : null), foe = P ? (!P.D.foe.fainted || S.fainting === 'foe' ? P.D.foe : null) : (activeFoe && !activeFoe.fainted && activeFoe.hp > 0 ? activeFoe : null), fb = P ? Object.values(P.D.fb) : s.foe.map((p) => p.fainted);
     if (!P) {
       if (S.ashBond.me && me.name === S.ashBond.me) me.ash = true;
       if (S.ashBond.foe && foe.name === S.ashBond.foe) foe.ash = true;
@@ -221,7 +222,7 @@ function skip() {
   if (S.play) {
     const P = S.play;
     for (const st of P.q) applyPlaybackStep(P, st);
-    S.play = null; S.anim = null;
+    S.play = null; S.anim = null; S.fainting = null;
   }
   render();
 }
