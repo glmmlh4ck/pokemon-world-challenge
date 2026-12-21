@@ -112,10 +112,8 @@ const VIEWS = {
     const balls = `<div class="balls">${fb.map((f) => `<span class="ball${f ? ' ko' : ''}"></span>`).join('')}</div>`;
     const card = (p, n) => {
       const selectable = s.switches.includes(n) && !p.fainted && p.hp > 0;
-      const moves = (p.moves || []).map((m) => `<span style="background:${TC[m.type] || '#555'}">${esc(nm('moves', m.name))}</span>`).join('');
-      const stats = statRows(p);
-      const inner = `<div class="forced-pc-head">${pk(p.species, p.types, 'pokemon', 'md', p.gender)}<div class="forced-pc-title"><b>${esc(nm('species', p.species))}</b><span class="gender-mark">${genderMark(p.gender)} ${genderName(p.gender)}</span><span class="forced-pc-types">${tags(p.types)}</span><small>${p.fainted || p.hp <= 0 ? 'Debilitado' : `PS ${p.hp}/${p.max}`}</small></div></div><div class="forced-pc-info"><div class="forced-pc-meta"><span><b>Habilidad:</b> ${esc(nm('abilities', p.ability) || p.ability || '—')}</span><span><b>Objeto:</b> ${p.item ? ico(p.item) + esc(nm('items', p.item) || p.item) : 'Ninguno'}</span>${p.nature ? `<span><b>Naturaleza:</b> ${esc(p.nature)}</span>` : ''}</div><div class="forced-pc-stats">${stats}</div><div class="mvl forced-pc-moves">${moves || '<small>Sin movimientos</small>'}</div></div>`;
-      return selectable ? `<button class="pc forced-pc" data-act="peek:${n}">${inner}</button>` : `<div class="pc forced-pc ko" aria-disabled="true">${inner}</div>`;
+      const inner = `${pk(p.species, p.types, 'pokemon', 'md', p.gender)}<div><b>${esc(nm('species', p.species))} <small class="gender-mark">${genderMark(p.gender)}</small></b><small>${p.fainted || p.hp <= 0 ? 'Debilitado' : `PS ${p.hp}/${p.max}`}</small><small>${esc(nm('abilities', p.ability) || p.ability || '—')} · ${p.item ? esc(nm('items', p.item) || p.item) : 'Sin objeto'}</small></div>`;
+      return selectable ? `<button class="pc" data-act="peek:${n}">${inner}</button>` : `<div class="pc ko" aria-disabled="true">${inner}</div>`;
     };
     const slot = (p, n) => { const inner = `${pk(p.species, p.types, 'minis')}${hp(p, 'me', 'team-' + n)}`; return p.active ? `<div class="sl on">${inner}</div>` : p.fainted ? `<div class="sl ko">${inner}</div>` : `<button class="sl" data-act="peek:${n}" ${P ? 'disabled' : ''}>${inner}</button>`; };
     const pe = S.peek && s.me[S.peek - 1];
