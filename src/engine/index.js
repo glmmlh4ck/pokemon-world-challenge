@@ -9,7 +9,8 @@ const toID = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 /** Nombre de archivo de sprite (convención de Showdown): 'Aegislash-Blade' → 'aegislash-blade', 'Ho-Oh' → 'hooh'. */
 export const spriteKey = (name) => {
   const s = dex.species.get(name);
-  if (['greninjaash', 'greninjabond'].includes(toID(name))) return 'GRENINJA_ASH';\n  if (!s.exists) return toID(name).toUpperCase();
+  if (['greninjaash', 'greninjabond'].includes(toID(name))) return 'GRENINJA_ASH';
+  if (!s.exists) return toID(name).toUpperCase();
   const base = toID(s.baseSpecies).toUpperCase(), form = String(s.forme || '').toLowerCase();
   if (base === 'AEGISLASH') return form === 'blade' ? 'AEGISLASH_SWORD' : 'AEGISLASH_SHIELD';
   if (base === 'EISCUE') return form === 'noice' ? 'EISCUE_Noice-Face' : 'EISCUE_Ice-face';
