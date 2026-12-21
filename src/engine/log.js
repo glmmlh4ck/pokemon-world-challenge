@@ -54,7 +54,7 @@ export function translate(lines, foe, initialState = null) {
     }
   }
 
-  const out = [];
+  const out = [], activeAbilities = new Set();
   for (let i = 0; i < normalized.length; i++) {
     const l = normalized[i];
     const [, k, ...a] = l.split('|');
@@ -79,6 +79,13 @@ export function translate(lines, foe, initialState = null) {
       const labels = { Substitute: 'creó un Sustituto.', Encore: 'ha quedado bajo el efecto de Otra Vez (3 turnos).', Taunt: 'ha quedado afectado por Mofa.', Confusion: 'está confundido.', LeechSeed: 'ha sido alcanzado por Drenadoras.', Yawn: 'se está quedando dormido.', Disable: 'tiene un movimiento anulado.', Torment: 'está bajo Tormento.', Nightmare: 'está sufriendo Pesadilla.', Attract: 'está enamorado.' };
       push(p ? `${who(a[0])} tiene ${p[1]} turnos de Canto Mortal.` : `${who(a[0])} ${labels[v.replace(/\s/g, '')] || `está bajo el efecto de ${v}.`}`, 'sw');
     } else if (k === '-end') {
+      const ability = String(a[1] || '').replace(/^ability: /i, '').toLowerCase().replace(/\s/g, '');
+      if (['protosynthesis', 'quarkdrive'].includes(ability)) {
+        const key = `${a[0]}|${ability}`;
+        if (activeAbilities.delete(key)) push(`Terminó la activación de ${ability === 'protosynthesis' ? 'Paleosíntesis' : 'Carga Cuark'} para ${mon(a[0])}.`, 'good');
+        else push('');
+        continue;
+      }
       const v = String(a[1] || '').replace(/^move: /, ''), p = /^perish[0-3]$/i.test(v);
       const labels = { Substitute: 'El Sustituto de', Encore: 'Terminó Otra Vez para', Taunt: 'Terminó Mofa para', Confusion: 'Terminó la confusión de', LeechSeed: 'Drenadoras dejó de afectar a', Yawn: 'El efecto de Bostezo terminó para' };
       const itemSource = a.find((part) => /^\[from\] item: /i.test(String(part)));
