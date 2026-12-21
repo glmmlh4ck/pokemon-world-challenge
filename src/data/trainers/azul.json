@@ -1,0 +1,775 @@
+{
+  "id": "azul",
+  "nombre": "Azul",
+  "region": "Kanto",
+  "juego": "Pokémon Rojo Fuego / Verde Hoja",
+  "generacion": 1,
+  "clase": "Campeón de Kanto",
+  "descripcion": "El antiguo rival de Rojo, ahora campeón de la Liga Pokémon de Kanto.",
+  "fuentes": [
+    "Equipo representativo del combate de campeonato; adaptado al formato Gen 9."
+  ],
+  "verificado": false,
+  "variantes": {
+    "normal": "Equipo de campeón · Nivel 50",
+    "tope": "Equipo de campeón · Nivel 50"
+  },
+  "canon": {
+    "normal": [
+      {
+        "species": "Pidgeot",
+        "name": "",
+        "gender": "",
+        "item": "Sharp Beak",
+        "ability": "Keen Eye",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Brave Bird",
+          "U-turn",
+          "Quick Attack",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Alakazam",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Synchronize",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Psychic",
+          "Shadow Ball",
+          "Focus Blast",
+          "Recover"
+        ]
+      },
+      {
+        "species": "Rhydon",
+        "name": "",
+        "gender": "",
+        "item": "Eviolite",
+        "ability": "Rock Head",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earthquake",
+          "Stone Edge",
+          "Megahorn",
+          "Stealth Rock"
+        ]
+      },
+      {
+        "species": "Exeggutor",
+        "name": "",
+        "gender": "",
+        "item": "Sitrus Berry",
+        "ability": "Chlorophyll",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Psychic",
+          "Giga Drain",
+          "Sleep Powder",
+          "Explosion"
+        ]
+      },
+      {
+        "species": "Arcanine",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Flare Blitz",
+          "Extreme Speed",
+          "Wild Charge",
+          "Morning Sun"
+        ]
+      },
+      {
+        "species": "Blastoise",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Surf",
+          "Ice Beam",
+          "Aura Sphere",
+          "Rapid Spin"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Pidgeot",
+        "name": "",
+        "gender": "",
+        "item": "Sharp Beak",
+        "ability": "Keen Eye",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Brave Bird",
+          "U-turn",
+          "Quick Attack",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Alakazam",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Synchronize",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Psychic",
+          "Shadow Ball",
+          "Focus Blast",
+          "Recover"
+        ]
+      },
+      {
+        "species": "Rhydon",
+        "name": "",
+        "gender": "",
+        "item": "Eviolite",
+        "ability": "Rock Head",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earthquake",
+          "Stone Edge",
+          "Megahorn",
+          "Stealth Rock"
+        ]
+      },
+      {
+        "species": "Exeggutor",
+        "name": "",
+        "gender": "",
+        "item": "Sitrus Berry",
+        "ability": "Chlorophyll",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Psychic",
+          "Giga Drain",
+          "Sleep Powder",
+          "Explosion"
+        ]
+      },
+      {
+        "species": "Arcanine",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Flare Blitz",
+          "Extreme Speed",
+          "Wild Charge",
+          "Morning Sun"
+        ]
+      },
+      {
+        "species": "Blastoise",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Surf",
+          "Ice Beam",
+          "Aura Sphere",
+          "Rapid Spin"
+        ]
+      }
+    ]
+  },
+  "gen9": {
+    "normal": [
+      {
+        "species": "Pidgeot",
+        "name": "",
+        "gender": "",
+        "item": "Sharp Beak",
+        "ability": "Keen Eye",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Brave Bird",
+          "U-turn",
+          "Quick Attack",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Alakazam",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Synchronize",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Psychic",
+          "Shadow Ball",
+          "Focus Blast",
+          "Recover"
+        ]
+      },
+      {
+        "species": "Rhydon",
+        "name": "",
+        "gender": "",
+        "item": "Eviolite",
+        "ability": "Rock Head",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earthquake",
+          "Stone Edge",
+          "Megahorn",
+          "Stealth Rock"
+        ]
+      },
+      {
+        "species": "Exeggutor",
+        "name": "",
+        "gender": "",
+        "item": "Sitrus Berry",
+        "ability": "Chlorophyll",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Psychic",
+          "Giga Drain",
+          "Sleep Powder",
+          "Explosion"
+        ]
+      },
+      {
+        "species": "Arcanine",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Flare Blitz",
+          "Extreme Speed",
+          "Wild Charge",
+          "Morning Sun"
+        ]
+      },
+      {
+        "species": "Blastoise",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Surf",
+          "Ice Beam",
+          "Aura Sphere",
+          "Rapid Spin"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Pidgeot",
+        "name": "",
+        "gender": "",
+        "item": "Sharp Beak",
+        "ability": "Keen Eye",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Brave Bird",
+          "U-turn",
+          "Quick Attack",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Alakazam",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Synchronize",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Psychic",
+          "Shadow Ball",
+          "Focus Blast",
+          "Recover"
+        ]
+      },
+      {
+        "species": "Rhydon",
+        "name": "",
+        "gender": "",
+        "item": "Eviolite",
+        "ability": "Rock Head",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earthquake",
+          "Stone Edge",
+          "Megahorn",
+          "Stealth Rock"
+        ]
+      },
+      {
+        "species": "Exeggutor",
+        "name": "",
+        "gender": "",
+        "item": "Sitrus Berry",
+        "ability": "Chlorophyll",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Psychic",
+          "Giga Drain",
+          "Sleep Powder",
+          "Explosion"
+        ]
+      },
+      {
+        "species": "Arcanine",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Flare Blitz",
+          "Extreme Speed",
+          "Wild Charge",
+          "Morning Sun"
+        ]
+      },
+      {
+        "species": "Blastoise",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Surf",
+          "Ice Beam",
+          "Aura Sphere",
+          "Rapid Spin"
+        ]
+      }
+    ]
+  },
+  "adaptaciones": [],
+  "sprite": "blue-gen3champion"
+}
