@@ -34,5 +34,10 @@ export function applyFx(D, fx, look) {
     delete cur.volatiles[perish ? 'perish' : label.toLowerCase().replace(/[^a-z0-9]/g, '')];
   }
   else if (k === '-boost' || k === '-unboost') cur.boosts[a1] = (cur.boosts[a1] || 0) + (k === '-boost' ? 1 : -1) * +a2;
-  else if (k === 'faint') { cur.hp = 0; if (side === 'foe') D.fb[cur.species] = true; }
+  else if (k === 'faint') {
+    cur.hp = 0;
+    if (side === 'foe') D.fb[cur.species] = true;
+    const winner = D[side === 'me' ? 'foe' : 'me'];
+    if (String(winner.species || '').toLowerCase() === 'greninja' && String(winner.ability || '').toLowerCase().replace(/[^a-z]/g, '') === 'battlebond') winner.ash = true;
+  }
 }
