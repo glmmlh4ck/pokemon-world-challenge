@@ -98,7 +98,7 @@ export function translate(lines, foe, initialState = null) {
     else if (k === 'cant') push(`${who(a[0])} no puede moverse.`);
     else if (k === 'faint') push(`${mon(a[0])} ${a[0].startsWith('p1') ? 'de tu equipo' : `de ${foe}`} se debilitó.`, 'knockout');
     else if (k === 'turn') push(`— Turno ${a[0]} —`, 'turn');
-    else if (['-damage', '-curestatus', '-sethp', 'detailschange', '-formechange'].includes(k)) push('');
+    else if (['-damage', '-curestatus', '-sethp', 'detailschange', '-formechange', '-transform'].includes(k)) push('');
     else if (k === 'win') push(`${a[0] === foe ? foe : 'Tú'} ganas el combate.`, 'turn');
   }
   return out;
