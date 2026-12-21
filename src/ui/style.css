@@ -462,3 +462,9 @@ footer{text-align:center;padding:1rem}
  .forced-pc-stats{font-size:.55rem}
  .forced-pc-moves span{font-size:.58rem;padding:.1rem .25rem}
 }
+
+
+/* Ajuste de posición: el sprite queda un poco más bajo, pero el historial siempre queda por delante. */
+.spr.m{bottom:-8px;z-index:6}
+.msgb{position:relative;z-index:8}
+@media(max-width:640px){.spr.m{bottom:-5px}}
