@@ -1,5 +1,6 @@
 name: Publicar Pokémon World Challenge
 # La batería dirigida de mecánicas forma parte de la validación obligatoria.
+# Los ensayos incluyen habilidades de entrada, inmunidades, objetos y golpes múltiples.
 
 on:
   push:
