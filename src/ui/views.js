@@ -102,7 +102,7 @@ async function runAudit() {
   const keys = allSpriteKeys(), out = [];
   for (const [kind, list] of [['pokemon', keys], ['pokemon-back', keys], ['minis', keys], ['trainers', TRAINERS.map((x) => x.sprite || x.id)]]) {
     const miss = [];
-    for (let i = 0; i < list.length; i += 100) (await Promise.all(list.slice(i, i + 100).map((k) => probe(`${BASE}${kind}/${k}.png`)))).forEach((o, j) => { if (!o) miss.push(list[i + j]); });
+    for (let i = 0; i < list.length; i += 100) (await Promise.all(list.slice(i, i + 100).map((k) => probe(`${BASE}${kind}/${spriteFile(kind, k)}.png`)))).forEach((o, j) => { if (!o) miss.push(list[i + j]); });
     if (document.getElementById('audit') !== box) return;
     out.push(`<h3>${kind}: ${list.length - miss.length} de ${list.length}</h3>${miss.length ? `<details><summary>Faltan ${miss.length}</summary><small>${miss.slice(0, 400).join(', ')}${miss.length > 400 ? '…' : ''}</small></details>` : ''}`);
     box.innerHTML = out.join('');
