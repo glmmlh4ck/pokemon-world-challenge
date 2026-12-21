@@ -6,7 +6,7 @@ it('recorrido completo de la interfaz: inicio → rival → configuración → c
   await import('../src/main.js');
   const $ = (s) => document.querySelector(s), click = (s) => { const el = $(s); expect(el, s).toBeTruthy(); el.click(); };
   expect($('.hero h1').textContent).toBe('Pokémon World Challenge');
-  click('[data-act="go:trainers"]'); expect($('main').textContent).toContain('Cintia');
+  click('[data-act="go:trainers"]'); expect($('[data-act="pick:cintia"]')).toBeTruthy();
   click('[data-act="pick:cintia"]'); expect(document.querySelectorAll('.teams li').length).toBe(12);
   click('[data-act="lvl:6"]'); expect($('.lvls .on').textContent).toContain('Infernal');
   click('[data-act="start"]'); expect($('#log').textContent).toContain('Turno 1');
