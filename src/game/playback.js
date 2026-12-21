@@ -24,6 +24,12 @@ export function applyFx(D, fx, look) {
     D[side] = { ...cur, ...info, species: sp, types: info.types || cur.types, ...parse(a2, { ...cur, status: info.status || '' }), boosts: {}, volatiles: {} };
   } else if (k === '-damage' || k === '-heal' || k === '-sethp') { const h = parse(a1, cur); cur.hp = h.hp; cur.max = h.max; if (h.status) cur.status = h.status; }
   else if (k === 'detailschange' || k === '-formechange') { const sp = a1.split(',')[0], info = look(side, sp) || {}; Object.assign(cur, { species: sp, types: info.types || cur.types }); }
+  else if (k === '-transform') {
+    const targetSide = String(a1 || '').startsWith('p1') ? 'me' : 'foe';
+    const sp = String(a1 || '').replace(/^p\\d[a-z]?:\\s*/, '').split(',')[0];
+    const info = look(targetSide, sp) || {};
+    Object.assign(cur, { species: sp, types: info.types || cur.types, ability: info.ability || cur.ability, moves: info.moves || cur.moves, stats: info.stats || cur.stats });
+  }
   else if (k === '-status') cur.status = a1;
   else if (k === '-curestatus') cur.status = '';
   else if (k === '-start') {
