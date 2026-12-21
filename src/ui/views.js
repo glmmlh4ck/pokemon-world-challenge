@@ -13,7 +13,7 @@ const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, play: null, cfg: loadSettings(), showCfg: false };
+const S = { route: 'home', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, play: null, cfg: loadSettings(), showCfg: false };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const BATTLE_BACKGROUNDS = ['battlebgBosque.png', 'battlebgBosqueLila.png', 'battlebgCuevaCristales.png', 'battlebgCuevaSubarina.png', 'battlebgDesierto.jpg', 'battlebgEstadio.png', 'battlebgPlaya.jpg', 'battlebgSnow.png', 'battlebgTemplo.png', 'battlebgVolcan.png'];
 const randomBattleBackground = (previous) => {
@@ -123,10 +123,7 @@ function render() {
   }
 }
 function go(r) { clearTimeout(timer); S.play = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
-function tick() {
-  const P = S.play; if (!P) return;
-  const st = P.q.shift();
-  if (!st) { S.play = null; render(); return; }
+function applyPlaybackStep(P, st) {
   if (st.txt) S.log.push(st);
   if (st.fx?.[0] === 'move' && !String(st.fx[1] || '').startsWith('p1')) {
     const owner = String(st.fx[1] || '').replace(/^p\d[a-z]?:\s*/, '').split(',')[0];
@@ -135,15 +132,37 @@ function tick() {
     const used = S.foeMovesUsed[speciesId] ||= [];
     if (!used.some((m) => m.id === id)) used.push({ id, name, type: known?.type || '' });
   }
-  applyFx(P.D, st.fx, P.look); render();
+  if (st.fx?.[0] === 'faint') {
+    const who = String(st.fx[1] || '');
+    const side = who.startsWith('p1') ? 'foe' : 'me';
+    const winner = P.D[side];
+    if (toID(winner.species) === 'greninja' && toID(winner.ability) === 'battlebond') S.ashBond[side] = winner.name;
+  }
+  applyFx(P.D, st.fx, P.look);
+}
+function tick() {
+  const P = S.play; if (!P) return;
+  const st = P.q.shift();
+  if (!st) { S.play = null; render(); return; }
+  applyPlaybackStep(P, st); render();
   timer = setTimeout(tick, (st.txt ? 900 : 400) / S.cfg.speed);
 }
-function skip() { clearTimeout(timer); if (S.play) { S.play.q.forEach((st) => st.txt && S.log.push(st)); S.play = null; } render(); }
+function skip() {
+  clearTimeout(timer);
+  if (S.play) {
+    const P = S.play;
+    for (const st of P.q) applyPlaybackStep(P, st);
+    S.play = null;
+  }
+  render();
+}
 function act(c) {
   const before = S.battle.state();
   if (!S.battle.act(c)) return;
   const after = S.battle.state(); S.peek = null;
-  S.play = { D: snap(before), q: translate(S.battle.events(), S.trainer.nombre), look: (side, sp) => after[side].find((p) => p.species === sp) };
+  const D = snap(before);
+  for (const side of ['me', 'foe']) if (S.ashBond[side] && D[side].name === S.ashBond[side]) D[side].ash = true;
+  S.play = { D, q: translate(S.battle.events(), S.trainer.nombre), look: (side, sp) => after[side].find((p) => p.species === sp) };
   tick();
 }
 const cfgPanel = () => `<div class="card cfg"><b>Velocidad</b> ${[[1, 'Normal'], [2, 'Rápida (x2)'], [100, 'Sin animación']].map(([n, l]) => `<button class="btn sec${S.cfg.speed === n ? ' sel' : ''}" data-act="speed:${n}">${l}</button>`).join('')}<br><b>Tema</b> ${[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Oscuro']].map(([k, l]) => `<button class="btn sec${S.cfg.theme === k ? ' sel' : ''}" data-act="theme:${k}">${l}</button>`).join('')}</div>`;
@@ -152,7 +171,7 @@ const ACTIONS = {
   lvl: (n) => { S.level = +n; render(); }, reroll: () => { S.team = newPlayerTeam(); render(); },
   start: () => {
     S.background = randomBattleBackground(S.background);
-    S.foeMovesUsed = {}; S.inspect = null;
+    S.foeMovesUsed = {}; S.ashBond = { me: null, foe: null }; S.inspect = null;
     const level = LEVELS[S.level - 1];
     S.battle = createBattle({ playerTeam: S.team, foeTeam: trainerTeam(S.trainer), decide, level, names: ['Tú', S.trainer.nombre] });
     S.log = translate(S.battle.events(), S.trainer.nombre).filter((l) => l.txt); go('battle');
