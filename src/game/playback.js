@@ -37,7 +37,5 @@ export function applyFx(D, fx, look) {
   else if (k === 'faint') {
     cur.hp = 0;
     if (side === 'foe') D.fb[cur.species] = true;
-    const winner = D[side === 'me' ? 'foe' : 'me'];
-    if (String(winner.species || '').toLowerCase() === 'greninja' && String(winner.ability || '').toLowerCase().replace(/[^a-z]/g, '') === 'battlebond') winner.ash = true;
   }
 }
