@@ -28,6 +28,12 @@ describe('géneros Pokémon', () => {
     expect(male.species).toBe('Indeedee');
   });
 
+  it('adapta habilidades que dependen de la forma por género', () => {
+    const femaleMeowstic = prepareTeamStats([base('Meowstic', { gender: 'F', ability: 'Prankster' })], 3, true)[0];
+    expect(femaleMeowstic.species).toBe('Meowstic-F');
+    expect(['Keen Eye', 'Infiltrator', 'Competitive']).toContain(femaleMeowstic.ability);
+  });
+
   it('el estado que recibe la interfaz conserva el género y los datos de movimientos', () => {
     const b = createBattle({
       playerTeam: prepareTeamStats([base('Nidorina', { gender: 'F', ability: 'Poison Point' })], 3, true),
