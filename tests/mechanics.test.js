@@ -76,3 +76,15 @@ describe('formato del historial y cálculo de daño', () => {
     expect(entries.find((entry) => entry.cls === 'rival-action').txt).toContain('Quitó un 30% de PS.');
   });
 });
+
+
+  it('calcula el porcentaje también cuando el historial empieza a mitad del combate', () => {
+    const entries = translate([
+      '|move|p1a: Gengar|Shadow Ball|p2a: Snorlax',
+      '|-damage|p2a: Snorlax|150/200',
+    ], 'Azul', {
+      me: [{ active: true, name: 'Gengar', hp: 100, max: 100 }],
+      foe: [{ active: true, name: 'Snorlax', hp: 200, max: 200 }],
+    });
+    expect(entries.find((entry) => entry.cls === 'player-action').txt).toContain('Quitó un 25% de PS.');
+  });
