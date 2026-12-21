@@ -15,6 +15,11 @@ const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const S = { route: 'home', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, play: null, cfg: loadSettings(), showCfg: false };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const BATTLE_BACKGROUNDS = ['battlebgBosque.png', 'battlebgBosqueLila.png', 'battlebgCuevaCristales.png', 'battlebgCuevaSubarina.png', 'battlebgDesierto.jpg', 'battlebgEstadio.png', 'battlebgPlaya.jpg', 'battlebgSnow.png', 'battlebgTemplo.png', 'battlebgVolcan.png'];
+const randomBattleBackground = (previous) => {
+  const options = BATTLE_BACKGROUNDS.filter((name) => name !== previous);
+  return options[Math.floor(Math.random() * options.length)];
+};
 let root, timer = null;
 
 const emb = (types, txt, big) => `<span class="emb ${big ? 'big' : ''}" style="--a:${TC[types[0]] || '#667'};--b:${TC[types[1] || types[0]] || '#667'}">${esc(txt)}</span>`;
@@ -70,7 +75,7 @@ const VIEWS = {
     else if (s.forced) ctl = `<div class="pgrid">${s.me.map((p, i) => card(p, i + 1)).join('')}</div>`;
     else ctl = `<div class="acts">${s.moves.map((m) => `<button class="mv" style="background:${TC[m.type]}" data-act="mv:${m.slot}" ${m.disabled || P ? 'disabled' : ''}><b>${esc(nm('moves', m.name))}</b><br><i>${TES[m.type] || m.type}</i><small>PP ${m.pp}/${m.max}${m.power ? ` · potencia ${m.power}` : ''}${m.acc ? ` · acierta ${m.acc} %` : ''}</small><small>${esc(m.fx || '')}</small></button>`).join('')}</div><div class="strip">${s.me.map((p, i) => slot(p, i + 1)).join('')}</div>`;
     return `<div class="top"><button class="lnk" data-act="go:home">${t('b.exit')}</button><div class="row trainer-top">${av(S.trainer, false)}<b>${esc(S.trainer.nombre)}</b></div><span class="cnt">${kos}/6</span><span><b>tumbados</b><br><small>${t('b.record')}: ${rec}</small></span><button class="lnk${S.cfg.speed === 2 ? ' on' : ''}" data-act="speed:${S.cfg.speed === 2 ? 1 : 2}">x2</button><button class="lnk" data-act="cfg">Ajustes</button></div>${S.showCfg ? cfgPanel() : ''}
-    <div class="field"><div class="plat f"></div><div class="plat m"></div><div class="spr f inspect-mon ${st(foe) ? `state-${st(foe)}` : ''}" data-act="inspect:foe" title="Ver movimientos revelados del rival">${pk(foe.species, foe.types, 'pokemon', 'xl')}</div><div class="spr m inspect-mon ${st(me) ? `state-${st(me)}` : ''}" data-act="inspect:me" title="Ver información de tu Pokémon">${pk(me.species, me.types, 'pokemon-back', 'xl')}</div>
+    <div class="field" style="background-image:linear-gradient(#251c3340,#8f84a340 45%,#e6e1ee40),url('${BASE}backgrounds/${S.background}');background-size:cover;background-position:center"><div class="plat f"></div><div class="plat m"></div><div class="spr f inspect-mon ${st(foe) ? `state-${st(foe)}` : ''}" data-act="inspect:foe" title="Ver movimientos revelados del rival">${pk(foe.species, foe.types, 'pokemon', 'xl')}</div><div class="spr m inspect-mon ${st(me) ? `state-${st(me)}` : ''}" data-act="inspect:me" title="Ver información de tu Pokémon">${pk(me.species, me.types, 'pokemon-back', 'xl')}</div>
     <div class="box f">${balls}<b>${esc(nm('species', foe.species))}</b>${hp(foe, 'foe')}<div>${tags(foe.types)}</div>${sb(foe)}${hazardChips('foe')}</div>
     <div class="box m"><b>${esc(nm('species', me.species))}</b>${hp(me, 'me')}<div class="hpn">${me.hp}/${me.max}</div>${sb(me)}${hazardChips('me')}</div></div>
     <div class="msgb" id="log">${S.log.slice(-80).map((l) => `<p class="${l.cls}">${esc(l.txt)}</p>`).join('')}${P ? '<button class="play-skip lnk" data-act="skip">Saltar</button>' : `<p class="q">${esc(msg)}</p>`}</div>${panel + ctl}${inspectPanel}`;
@@ -134,6 +139,7 @@ const ACTIONS = {
   go, pick: (id) => { S.trainer = TRAINERS.find((x) => x.id === id); S.team = newPlayerTeam(); go('setup'); },
   lvl: (n) => { S.level = +n; render(); }, reroll: () => { S.team = newPlayerTeam(); render(); },
   start: () => {
+    S.background = randomBattleBackground(S.background);
     S.foeMovesUsed = {}; S.inspect = null;
     const level = LEVELS[S.level - 1];
     S.battle = createBattle({ playerTeam: S.team, foeTeam: trainerTeam(S.trainer), decide, level, names: ['Tú', S.trainer.nombre] });
