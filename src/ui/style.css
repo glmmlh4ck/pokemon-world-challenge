@@ -431,3 +431,34 @@ footer{text-align:center;padding:1rem}
 .spr.fainting,.spr.m.fainting{animation:mon-faint-slide .68s cubic-bezier(.45,0,.8,.35) forwards;pointer-events:none}
 @keyframes mon-faint-slide{0%{transform:translateY(0);opacity:1}55%{opacity:.8}100%{transform:translateY(125px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.spr.fainting{animation-duration:.01ms}}
+
+
+/* Cambio forzoso: seis filas informativas; los debilitados se ven en gris y no se pueden pulsar. */
+.forced-pick{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;max-height:38dvh;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.pc.forced-pc{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:.3rem;width:100%;min-width:0;padding:.4rem .55rem;border:1px solid #ffffff24;background:#292536;color:#fff;text-align:left}
+.forced-pc-head{display:flex;align-items:center;gap:.55rem;min-width:0}
+.forced-pc-head>.av{width:58px;height:58px;flex:0 0 58px}
+.forced-pc-title{display:flex;flex-direction:column;gap:.12rem;min-width:0}
+.forced-pc-title>b{font-size:.92rem;line-height:1.15}
+.gender-mark{font-size:.8em;font-weight:800;white-space:nowrap}
+.forced-pc-title>small{font-size:.7rem;color:#ddd}
+.forced-pc-types{display:flex;gap:.2rem;flex-wrap:wrap}
+.forced-pc-info{display:grid;grid-template-columns:1fr 1fr;gap:.25rem .65rem;min-width:0}
+.forced-pc-meta{display:flex;flex-direction:column;gap:.12rem;min-width:0;font-size:.68rem;color:#e3dfeb}
+.forced-pc-meta>span{display:flex;align-items:center;gap:.2rem;min-width:0;overflow-wrap:anywhere}
+.forced-pc-meta .av.ico{width:19px;height:19px;flex:0 0 19px}
+.forced-pc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.12rem .25rem;font-size:.62rem}
+.forced-pc-stats>span{display:flex;justify-content:space-between;gap:.1rem;min-width:0}
+.forced-pc-moves{grid-column:1/-1;margin:.1rem 0 0;gap:.2rem}
+.forced-pc-moves span{font-size:.65rem;padding:.12rem .35rem}
+.pc.forced-pc.ko{opacity:.42;filter:grayscale(1);cursor:not-allowed}
+.pc.forced-pc.ko .av{filter:grayscale(1)}
+@media(max-width:640px){
+ .forced-pick{max-height:37dvh;gap:.25rem}
+ .pc.forced-pc{padding:.3rem .4rem;gap:.2rem}
+ .forced-pc-head>.av{width:46px;height:46px;flex-basis:46px}
+ .forced-pc-info{grid-template-columns:.9fr 1.1fr;gap:.15rem .4rem}
+ .forced-pc-meta{font-size:.6rem}
+ .forced-pc-stats{font-size:.55rem}
+ .forced-pc-moves span{font-size:.58rem;padding:.1rem .25rem}
+}
