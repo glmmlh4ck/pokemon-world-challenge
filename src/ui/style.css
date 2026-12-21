@@ -72,7 +72,9 @@ footer{text-align:center;padding:1rem}
   body:has(.top) .top .trainer-top .av .emb { width: 30px; height: 30px; }
   body:has(.top) .top .lnk { font-size: .72rem; padding: .2rem; }
   body:has(.top) .field {
-    flex: 1 1 0; min-height: 190px; height: auto; width: 100%;
+    /* Mantener el campo en una posición y tamaño estables durante todo el combate. */
+    flex: 0 0 clamp(105px, 30dvh, 255px);
+    min-height: 0; height: clamp(105px, 30dvh, 255px); width: 100%;
     border-radius: 9px;
   }
   body:has(.top) .av.xl { width: min(39vw, 155px); height: min(39vw, 155px); }
