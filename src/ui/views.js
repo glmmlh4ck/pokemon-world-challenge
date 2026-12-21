@@ -76,7 +76,7 @@ const VIEWS = {
     <div class="msgb" id="log">${S.log.slice(-80).map((l) => `<p class="${l.cls}">${esc(l.txt)}</p>`).join('')}${P ? '' : `<p class="q">${esc(msg)}</p>`}</div>${P ? `<div class="row"><button class="btn sec" data-act="skip">Saltar</button></div>` : panel + ctl}${inspectPanel}`;
   },
   sprites: () => { setTimeout(runAudit, 0); return `<h1>Comprobación de sprites</h1><div class="card" id="audit">Comprobando…</div><p><small>Carpeta: ${BASE}</small></p>`; },
-  result: () => { const r = S.result; return `<div class="card res"><h1 class="${r.win ? 'win' : 'lose'}">${r.win ? t('res.win') : t('res.lose')}</h1><p>${esc(S.trainer.nombre)} · ${t('lvl.' + r.level)}</p><div class="stats"><div><b>${r.turns}</b><small>Turnos</small></div><div><b>${r.kos}/6</b><small>Rivales vencidos</small></div><div><b>${r.left}/6</b><small>Tus Pokémon en pie</small></div></div><button class="btn" data-act="again">${t('res.again')}</button> <button class="btn sec" data-act="go:home">${t('res.home')}</button></div>`; },
+  result: () => { const r = S.result; const victors = r.win ? (r.team || []) : []; return `<div class="card res"><h1 class="${r.win ? 'win' : 'lose'}">${r.win ? t('res.win') : t('res.lose')}</h1>${r.win ? `<div class="victory-trainer">${av(S.trainer, true)}<div><h2>${esc(S.trainer.nombre)}</h2><b class="victory-difficulty">${t('lvl.' + r.level)}</b><small>Entrenador derrotado</small></div></div><h3 class="victory-title">¡Equipo ganador!</h3><div class="victory-team">${victors.length ? victors.map((p) => `<div class="victory-mon">${pk(p.species, p.types || [], 'minis')}<b>${esc(nm('species', p.species))}</b></div>`).join('') : '<small>¡Victoria!</small>'}</div>` : `<p>${esc(S.trainer.nombre)} · ${t('lvl.' + r.level)}</p>`}<div class="stats"><div><b>${r.turns}</b><small>Turnos</small></div><div><b>${r.kos}/6</b><small>Rivales vencidos</small></div><div><b>${r.left}/6</b><small>Tus Pokémon en pie</small></div></div><button class="btn" data-act="again">${t('res.again')}</button> <button class="btn sec" data-act="go:home">${t('res.home')}</button></div>`; },
 };
 
 async function runAudit() {
@@ -144,7 +144,7 @@ const ACTIONS = {
 };
 function finish(win) {
   const s = S.battle.state();
-  S.result = { win, level: S.level, trainer: S.trainer.nombre, turns: s.turn, kos: s.foe.filter((p) => p.fainted).length, left: s.me.filter((p) => !p.fainted).length };
+  S.result = { win, level: S.level, trainer: S.trainer.nombre, turns: s.turn, kos: s.foe.filter((p) => p.fainted).length, left: s.me.filter((p) => !p.fainted).length, team: win ? s.me.filter((p) => !p.fainted).map((p) => ({ species: p.species, types: p.types || [] })) : [] };
   saveResult(S.result); go('result');
 }
 export function mountApp(el) {
