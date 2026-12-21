@@ -62,7 +62,7 @@ const VIEWS = {
     const pe = S.peek && s.me[S.peek - 1];
     const inspected = S.inspect === 'me' ? me : S.inspect === 'foe' ? foe : null;
     const statNames = [['hp','PS'],['atk','Ataque'],['def','Defensa'],['spa','At. Esp.'],['spd','Def. Esp.'],['spe','Velocidad']];
-    const inspectPanel = inspected ? `<div class="inspect-backdrop" data-act="closeinspect"><section class="card inspect-panel" data-stop="1"><button class="lnk inspect-close" data-act="closeinspect">✕</button><div class="row">${pk(inspected.species, inspected.types, 'pokemon', 'md')}<div><h3>${esc(nm('species', inspected.species))}</h3>${tags(inspected.types)}<small>Nv. ${inspected.level} · ${inspected.hp}/${inspected.max} PS</small></div></div>${S.inspect === 'me' ? `<p><b>Habilidad:</b> ${esc(inspected.ability || '—')}<br><b>Objeto:</b> ${esc(inspected.item || 'Ninguno')}</p><h4>Estadísticas</h4><div class="inspect-stats">${statNames.map(([k,n]) => `<span>${n}<b>${inspected.stats?.[k] ?? '—'}</b></span>`).join('')}</div><h4>Movimientos</h4><div class="mvl">${(inspected.moves || []).map((m) => `<span style="background:${TC[m.type]}">${esc(nm('moves',m.name))}${m.pp !== undefined ? ` · ${m.pp}/${m.maxpp} PP` : ''}</span>`).join('')}</div>` : `<h4>Movimientos que ha utilizado</h4><div class="mvl">${S.foeMovesUsed.length ? S.foeMovesUsed.map((m) => `<span style="background:${TC[m.type] || '#555'}">${esc(nm('moves',m.name))}</span>`).join('') : '<small>Aún no ha mostrado ningún movimiento.</small>'}</div>`}</section></div>` : '';
+    const inspectPanel = inspected ? `<div class="inspect-backdrop" data-act="closeinspect"><section class="card inspect-panel" data-act="noop"><button class="lnk inspect-close" data-act="closeinspect">✕</button><div class="row">${pk(inspected.species, inspected.types, 'pokemon', 'md')}<div><h3>${esc(nm('species', inspected.species))}</h3>${tags(inspected.types)}<small>Nv. ${inspected.level} · ${inspected.hp}/${inspected.max} PS</small></div></div>${S.inspect === 'me' ? `<p><b>Habilidad:</b> ${esc(inspected.ability || '—')}<br><b>Objeto:</b> ${esc(inspected.item || 'Ninguno')}</p><h4>Estadísticas</h4><div class="inspect-stats">${statNames.map(([k,n]) => `<span>${n}<b>${inspected.stats?.[k] ?? '—'}</b></span>`).join('')}</div><h4>Movimientos</h4><div class="mvl">${(inspected.moves || []).map((m) => `<span style="background:${TC[m.type]}">${esc(nm('moves',m.name))}${m.pp !== undefined ? ` · ${m.pp}/${m.maxpp} PP` : ''}</span>`).join('')}</div>` : `<h4>Movimientos que ha utilizado</h4><div class="mvl">${S.foeMovesUsed.length ? S.foeMovesUsed.map((m) => `<span style="background:${TC[m.type] || '#555'}">${esc(nm('moves',m.name))}</span>`).join('') : '<small>Aún no ha mostrado ningún movimiento.</small>'}</div>`}</section></div>` : '';
     const panel = pe ? `<div class="card peek"><div class="row">${pk(pe.species, pe.types, 'pokemon', 'md')}<div><h3>${esc(nm('species', pe.species))}</h3>${tags(pe.types)}<br><small>${pe.hp}/${pe.max} PS · ${esc(nm('abilities', pe.ability))} · ${pe.item ? esc(pe.item) : 'Sin objeto'}</small></div></div><div class="mvl">${pe.moves.map((m) => `<span style="background:${TC[m.type]}">${esc(nm('moves', m.name))}</span>`).join('')}</div><div class="row">${s.switches.includes(S.peek) ? `<button class="btn" data-act="sw:${S.peek}">${t('b.out')} ${esc(nm('species', pe.species))}</button>` : ''}<button class="btn sec" data-act="unpeek">${t('b.back')}</button></div></div>` : '';
     const msg = s.ended ? t('b.over') : s.forced ? t('b.pick') : `¿Qué debería hacer ${nm('species', me.species)}?`;
     let ctl;
@@ -113,7 +113,7 @@ function tick() {
   if (st.txt) S.log.push(st);
   if (st.fx?.[0] === 'move' && !String(st.fx[1] || '').startsWith('p1')) {
     const name = st.fx[2], id = String(name).toLowerCase().replace(/[^a-z0-9]/g, '');
-    if (!S.foeMovesUsed.some((m) => m.id === id)) S.foeMovesUsed.push({ id, name, type: 'Normal' });
+    if (!S.foeMovesUsed.some((m) => m.id === id)) S.foeMovesUsed.push({ id, name, type: '' });
   }
   applyFx(P.D, st.fx, P.look); render();
   timer = setTimeout(tick, (st.txt ? 900 : 400) / S.cfg.speed);
@@ -136,7 +136,7 @@ const ACTIONS = {
     S.battle = createBattle({ playerTeam: S.team, foeTeam: trainerTeam(S.trainer), decide, level, names: ['Tú', S.trainer.nombre] });
     S.log = translate(S.battle.events(), S.trainer.nombre).filter((l) => l.txt); go('battle');
   },
-  mv: (n) => act('move ' + n), inspect: (side) => { S.inspect = side; render(); }, closeinspect: () => { S.inspect = null; render(); }, sw: (n) => act('switch ' + n), peek: (n) => { S.peek = +n; render(); }, unpeek: () => { S.peek = null; render(); },
+  mv: (n) => act('move ' + n), inspect: (side) => { S.inspect = side; render(); }, noop: () => {}, closeinspect: () => { S.inspect = null; render(); }, sw: (n) => act('switch ' + n), peek: (n) => { S.peek = +n; render(); }, unpeek: () => { S.peek = null; render(); },
   forfeit: () => finish(false), skip, cfg: () => { S.showCfg = !S.showCfg; render(); },
   speed: (n) => { S.cfg.speed = +n; saveSettings(S.cfg); render(); }, theme: (k) => { S.cfg.theme = k; saveSettings(S.cfg); applyTheme(k); render(); },
   result: () => { const s = S.battle.state(); finish(s.winner !== S.trainer.nombre); },
