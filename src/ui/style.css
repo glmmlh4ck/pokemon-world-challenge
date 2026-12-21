@@ -201,3 +201,5 @@ footer{text-align:center;padding:1rem}
 .inspect-panel .item-icon{display:inline-flex;vertical-align:middle;align-items:center}
 /* La condición colorea el indicador y el sprite, nunca la barra de PS. */
 .box .bar.poisoned b,.box .bar.paralyzed b,.box .bar.frozen b,.box .bar.burned b{background:var(--ok)!important}
+
+.msgb{position:relative}.play-skip{position:absolute;right:.55rem;top:.35rem;padding:.2rem .45rem;border-radius:6px;background:#1f2937;color:#fff;text-decoration:none;font-size:.72rem;z-index:2;box-shadow:0 1px 4px #0005}
