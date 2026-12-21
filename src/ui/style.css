@@ -205,3 +205,35 @@ footer{text-align:center;padding:1rem}
 .box .bar.poisoned b,.box .bar.paralyzed b,.box .bar.frozen b,.box .bar.burned b{background:var(--ok)!important}
 
 .msgb{position:relative}.play-skip{position:absolute;right:.55rem;top:.35rem;padding:.2rem .45rem;border-radius:6px;background:#1f2937;color:#fff;text-decoration:none;font-size:.72rem;z-index:2;box-shadow:0 1px 4px #0005}
+
+
+/* Motor de animaciones 2D de movimientos */
+.battle-fx{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;--fx-color:#fff}
+.battle-fx .fx-projectile{position:absolute;display:block;width:clamp(22px,6vw,48px);height:clamp(22px,6vw,48px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--fx-color) 25%,color-mix(in srgb,var(--fx-color),transparent 55%) 68%,transparent 72%);filter:drop-shadow(0 0 9px var(--fx-color));}
+.battle-fx.side-me .fx-projectile{left:18%;bottom:22%;animation:fx-shot-me .62s cubic-bezier(.2,.7,.25,1) both}
+.battle-fx.side-foe .fx-projectile{right:18%;top:22%;animation:fx-shot-foe .62s cubic-bezier(.2,.7,.25,1) both}
+.battle-fx .fx-impact{position:absolute;width:clamp(45px,12vw,100px);height:clamp(45px,12vw,100px);border:4px solid var(--fx-color);border-radius:50%;opacity:0;filter:drop-shadow(0 0 8px var(--fx-color))}
+.battle-fx.side-me .fx-impact{right:13%;top:12%;animation:fx-impact .48s .42s ease-out both}
+.battle-fx.side-foe .fx-impact{left:13%;bottom:12%;animation:fx-impact .48s .42s ease-out both}
+.battle-fx .fx-spark{position:absolute;width:8px;height:8px;background:#fff;border-radius:50%;box-shadow:0 0 12px 4px var(--fx-color);opacity:0}
+.battle-fx.side-me .fx-spark{right:23%;top:24%;animation:fx-spark .5s .43s ease-out both}
+.battle-fx.side-foe .fx-spark{left:23%;bottom:24%;animation:fx-spark .5s .43s ease-out both}
+.battle-fx.mode-physical .fx-projectile{width:42%;height:7px;border-radius:99px;background:linear-gradient(90deg,transparent,#fff,var(--fx-color),transparent);filter:drop-shadow(0 0 7px var(--fx-color))}
+.battle-fx.mode-aura .fx-projectile{width:clamp(75px,24vw,180px);height:clamp(75px,24vw,180px);background:radial-gradient(circle,transparent 42%,var(--fx-color) 45%,transparent 52%);border:2px solid color-mix(in srgb,var(--fx-color),transparent 25%);filter:drop-shadow(0 0 10px var(--fx-color));animation:fx-aura .72s ease-out both}
+.battle-fx.mode-aura.side-me .fx-projectile{left:4%;bottom:3%}
+.battle-fx.mode-aura.side-foe .fx-projectile{right:4%;top:1%}
+.battle-fx.mode-aura .fx-impact,.battle-fx.mode-aura .fx-spark{display:none}
+.battle-fx.type-fire .fx-projectile{border-radius:55% 45% 60% 40%;transform:rotate(45deg);background:radial-gradient(circle at 35% 30%,#fff8c7 0 8%,#ffb02e 24%,#ed3c22 60%,transparent 73%)}
+.battle-fx.type-water .fx-projectile{border-radius:60% 40% 65% 35%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#8beaff 28%,#168ce8 65%,transparent 74%)}
+.battle-fx.type-electric .fx-projectile{border-radius:2px;clip-path:polygon(48% 0,68% 34%,100% 34%,42% 100%,52% 58%,18% 58%);background:#fff35b}
+.battle-fx.type-grass .fx-projectile{border-radius:0 80% 0 80%;background:linear-gradient(135deg,#d9ff8c,#38b84d)}
+.battle-fx.type-ice .fx-projectile{border-radius:20%;background:radial-gradient(circle,#fff 0 12%,#a8ffff 35%,#4bb9e8 70%,transparent)}
+.battle-fx.type-psychic .fx-projectile{background:radial-gradient(circle,#fff 0 10%,#ffb0dd 30%,#d13ca8 68%,transparent)}
+.battle-fx.type-poison .fx-projectile{background:radial-gradient(circle,#f5c5ff 0 10%,#b14bdb 38%,#68238f 70%,transparent)}
+.battle-fx.type-ghost .fx-projectile{background:radial-gradient(circle,#e5d9ff 0 10%,#8b69d6 40%,#423080 70%,transparent)}
+@keyframes fx-shot-me{0%{transform:translate(0,0) scale(.45);opacity:0}15%{opacity:1}100%{transform:translate(48vw,-25vh) scale(1.15);opacity:.95}}
+@keyframes fx-shot-foe{0%{transform:translate(0,0) scale(.45);opacity:0}15%{opacity:1}100%{transform:translate(-48vw,25vh) scale(1.15);opacity:.95}}
+@keyframes fx-impact{0%{transform:scale(.15);opacity:0}35%{opacity:1}100%{transform:scale(1.5);opacity:0}}
+@keyframes fx-spark{0%{transform:scale(.2);opacity:0}35%{opacity:1}100%{transform:translate(18px,-20px) scale(0);opacity:0}}
+@keyframes fx-aura{0%{transform:scale(.45);opacity:0}25%{opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@media(prefers-reduced-motion:reduce){.battle-fx .fx-projectile,.battle-fx .fx-impact,.battle-fx .fx-spark{animation-duration:.01ms!important;animation-delay:0ms!important}}
