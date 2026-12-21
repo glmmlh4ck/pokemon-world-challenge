@@ -6,7 +6,7 @@ const condition = (value) => {
   return match ? { hp: +match[1], max: +match[2] } : null;
 };
 /** Traduce el protocolo de Showdown y calcula el daño directo acumulado de cada movimiento. */
-export function translate(lines, foe) {
+export function translate(lines, foe, initialState = null) {
   const normalized = [];
   for (let i = 0; i < lines.length; i++) {
     let line = lines[i];
@@ -19,6 +19,12 @@ export function translate(lines, foe) {
 
   // Precalcula el porcentaje real perdido por el objetivo, sumando todos los impactos.
   const hp = new Map(), damageByMove = new Map();
+  if (initialState) {
+    for (const [side, prefix] of [['me', 'p1a: '], ['foe', 'p2a: ']]) {
+      const active = initialState[side]?.find((p) => p.active) || initialState[side]?.[0];
+      if (active) hp.set(prefix + active.name, { hp: active.hp, max: active.max });
+    }
+  }
   let activeMove = null;
   for (let i = 0; i < normalized.length; i++) {
     const [, kind, ...a] = normalized[i].split('|');
