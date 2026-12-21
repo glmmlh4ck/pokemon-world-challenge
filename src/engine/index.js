@@ -31,6 +31,18 @@ export const rawRandomTeam = () => Teams.generate('gen9randombattle');
  * 1 Novato: rival sin EVs. 2 Aprendiz: EVs moderados. 3-5: competitivos.
  * 6 Infernal: jugador sin IVs/EVs; rival competitivo.
  */
+/** Género estable para cada set: respeta el género explícito y las proporciones oficiales de la especie. */
+function setGender(set, species) {
+  if (set.gender) return set.gender;
+  if (species.gender) return species.gender;
+  if (!species.genderRatio) return 'N';
+  const seed = [set.species, set.item || '', set.ability || '', ...(set.moves || [])].join('|');
+  let hash = 2166136261;
+  for (let i = 0; i < seed.length; i++) { hash ^= seed.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+  const value = (hash >>> 0) / 4294967296;
+  return value < species.genderRatio.F ? 'F' : 'M';
+}
+
 export function prepareTeamStats(sets, difficulty = 3, player = false) {
   const hard = player ? Number(difficulty) !== 6 : Number(difficulty) >= 3;
   const infernalPlayer = player && Number(difficulty) === 6;
@@ -66,6 +78,7 @@ export function prepareTeamStats(sets, difficulty = 3, player = false) {
         evs[defense] = 126;
       }
     }
+    p.gender = setGender(p, sp);
     p.ivs = ivs;
     p.evs = evs;
     return p;
@@ -76,7 +89,7 @@ export function prepareTeamStats(sets, difficulty = 3, player = false) {
 /** Resumen de un equipo para la UI. `nfe` = aún puede evolucionar. */
 export const describeTeam = (sets) => sets.map((s) => {
   const sp = dex.species.get(s.species);
-  return { species: sp.name, level: s.level || 100, types: sp.types, nfe: !!sp.nfe, item: s.item || '', ability: s.ability || '', moves: s.moves.map((m) => dex.moves.get(m).name) };
+  return { species: sp.name, level: s.level || 100, gender: s.gender || setGender(s, sp), types: sp.types, nfe: !!sp.nfe, item: s.item || '', ability: s.ability || '', moves: s.moves.map((m) => dex.moves.get(m).name) };
 });
 /** Problemas de un equipo (existencia en el dex Gen 9). Los movimientos `Past` son válidos (regla A-6). */
 export const checkSets = (sets) => sets.flatMap((s) => [
