@@ -138,7 +138,8 @@ function applyPlaybackStep(P, st) {
     const winner = P.D[side];
     if (toID(winner.species) === 'greninja' && toID(winner.ability) === 'battlebond') S.ashBond[side] = winner.name;
   }
-  applyFx(P.D, st.fx, P.look);\n  for (const side of ['me', 'foe']) if (S.ashBond[side] && P.D[side].name === S.ashBond[side]) P.D[side].ash = true;
+  applyFx(P.D, st.fx, P.look);
+  for (const side of ['me', 'foe']) if (S.ashBond[side] && P.D[side].name === S.ashBond[side]) P.D[side].ash = true;
 }
 function tick() {
   const P = S.play; if (!P) return;
