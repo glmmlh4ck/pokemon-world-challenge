@@ -1,7 +1,7 @@
 // Reproducción por pasos: parte de la foto anterior al turno y aplica los eventos uno a uno (función pura, testable).
 const act = (a) => a.find((p) => p.active) || a[0];
 const cp = (p) => ({ ...p, boosts: { ...p.boosts }, volatiles: { ...(p.volatiles || {}) } });
-export const snap = (s) => ({ me: cp(act(s.me)), foe: cp(act(s.foe)), fb: Object.fromEntries(s.foe.map((p) => [p.species, p.fainted])) });
+export const snap = (s) => ({ turn: s.turn || 0, me: cp(act(s.me)), foe: cp(act(s.foe)), fb: Object.fromEntries(s.foe.map((p) => [p.species, p.fainted])) });
 const parse = (str, cur) => {
   const [f = '', st = ''] = (str || '').split(' '), m = /^(\d+)(?:\/(\d+))?$/.exec(f);
   return { hp: m ? +m[1] : cur.hp, max: m && m[2] ? +m[2] : cur.max, status: st === 'fnt' ? '' : st };
@@ -11,6 +11,7 @@ export function applyFx(D, fx, look) {
   if (!fx) return;
   const [k, who, a1, a2] = fx;
   if (k === 'turn') {
+    D.turn = +(a1 || D.turn + 1);
     for (const side of ['me', 'foe']) for (const [id, v] of Object.entries(D[side].volatiles || {})) {
       if (v.turns > 0) { v.turns -= 1; if (v.count > 0) v.count -= 1; if (!v.turns) delete D[side].volatiles[id]; }
     }
@@ -28,10 +29,15 @@ export function applyFx(D, fx, look) {
   else if (k === '-start') {
     const label = String(a1 || '').replace(/^move: /, ''), perish = /^perish([0-3])$/i.exec(label);
     const id = perish ? 'perish' : label.toLowerCase().replace(/[^a-z0-9]/g, '');
-    cur.volatiles[id] = { label: perish ? 'Canto Mortal' : label, turns: perish ? +perish[1] : (/^encore$/i.test(label) ? 3 : 0), count: perish ? +perish[1] : 0 };
+    cur.volatiles[id] = { label: perish ? 'Canto Mortal' : label, turns: perish ? +perish[1] : (/^encore$/i.test(label) ? 3 : 0), count: perish ? +perish[1] : 0, ...(id === 'confusion' ? { startedTurn: D.turn || 0 } : {}) };
   } else if (k === '-end') {
     const label = String(a1 || '').replace(/^move: /, ''), perish = /^perish[0-3]$/i.test(label);
-    delete cur.volatiles[perish ? 'perish' : label.toLowerCase().replace(/[^a-z0-9]/g, '')];
+    const id = perish ? 'perish' : label.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (id === 'confusion' && cur.volatiles.confusion?.startedTurn === (D.turn || 0) && !/\\[from\\] item:/i.test(String(a2 || ''))) return;
+    delete cur.volatiles[id];
+  } else if (k === '-enditem') {
+    cur.removedItem = a1 || cur.item || '';
+    cur.item = '';
   }
   else if (k === '-boost' || k === '-unboost') cur.boosts[a1] = (cur.boosts[a1] || 0) + (k === '-boost' ? 1 : -1) * +a2;
   else if (k === 'faint') {
