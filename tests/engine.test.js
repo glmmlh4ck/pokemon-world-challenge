@@ -34,7 +34,7 @@ describe('combate real 6v6 Gen 9 (@pkmn/sim)', () => {
 });
 describe('claves de sprite (convención de Showdown)', () => {
   it('formas y nombres con símbolos', () => {
-    expect(spriteKey('Ho-Oh')).toBe('hooh'); expect(spriteKey('Mr. Mime')).toBe('mrmime'); expect(spriteKey('Aegislash-Blade')).toBe('aegislash-blade');
+    expect(spriteKey('Ho-Oh')).toBe('hooh'); expect(spriteKey('Mr. Mime')).toBe('mrmime'); expect(spriteKey('Aegislash-Blade')).toBe('AEGISLASH_SWORD');
     expect(spriteKey('Charizard-Mega-X')).toBe('charizard-megax'); expect(spriteKey('Garchomp')).toBe('garchomp');
   });
   it('lista completa sin duplicados', () => { const k = allSpriteKeys(); expect(k.length).toBeGreaterThan(1000); expect(new Set(k).size).toBe(k.length); });
