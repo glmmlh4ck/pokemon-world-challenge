@@ -19,17 +19,27 @@ describe('entrenadores', () => {
     const t = TRAINERS[0], antes = JSON.stringify(t.canon); trainerTeam(t, 6)[0].level = 1; expect(JSON.stringify(t.canon)).toBe(antes);
   });
 });
-describe('combate real 6v6 Gen 9 (@pkmn/sim)', () => {
-  for (const level of LEVELS) it(`nivel ${level.id}: termina sin elecciones rechazadas`, () => {
-    const b = createBattle({ playerTeam: newPlayerTeam(), foeTeam: trainerTeam(TRAINERS[0], level.id), decide, level });
-    let g = 0;
-    while (!b.state().ended && g++ < 500) {
-      const s = b.state();
-      const c = s.forced ? `switch ${s.switches[0]}` : `move ${Math.max(1, s.moves.findIndex((m) => !m.disabled) + 1)}`;
-      expect(b.act(c), `elección ${c} turno ${s.turn}`).toBe(true);
+describe('combates automatizados 6v6 Gen 9 (@pkmn/sim)', () => {
+  it('simula 30 combates con equipos y dificultades variados', () => {
+    const report = [];
+    for (let run = 0; run < 30; run++) {
+      const level = LEVELS[run % LEVELS.length];
+      const trainer = TRAINERS[run % TRAINERS.length];
+      const b = createBattle({ playerTeam: newPlayerTeam(level.id), foeTeam: trainerTeam(trainer, level.id), decide, level, names: ['Jugador', trainer.nombre] });
+      let turns = 0, rejected = 0;
+      while (!b.state().ended && turns++ < 500) {
+        const s = b.state();
+        const move = s.moves.findIndex((m) => !m.disabled && m.pp > 0) + 1;
+        const choice = s.forced ? `switch ${s.switches[0]}` : move > 0 ? `move ${move}` : 'default';
+        if (!b.act(choice)) rejected++;
+      }
+      expect(rejected, `combate ${run + 1}, dificultad ${level.id}`).toBe(0);
+      expect(b.state().ended, `el combate ${run + 1} debe terminar (turnos: ${turns})`).toBe(true);
+      const events = b.events();
+      expect(events.length).toBeGreaterThan(10);
+      report.push({ run: run + 1, difficulty: level.id, trainer: trainer.nombre, turns, events: events.length });
     }
-    expect(b.state().ended).toBe(true);
-    expect(b.events().length).toBeGreaterThan(10);
+    console.info('SIMULACIONES 6v6:', JSON.stringify(report));
   });
 });
 describe('claves de sprite (convención de Showdown)', () => {
