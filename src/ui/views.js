@@ -13,7 +13,7 @@ const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, play: null, cfg: loadSettings(), showCfg: false };
+const S = { route: 'home', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const BATTLE_BACKGROUNDS = ['battlebgBosque.png', 'battlebgBosqueLila.png', 'battlebgCuevaCristales.png', 'battlebgCuevaSubarina.png', 'battlebgDesierto.jpg', 'battlebgEstadio.png', 'battlebgPlaya.jpg', 'battlebgSnow.png', 'battlebgTemplo.png', 'battlebgVolcan.png'];
 const randomBattleBackground = (previous) => {
@@ -63,7 +63,7 @@ const VIEWS = {
   },
   battle: () => {
     const s = S.battle.state(), P = S.play, ac = (a) => a.find((p) => p.active) || a[0];
-    const activeMe = s.me.find((p) => p.active), me = P ? (P.D.me.hp > 0 ? P.D.me : null) : (s.forced && activeMe?.fainted ? null : ac(s.me)), foe = P ? (P.D.foe.hp > 0 ? P.D.foe : null) : ac(s.foe), fb = P ? Object.values(P.D.fb) : s.foe.map((p) => p.fainted);
+    const activeMe = s.me.find((p) => p.active), me = P ? (!P.D.me.fainted || S.fainting === 'me' ? P.D.me : null) : (s.forced && activeMe?.fainted ? null : ac(s.me)), foe = P ? (!P.D.foe.fainted || S.fainting === 'foe' ? P.D.foe : null) : ac(s.foe), fb = P ? Object.values(P.D.fb) : s.foe.map((p) => p.fainted);
     if (!P) {
       if (S.ashBond.me && me.name === S.ashBond.me) me.ash = true;
       if (S.ashBond.foe && foe.name === S.ashBond.foe) foe.ash = true;
@@ -111,10 +111,10 @@ const VIEWS = {
     let ctl;
     if (P) ctl = `<div class="card turn-pending"><b>Resolviendo el turno…</b></div>`;
     else if (s.ended) ctl = `<div class="card"><button class="btn" data-act="result" ${P ? 'disabled' : ''}>${t('b.result')}</button></div>`;
-    else if (s.forced) ctl = `<div class="pgrid">${s.me.map((p, i) => ({ p, n: i + 1 })).filter(({ p }) => !p.fainted).map(({ p, n }) => card(p, n)).join('')}</div>`;
+    else if (s.forced) ctl = `<div class="pgrid">${s.me.map((p, i) => ({ p, n: i + 1 })).map(({ p, n }) => card(p, n)).join('')}</div>`;
     else ctl = `<div class="acts">${s.moves.map((m) => `<button class="mv" style="background:${TC[m.type]}" data-act="mv:${m.slot}" ${m.disabled || P ? 'disabled' : ''}><b>${esc(nm('moves', m.name))}</b><br><i>${TES[m.type] || m.type}</i><small>PP ${m.pp}/${m.max}${m.power ? ` · potencia ${m.power}` : ''}${m.acc ? ` · acierta ${m.acc} %` : ''}</small><small>${esc(m.fx || '')}</small></button>`).join('')}</div><div class="strip">${s.me.map((p, i) => slot(p, i + 1)).join('')}</div>`;
     return `<div class="top"><button class="lnk" data-act="go:home">${t('b.exit')}</button><div class="row trainer-top">${av(S.trainer, false)}<b>${esc(S.trainer.nombre)}</b></div><span class="cnt">${kos}/6</span><span><b>tumbados</b><br><small>${t('b.record')}: ${rec}</small></span><button class="lnk${S.cfg.speed === 2 ? ' on' : ''}" data-act="speed:${S.cfg.speed === 2 ? 1 : 2}">x2</button><button class="lnk" data-act="cfg">Ajustes</button></div>${S.showCfg ? cfgPanel() : ''}
-    <div class="field" style="background-image:linear-gradient(#251c3340,#8f84a340 45%,#e6e1ee40),url('${BASE}backgrounds/${S.background}');background-size:cover;background-position:center"><div class="plat f"></div><div class="plat m"></div>${fieldHazards('foe')}${fieldHazards('me')}${foe ? `<div class="spr f inspect-mon ${st(foe) ? `state-${st(foe)}` : ''}" data-act="inspect:foe" title="Ver movimientos revelados del rival">${pk(foe.ash ? 'Greninja-Ash' : foe.species, foe.types, 'pokemon', 'xl')}</div>` : ''}${me ? `<div class="spr m inspect-mon ${st(me) ? `state-${st(me)}` : ''}" data-act="inspect:me" title="Ver información de tu Pokémon">${pk(me.ash ? 'Greninja-Ash' : me.species, me.types, 'pokemon-back', 'xl')}</div>` : ''}${S.anim ? `<div class="battle-fx type-${S.anim.type.toLowerCase()} mode-${S.anim.mode} move-${S.anim.move} side-${S.anim.side}" style="--fx-color:${S.anim.color}" key="${S.anim.key}"><span class="fx-projectile"></span><span class="fx-impact"></span><span class="fx-spark"></span></div>` : ''}
+    <div class="field" style="background-image:linear-gradient(#251c3340,#8f84a340 45%,#e6e1ee40),url('${BASE}backgrounds/${S.background}');background-size:cover;background-position:center"><div class="plat f"></div><div class="plat m"></div>${fieldHazards('foe')}${fieldHazards('me')}${foe ? `<div class="spr f inspect-mon ${S.fainting === 'foe' ? 'fainting' : ''} ${st(foe) ? `state-${st(foe)}` : ''}" data-act="inspect:foe" title="Ver movimientos revelados del rival">${pk(foe.ash ? 'Greninja-Ash' : foe.species, foe.types, 'pokemon', 'xl')}</div>` : ''}${me ? `<div class="spr m inspect-mon ${S.fainting === 'me' ? 'fainting' : ''} ${st(me) ? `state-${st(me)}` : ''}" data-act="inspect:me" title="Ver información de tu Pokémon">${pk(me.ash ? 'Greninja-Ash' : me.species, me.types, 'pokemon-back', 'xl')}</div>` : ''}${S.anim ? `<div class="battle-fx type-${S.anim.type.toLowerCase()} mode-${S.anim.mode} move-${S.anim.move} side-${S.anim.side}" style="--fx-color:${S.anim.color}" key="${S.anim.key}"><span class="fx-projectile"></span><span class="fx-impact"></span><span class="fx-spark"></span></div>` : ''}
     ${foe ? `<div class="box f">${balls}<b>${esc(nm('species', foe.species))}</b>${hp(foe, 'foe', 'active-' + (s.foe.indexOf(foe) + 1))}<div>${tags(foe.types)}</div>${sb(foe)}${hazardChips('foe')}</div>` : ''}
     ${me ? `<div class="box m"><b>${esc(nm('species', me.species))}</b>${hp(me, 'me', 'active-' + (s.me.indexOf(activeMe || me) + 1))}<div class="hpn">${me.hp}/${me.max}</div>${sb(me)}${hazardChips('me')}</div>` : ''}</div>
     <div class="msgb" id="log">${S.log.slice(-80).map((l) => `<p class="${l.cls}">${esc(l.txt)}</p>`).join('')}${P ? '<button class="play-skip lnk" data-act="skip">Saltar turno</button>' : `<p class="q">${esc(msg)}</p>`}</div>${panel + ctl}${inspectPanel}`;
@@ -149,9 +149,10 @@ function render() {
     }
   }
 }
-function go(r) { clearTimeout(timer); S.play = null; S.anim = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
+function go(r) { clearTimeout(timer); S.play = null; S.anim = null; S.fainting = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
 function applyPlaybackStep(P, st) {
   S.anim = null;
+  if (st.fx?.[0] === 'faint') S.fainting = String(st.fx[1] || '').startsWith('p1') ? 'me' : 'foe';
   if (st.fx?.[0] === 'move') {
     const who = String(st.fx[1] || '');
     const side = who.startsWith('p1') ? 'me' : 'foe';
@@ -184,12 +185,13 @@ function applyPlaybackStep(P, st) {
 function tick() {
   const P = S.play; if (!P) return;
   const st = P.q.shift();
-  if (!st) { S.play = null; S.anim = null; render(); return; }
+  if (!st) { S.play = null; S.anim = null; S.fainting = null; render(); return; }
   applyPlaybackStep(P, st); render();
-  timer = setTimeout(tick, (st.txt ? 900 : 400) / S.cfg.speed);
+  const delay = S.fainting ? Math.max(700, 900 / S.cfg.speed) : (st.txt ? 900 : 400) / S.cfg.speed;
+  timer = setTimeout(() => { if (S.fainting) { S.fainting = null; render(); } tick(); }, delay);
 }
 function skip() {
-  clearTimeout(timer);
+  clearTimeout(timer); S.fainting = null;
   if (S.play) {
     const P = S.play;
     for (const st of P.q) applyPlaybackStep(P, st);
