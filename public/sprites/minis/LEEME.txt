@@ -1,0 +1,4 @@
+Minisprites (iconos pequeños), mismos nombres que en la carpeta pokemon: garchomp.png, hooh.png...
+
+Si falta una imagen, el juego muestra un círculo de color en su lugar.
+Para ver cuántas tienes: en el juego, pie de página → "Comprobar sprites".

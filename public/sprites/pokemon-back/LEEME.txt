@@ -1,0 +1,4 @@
+Sprites de ESPALDA (96x96), mismos nombres que en la carpeta pokemon. En Showdown: gen5-back.
+
+Si falta una imagen, el juego muestra un círculo de color en su lugar.
+Para ver cuántas tienes: en el juego, pie de página → "Comprobar sprites".

@@ -1,0 +1,6 @@
+Sprites de FRENTE (96x96). Un PNG por Pokémon, con la convención de Showdown: minúsculas, sin símbolos, forma tras un guion.
+Ejemplos: garchomp.png, hooh.png, mrmime.png, aegislash-blade.png, charizard-megax.png, rotom-heat.png.
+En Showdown corresponde a la carpeta gen5.
+
+Si falta una imagen, el juego muestra un círculo de color en su lugar.
+Para ver cuántas tienes: en el juego, pie de página → "Comprobar sprites".

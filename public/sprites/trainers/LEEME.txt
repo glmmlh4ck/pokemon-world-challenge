@@ -1,0 +1,4 @@
+Sprites de entrenadores con el nombre de Showdown. Cintia usa cynthia-gen4.png. Cada entrenador indica su archivo en el campo "sprite" de su JSON.
+
+Si falta una imagen, el juego muestra un círculo de color en su lugar.
+Para ver cuántas tienes: en el juego, pie de página → "Comprobar sprites".

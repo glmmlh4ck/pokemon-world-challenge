@@ -1,0 +1,4 @@
+Iconos de objetos. Nombre = id del objeto: minúsculas, sin espacios ni símbolos. Ejemplos: leftovers.png, blacksludge.png, lifeorb.png, assaultvest.png.
+
+Si falta una imagen, el juego muestra un círculo de color en su lugar.
+Para ver cuántas tienes: en el juego, pie de página → "Comprobar sprites".
