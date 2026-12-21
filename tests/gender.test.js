@@ -1,0 +1,38 @@
+import { describe, it, expect } from 'vitest';
+import { prepareTeamStats, createBattle } from '../src/engine/index.js';
+
+const base = (species, extra = {}) => ({ species, ability: 'Run Away', moves: ['Tackle'], level: 50, ...extra });
+
+describe('géneros Pokémon', () => {
+  it('respeta especies exclusivamente femeninas, masculinas y sin género', () => {
+    const team = prepareTeamStats([
+      base('Nidorina'),
+      base('Nidoking'),
+      base('Magnemite'),
+    ], 3, true);
+    expect(team.map((p) => p.gender)).toEqual(['F', 'M', 'N']);
+  });
+
+  it('asigna un género estable según la proporción de la especie', () => {
+    const sets = [base('Pikachu'), base('Combee'), base('Salandit')];
+    const first = prepareTeamStats(sets, 3, true).map((p) => p.gender);
+    const second = prepareTeamStats(sets, 3, true).map((p) => p.gender);
+    expect(first).toEqual(second);
+    expect(first.every((g) => ['M', 'F', 'N'].includes(g))).toBe(true);
+    expect(first[1]).toBe('F');
+  });
+
+  it('el estado que recibe la interfaz conserva el género y los datos de movimientos', () => {
+    const b = createBattle({
+      playerTeam: prepareTeamStats([base('Nidorina', { gender: 'F' })], 3, true),
+      foeTeam: prepareTeamStats([base('Nidoking', { gender: 'M' })], 3, false),
+      decide: () => 'move 1',
+      level: { priv: false },
+    });
+    const state = b.state();
+    expect(state.me[0].gender).toBe('F');
+    expect(state.foe[0].gender).toBe('M');
+    expect(state.me[0].moves[0]).toHaveProperty('pp');
+    expect(state.me[0].stats).toHaveProperty('atk');
+  });
+});
