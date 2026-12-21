@@ -64,3 +64,15 @@ describe('texto de efectos en español', () => {
     expect(fx('swordsdance')).toContain('Subir el Ataque del usuario'); expect(fx('gigadrain')).toContain('Recupera 50 % del daño');
   });
 });
+
+
+describe('decisiones de la IA ante inmunidades', () => {
+  it('incluso en Novato evita el ataque inmune si tiene otro eficaz', () => {
+    const view = { forced: false, moves: [{ slot: 1, disabled: false, score: 0 }, { slot: 2, disabled: false, score: 80 }], switches: [], canSwitch: true };
+    for (let i = 0; i < 20; i++) expect(decide(view, LEVELS[0])).toBe('move 2');
+  });
+  it('cambia si todos sus ataques dañinos son inmunes y puede hacerlo', () => {
+    const view = { forced: false, moves: [{ slot: 1, disabled: false, score: 0 }], switches: [{ slot: 3, score: 40, incoming: 0 }], canSwitch: true };
+    expect(decide(view, LEVELS[0])).toBe('switch 3');
+  });
+});
