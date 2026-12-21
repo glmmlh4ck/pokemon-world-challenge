@@ -157,3 +157,15 @@ describe('Paradoja: Paleosíntesis y Carga Cuark (simulador real)', () => {
     expect(b.state().me[0].item).toBe('');
   });
 });
+
+
+describe('mensajes de habilidades Paradoja', () => {
+  it('no anuncia el fin de Paleosíntesis si nunca se activó', () => {
+    const log = translate(['|-end|p2a: Great Tusk|Protosynthesis', '|faint|p2a: Great Tusk'], 'Rival');
+    expect(log.map((x) => x.txt).join(' ')).not.toContain('Paleosíntesis');
+  });
+  it('solo anuncia el fin después de una activación real', () => {
+    const log = translate(['|-activate|p2a: Great Tusk|ability: Protosynthesis|atk', '|-end|p2a: Great Tusk|Protosynthesis'], 'Rival');
+    expect(log.map((x) => x.txt).join(' ')).toContain('Terminó la activación de Paleosíntesis');
+  });
+});
