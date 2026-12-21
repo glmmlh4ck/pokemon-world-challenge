@@ -13,7 +13,8 @@ const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: [], play: null, cfg: loadSettings(), showCfg: false };
+const S = { route: 'home', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, play: null, cfg: loadSettings(), showCfg: false };
+const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 let root, timer = null;
 
 const emb = (types, txt, big) => `<span class="emb ${big ? 'big' : ''}" style="--a:${TC[types[0]] || '#667'};--b:${TC[types[1] || types[0]] || '#667'}">${esc(txt)}</span>`;
@@ -46,34 +47,33 @@ const VIEWS = {
     const me = P ? P.D.me : ac(s.me), foe = P ? P.D.foe : ac(s.foe), fb = P ? Object.values(P.D.fb) : s.foe.map((p) => p.fainted);
     const kos = fb.filter(Boolean).length, rec = Math.max(0, ...loadResults().map((r) => r.kos || 0));
     const st = (p) => ({ psn: 'poisoned', tox: 'poisoned', par: 'paralyzed', frz: 'frozen', brn: 'burned' }[p.status] || '');
-    const hp = (p, side) => `<div class="bar ${st(p)}" data-hp-key="${side}:${esc(p.species)}"><b class="${pct(p) < 20 ? 'low' : pct(p) < 50 ? 'mid' : ''}" style="width:${pct(p)}%"></b></div>`;
+    const hp = (p, side) => `<div class="bar" data-hp-key="${side}:${esc(p.species)}" data-hp-value="${pct(p)}"><b class="${pct(p) < 20 ? 'low' : pct(p) < 50 ? 'mid' : ''}" style="width:${pct(p)}%"></b></div>`;
     const statusNames = { psn: 'ENVENENADO', tox: 'ENV. GRAVE', par: 'PARALIZADO', frz: 'CONGELADO', brn: 'QUEMADO', slp: 'DORMIDO' };
     const volatileNames = { substitute: 'SUSTITUTO', encore: 'OTRA VEZ · 3T', perish: 'CANTO MORTAL', taunt: 'MOFA', confusion: 'CONFUSIÓN', leechseed: 'DRENADORAS', yawn: 'BOSTEZO', disable: 'ANULADO', torment: 'TORMENTO', nightmare: 'PESADILLA', attract: 'ENAMORADO', trapped: 'ATRAPADO' };
     const sb = (p) => (p.status ? `<span class="sb state-${st(p)}">${statusNames[p.status] || p.status.toUpperCase()}</span>` : '') + Object.entries(p.volatiles || {}).map(([k, v]) => `<span class="sb volatile">${k === 'encore' ? `OTRA VEZ · ${v.turns || 0}T` : volatileNames[k] || esc(v.label || k.toUpperCase())}${k === 'perish' && v.count ? ` · ${v.count}` : ''}</span>`).join('') + Object.entries(p.boosts || {}).filter(([, n]) => n).map(([k, n]) => `<span class="sb ${n > 0 ? 'up' : 'dn'}">${STN[k] || k} ${n > 0 ? '+' : '−'}${Math.abs(n)}</span>`).join('');
     const hazardNames = { stealthrock: 'Trampa Rocas', spikes: 'Púas', toxicspikes: 'Púas Tóxicas', stickyweb: 'Red Viscosa' };
-    const hazardChips = (side, label) => { const hs = s.hazards?.[side] || []; return `<div class="hazard-side"><b>${label}</b>${hs.length ? hs.map((h) => `<span class="hazard-chip">${hazardNames[h.id] || h.id}${h.id === 'spikes' || h.id === 'toxicspikes' ? ` ×${h.layers}` : ''}</span>`).join('') : '<span class="hazard-none">Sin trampas</span>'}</div>`; };
-    const hazards = `<div class="hazards">${hazardChips('foe', 'Rival')}${hazardChips('me', 'Tu campo')}</div>`;
+    const hazardChips = (side) => { const hs = s.hazards?.[side] || []; return hs.length ? `<div class="hazard-side"><b>Trampas en su campo</b>${hs.map((h) => `<span class="hazard-chip">${hazardNames[h.id] || h.id}${h.id === 'spikes' || h.id === 'toxicspikes' ? ` ×${h.layers}` : ''}</span>`).join('')}</div>` : ''; };
     const balls = `<div class="balls">${fb.map((f) => `<span class="ball${f ? ' ko' : ''}"></span>`).join('')}</div>`;
     const card = (p, n) => {
       const inner = `${pk(p.species, p.types, 'pokemon', 'md')}<div><b>${esc(nm('species', p.species))}</b><div>${tags(p.types)}</div>${p.fainted ? '<small>Debilitado</small>' : `${hp(p, 'me')}<small>${p.hp}/${p.max}</small>`}</div>`;
-      return s.switches.includes(n) ? `<button class="pc" data-act="peek:${n}">${inner}</button>` : `<div class="pc ko">${inner}</div>`;
+      return s.switches.includes(n) ? `<button class="pc" data-act="peek:${n}" ${P ? 'disabled' : ''}>${inner}</button>` : `<div class="pc ko">${inner}</div>`;
     };
-    const slot = (p, n) => { const inner = `${pk(p.species, p.types, 'minis')}${hp(p, 'me')}`; return p.active ? `<div class="sl on">${inner}</div>` : p.fainted ? `<div class="sl ko">${inner}</div>` : `<button class="sl" data-act="peek:${n}">${inner}</button>`; };
+    const slot = (p, n) => { const inner = `${pk(p.species, p.types, 'minis')}${hp(p, 'me')}`; return p.active ? `<div class="sl on">${inner}</div>` : p.fainted ? `<div class="sl ko">${inner}</div>` : `<button class="sl" data-act="peek:${n}" ${P ? 'disabled' : ''}>${inner}</button>`; };
     const pe = S.peek && s.me[S.peek - 1];
     const inspected = S.inspect === 'me' ? me : S.inspect === 'foe' ? foe : null;
     const statNames = [['hp','PS'],['atk','Ataque'],['def','Defensa'],['spa','At. Esp.'],['spd','Def. Esp.'],['spe','Velocidad']];
-    const inspectPanel = inspected ? `<div class="inspect-backdrop" data-act="closeinspect"><section class="card inspect-panel" data-act="noop"><button class="lnk inspect-close" data-act="closeinspect">✕</button><div class="row">${pk(inspected.species, inspected.types, 'pokemon', 'md')}<div><h3>${esc(nm('species', inspected.species))}</h3>${tags(inspected.types)}<small>Nv. ${inspected.level} · ${inspected.hp}/${inspected.max} PS</small></div></div>${S.inspect === 'me' ? `<p><b>Habilidad:</b> ${esc(inspected.ability || '—')}<br><b>Objeto:</b> ${esc(inspected.item || 'Ninguno')}</p><h4>Estadísticas</h4><div class="inspect-stats">${statNames.map(([k,n]) => `<span>${n}<b>${inspected.stats?.[k] ?? '—'}</b></span>`).join('')}</div><h4>Movimientos</h4><div class="mvl">${(inspected.moves || []).map((m) => `<span style="background:${TC[m.type]}">${esc(nm('moves',m.name))}${m.pp !== undefined ? ` · ${m.pp}/${m.maxpp} PP` : ''}</span>`).join('')}</div>` : `<h4>Movimientos que ha utilizado</h4><div class="mvl">${S.foeMovesUsed.length ? S.foeMovesUsed.map((m) => `<span style="background:${TC[m.type] || '#555'}">${esc(nm('moves',m.name))}</span>`).join('') : '<small>Aún no ha mostrado ningún movimiento.</small>'}</div>`}</section></div>` : '';
+    const inspectPanel = inspected ? `<div class="inspect-backdrop" data-act="closeinspect"><section class="card inspect-panel" data-act="noop"><button class="lnk inspect-close" data-act="closeinspect">✕</button><div class="row">${pk(inspected.species, inspected.types, 'pokemon', 'md')}<div><h3>${esc(nm('species', inspected.species))}</h3>${tags(inspected.types)}<small>Nv. ${inspected.level} · ${inspected.hp}/${inspected.max} PS</small></div></div>${S.inspect === 'me' ? `<p><b>Habilidad:</b> ${esc(inspected.ability || '—')}<br><b>Objeto:</b> ${inspected.item ? `${ico(inspected.item)}${esc(nm('items', inspected.item) || inspected.item)}` : 'Ninguno'}</p><h4>Estadísticas</h4><div class="inspect-stats">${statNames.map(([k,n]) => `<span>${n}<b>${inspected.stats?.[k] ?? '—'}</b></span>`).join('')}</div><h4>Movimientos</h4><div class="mvl">${(inspected.moves || []).map((m) => `<span style="background:${TC[m.type]}">${esc(nm('moves',m.name))}${m.pp !== undefined ? ` · ${m.pp}/${m.maxpp} PP` : ''}</span>`).join('')}</div>` : `<h4>Movimientos que ha utilizado</h4><div class="mvl">${(S.foeMovesUsed[toID(inspected.species)] || []).length ? S.foeMovesUsed[toID(inspected.species)].map((m) => `<span style="background:${TC[m.type] || '#555'}">${esc(nm('moves',m.name))}</span>`).join('') : '<small>Aún no ha mostrado ningún movimiento.</small>'}</div>`}</section></div>` : '';
     const panel = pe ? `<div class="card peek"><div class="row">${pk(pe.species, pe.types, 'pokemon', 'md')}<div><h3>${esc(nm('species', pe.species))}</h3>${tags(pe.types)}<br><small>${pe.hp}/${pe.max} PS · ${esc(nm('abilities', pe.ability))} · ${pe.item ? esc(pe.item) : 'Sin objeto'}</small></div></div><div class="mvl">${pe.moves.map((m) => `<span style="background:${TC[m.type]}">${esc(nm('moves', m.name))}</span>`).join('')}</div><div class="row">${s.switches.includes(S.peek) ? `<button class="btn" data-act="sw:${S.peek}">${t('b.out')} ${esc(nm('species', pe.species))}</button>` : ''}<button class="btn sec" data-act="unpeek">${t('b.back')}</button></div></div>` : '';
     const msg = s.ended ? t('b.over') : s.forced ? t('b.pick') : `¿Qué debería hacer ${nm('species', me.species)}?`;
     let ctl;
-    if (s.ended) ctl = `<div class="card"><button class="btn" data-act="result">${t('b.result')}</button></div>`;
+    if (s.ended) ctl = `<div class="card"><button class="btn" data-act="result" ${P ? 'disabled' : ''}>${t('b.result')}</button></div>`;
     else if (s.forced) ctl = `<div class="pgrid">${s.me.map((p, i) => card(p, i + 1)).join('')}</div>`;
-    else ctl = `<div class="acts">${s.moves.map((m) => `<button class="mv" style="background:${TC[m.type]}" data-act="mv:${m.slot}" ${m.disabled ? 'disabled' : ''}><b>${esc(nm('moves', m.name))}</b><br><i>${TES[m.type] || m.type}</i><small>PP ${m.pp}/${m.max}${m.power ? ` · potencia ${m.power}` : ''}${m.acc ? ` · acierta ${m.acc} %` : ''}</small><small>${esc(m.fx || '')}</small></button>`).join('')}</div><div class="strip">${s.me.map((p, i) => slot(p, i + 1)).join('')}</div>`;
-    return `<div class="top"><button class="lnk" data-act="go:home">${t('b.exit')}</button><div class="row trainer-top">${av(S.trainer, false)}<b>${esc(S.trainer.nombre)}</b></div><span class="cnt">${kos}/6</span><span><b>tumbados</b><br><small>${t('b.record')}: ${rec}</small></span><button class="lnk${S.cfg.speed === 2 ? ' on' : ''}" data-act="speed:${S.cfg.speed === 2 ? 1 : 2}">x2</button><button class="lnk" data-act="cfg">Ajustes</button></div>${S.showCfg ? cfgPanel() : ''}
+    else ctl = `<div class="acts">${s.moves.map((m) => `<button class="mv" style="background:${TC[m.type]}" data-act="mv:${m.slot}" ${m.disabled || P ? 'disabled' : ''}><b>${esc(nm('moves', m.name))}</b><br><i>${TES[m.type] || m.type}</i><small>PP ${m.pp}/${m.max}${m.power ? ` · potencia ${m.power}` : ''}${m.acc ? ` · acierta ${m.acc} %` : ''}</small><small>${esc(m.fx || '')}</small></button>`).join('')}</div><div class="strip">${s.me.map((p, i) => slot(p, i + 1)).join('')}</div>`;
+    return `<div class="top"><button class="lnk" data-act="go:home">${t('b.exit')}</button><div class="row trainer-top">${av(S.trainer, false)}<b>${esc(S.trainer.nombre)}</b></div><span class="cnt">${kos}/6</span><span><b>tumbados</b><br><small>${t('b.record')}: ${rec}</small></span><button class="lnk${S.cfg.speed === 2 ? ' on' : ''}" data-act="speed:${S.cfg.speed === 2 ? 1 : 2}">x2</button>${P ? '<button class="lnk" data-act="skip">Saltar</button>' : ''}<button class="lnk" data-act="cfg">Ajustes</button></div>${S.showCfg ? cfgPanel() : ''}
     <div class="field"><div class="plat f"></div><div class="plat m"></div><div class="spr f inspect-mon ${st(foe) ? `state-${st(foe)}` : ''}" data-act="inspect:foe" title="Ver movimientos revelados del rival">${pk(foe.species, foe.types, 'pokemon', 'xl')}</div><div class="spr m inspect-mon ${st(me) ? `state-${st(me)}` : ''}" data-act="inspect:me" title="Ver información de tu Pokémon">${pk(me.species, me.types, 'pokemon-back', 'xl')}</div>
-    <div class="box f">${balls}<b>${esc(nm('species', foe.species))}</b>${hp(foe, 'foe')}<div>${tags(foe.types)}</div>${sb(foe)}</div>
-    <div class="box m"><b>${esc(nm('species', me.species))}</b>${hp(me, 'me')}<div class="hpn">${me.hp}/${me.max}</div>${sb(me)}</div></div>${hazards}
-    <div class="msgb" id="log">${S.log.slice(-80).map((l) => `<p class="${l.cls}">${esc(l.txt)}</p>`).join('')}${P ? '' : `<p class="q">${esc(msg)}</p>`}</div>${P ? `<div class="row"><button class="btn sec" data-act="skip">Saltar</button></div>` : panel + ctl}${inspectPanel}`;
+    <div class="box f">${balls}<b>${esc(nm('species', foe.species))}</b>${hp(foe, 'foe')}<div>${tags(foe.types)}</div>${sb(foe)}${hazardChips('foe')}</div>
+    <div class="box m"><b>${esc(nm('species', me.species))}</b>${hp(me, 'me')}<div class="hpn">${me.hp}/${me.max}</div>${sb(me)}${hazardChips('me')}</div></div>
+    <div class="msgb" id="log">${S.log.slice(-80).map((l) => `<p class="${l.cls}">${esc(l.txt)}</p>`).join('')}${P ? '' : `<p class="q">${esc(msg)}</p>`}</div>${panel + ctl}${inspectPanel}`;
   },
   sprites: () => { setTimeout(runAudit, 0); return `<h1>Comprobación de sprites</h1><div class="card" id="audit">Comprobando…</div><p><small>Carpeta: ${BASE}</small></p>`; },
   result: () => { const r = S.result; const victors = r.win ? (r.team || []) : []; return `<div class="card res"><h1 class="${r.win ? 'win' : 'lose'}">${r.win ? t('res.win') : t('res.lose')}</h1>${r.win ? `<div class="victory-trainer">${av(S.trainer, true)}<div><h2>${esc(S.trainer.nombre)}</h2><b class="victory-difficulty">${t('lvl.' + r.level)}</b><small>Entrenador derrotado</small></div></div><h3 class="victory-title">¡Equipo ganador!</h3><div class="victory-team">${victors.length ? victors.map((p) => `<div class="victory-mon">${pk(p.species, p.types || [], 'minis')}<b>${esc(nm('species', p.species))}</b></div>`).join('') : '<small>¡Victoria!</small>'}</div>` : `<p>${esc(S.trainer.nombre)} · ${t('lvl.' + r.level)}</p>`}<div class="stats"><div><b>${r.turns}</b><small>Turnos</small></div><div><b>${r.kos}/6</b><small>Rivales vencidos</small></div><div><b>${r.left}/6</b><small>Tus Pokémon en pie</small></div></div><button class="btn" data-act="again">${t('res.again')}</button> <button class="btn sec" data-act="go:home">${t('res.home')}</button></div>`; },
@@ -92,16 +92,16 @@ async function runAudit() {
   }
 }
 function render() {
-  const previousBars = new Map([...root.querySelectorAll('.bar[data-hp-key]')].map((el) => [el.dataset.hpKey, el.querySelector('b')?.getBoundingClientRect().width]));
+  const previousBars = new Map([...root.querySelectorAll('.bar[data-hp-key]')].map((el) => [el.dataset.hpKey, el.dataset.hpValue]));
   const nav = [['home', 'nav.home'], ['trainers', 'nav.trainers']];
   root.innerHTML = `<header><button class="logo" data-act="go:home">${logo}<span>Pokémon World Challenge<small>GEN 9</small></span></button><nav>${nav.map(([r, k]) => `<button class="${S.route === r ? 'on' : ''}" data-act="go:${r}">${t(k)}</button>`).join('')}</nav></header><main>${VIEWS[S.route]()}</main><footer><small>Proyecto de fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. · <button class="lnk" data-act="go:sprites">Comprobar sprites</button></small></footer>`;
   const l = root.querySelector('#log'); if (l) l.scrollTop = l.scrollHeight;
   for (const el of root.querySelectorAll('.bar[data-hp-key]')) {
-    const fill = el.querySelector('b'), before = previousBars.get(el.dataset.hpKey);
-    if (fill && before !== undefined) {
-      const target = fill.style.width;
-      fill.style.transition = 'none'; fill.style.width = `${before}px`;
-      requestAnimationFrame(() => { fill.style.transition = 'width 700ms cubic-bezier(.2,.75,.25,1)'; fill.style.width = target; });
+    const fill = el.querySelector('b'), before = previousBars.get(el.dataset.hpKey), target = el.dataset.hpValue;
+    if (fill && before !== undefined && before !== target) {
+      const finalWidth = fill.style.width;
+      fill.style.transition = 'none'; fill.style.width = `${before}%`;
+      requestAnimationFrame(() => { fill.style.transition = 'width 700ms cubic-bezier(.2,.75,.25,1)'; fill.style.width = finalWidth; });
     }
   }
 }
@@ -112,8 +112,11 @@ function tick() {
   if (!st) { S.play = null; render(); return; }
   if (st.txt) S.log.push(st);
   if (st.fx?.[0] === 'move' && !String(st.fx[1] || '').startsWith('p1')) {
-    const name = st.fx[2], id = String(name).toLowerCase().replace(/[^a-z0-9]/g, '');
-    if (!S.foeMovesUsed.some((m) => m.id === id)) S.foeMovesUsed.push({ id, name, type: '' });
+    const owner = String(st.fx[1] || '').replace(/^p\\d[a-z]?:\\s*/, '').split(',')[0];
+    const name = st.fx[2], id = toID(name), speciesId = toID(owner);
+    const known = P.look('foe', owner)?.moves?.find((m) => toID(m.name) === id);
+    const used = S.foeMovesUsed[speciesId] ||= [];
+    if (!used.some((m) => m.id === id)) used.push({ id, name, type: known?.type || '' });
   }
   applyFx(P.D, st.fx, P.look); render();
   timer = setTimeout(tick, (st.txt ? 900 : 400) / S.cfg.speed);
@@ -131,12 +134,12 @@ const ACTIONS = {
   go, pick: (id) => { S.trainer = TRAINERS.find((x) => x.id === id); S.team = newPlayerTeam(); go('setup'); },
   lvl: (n) => { S.level = +n; render(); }, reroll: () => { S.team = newPlayerTeam(); render(); },
   start: () => {
-    S.foeMovesUsed = []; S.inspect = null;
+    S.foeMovesUsed = {}; S.inspect = null;
     const level = LEVELS[S.level - 1];
     S.battle = createBattle({ playerTeam: S.team, foeTeam: trainerTeam(S.trainer), decide, level, names: ['Tú', S.trainer.nombre] });
     S.log = translate(S.battle.events(), S.trainer.nombre).filter((l) => l.txt); go('battle');
   },
-  mv: (n) => act('move ' + n), inspect: (side) => { S.inspect = side; render(); }, noop: () => {}, closeinspect: () => { S.inspect = null; render(); }, sw: (n) => act('switch ' + n), peek: (n) => { S.peek = +n; render(); }, unpeek: () => { S.peek = null; render(); },
+  mv: (n) => act('move ' + n), inspect: (side) => { S.inspect = S.inspect === side ? null : side; render(); }, noop: () => {}, closeinspect: () => { S.inspect = null; render(); }, sw: (n) => act('switch ' + n), peek: (n) => { S.peek = S.peek === +n ? null : +n; render(); }, unpeek: () => { S.peek = null; render(); },
   forfeit: () => finish(false), skip, cfg: () => { S.showCfg = !S.showCfg; render(); },
   speed: (n) => { S.cfg.speed = +n; saveSettings(S.cfg); render(); }, theme: (k) => { S.cfg.theme = k; saveSettings(S.cfg); applyTheme(k); render(); },
   result: () => { const s = S.battle.state(); finish(s.winner !== S.trainer.nombre); },
@@ -144,7 +147,7 @@ const ACTIONS = {
 };
 function finish(win) {
   const s = S.battle.state();
-  S.result = { win, level: S.level, trainer: S.trainer.nombre, turns: s.turn, kos: s.foe.filter((p) => p.fainted).length, left: s.me.filter((p) => !p.fainted).length, team: win ? s.me.filter((p) => !p.fainted).map((p) => ({ species: p.species, types: p.types || [] })) : [] };
+  S.result = { win, level: S.level, trainer: S.trainer.nombre, turns: s.turn, kos: s.foe.filter((p) => p.fainted).length, left: s.me.filter((p) => !p.fainted).length, team: win ? s.me.map((p) => ({ species: p.species, types: p.types || [], fainted: p.fainted })) : [] };
   saveResult(S.result); go('result');
 }
 export function mountApp(el) {
