@@ -1,6 +1,6 @@
 // Reproducción por pasos: parte de la foto anterior al turno y aplica los eventos uno a uno (función pura, testable).
 const act = (a) => a.find((p) => p.active) || a[0];
-const cp = (p) => ({ ...p, boosts: { ...p.boosts } });
+const cp = (p) => ({ ...p, boosts: { ...p.boosts }, volatiles: { ...(p.volatiles || {}) } });
 export const snap = (s) => ({ me: cp(act(s.me)), foe: cp(act(s.foe)), fb: Object.fromEntries(s.foe.map((p) => [p.species, p.fainted])) });
 const parse = (str, cur) => {
   const [f = '', st = ''] = (str || '').split(' '), m = /^(\d+)(?:\/(\d+))?$/.exec(f);
@@ -9,7 +9,15 @@ const parse = (str, cur) => {
 /** fx = [tipo, lado, arg1, arg2] (línea del protocolo). look(side, especie) devuelve datos finales de esa especie (tipos, nivel). */
 export function applyFx(D, fx, look) {
   if (!fx) return;
-  const [k, who, a1, a2] = fx, side = who && who.startsWith('p1') ? 'me' : 'foe', cur = D[side];
+  const [k, who, a1, a2] = fx;
+  if (k === 'turn') {
+    for (const side of ['me', 'foe']) for (const [id, v] of Object.entries(D[side].volatiles || {})) {
+      if (v.turns > 0) { v.turns -= 1; if (!v.turns) delete D[side].volatiles[id]; }
+    }
+    return;
+  }
+  const side = who && who.startsWith('p1') ? 'me' : 'foe', cur = D[side];
+  cur.volatiles ||= {};
   if (k === 'switch' || k === 'drag') {
     const sp = a1.split(',')[0], info = look(side, sp) || {};
     D[side] = { ...cur, ...info, species: sp, types: info.types || cur.types, ...parse(a2, cur), boosts: {} };
@@ -17,6 +25,14 @@ export function applyFx(D, fx, look) {
   else if (k === 'detailschange' || k === '-formechange') { const sp = a1.split(',')[0], info = look(side, sp) || {}; Object.assign(cur, { species: sp, types: info.types || cur.types }); }
   else if (k === '-status') cur.status = a1;
   else if (k === '-curestatus') cur.status = '';
+  else if (k === '-start') {
+    const label = String(a1 || '').replace(/^move: /, ''), perish = /^perish([0-3])$/i.exec(label);
+    const id = perish ? 'perish' : label.toLowerCase().replace(/[^a-z0-9]/g, '');
+    cur.volatiles[id] = { label: perish ? 'Canto Mortal' : label, turns: perish ? +perish[1] : (/^encore$/i.test(label) ? 3 : 0), count: perish ? +perish[1] : 0 };
+  } else if (k === '-end') {
+    const label = String(a1 || '').replace(/^move: /, ''), perish = /^perish[0-3]$/i.test(label);
+    delete cur.volatiles[perish ? 'perish' : label.toLowerCase().replace(/[^a-z0-9]/g, '')];
+  }
   else if (k === '-boost' || k === '-unboost') cur.boosts[a1] = (cur.boosts[a1] || 0) + (k === '-boost' ? 1 : -1) * +a2;
   else if (k === 'faint') { cur.hp = 0; if (side === 'foe') D.fb[cur.species] = true; }
 }
