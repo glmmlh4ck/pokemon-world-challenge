@@ -129,3 +129,22 @@ footer{text-align:center;padding:1rem}
   body:has(.top) .mv small { display: none; }
   body:has(.top) .sl .av { height: 20px; }
 }
+
+
+/* Estados alterados: color de la etiqueta, barra y sprite */
+.box .bar.poisoned b { background: #9b59d0 !important; }
+.box .bar.paralyzed b { background: #f0c928 !important; }
+.box .bar.frozen b { background: #62c9ee !important; }
+.box .bar.burned b { background: #ef7136 !important; }
+.sb.state-poisoned { background: #873bb4; }
+.sb.state-paralyzed { background: #c49a00; color: #17121f; }
+.sb.state-frozen { background: #36a9d2; }
+.sb.state-burned { background: #dc572b; }
+.sb.volatile { background: #4656a8; }
+.spr.state-poisoned .av img { filter: hue-rotate(255deg) saturate(1.45); }
+.spr.state-paralyzed .av img { filter: sepia(.75) saturate(1.7) hue-rotate(4deg) brightness(1.08); }
+.spr.state-frozen .av img { filter: hue-rotate(155deg) saturate(1.45) brightness(1.12); }
+.spr.state-burned .av img { filter: sepia(.8) saturate(2) hue-rotate(330deg) brightness(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  .bar b { transition: none !important; }
+}
