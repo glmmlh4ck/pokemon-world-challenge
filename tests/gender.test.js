@@ -39,7 +39,7 @@ describe('géneros Pokémon', () => {
     const run = (targetGender) => {
       const b = new Battle({ formatid: 'gen9customgame', send: () => {} });
       b.setPlayer('p1', { name: 'Jugador', team: [base('Nidorino', { gender: 'M', ability: 'Poison Point', moves: ['Attract'] })] });
-      b.setPlayer('p2', { name: 'Rival', team: [base('Nidorina', { gender: targetGender, ability: 'Poison Point', moves: ['Splash'] })] });
+      b.setPlayer('p2', { name: 'Rival', team: [base('Pikachu', { gender: targetGender, ability: 'Static', moves: ['Splash'] })] });
       b.makeChoices('default', 'default');
       b.makeChoices('move 1', 'move 1');
       return b.sides[1].active[0].volatiles.attract;
