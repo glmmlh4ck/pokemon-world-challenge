@@ -26,7 +26,11 @@ export function translate(lines, foe) {
     } else if (k === '-end') {
       const v = String(a[1] || '').replace(/^move: /, ''), p = /^perish[0-3]$/i.test(v);
       const labels = { Substitute: 'El Sustituto de', Encore: 'Terminó Otra Vez para', Taunt: 'Terminó Mofa para', Confusion: 'Terminó la confusión de', LeechSeed: 'Drenadoras dejó de afectar a', Yawn: 'El efecto de Bostezo terminó para' };
-      push(p ? `${who(a[0])} ya no está bajo Canto Mortal.` : `${labels[v.replace(/\s/g, '')] || `Terminó ${v} para`} ${mon(a[0])}.`, 'good');
+      const itemSource = a.find((part) => /^\[from\] item: /i.test(String(part)));
+      const itemName = itemSource ? itemSource.replace(/^\[from\] item: /i, '') : '';
+      const itemLabel = itemName ? nm('items', itemName) || itemName : '';
+      if (/^confusion$/i.test(v) && itemLabel) push(`La confusión de ${mon(a[0])} desapareció gracias a ${itemLabel}.`, 'good');
+      else push(p ? `${who(a[0])} ya no está bajo Canto Mortal.` : `${labels[v.replace(/\s/g, '')] || `Terminó ${v} para`} ${mon(a[0])}.`, 'good');
     }
     else if (k === '-heal') push(`${who(a[0])} recuperó PS.`);
     else if (k === '-boost' || k === '-unboost') push(`${STAT[a[1]] || a[1]} de ${mon(a[0])} ${k === '-boost' ? 'sube' : 'baja'}.`);
