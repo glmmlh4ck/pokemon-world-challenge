@@ -19,6 +19,15 @@ export function translate(lines, foe) {
     else if (k === '-crit') push('¡Golpe crítico!', 'good');
     else if (k === '-miss') push(`${who(a[0])} falló.`);
     else if (k === '-status') push(`${who(a[0])} está ${ST[a[1]] || a[1]}.`);
+    else if (k === '-start') {
+      const v = String(a[1] || '').replace(/^move: /, ''), p = /^perish([0-3])$/i.exec(v);
+      const labels = { Substitute: 'creó un Sustituto.', Encore: 'ha quedado bajo el efecto de Otra Vez (3 turnos).', Taunt: 'ha quedado afectado por Mofa.', Confusion: 'está confundido.', LeechSeed: 'ha sido alcanzado por Drenadoras.', Yawn: 'se está quedando dormido.', Disable: 'tiene un movimiento anulado.', Torment: 'está bajo Tormento.', Nightmare: 'está sufriendo Pesadilla.', Attract: 'está enamorado.' };
+      push(p ? `${who(a[0])} tiene ${p[1]} turnos de Canto Mortal.` : `${who(a[0])} ${labels[v.replace(/\s/g, '')] || `está bajo el efecto de ${v}.`}`, 'sw');
+    } else if (k === '-end') {
+      const v = String(a[1] || '').replace(/^move: /, ''), p = /^perish[0-3]$/i.test(v);
+      const labels = { Substitute: 'El Sustituto de', Encore: 'Terminó Otra Vez para', Taunt: 'Terminó Mofa para', Confusion: 'Terminó la confusión de', LeechSeed: 'Drenadoras dejó de afectar a', Yawn: 'El efecto de Bostezo terminó para' };
+      push(p ? `${who(a[0])} ya no está bajo Canto Mortal.` : `${labels[v.replace(/\s/g, '')] || `Terminó ${v} para`} ${mon(a[0])}.`, 'good');
+    }
     else if (k === '-heal') push(`${who(a[0])} recuperó PS.`);
     else if (k === '-boost' || k === '-unboost') push(`${STAT[a[1]] || a[1]} de ${mon(a[0])} ${k === '-boost' ? 'sube' : 'baja'}.`);
     else if (k === 'cant') push(`${who(a[0])} no puede moverse.`);
