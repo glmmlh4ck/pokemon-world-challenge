@@ -35,7 +35,10 @@ const spriteFile = (kind, key) => {
     'AEGISLASH_SHIELD': kind === 'pokemon-back' ? 'AEGISLASH_shield' : 'AEGISLASH-SHIELD',
     'AEGISLASH_SWORD': kind === 'pokemon-back' ? 'AEGISLASH-sword' : 'AEGISLASH_SWORD',
     'EISCUE_ICE-FACE': kind === 'pokemon-back' ? 'EISCUE_Ice-face' : 'EISCUE',
-    'EISCUE_NOICE-FACE': 'EISCUE_Noice-Face'
+    'EISCUE_NOICE-FACE': 'EISCUE_Noice-Face',
+    'LYCANROC': 'LYCANROC_DIURNO',
+    'LYCANROC-MIDDAY': 'LYCANROC_DIURNO',
+    'LYCANROC-DUSK': 'LYCANROC_CREPUSCULAR'
   };
   return aliases[key] || String(key).toUpperCase();
 };
