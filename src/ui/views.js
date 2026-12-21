@@ -142,7 +142,10 @@ function applyPlaybackStep(P, st) {
     const who = String(st.fx[1] || '');
     const side = who.startsWith('p1') ? 'me' : 'foe';
     const user = P.D[side];
-    if (toID(user.species) === 'greninja' && toID(user.ability) === 'battlebond') S.ashBond[side] = user.name;
+    if (toID(user.species) === 'greninja' && toID(user.ability) === 'battlebond' && !S.ashBond[side]) {
+      S.ashBond[side] = user.name;
+      S.log.push({ txt: side === 'me' ? '¡Tu Greninja se ha transformado en Greninja Ash!' : '¡El Greninja rival se ha transformado en Greninja Ash!', cls: 'good' });
+    }
   }
   applyFx(P.D, st.fx, P.look);
   for (const side of ['me', 'foe']) if (S.ashBond[side] && P.D[side].name === S.ashBond[side]) P.D[side].ash = true;
