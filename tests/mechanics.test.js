@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { applyFx } from '../src/game/playback.js';
 import { translate } from '../src/engine/log.js';
+import { createBattle } from '../src/engine/index.js';
 
 const makeState = () => ({
   turn: 4,
@@ -100,3 +101,59 @@ describe('formato del historial y cálculo de daño', () => {
     expect(d.me.species).toBe('Rhydon');
     expect(d.me.types).toEqual(['Ground', 'Rock']);
   });
+
+
+describe('Paradoja: Paleosíntesis y Carga Cuark (simulador real)', () => {
+  const paradox = (species, ability, item = '') => ({
+    species, ability, item, level: 50, moves: ['Tackle'],
+    nature: 'Serious', ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 },
+    evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+  });
+  const setter = (species, ability) => ({
+    species, ability, level: 50, moves: ['Tackle'],
+    nature: 'Serious', ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 },
+    evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+  });
+  const battle = (lead, support = setter('Pikachu', 'Static')) => createBattle({
+    playerTeam: [lead, setter('Pikachu', 'Static'), setter('Pikachu', 'Static'), setter('Pikachu', 'Static'), setter('Pikachu', 'Static'), setter('Pikachu', 'Static')],
+    foeTeam: [support, setter('Pikachu', 'Static'), setter('Pikachu', 'Static'), setter('Pikachu', 'Static'), setter('Pikachu', 'Static'), setter('Pikachu', 'Static')],
+    names: ['Prueba', 'Rival'],
+  });
+  const activation = (b) => b.events().join('\n');
+
+  it('Paleosíntesis NO se activa sin sol ni Energía Potenciadora', () => {
+    const b = battle(paradox('Great Tusk', 'Protosynthesis'));
+    expect(activation(b)).not.toMatch(/Protosynthesis/i);
+    expect(b.state().me[0].item).toBe('');
+  });
+
+  it('Paleosíntesis se activa con sol y no consume objeto', () => {
+    const b = battle(paradox('Great Tusk', 'Protosynthesis'), setter('Torkoal', 'Drought'));
+    expect(activation(b)).toMatch(/Protosynthesis/i);
+    expect(b.state().me[0].item).toBe('');
+  });
+
+  it('Paleosíntesis se activa con Energía Potenciadora y la consume', () => {
+    const b = battle(paradox('Great Tusk', 'Protosynthesis', 'Booster Energy'));
+    expect(activation(b)).toMatch(/Protosynthesis/i);
+    expect(b.state().me[0].item).toBe('');
+  });
+
+  it('Carga Cuark NO se activa sin campo eléctrico ni Energía Potenciadora', () => {
+    const b = battle(paradox('Iron Bundle', 'Quark Drive'));
+    expect(activation(b)).not.toMatch(/Quark Drive/i);
+    expect(b.state().me[0].item).toBe('');
+  });
+
+  it('Carga Cuark se activa con campo eléctrico y no consume objeto', () => {
+    const b = battle(paradox('Iron Bundle', 'Quark Drive'), setter('Pincurchin', 'Electric Surge'));
+    expect(activation(b)).toMatch(/Quark Drive/i);
+    expect(b.state().me[0].item).toBe('');
+  });
+
+  it('Carga Cuark se activa con Energía Potenciadora y la consume', () => {
+    const b = battle(paradox('Iron Bundle', 'Quark Drive', 'Booster Energy'));
+    expect(activation(b)).toMatch(/Quark Drive/i);
+    expect(b.state().me[0].item).toBe('');
+  });
+});
