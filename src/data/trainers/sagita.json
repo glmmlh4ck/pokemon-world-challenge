@@ -1,0 +1,775 @@
+{
+  "id": "sagita",
+  "nombre": "Ságita",
+  "region": "Paldea",
+  "juego": "Pokémon Escarlata / Púrpura",
+  "generacion": 9,
+  "clase": "Presidenta de la Liga de Paldea",
+  "descripcion": "La presidenta de la Liga Pokémon de Paldea, conocida por su equipo equilibrado y poderoso.",
+  "fuentes": [
+    "Equipo representativo del combate de campeonato; adaptado al formato Gen 9."
+  ],
+  "verificado": false,
+  "variantes": {
+    "normal": "Equipo de campeón · Nivel 50",
+    "tope": "Equipo de campeón · Nivel 50"
+  },
+  "canon": {
+    "normal": [
+      {
+        "species": "Espathra",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Speed Boost",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Lumina Crash",
+          "Dazzling Gleam",
+          "Shadow Ball",
+          "Calm Mind"
+        ]
+      },
+      {
+        "species": "Gogoat",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Sap Sipper",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Horn Leech",
+          "Earthquake",
+          "Rock Slide",
+          "Bulk Up"
+        ]
+      },
+      {
+        "species": "Veluza",
+        "name": "",
+        "gender": "",
+        "item": "Choice Scarf",
+        "ability": "Sharpness",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Psycho Cut",
+          "Aqua Cutter",
+          "Close Combat",
+          "Aqua Jet"
+        ]
+      },
+      {
+        "species": "Avalugg",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Sturdy",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Avalanche",
+          "Body Press",
+          "Recover",
+          "Earthquake"
+        ]
+      },
+      {
+        "species": "Kingambit",
+        "name": "",
+        "gender": "",
+        "item": "Black Glasses",
+        "ability": "Supreme Overlord",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Kowtow Cleave",
+          "Sucker Punch",
+          "Iron Head",
+          "Swords Dance"
+        ]
+      },
+      {
+        "species": "Glimmora",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Toxic Debris",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Mortal Spin",
+          "Power Gem",
+          "Earth Power",
+          "Sludge Wave"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Espathra",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Speed Boost",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Lumina Crash",
+          "Dazzling Gleam",
+          "Shadow Ball",
+          "Calm Mind"
+        ]
+      },
+      {
+        "species": "Gogoat",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Sap Sipper",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Horn Leech",
+          "Earthquake",
+          "Rock Slide",
+          "Bulk Up"
+        ]
+      },
+      {
+        "species": "Veluza",
+        "name": "",
+        "gender": "",
+        "item": "Choice Scarf",
+        "ability": "Sharpness",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Psycho Cut",
+          "Aqua Cutter",
+          "Close Combat",
+          "Aqua Jet"
+        ]
+      },
+      {
+        "species": "Avalugg",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Sturdy",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Avalanche",
+          "Body Press",
+          "Recover",
+          "Earthquake"
+        ]
+      },
+      {
+        "species": "Kingambit",
+        "name": "",
+        "gender": "",
+        "item": "Black Glasses",
+        "ability": "Supreme Overlord",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Kowtow Cleave",
+          "Sucker Punch",
+          "Iron Head",
+          "Swords Dance"
+        ]
+      },
+      {
+        "species": "Glimmora",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Toxic Debris",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Mortal Spin",
+          "Power Gem",
+          "Earth Power",
+          "Sludge Wave"
+        ]
+      }
+    ]
+  },
+  "gen9": {
+    "normal": [
+      {
+        "species": "Espathra",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Speed Boost",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Lumina Crash",
+          "Dazzling Gleam",
+          "Shadow Ball",
+          "Calm Mind"
+        ]
+      },
+      {
+        "species": "Gogoat",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Sap Sipper",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Horn Leech",
+          "Earthquake",
+          "Rock Slide",
+          "Bulk Up"
+        ]
+      },
+      {
+        "species": "Veluza",
+        "name": "",
+        "gender": "",
+        "item": "Choice Scarf",
+        "ability": "Sharpness",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Psycho Cut",
+          "Aqua Cutter",
+          "Close Combat",
+          "Aqua Jet"
+        ]
+      },
+      {
+        "species": "Avalugg",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Sturdy",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Avalanche",
+          "Body Press",
+          "Recover",
+          "Earthquake"
+        ]
+      },
+      {
+        "species": "Kingambit",
+        "name": "",
+        "gender": "",
+        "item": "Black Glasses",
+        "ability": "Supreme Overlord",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Kowtow Cleave",
+          "Sucker Punch",
+          "Iron Head",
+          "Swords Dance"
+        ]
+      },
+      {
+        "species": "Glimmora",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Toxic Debris",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Mortal Spin",
+          "Power Gem",
+          "Earth Power",
+          "Sludge Wave"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Espathra",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Speed Boost",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Lumina Crash",
+          "Dazzling Gleam",
+          "Shadow Ball",
+          "Calm Mind"
+        ]
+      },
+      {
+        "species": "Gogoat",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Sap Sipper",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Horn Leech",
+          "Earthquake",
+          "Rock Slide",
+          "Bulk Up"
+        ]
+      },
+      {
+        "species": "Veluza",
+        "name": "",
+        "gender": "",
+        "item": "Choice Scarf",
+        "ability": "Sharpness",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Psycho Cut",
+          "Aqua Cutter",
+          "Close Combat",
+          "Aqua Jet"
+        ]
+      },
+      {
+        "species": "Avalugg",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Sturdy",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Avalanche",
+          "Body Press",
+          "Recover",
+          "Earthquake"
+        ]
+      },
+      {
+        "species": "Kingambit",
+        "name": "",
+        "gender": "",
+        "item": "Black Glasses",
+        "ability": "Supreme Overlord",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Kowtow Cleave",
+          "Sucker Punch",
+          "Iron Head",
+          "Swords Dance"
+        ]
+      },
+      {
+        "species": "Glimmora",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Toxic Debris",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Mortal Spin",
+          "Power Gem",
+          "Earth Power",
+          "Sludge Wave"
+        ]
+      }
+    ]
+  },
+  "adaptaciones": [],
+  "sprite": "geeta"
+}

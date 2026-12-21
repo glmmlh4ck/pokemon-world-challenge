@@ -1,0 +1,775 @@
+{
+  "id": "dianta",
+  "nombre": "Dianta",
+  "region": "Kalos",
+  "juego": "Pokémon X / Y",
+  "generacion": 6,
+  "clase": "Campeona de Kalos",
+  "descripcion": "Una actriz de fama internacional y campeona de la región de Kalos.",
+  "fuentes": [
+    "Equipo representativo del combate de campeonato; adaptado al formato Gen 9."
+  ],
+  "verificado": false,
+  "variantes": {
+    "normal": "Equipo de campeón · Nivel 50",
+    "tope": "Equipo de campeón · Nivel 50"
+  },
+  "canon": {
+    "normal": [
+      {
+        "species": "Hawlucha",
+        "name": "",
+        "gender": "",
+        "item": "White Herb",
+        "ability": "Unburden",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Acrobatics",
+          "Close Combat",
+          "Swords Dance",
+          "Encore"
+        ]
+      },
+      {
+        "species": "Tyrantrum",
+        "name": "",
+        "gender": "",
+        "item": "Choice Scarf",
+        "ability": "Strong Jaw",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Smash",
+          "Dragon Claw",
+          "Earthquake",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Aurorus",
+        "name": "",
+        "gender": "",
+        "item": "Light Clay",
+        "ability": "Refrigerate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Hyper Voice",
+          "Freeze-Dry",
+          "Earth Power",
+          "Aurora Veil"
+        ]
+      },
+      {
+        "species": "Gourgeist",
+        "name": "",
+        "gender": "",
+        "item": "Rocky Helmet",
+        "ability": "Frisk",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Poltergeist",
+          "Power Whip",
+          "Will-O-Wisp",
+          "Synthesis"
+        ]
+      },
+      {
+        "species": "Goodra",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Sap Sipper",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Sludge Bomb",
+          "Fire Blast",
+          "Thunderbolt"
+        ]
+      },
+      {
+        "species": "Gardevoir",
+        "name": "",
+        "gender": "",
+        "item": "Gardevoirite",
+        "ability": "Trace",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Moonblast",
+          "Psychic",
+          "Mystical Fire",
+          "Shadow Ball"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Hawlucha",
+        "name": "",
+        "gender": "",
+        "item": "White Herb",
+        "ability": "Unburden",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Acrobatics",
+          "Close Combat",
+          "Swords Dance",
+          "Encore"
+        ]
+      },
+      {
+        "species": "Tyrantrum",
+        "name": "",
+        "gender": "",
+        "item": "Choice Scarf",
+        "ability": "Strong Jaw",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Smash",
+          "Dragon Claw",
+          "Earthquake",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Aurorus",
+        "name": "",
+        "gender": "",
+        "item": "Light Clay",
+        "ability": "Refrigerate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Hyper Voice",
+          "Freeze-Dry",
+          "Earth Power",
+          "Aurora Veil"
+        ]
+      },
+      {
+        "species": "Gourgeist",
+        "name": "",
+        "gender": "",
+        "item": "Rocky Helmet",
+        "ability": "Frisk",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Poltergeist",
+          "Power Whip",
+          "Will-O-Wisp",
+          "Synthesis"
+        ]
+      },
+      {
+        "species": "Goodra",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Sap Sipper",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Sludge Bomb",
+          "Fire Blast",
+          "Thunderbolt"
+        ]
+      },
+      {
+        "species": "Gardevoir",
+        "name": "",
+        "gender": "",
+        "item": "Gardevoirite",
+        "ability": "Trace",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Moonblast",
+          "Psychic",
+          "Mystical Fire",
+          "Shadow Ball"
+        ]
+      }
+    ]
+  },
+  "gen9": {
+    "normal": [
+      {
+        "species": "Hawlucha",
+        "name": "",
+        "gender": "",
+        "item": "White Herb",
+        "ability": "Unburden",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Acrobatics",
+          "Close Combat",
+          "Swords Dance",
+          "Encore"
+        ]
+      },
+      {
+        "species": "Tyrantrum",
+        "name": "",
+        "gender": "",
+        "item": "Choice Scarf",
+        "ability": "Strong Jaw",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Smash",
+          "Dragon Claw",
+          "Earthquake",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Aurorus",
+        "name": "",
+        "gender": "",
+        "item": "Light Clay",
+        "ability": "Refrigerate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Hyper Voice",
+          "Freeze-Dry",
+          "Earth Power",
+          "Aurora Veil"
+        ]
+      },
+      {
+        "species": "Gourgeist",
+        "name": "",
+        "gender": "",
+        "item": "Rocky Helmet",
+        "ability": "Frisk",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Poltergeist",
+          "Power Whip",
+          "Will-O-Wisp",
+          "Synthesis"
+        ]
+      },
+      {
+        "species": "Goodra",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Sap Sipper",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Sludge Bomb",
+          "Fire Blast",
+          "Thunderbolt"
+        ]
+      },
+      {
+        "species": "Gardevoir",
+        "name": "",
+        "gender": "",
+        "item": "Gardevoirite",
+        "ability": "Trace",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Moonblast",
+          "Psychic",
+          "Mystical Fire",
+          "Shadow Ball"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Hawlucha",
+        "name": "",
+        "gender": "",
+        "item": "White Herb",
+        "ability": "Unburden",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Acrobatics",
+          "Close Combat",
+          "Swords Dance",
+          "Encore"
+        ]
+      },
+      {
+        "species": "Tyrantrum",
+        "name": "",
+        "gender": "",
+        "item": "Choice Scarf",
+        "ability": "Strong Jaw",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Smash",
+          "Dragon Claw",
+          "Earthquake",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Aurorus",
+        "name": "",
+        "gender": "",
+        "item": "Light Clay",
+        "ability": "Refrigerate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Hyper Voice",
+          "Freeze-Dry",
+          "Earth Power",
+          "Aurora Veil"
+        ]
+      },
+      {
+        "species": "Gourgeist",
+        "name": "",
+        "gender": "",
+        "item": "Rocky Helmet",
+        "ability": "Frisk",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Poltergeist",
+          "Power Whip",
+          "Will-O-Wisp",
+          "Synthesis"
+        ]
+      },
+      {
+        "species": "Goodra",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Sap Sipper",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Sludge Bomb",
+          "Fire Blast",
+          "Thunderbolt"
+        ]
+      },
+      {
+        "species": "Gardevoir",
+        "name": "",
+        "gender": "",
+        "item": "Gardevoirite",
+        "ability": "Trace",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Moonblast",
+          "Psychic",
+          "Mystical Fire",
+          "Shadow Ball"
+        ]
+      }
+    ]
+  },
+  "adaptaciones": [],
+  "sprite": "diantha"
+}

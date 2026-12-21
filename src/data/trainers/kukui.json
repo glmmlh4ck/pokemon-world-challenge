@@ -1,0 +1,775 @@
+{
+  "id": "kukui",
+  "nombre": "Kukui",
+  "region": "Alola",
+  "juego": "Pokémon Sol / Luna",
+  "generacion": 7,
+  "clase": "Retador de la Liga de Alola",
+  "descripcion": "El profesor Kukui pone a prueba al nuevo campeón en el combate final de la Liga de Alola.",
+  "fuentes": [
+    "Equipo representativo del combate de campeonato; adaptado al formato Gen 9."
+  ],
+  "verificado": false,
+  "variantes": {
+    "normal": "Equipo de campeón · Nivel 50",
+    "tope": "Equipo de campeón · Nivel 50"
+  },
+  "canon": {
+    "normal": [
+      {
+        "species": "Lycanroc",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Keen Eye",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Accelerock",
+          "Stone Edge",
+          "Close Combat",
+          "Swords Dance"
+        ]
+      },
+      {
+        "species": "Ninetales-Alola",
+        "name": "",
+        "gender": "",
+        "item": "Light Clay",
+        "ability": "Snow Warning",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Blizzard",
+          "Freeze-Dry",
+          "Moonblast",
+          "Aurora Veil"
+        ]
+      },
+      {
+        "species": "Braviary",
+        "name": "",
+        "gender": "",
+        "item": "Choice Scarf",
+        "ability": "Defiant",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Brave Bird",
+          "Close Combat",
+          "U-turn",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Magnezone",
+        "name": "",
+        "gender": "",
+        "item": "Air Balloon",
+        "ability": "Analytic",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Thunderbolt",
+          "Flash Cannon",
+          "Volt Switch",
+          "Body Press"
+        ]
+      },
+      {
+        "species": "Snorlax",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Thick Fat",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Body Slam",
+          "Earthquake",
+          "Curse",
+          "Rest"
+        ]
+      },
+      {
+        "species": "Primarina",
+        "name": "",
+        "gender": "",
+        "item": "Throat Spray",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Sparkling Aria",
+          "Moonblast",
+          "Psychic",
+          "Ice Beam"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Lycanroc",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Keen Eye",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Accelerock",
+          "Stone Edge",
+          "Close Combat",
+          "Swords Dance"
+        ]
+      },
+      {
+        "species": "Ninetales-Alola",
+        "name": "",
+        "gender": "",
+        "item": "Light Clay",
+        "ability": "Snow Warning",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Blizzard",
+          "Freeze-Dry",
+          "Moonblast",
+          "Aurora Veil"
+        ]
+      },
+      {
+        "species": "Braviary",
+        "name": "",
+        "gender": "",
+        "item": "Choice Scarf",
+        "ability": "Defiant",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Brave Bird",
+          "Close Combat",
+          "U-turn",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Magnezone",
+        "name": "",
+        "gender": "",
+        "item": "Air Balloon",
+        "ability": "Analytic",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Thunderbolt",
+          "Flash Cannon",
+          "Volt Switch",
+          "Body Press"
+        ]
+      },
+      {
+        "species": "Snorlax",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Thick Fat",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Body Slam",
+          "Earthquake",
+          "Curse",
+          "Rest"
+        ]
+      },
+      {
+        "species": "Primarina",
+        "name": "",
+        "gender": "",
+        "item": "Throat Spray",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Sparkling Aria",
+          "Moonblast",
+          "Psychic",
+          "Ice Beam"
+        ]
+      }
+    ]
+  },
+  "gen9": {
+    "normal": [
+      {
+        "species": "Lycanroc",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Keen Eye",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Accelerock",
+          "Stone Edge",
+          "Close Combat",
+          "Swords Dance"
+        ]
+      },
+      {
+        "species": "Ninetales-Alola",
+        "name": "",
+        "gender": "",
+        "item": "Light Clay",
+        "ability": "Snow Warning",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Blizzard",
+          "Freeze-Dry",
+          "Moonblast",
+          "Aurora Veil"
+        ]
+      },
+      {
+        "species": "Braviary",
+        "name": "",
+        "gender": "",
+        "item": "Choice Scarf",
+        "ability": "Defiant",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Brave Bird",
+          "Close Combat",
+          "U-turn",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Magnezone",
+        "name": "",
+        "gender": "",
+        "item": "Air Balloon",
+        "ability": "Analytic",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Thunderbolt",
+          "Flash Cannon",
+          "Volt Switch",
+          "Body Press"
+        ]
+      },
+      {
+        "species": "Snorlax",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Thick Fat",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Body Slam",
+          "Earthquake",
+          "Curse",
+          "Rest"
+        ]
+      },
+      {
+        "species": "Primarina",
+        "name": "",
+        "gender": "",
+        "item": "Throat Spray",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Sparkling Aria",
+          "Moonblast",
+          "Psychic",
+          "Ice Beam"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Lycanroc",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Keen Eye",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Accelerock",
+          "Stone Edge",
+          "Close Combat",
+          "Swords Dance"
+        ]
+      },
+      {
+        "species": "Ninetales-Alola",
+        "name": "",
+        "gender": "",
+        "item": "Light Clay",
+        "ability": "Snow Warning",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Blizzard",
+          "Freeze-Dry",
+          "Moonblast",
+          "Aurora Veil"
+        ]
+      },
+      {
+        "species": "Braviary",
+        "name": "",
+        "gender": "",
+        "item": "Choice Scarf",
+        "ability": "Defiant",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Brave Bird",
+          "Close Combat",
+          "U-turn",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Magnezone",
+        "name": "",
+        "gender": "",
+        "item": "Air Balloon",
+        "ability": "Analytic",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Thunderbolt",
+          "Flash Cannon",
+          "Volt Switch",
+          "Body Press"
+        ]
+      },
+      {
+        "species": "Snorlax",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Thick Fat",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Body Slam",
+          "Earthquake",
+          "Curse",
+          "Rest"
+        ]
+      },
+      {
+        "species": "Primarina",
+        "name": "",
+        "gender": "",
+        "item": "Throat Spray",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Sparkling Aria",
+          "Moonblast",
+          "Psychic",
+          "Ice Beam"
+        ]
+      }
+    ]
+  },
+  "adaptaciones": [],
+  "sprite": "kukui"
+}

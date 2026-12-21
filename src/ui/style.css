@@ -49,3 +49,83 @@ footer{text-align:center;padding:1rem}
 .cfg{margin:.5rem 0;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.btn.sec.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.cfg .btn{padding:.4rem .8rem;box-shadow:none}
 
 .trainer-top{gap:.45rem;color:#fff}.trainer-top .av{width:38px;height:38px}.trainer-top .av .emb{width:38px;height:38px}.trainer-top .av img{width:100%;height:100%;object-fit:contain}
+
+
+/* Experiencia móvil: el combate ocupa una sola pantalla y no requiere scroll */
+@media (max-width: 640px) {
+  html:has(.top), body:has(.top) { height: 100%; overflow: hidden; }
+  body:has(.top) #app { height: 100dvh; min-height: 0; overflow: hidden; }
+  body:has(.top) header,
+  body:has(.top) footer { display: none; }
+  body:has(.top) main {
+    width: 100%; max-width: none; height: 100dvh; min-height: 0;
+    margin: 0; padding: max(4px, env(safe-area-inset-top)) 6px max(5px, env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 5px; overflow: hidden;
+  }
+  body:has(.top) .top {
+    flex: 0 0 auto; min-height: 42px; padding: .3rem .4rem; gap: .35rem;
+    border-radius: 9px; font-size: .75rem;
+  }
+  body:has(.top) .top .cnt { font-size: 1.45rem; }
+  body:has(.top) .top .trainer-top { gap: .25rem; font-size: .72rem; }
+  body:has(.top) .top .trainer-top .av,
+  body:has(.top) .top .trainer-top .av .emb { width: 30px; height: 30px; }
+  body:has(.top) .top .lnk { font-size: .72rem; padding: .2rem; }
+  body:has(.top) .field {
+    flex: 1 1 0; min-height: 190px; height: auto; width: 100%;
+    border-radius: 9px;
+  }
+  body:has(.top) .av.xl { width: min(39vw, 155px); height: min(39vw, 155px); }
+  body:has(.top) .av.xl .emb { width: 76px; height: 76px; font-size: 1.65rem; }
+  body:has(.top) .box {
+    width: 49%; padding: .25rem .35rem; border-width: 2px; border-radius: 8px;
+    font-size: .72rem; line-height: 1.25;
+  }
+  body:has(.top) .box b { font-size: .9rem; }
+  body:has(.top) .box .bar { height: 9px; margin: .15rem 0; }
+  body:has(.top) .box i { font-size: .58rem; padding: .06rem .25rem; }
+  body:has(.top) .hpn { font-size: .72rem; }
+  body:has(.top) .balls { gap: 3px; margin-bottom: .1rem; }
+  body:has(.top) .ball { width: 10px; height: 10px; }
+  body:has(.top) .msgb {
+    flex: 0 0 auto; height: clamp(48px, 8dvh, 70px); min-height: 48px;
+    margin: 0; padding: .3rem .45rem; border-width: 2px; border-radius: 8px;
+    font-size: .76rem; line-height: 1.25;
+  }
+  body:has(.top) .acts { flex: 0 0 auto; gap: .35rem; }
+  body:has(.top) .mv {
+    min-height: 48px; padding: .3rem .45rem; border-radius: 8px;
+    font-size: .78rem; line-height: 1.15;
+  }
+  body:has(.top) .mv i { font-size: .58rem; padding: .05rem .25rem; }
+  body:has(.top) .mv small { font-size: .62rem; line-height: 1.15; }
+  body:has(.top) .strip { flex: 0 0 auto; gap: .25rem; margin: 0; }
+  body:has(.top) .sl { min-width: 0; padding: .12rem; border-radius: 7px; }
+  body:has(.top) .sl .av { height: 27px; }
+  body:has(.top) .sl .bar { height: 5px; }
+  body:has(.top) .sl .emb { width: 25px; height: 25px; font-size: .7rem; }
+  body:has(.top) .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; }
+  body:has(.top) .pc { min-width: 0; gap: .2rem; padding: .25rem; font-size: .68rem; }
+  body:has(.top) .pc .av { width: 34px; height: 34px; }
+  body:has(.top) .pc .av .emb { width: 32px; height: 32px; font-size: .8rem; }
+  body:has(.top) .pc .bar { height: 6px; }
+  body:has(.top) .peek { flex: 0 1 auto; min-height: 0; max-height: 30dvh; overflow: auto; margin: 0; padding: .45rem; }
+  body:has(.top) .peek .mvl { margin: .25rem 0; gap: .2rem; }
+  body:has(.top) .peek .mvl span { font-size: .68rem; padding: .12rem .35rem; }
+  body:has(.top) .cfg {
+    position: absolute; z-index: 20; top: 48px; left: 8px; right: 8px;
+    display: flex; box-shadow: 0 8px 30px #0008;
+  }
+  body:has(.top) .cfg .btn { padding: .35rem .55rem; font-size: .75rem; }
+  body:has(.top) main > .row { flex: 0 0 auto; }
+}
+@media (max-width: 640px) and (orientation: landscape) {
+  body:has(.top) .top { min-height: 34px; padding: .15rem .35rem; }
+  body:has(.top) .field { min-height: 105px; }
+  body:has(.top) .av.xl { width: min(27vh, 125px); height: min(27vh, 125px); }
+  body:has(.top) .box { font-size: .62rem; padding: .15rem .3rem; }
+  body:has(.top) .msgb { height: 42px; min-height: 42px; font-size: .68rem; }
+  body:has(.top) .mv { min-height: 38px; padding: .15rem .35rem; }
+  body:has(.top) .mv small { display: none; }
+  body:has(.top) .sl .av { height: 20px; }
+}

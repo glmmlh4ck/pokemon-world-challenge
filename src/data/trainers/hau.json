@@ -1,0 +1,775 @@
+{
+  "id": "hau",
+  "nombre": "Hau",
+  "region": "Alola",
+  "juego": "Pokémon Ultrasol / Ultraluna",
+  "generacion": 7,
+  "clase": "Campeón de Alola",
+  "descripcion": "El alegre rival que alcanza el título de campeón en Ultrasol y Ultraluna.",
+  "fuentes": [
+    "Equipo representativo del combate de campeonato; adaptado al formato Gen 9."
+  ],
+  "verificado": false,
+  "variantes": {
+    "normal": "Equipo de campeón · Nivel 50",
+    "tope": "Equipo de campeón · Nivel 50"
+  },
+  "canon": {
+    "normal": [
+      {
+        "species": "Raichu-Alola",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Surge Surfer",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Thunderbolt",
+          "Psychic",
+          "Surf",
+          "Nasty Plot"
+        ]
+      },
+      {
+        "species": "Crabominable",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Iron Fist",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Close Combat",
+          "Ice Hammer",
+          "Earthquake",
+          "Crabhammer"
+        ]
+      },
+      {
+        "species": "Tauros",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Body Slam",
+          "Close Combat",
+          "Earthquake",
+          "Rock Slide"
+        ]
+      },
+      {
+        "species": "Noivern",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Infiltrator",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Hurricane",
+          "Flamethrower",
+          "U-turn"
+        ]
+      },
+      {
+        "species": "Decidueye",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Long Reach",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Spirit Shackle",
+          "Leaf Blade",
+          "Brave Bird",
+          "Sucker Punch"
+        ]
+      },
+      {
+        "species": "Primarina",
+        "name": "",
+        "gender": "",
+        "item": "Throat Spray",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Sparkling Aria",
+          "Moonblast",
+          "Psychic",
+          "Ice Beam"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Raichu-Alola",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Surge Surfer",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Thunderbolt",
+          "Psychic",
+          "Surf",
+          "Nasty Plot"
+        ]
+      },
+      {
+        "species": "Crabominable",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Iron Fist",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Close Combat",
+          "Ice Hammer",
+          "Earthquake",
+          "Crabhammer"
+        ]
+      },
+      {
+        "species": "Tauros",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Body Slam",
+          "Close Combat",
+          "Earthquake",
+          "Rock Slide"
+        ]
+      },
+      {
+        "species": "Noivern",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Infiltrator",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Hurricane",
+          "Flamethrower",
+          "U-turn"
+        ]
+      },
+      {
+        "species": "Decidueye",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Long Reach",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Spirit Shackle",
+          "Leaf Blade",
+          "Brave Bird",
+          "Sucker Punch"
+        ]
+      },
+      {
+        "species": "Primarina",
+        "name": "",
+        "gender": "",
+        "item": "Throat Spray",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Sparkling Aria",
+          "Moonblast",
+          "Psychic",
+          "Ice Beam"
+        ]
+      }
+    ]
+  },
+  "gen9": {
+    "normal": [
+      {
+        "species": "Raichu-Alola",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Surge Surfer",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Thunderbolt",
+          "Psychic",
+          "Surf",
+          "Nasty Plot"
+        ]
+      },
+      {
+        "species": "Crabominable",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Iron Fist",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Close Combat",
+          "Ice Hammer",
+          "Earthquake",
+          "Crabhammer"
+        ]
+      },
+      {
+        "species": "Tauros",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Body Slam",
+          "Close Combat",
+          "Earthquake",
+          "Rock Slide"
+        ]
+      },
+      {
+        "species": "Noivern",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Infiltrator",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Hurricane",
+          "Flamethrower",
+          "U-turn"
+        ]
+      },
+      {
+        "species": "Decidueye",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Long Reach",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Spirit Shackle",
+          "Leaf Blade",
+          "Brave Bird",
+          "Sucker Punch"
+        ]
+      },
+      {
+        "species": "Primarina",
+        "name": "",
+        "gender": "",
+        "item": "Throat Spray",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Sparkling Aria",
+          "Moonblast",
+          "Psychic",
+          "Ice Beam"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Raichu-Alola",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Surge Surfer",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Thunderbolt",
+          "Psychic",
+          "Surf",
+          "Nasty Plot"
+        ]
+      },
+      {
+        "species": "Crabominable",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Iron Fist",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Close Combat",
+          "Ice Hammer",
+          "Earthquake",
+          "Crabhammer"
+        ]
+      },
+      {
+        "species": "Tauros",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Body Slam",
+          "Close Combat",
+          "Earthquake",
+          "Rock Slide"
+        ]
+      },
+      {
+        "species": "Noivern",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Infiltrator",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Hurricane",
+          "Flamethrower",
+          "U-turn"
+        ]
+      },
+      {
+        "species": "Decidueye",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Long Reach",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Spirit Shackle",
+          "Leaf Blade",
+          "Brave Bird",
+          "Sucker Punch"
+        ]
+      },
+      {
+        "species": "Primarina",
+        "name": "",
+        "gender": "",
+        "item": "Throat Spray",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Sparkling Aria",
+          "Moonblast",
+          "Psychic",
+          "Ice Beam"
+        ]
+      }
+    ]
+  },
+  "adaptaciones": [],
+  "sprite": "hau"
+}

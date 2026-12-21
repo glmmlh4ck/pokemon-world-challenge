@@ -1,0 +1,775 @@
+{
+  "id": "leon",
+  "nombre": "Lionel",
+  "region": "Galar",
+  "juego": "Pokémon Espada / Escudo",
+  "generacion": 8,
+  "clase": "Campeón de Galar",
+  "descripcion": "El campeón invicto de Galar, famoso por su Charizard y su gran sentido del espectáculo.",
+  "fuentes": [
+    "Equipo representativo del combate de campeonato; adaptado al formato Gen 9."
+  ],
+  "verificado": false,
+  "variantes": {
+    "normal": "Equipo de campeón · Nivel 50",
+    "tope": "Equipo de campeón · Nivel 50"
+  },
+  "canon": {
+    "normal": [
+      {
+        "species": "Aegislash",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Stance Change",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "King's Shield",
+          "Shadow Ball",
+          "Flash Cannon",
+          "Close Combat"
+        ]
+      },
+      {
+        "species": "Dragapult",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Infiltrator",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Darts",
+          "Phantom Force",
+          "U-turn",
+          "Fire Blast"
+        ]
+      },
+      {
+        "species": "Haxorus",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Mold Breaker",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Outrage",
+          "Earthquake",
+          "Poison Jab",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Mr. Rime",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Screen Cleaner",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Freeze-Dry",
+          "Psychic",
+          "Rapid Spin",
+          "Encore"
+        ]
+      },
+      {
+        "species": "Rhyperior",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Solid Rock",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earthquake",
+          "Rock Wrecker",
+          "Megahorn",
+          "Ice Punch"
+        ]
+      },
+      {
+        "species": "Charizard",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Blaze",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Fire Blast",
+          "Air Slash",
+          "Focus Blast",
+          "Solar Beam"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Aegislash",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Stance Change",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "King's Shield",
+          "Shadow Ball",
+          "Flash Cannon",
+          "Close Combat"
+        ]
+      },
+      {
+        "species": "Dragapult",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Infiltrator",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Darts",
+          "Phantom Force",
+          "U-turn",
+          "Fire Blast"
+        ]
+      },
+      {
+        "species": "Haxorus",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Mold Breaker",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Outrage",
+          "Earthquake",
+          "Poison Jab",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Mr. Rime",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Screen Cleaner",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Freeze-Dry",
+          "Psychic",
+          "Rapid Spin",
+          "Encore"
+        ]
+      },
+      {
+        "species": "Rhyperior",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Solid Rock",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earthquake",
+          "Rock Wrecker",
+          "Megahorn",
+          "Ice Punch"
+        ]
+      },
+      {
+        "species": "Charizard",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Blaze",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Fire Blast",
+          "Air Slash",
+          "Focus Blast",
+          "Solar Beam"
+        ]
+      }
+    ]
+  },
+  "gen9": {
+    "normal": [
+      {
+        "species": "Aegislash",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Stance Change",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "King's Shield",
+          "Shadow Ball",
+          "Flash Cannon",
+          "Close Combat"
+        ]
+      },
+      {
+        "species": "Dragapult",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Infiltrator",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Darts",
+          "Phantom Force",
+          "U-turn",
+          "Fire Blast"
+        ]
+      },
+      {
+        "species": "Haxorus",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Mold Breaker",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Outrage",
+          "Earthquake",
+          "Poison Jab",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Mr. Rime",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Screen Cleaner",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Freeze-Dry",
+          "Psychic",
+          "Rapid Spin",
+          "Encore"
+        ]
+      },
+      {
+        "species": "Rhyperior",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Solid Rock",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earthquake",
+          "Rock Wrecker",
+          "Megahorn",
+          "Ice Punch"
+        ]
+      },
+      {
+        "species": "Charizard",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Blaze",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Fire Blast",
+          "Air Slash",
+          "Focus Blast",
+          "Solar Beam"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Aegislash",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Stance Change",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "King's Shield",
+          "Shadow Ball",
+          "Flash Cannon",
+          "Close Combat"
+        ]
+      },
+      {
+        "species": "Dragapult",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Infiltrator",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Darts",
+          "Phantom Force",
+          "U-turn",
+          "Fire Blast"
+        ]
+      },
+      {
+        "species": "Haxorus",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Mold Breaker",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Outrage",
+          "Earthquake",
+          "Poison Jab",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Mr. Rime",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Screen Cleaner",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Freeze-Dry",
+          "Psychic",
+          "Rapid Spin",
+          "Encore"
+        ]
+      },
+      {
+        "species": "Rhyperior",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Solid Rock",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earthquake",
+          "Rock Wrecker",
+          "Megahorn",
+          "Ice Punch"
+        ]
+      },
+      {
+        "species": "Charizard",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Blaze",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Fire Blast",
+          "Air Slash",
+          "Focus Blast",
+          "Solar Beam"
+        ]
+      }
+    ]
+  },
+  "adaptaciones": [],
+  "sprite": "leon"
+}

@@ -1,0 +1,775 @@
+{
+  "id": "wallace",
+  "nombre": "Plubio",
+  "region": "Hoenn",
+  "juego": "Pokémon Esmeralda",
+  "generacion": 3,
+  "clase": "Campeón de Hoenn",
+  "descripcion": "El elegante campeón de Hoenn en Pokémon Esmeralda, experto en Pokémon de tipo Agua.",
+  "fuentes": [
+    "Equipo representativo del combate de campeonato; adaptado al formato Gen 9."
+  ],
+  "verificado": false,
+  "variantes": {
+    "normal": "Equipo de campeón · Nivel 50",
+    "tope": "Equipo de campeón · Nivel 50"
+  },
+  "canon": {
+    "normal": [
+      {
+        "species": "Wailord",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Water Veil",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Water Spout",
+          "Ice Beam",
+          "Earthquake",
+          "Rest"
+        ]
+      },
+      {
+        "species": "Tentacruel",
+        "name": "",
+        "gender": "",
+        "item": "Black Sludge",
+        "ability": "Liquid Ooze",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Scald",
+          "Sludge Bomb",
+          "Rapid Spin",
+          "Toxic Spikes"
+        ]
+      },
+      {
+        "species": "Ludicolo",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Swift Swim",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Hydro Pump",
+          "Giga Drain",
+          "Ice Beam",
+          "Rain Dance"
+        ]
+      },
+      {
+        "species": "Whiscash",
+        "name": "",
+        "gender": "",
+        "item": "Rindo Berry",
+        "ability": "Oblivious",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earthquake",
+          "Liquidation",
+          "Ice Beam",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Milotic",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Marvel Scale",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Scald",
+          "Ice Beam",
+          "Recover",
+          "Haze"
+        ]
+      },
+      {
+        "species": "Gyarados",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Waterfall",
+          "Earthquake",
+          "Ice Fang",
+          "Dragon Dance"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Wailord",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Water Veil",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Water Spout",
+          "Ice Beam",
+          "Earthquake",
+          "Rest"
+        ]
+      },
+      {
+        "species": "Tentacruel",
+        "name": "",
+        "gender": "",
+        "item": "Black Sludge",
+        "ability": "Liquid Ooze",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Scald",
+          "Sludge Bomb",
+          "Rapid Spin",
+          "Toxic Spikes"
+        ]
+      },
+      {
+        "species": "Ludicolo",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Swift Swim",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Hydro Pump",
+          "Giga Drain",
+          "Ice Beam",
+          "Rain Dance"
+        ]
+      },
+      {
+        "species": "Whiscash",
+        "name": "",
+        "gender": "",
+        "item": "Rindo Berry",
+        "ability": "Oblivious",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earthquake",
+          "Liquidation",
+          "Ice Beam",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Milotic",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Marvel Scale",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Scald",
+          "Ice Beam",
+          "Recover",
+          "Haze"
+        ]
+      },
+      {
+        "species": "Gyarados",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Waterfall",
+          "Earthquake",
+          "Ice Fang",
+          "Dragon Dance"
+        ]
+      }
+    ]
+  },
+  "gen9": {
+    "normal": [
+      {
+        "species": "Wailord",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Water Veil",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Water Spout",
+          "Ice Beam",
+          "Earthquake",
+          "Rest"
+        ]
+      },
+      {
+        "species": "Tentacruel",
+        "name": "",
+        "gender": "",
+        "item": "Black Sludge",
+        "ability": "Liquid Ooze",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Scald",
+          "Sludge Bomb",
+          "Rapid Spin",
+          "Toxic Spikes"
+        ]
+      },
+      {
+        "species": "Ludicolo",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Swift Swim",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Hydro Pump",
+          "Giga Drain",
+          "Ice Beam",
+          "Rain Dance"
+        ]
+      },
+      {
+        "species": "Whiscash",
+        "name": "",
+        "gender": "",
+        "item": "Rindo Berry",
+        "ability": "Oblivious",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earthquake",
+          "Liquidation",
+          "Ice Beam",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Milotic",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Marvel Scale",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Scald",
+          "Ice Beam",
+          "Recover",
+          "Haze"
+        ]
+      },
+      {
+        "species": "Gyarados",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Waterfall",
+          "Earthquake",
+          "Ice Fang",
+          "Dragon Dance"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Wailord",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Water Veil",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Water Spout",
+          "Ice Beam",
+          "Earthquake",
+          "Rest"
+        ]
+      },
+      {
+        "species": "Tentacruel",
+        "name": "",
+        "gender": "",
+        "item": "Black Sludge",
+        "ability": "Liquid Ooze",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Scald",
+          "Sludge Bomb",
+          "Rapid Spin",
+          "Toxic Spikes"
+        ]
+      },
+      {
+        "species": "Ludicolo",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Swift Swim",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Hydro Pump",
+          "Giga Drain",
+          "Ice Beam",
+          "Rain Dance"
+        ]
+      },
+      {
+        "species": "Whiscash",
+        "name": "",
+        "gender": "",
+        "item": "Rindo Berry",
+        "ability": "Oblivious",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earthquake",
+          "Liquidation",
+          "Ice Beam",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Milotic",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Marvel Scale",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Scald",
+          "Ice Beam",
+          "Recover",
+          "Haze"
+        ]
+      },
+      {
+        "species": "Gyarados",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Waterfall",
+          "Earthquake",
+          "Ice Fang",
+          "Dragon Dance"
+        ]
+      }
+    ]
+  },
+  "adaptaciones": [],
+  "sprite": "wallace"
+}
