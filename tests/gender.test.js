@@ -21,6 +21,13 @@ describe('géneros Pokémon', () => {
     expect(first.every((g) => ['M', 'F', 'N'].includes(g))).toBe(true);
   });
 
+  it('aplica las formas con estadísticas y diseños específicos por género', () => {
+    const female = prepareTeamStats([base('Indeedee', { gender: 'F', ability: 'Psychic Surge' })], 3, true)[0];
+    const male = prepareTeamStats([base('Indeedee', { gender: 'M', ability: 'Psychic Surge' })], 3, true)[0];
+    expect(female.species).toBe('Indeedee-F');
+    expect(male.species).toBe('Indeedee');
+  });
+
   it('el estado que recibe la interfaz conserva el género y los datos de movimientos', () => {
     const b = createBattle({
       playerTeam: prepareTeamStats([base('Nidorina', { gender: 'F', ability: 'Poison Point' })], 3, true),
