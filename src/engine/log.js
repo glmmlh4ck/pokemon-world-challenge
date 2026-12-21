@@ -74,7 +74,12 @@ export function translate(lines, foe, initialState = null) {
     else if (k === '-crit') push('¡Golpe crítico!', 'critical');
     else if (k === '-miss') push(`${who(a[0])} falló.`);
     else if (k === '-status') push(`${who(a[0])} está ${ST[a[1]] || a[1]}.`);
-    else if (k === '-start') {
+    else if (k === '-activate') {
+      const ability = String(a[1] || '').replace(/^ability: /i, '').toLowerCase().replace(/\\s/g, '');
+      if (['protosynthesis', 'quarkdrive'].includes(ability)) activeAbilities.add(`${a[0]}|${ability}`);
+    } else if (k === '-start') {
+      const ability = String(a[1] || '').match(/^ability: (Protosynthesis|Quark Drive)$/i);
+      if (ability) activeAbilities.add(`${a[0]}|${ability[1].toLowerCase().replace(/\\s/g, '')}`);
       const v = String(a[1] || '').replace(/^move: /, ''), p = /^perish([0-3])$/i.exec(v);
       const labels = { Substitute: 'creó un Sustituto.', Encore: 'ha quedado bajo el efecto de Otra Vez (3 turnos).', Taunt: 'ha quedado afectado por Mofa.', Confusion: 'está confundido.', LeechSeed: 'ha sido alcanzado por Drenadoras.', Yawn: 'se está quedando dormido.', Disable: 'tiene un movimiento anulado.', Torment: 'está bajo Tormento.', Nightmare: 'está sufriendo Pesadilla.', Attract: 'está enamorado.' };
       push(p ? `${who(a[0])} tiene ${p[1]} turnos de Canto Mortal.` : `${who(a[0])} ${labels[v.replace(/\s/g, '')] || `está bajo el efecto de ${v}.`}`, 'sw');
