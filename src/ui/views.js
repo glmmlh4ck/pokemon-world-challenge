@@ -37,8 +37,8 @@ const VIEWS = {
   trainers: () => `<h1>${t('tr.title')}</h1><div class="grid">${TRAINERS.map((x) => `<article class="card"><div class="row">${av(x, true)}<div><h2>${esc(x.nombre)}</h2><small>${esc(x.clase)}</small></div></div><p><b>${esc(x.region)}</b> · ${esc(x.juego)}</p><p class="mut">${esc(x.descripcion)}</p><button class="btn" data-act="pick:${x.id}">${t('tr.pick')}</button></article>`).join('')}<div class="card mut" style="display:grid;place-items:center;text-align:center;opacity:.7">${t('tr.soon')}</div></div>`,
   setup: () => {
     const x = S.trainer;
-    return `<h1>${t('set.title')}</h1><div class="card"><h3>${t('set.diff')}</h3><div class="lvls">${LEVELS.map((l) => `<button class="${l.id === 6 ? 'inf' : ''} ${l.id === S.level ? 'on' : ''}" data-act="lvl:${l.id}"><b>${t('lvl.' + l.id)}</b><br><small>${t('lvl.d' + l.id)}</small></button>`).join('')}</div><small>${esc(x.variantes[S.level <= 3 ? 'normal' : 'tope'])}</small></div>
-    <div class="teams" style="margin-top:1rem"><div class="card"><div class="row"><h3 style="flex:1">${t('set.mine')}</h3><button class="btn sec" data-act="reroll">${t('set.reroll')}</button></div>${teamList(S.team)}</div><div class="card"><h3>${t('set.foe')}: ${esc(x.nombre)}</h3>${teamList(trainerTeam(x, S.level))}</div></div>
+    return `<h1>${t('set.title')}</h1><div class="card"><h3>${t('set.diff')}</h3><div class="lvls">${LEVELS.map((l) => `<button class="${l.id === 6 ? 'inf' : ''} ${l.id === S.level ? 'on' : ''}" data-act="lvl:${l.id}"><b>${t('lvl.' + l.id)}</b><br><small>${t('lvl.d' + l.id)}</small></button>`).join('')}</div><small>Todos los Pokémon combatirán al nivel 50. La dificultad modifica únicamente la IA.</small></div>
+    <div class="teams" style="margin-top:1rem"><div class="card"><div class="row"><h3 style="flex:1">${t('set.mine')}</h3><button class="btn sec" data-act="reroll">${t('set.reroll')}</button></div>${teamList(S.team)}</div><div class="card"><h3>${t('set.foe')}: ${esc(x.nombre)}</h3>${teamList(trainerTeam(x))}</div></div>
     <p style="text-align:center"><button class="btn" data-act="start">${t('set.go')}</button></p>`;
   },
   battle: () => {
@@ -110,7 +110,7 @@ const ACTIONS = {
   lvl: (n) => { S.level = +n; render(); }, reroll: () => { S.team = newPlayerTeam(); render(); },
   start: () => {
     const level = LEVELS[S.level - 1];
-    S.battle = createBattle({ playerTeam: S.team, foeTeam: trainerTeam(S.trainer, S.level), decide, level, names: ['Tú', S.trainer.nombre] });
+    S.battle = createBattle({ playerTeam: S.team, foeTeam: trainerTeam(S.trainer), decide, level, names: ['Tú', S.trainer.nombre] });
     S.log = translate(S.battle.events(), S.trainer.nombre).filter((l) => l.txt); go('battle');
   },
   mv: (n) => act('move ' + n), sw: (n) => act('switch ' + n), peek: (n) => { S.peek = +n; render(); }, unpeek: () => { S.peek = null; render(); },
