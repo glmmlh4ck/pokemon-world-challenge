@@ -40,7 +40,13 @@ const spriteFile = (kind, key) => {
     'EISCUE_NOICE-FACE': 'EISCUE_Noice-Face',
     'LYCANROC': 'LYCANROC_DIURNO',
     'LYCANROC-MIDDAY': 'LYCANROC_DIURNO',
-    'LYCANROC-DUSK': 'LYCANROC_CREPUSCULAR'
+    'LYCANROC-DUSK': 'LYCANROC_CREPUSCULAR',
+    'OINKOLOGNE-FEMALE': 'OINKOLOGNE_female',
+    'OINKOLOGNE-MALE': 'OINKOLOGNE',
+    'INDEEDEE-FEMALE': 'INDEEDEE_female',
+    'INDEEDEE-MALE': 'INDEEDEE',
+    'BASCULEGION-FEMALE': 'BASCULEGION_female',
+    'BASCULEGION-MALE': 'BASCULEGION'
   };
   return aliases[key] || String(key).toUpperCase();
 };
