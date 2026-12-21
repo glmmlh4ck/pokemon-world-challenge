@@ -26,7 +26,7 @@ const emb = (types, txt, big) => `<span class="emb ${big ? 'big' : ''}" style="-
 const tags = (ty) => ty.map((x) => `<i style="background:${TC[x]}">${TES[x] || x}</i>`).join('');
 const pct = (p) => (p.max ? Math.round((100 * p.hp) / p.max) : 0);
 const bar = (p) => `<div class="bar"><b class="${pct(p) < 20 ? 'low' : pct(p) < 50 ? 'mid' : ''}" style="width:${pct(p)}%"></b></div>`;
-const teamList = (sets) => `<ul>${describeTeam(sets).map((p) => `<li>${pk(p.species, p.types, 'minis')}<div><b>${esc(nm('species', p.species))}</b> <small>Nv ${p.level}</small> ${tags(p.types)}<br><small>${esc(nm('abilities', p.ability))}${p.item ? ' · ' + ico(p.item) + esc(p.item) : ''}</small></div></li>`).join('')}</ul>`;
+const teamList = (sets) => `<ul class="team-preview">${describeTeam(sets).map((p) => `<li>${pk(p.species, p.types, 'minis')}<div><b>${esc(nm('species', p.species))}</b><small>Nv ${p.level}</small>${tags(p.types)}<small class="team-extra">${esc(nm('abilities', p.ability))}${p.item ? ' · ' + ico(p.item) + esc(p.item) : ''}</small></div></li>`).join('')}</ul>`;
 // Sprites locales (ver services/sprites.js). Si la imagen no existe, queda el emblema de color.
 const spriteFile = (kind, key) => {
   if (kind === 'trainers') return key;
