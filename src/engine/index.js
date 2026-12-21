@@ -10,7 +10,7 @@ const toID = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 export const spriteKey = (name) => {
   const s = dex.species.get(name);
   if (toID(name) === 'greninjaash') return 'GRENINJA_ASH';
-  if (!s.exists) return toID(name).toUpperCase();
+  if (!s.exists) return toID(name);
   const base = toID(s.baseSpecies).toUpperCase(), form = String(s.forme || '').toLowerCase();
   if (base === 'AEGISLASH') return form === 'blade' ? 'AEGISLASH_SWORD' : 'AEGISLASH_SHIELD';
   if (base === 'EISCUE') return form === 'noice' ? 'EISCUE_NOICE-FACE' : 'EISCUE_ICE-FACE';
@@ -22,7 +22,7 @@ export const spriteKey = (name) => {
   if (form === 'hisui') return base + '_HISUI';
   if (form === 'alola') return base + '_ALOLA';
   if (base === 'ROTOM' && form) return 'ROTOM_' + form.toUpperCase();
-  return base + (form ? '_' + form.toUpperCase() : '');
+  return toID(s.baseSpecies) + (s.forme ? '-' + toID(s.forme) : '');
 };
 export const allSpriteKeys = () => [...new Set(dex.species.all().filter((s) => s.exists && s.num > 0 && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => spriteKey(s.name)))];
 export const rawRandomTeam = () => Teams.generate('gen9randombattle');
