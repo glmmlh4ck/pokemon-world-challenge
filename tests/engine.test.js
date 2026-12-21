@@ -41,7 +41,7 @@ describe('combates automatizados 6v6 Gen 9 (@pkmn/sim)', () => {
         const parts = line.split('|');
         if (parts[1] === 'move') movesSeen.add(parts[3]);
         if (parts[1]?.startsWith('-')) effectKinds.add(parts[1]);
-        const ability = line.match(/\\[from\\] ability: ([^\\]|]+)/i);
+        const ability = line.match(/\[from\] ability: ([^\]|]+)/i);
         if (ability) abilitiesSeen.add(ability[1]);
       }
       report.push({ run: run + 1, difficulty: level.id, trainer: trainer.nombre, turns, events: events.length });
