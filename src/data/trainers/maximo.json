@@ -1,0 +1,775 @@
+{
+  "id": "maximo",
+  "nombre": "Máximo",
+  "region": "Hoenn",
+  "juego": "Pokémon Rubí / Zafiro / Rubí Omega / Zafiro Alfa",
+  "generacion": 3,
+  "clase": "Campeón de Hoenn",
+  "descripcion": "Un coleccionista de piedras raras y especialista en Pokémon de acero.",
+  "fuentes": [
+    "Equipo representativo del combate de campeonato; adaptado al formato Gen 9."
+  ],
+  "verificado": false,
+  "variantes": {
+    "normal": "Equipo de campeón · Nivel 50",
+    "tope": "Equipo de campeón · Nivel 50"
+  },
+  "canon": {
+    "normal": [
+      {
+        "species": "Skarmory",
+        "name": "",
+        "gender": "",
+        "item": "Rocky Helmet",
+        "ability": "Sturdy",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Brave Bird",
+          "Roost",
+          "Spikes",
+          "Whirlwind"
+        ]
+      },
+      {
+        "species": "Aggron",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Rock Head",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Smash",
+          "Heavy Slam",
+          "Earthquake",
+          "Stealth Rock"
+        ]
+      },
+      {
+        "species": "Claydol",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Levitate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earth Power",
+          "Psychic",
+          "Rapid Spin",
+          "Ice Beam"
+        ]
+      },
+      {
+        "species": "Cradily",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Storm Drain",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Giga Drain",
+          "Recover",
+          "Toxic",
+          "Earth Power"
+        ]
+      },
+      {
+        "species": "Armaldo",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Battle Armor",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "X-Scissor",
+          "Stone Edge",
+          "Earthquake",
+          "Rapid Spin"
+        ]
+      },
+      {
+        "species": "Metagross",
+        "name": "",
+        "gender": "",
+        "item": "Metagrossite",
+        "ability": "Clear Body",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Meteor Mash",
+          "Zen Headbutt",
+          "Earthquake",
+          "Bullet Punch"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Skarmory",
+        "name": "",
+        "gender": "",
+        "item": "Rocky Helmet",
+        "ability": "Sturdy",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Brave Bird",
+          "Roost",
+          "Spikes",
+          "Whirlwind"
+        ]
+      },
+      {
+        "species": "Aggron",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Rock Head",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Smash",
+          "Heavy Slam",
+          "Earthquake",
+          "Stealth Rock"
+        ]
+      },
+      {
+        "species": "Claydol",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Levitate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earth Power",
+          "Psychic",
+          "Rapid Spin",
+          "Ice Beam"
+        ]
+      },
+      {
+        "species": "Cradily",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Storm Drain",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Giga Drain",
+          "Recover",
+          "Toxic",
+          "Earth Power"
+        ]
+      },
+      {
+        "species": "Armaldo",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Battle Armor",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "X-Scissor",
+          "Stone Edge",
+          "Earthquake",
+          "Rapid Spin"
+        ]
+      },
+      {
+        "species": "Metagross",
+        "name": "",
+        "gender": "",
+        "item": "Metagrossite",
+        "ability": "Clear Body",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Meteor Mash",
+          "Zen Headbutt",
+          "Earthquake",
+          "Bullet Punch"
+        ]
+      }
+    ]
+  },
+  "gen9": {
+    "normal": [
+      {
+        "species": "Skarmory",
+        "name": "",
+        "gender": "",
+        "item": "Rocky Helmet",
+        "ability": "Sturdy",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Brave Bird",
+          "Roost",
+          "Spikes",
+          "Whirlwind"
+        ]
+      },
+      {
+        "species": "Aggron",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Rock Head",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Smash",
+          "Heavy Slam",
+          "Earthquake",
+          "Stealth Rock"
+        ]
+      },
+      {
+        "species": "Claydol",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Levitate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earth Power",
+          "Psychic",
+          "Rapid Spin",
+          "Ice Beam"
+        ]
+      },
+      {
+        "species": "Cradily",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Storm Drain",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Giga Drain",
+          "Recover",
+          "Toxic",
+          "Earth Power"
+        ]
+      },
+      {
+        "species": "Armaldo",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Battle Armor",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "X-Scissor",
+          "Stone Edge",
+          "Earthquake",
+          "Rapid Spin"
+        ]
+      },
+      {
+        "species": "Metagross",
+        "name": "",
+        "gender": "",
+        "item": "Metagrossite",
+        "ability": "Clear Body",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Meteor Mash",
+          "Zen Headbutt",
+          "Earthquake",
+          "Bullet Punch"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Skarmory",
+        "name": "",
+        "gender": "",
+        "item": "Rocky Helmet",
+        "ability": "Sturdy",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Brave Bird",
+          "Roost",
+          "Spikes",
+          "Whirlwind"
+        ]
+      },
+      {
+        "species": "Aggron",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Rock Head",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Smash",
+          "Heavy Slam",
+          "Earthquake",
+          "Stealth Rock"
+        ]
+      },
+      {
+        "species": "Claydol",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Levitate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Earth Power",
+          "Psychic",
+          "Rapid Spin",
+          "Ice Beam"
+        ]
+      },
+      {
+        "species": "Cradily",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Storm Drain",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Giga Drain",
+          "Recover",
+          "Toxic",
+          "Earth Power"
+        ]
+      },
+      {
+        "species": "Armaldo",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Battle Armor",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "X-Scissor",
+          "Stone Edge",
+          "Earthquake",
+          "Rapid Spin"
+        ]
+      },
+      {
+        "species": "Metagross",
+        "name": "",
+        "gender": "",
+        "item": "Metagrossite",
+        "ability": "Clear Body",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Meteor Mash",
+          "Zen Headbutt",
+          "Earthquake",
+          "Bullet Punch"
+        ]
+      }
+    ]
+  },
+  "adaptaciones": [],
+  "sprite": "steven"
+}
