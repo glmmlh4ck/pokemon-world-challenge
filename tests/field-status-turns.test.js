@@ -73,9 +73,10 @@ describe('auditoría de campo, estados y turnos', () => {
     expect(damaged).toBeLessThan(b.sides[0].active[0].maxhp);
     const log = turn(b);
     expect(log).toMatch(/\|-heal\|p1a: Chansey/);
-    const healed = /\\|-heal\\|p1a: Chansey\\|(\\d+)\\/(\\d+)/.exec(log);
-    expect(healed).not.toBeNull();
-    expect(Number(healed[1])).toBeGreaterThan(damaged);
+    const healedLine = log.split(String.fromCharCode(10)).find((line) => line.startsWith('|-heal|p1a: Chansey|'));
+    const healedHp = Number(healedLine?.split('|')[3]?.split('/')[0]);
+    expect(healedLine).toBeTruthy();
+    expect(healedHp).toBeGreaterThan(damaged);
   });
 
   it('Reflejo activa la pantalla de protección física', () => {
