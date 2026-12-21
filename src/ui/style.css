@@ -468,3 +468,22 @@ footer{text-align:center;padding:1rem}
 .spr.m{bottom:-8px;z-index:6}
 .msgb{position:relative;z-index:8}
 @media(max-width:640px){.spr.m{bottom:-5px}}
+
+
+/* Volver a la selección compacta anterior: dos columnas, sin ficha extensa. */
+.forced-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;max-height:38dvh;overflow-y:auto}
+.pc.forced-pc{all:unset}
+.pc{min-width:0;display:flex;align-items:center;gap:.45rem;padding:.45rem;border-radius:12px;border:1px solid #ffffff24;background:#2b2538;color:#fff;text-align:left;cursor:pointer}
+.pc>.av{width:52px;height:52px;flex:0 0 52px}
+.pc>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:.12rem}
+.pc>div>b{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc>div>small{font-size:.62rem;line-height:1.2;color:#d4cedf;overflow-wrap:anywhere}
+.pc.ko{opacity:.34;filter:grayscale(1);cursor:not-allowed;pointer-events:none}
+.pc.ko>.av{filter:grayscale(1)}
+@media(max-width:640px){
+ .forced-pick{grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem;max-height:38dvh}
+ .pc{gap:.3rem;padding:.3rem}
+ .pc>.av{width:42px;height:42px;flex-basis:42px}
+ .pc>div>b{font-size:.68rem}
+ .pc>div>small{font-size:.54rem}
+}
