@@ -73,7 +73,9 @@ describe('auditoría de campo, estados y turnos', () => {
     expect(damaged).toBeLessThan(b.sides[0].active[0].maxhp);
     const log = turn(b);
     expect(log).toMatch(/\|-heal\|p1a: Chansey/);
-    expect(b.sides[0].active[0].hp).toBeGreaterThan(damaged);
+    const healed = /\\|-heal\\|p1a: Chansey\\|(\\d+)\\/(\\d+)/.exec(log);
+    expect(healed).not.toBeNull();
+    expect(Number(healed[1])).toBeGreaterThan(damaged);
   });
 
   it('Reflejo activa la pantalla de protección física', () => {
