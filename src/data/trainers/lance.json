@@ -1,0 +1,775 @@
+{
+  "id": "lance",
+  "nombre": "Lance",
+  "region": "Johto",
+  "juego": "Pokémon Oro / Plata / Cristal",
+  "generacion": 2,
+  "clase": "Campeón de Johto",
+  "descripcion": "El maestro de los Pokémon dragón y campeón de la Liga de Johto.",
+  "fuentes": [
+    "Equipo representativo del combate de campeonato; adaptado al formato Gen 9."
+  ],
+  "verificado": false,
+  "variantes": {
+    "normal": "Equipo de campeón · Nivel 50",
+    "tope": "Equipo de campeón · Nivel 50"
+  },
+  "canon": {
+    "normal": [
+      {
+        "species": "Gyarados",
+        "name": "",
+        "gender": "",
+        "item": "Wacan Berry",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Waterfall",
+          "Ice Fang",
+          "Earthquake",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Dragonite",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Multiscale",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Claw",
+          "Earthquake",
+          "Fire Punch",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Dragonite",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Inner Focus",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Outrage",
+          "Earthquake",
+          "Extreme Speed",
+          "Fire Punch"
+        ]
+      },
+      {
+        "species": "Aerodactyl",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Pressure",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Stone Edge",
+          "Dual Wingbeat",
+          "Earthquake",
+          "Taunt"
+        ]
+      },
+      {
+        "species": "Charizard",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Blaze",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Flamethrower",
+          "Air Slash",
+          "Focus Blast",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Kingdra",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Swift Swim",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Hydro Pump",
+          "Ice Beam",
+          "Flip Turn"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Gyarados",
+        "name": "",
+        "gender": "",
+        "item": "Wacan Berry",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Waterfall",
+          "Ice Fang",
+          "Earthquake",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Dragonite",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Multiscale",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Claw",
+          "Earthquake",
+          "Fire Punch",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Dragonite",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Inner Focus",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Outrage",
+          "Earthquake",
+          "Extreme Speed",
+          "Fire Punch"
+        ]
+      },
+      {
+        "species": "Aerodactyl",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Pressure",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Stone Edge",
+          "Dual Wingbeat",
+          "Earthquake",
+          "Taunt"
+        ]
+      },
+      {
+        "species": "Charizard",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Blaze",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Flamethrower",
+          "Air Slash",
+          "Focus Blast",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Kingdra",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Swift Swim",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Hydro Pump",
+          "Ice Beam",
+          "Flip Turn"
+        ]
+      }
+    ]
+  },
+  "gen9": {
+    "normal": [
+      {
+        "species": "Gyarados",
+        "name": "",
+        "gender": "",
+        "item": "Wacan Berry",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Waterfall",
+          "Ice Fang",
+          "Earthquake",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Dragonite",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Multiscale",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Claw",
+          "Earthquake",
+          "Fire Punch",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Dragonite",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Inner Focus",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Outrage",
+          "Earthquake",
+          "Extreme Speed",
+          "Fire Punch"
+        ]
+      },
+      {
+        "species": "Aerodactyl",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Pressure",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Stone Edge",
+          "Dual Wingbeat",
+          "Earthquake",
+          "Taunt"
+        ]
+      },
+      {
+        "species": "Charizard",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Blaze",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Flamethrower",
+          "Air Slash",
+          "Focus Blast",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Kingdra",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Swift Swim",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Hydro Pump",
+          "Ice Beam",
+          "Flip Turn"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Gyarados",
+        "name": "",
+        "gender": "",
+        "item": "Wacan Berry",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Waterfall",
+          "Ice Fang",
+          "Earthquake",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Dragonite",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Multiscale",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Claw",
+          "Earthquake",
+          "Fire Punch",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Dragonite",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Inner Focus",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Outrage",
+          "Earthquake",
+          "Extreme Speed",
+          "Fire Punch"
+        ]
+      },
+      {
+        "species": "Aerodactyl",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Pressure",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Stone Edge",
+          "Dual Wingbeat",
+          "Earthquake",
+          "Taunt"
+        ]
+      },
+      {
+        "species": "Charizard",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Blaze",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Flamethrower",
+          "Air Slash",
+          "Focus Blast",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Kingdra",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Swift Swim",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Hydro Pump",
+          "Ice Beam",
+          "Flip Turn"
+        ]
+      }
+    ]
+  },
+  "adaptaciones": [],
+  "sprite": "lance"
+}
