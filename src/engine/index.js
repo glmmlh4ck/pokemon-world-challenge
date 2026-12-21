@@ -32,7 +32,7 @@ export const rawRandomTeam = () => Teams.generate('gen9randombattle');
  * 6 Infernal: jugador sin IVs/EVs; rival competitivo.
  */
 export function prepareTeamStats(sets, difficulty = 3, player = false) {
-  const hard = Number(difficulty) >= 3;
+  const hard = player ? Number(difficulty) !== 6 : Number(difficulty) >= 3;
   const infernalPlayer = player && Number(difficulty) === 6;
   return sets.map((original) => {
     const p = { ...original };
@@ -49,7 +49,7 @@ export function prepareTeamStats(sets, difficulty = 3, player = false) {
     const ivs = { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 };
     if (infernalPlayer) {
       for (const stat of Object.keys(ivs)) ivs[stat] = 0;
-    } else if (!(player === false && Number(difficulty) === 1)) {
+    } else if (player || Number(difficulty) !== 1) {
       if (hard) {
         const defensive = moves.every((m) => !m.exists || m.category === 'Status') || (base.atk || 0) < 65 && (base.spa || 0) < 65;
         if (defensive) {
