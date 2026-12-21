@@ -26,6 +26,13 @@ export const spriteKey = (name) => {
 };
 export const allSpriteKeys = () => [...new Set(dex.species.all().filter((s) => s.exists && s.num > 0 && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => spriteKey(s.name)))];
 export const rawRandomTeam = () => Teams.generate('gen9randombattle');
+
+/** Inmunidades a Tierra que dependen del objeto, habilidad o estado del objetivo. */
+export function hasGroundImmunity(target) {
+  return !!(target?.hasItem?.('airballoon') || target?.item === 'airballoon'
+    || target?.hasAbility?.('levitate') || target?.ability === 'levitate'
+    || target?.volatiles?.magnetrise || target?.volatiles?.telekinesis);
+}
 /**
  * Ajusta IVs/EVs según dificultad. Los sets se clonan para no modificar los datos originales.
  * 1 Novato: rival sin EVs. 2 Aprendiz: EVs moderados. 3-5: competitivos.
@@ -132,10 +139,7 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
     // Inmunidades que no aparecen en los tipos: el globo helio, Levitación
     // y efectos temporales que elevan al objetivo sobre el suelo.
     if (m.type === 'Ground') {
-      const airborne = tg.hasItem?.('airballoon') || tg.hasAbility?.('levitate')
-        || tg.volatiles?.magnetrise || tg.volatiles?.telekinesis
-        || tg.volatiles?.ingrain === false;
-      if (airborne) return 0;
+      if (hasGroundImmunity(tg)) return 0;
     }
     const key = m.category === 'Special' ? ['spa', 'spd'] : ['atk', 'def'];
     return (m.basePower || 60) * 2 ** dex.getEffectiveness(m.type, types) * (user.hasType(m.type) ? 1.5 : 1)
