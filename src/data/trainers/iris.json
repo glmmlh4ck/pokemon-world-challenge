@@ -1,0 +1,775 @@
+{
+  "id": "iris",
+  "nombre": "Iris",
+  "region": "Teselia",
+  "juego": "Pokémon Negro 2 / Blanco 2",
+  "generacion": 5,
+  "clase": "Campeona de Teselia",
+  "descripcion": "La campeona de Teselia en los juegos Negro 2 y Blanco 2; una poderosa entrenadora de dragones.",
+  "fuentes": [
+    "Equipo representativo del combate de campeonato; adaptado al formato Gen 9."
+  ],
+  "verificado": false,
+  "variantes": {
+    "normal": "Equipo de campeón · Nivel 50",
+    "tope": "Equipo de campeón · Nivel 50"
+  },
+  "canon": {
+    "normal": [
+      {
+        "species": "Hydreigon",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Levitate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Dark Pulse",
+          "Flamethrower",
+          "Flash Cannon"
+        ]
+      },
+      {
+        "species": "Druddigon",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Sheer Force",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Claw",
+          "Fire Punch",
+          "Gunk Shot",
+          "Sucker Punch"
+        ]
+      },
+      {
+        "species": "Archeops",
+        "name": "",
+        "gender": "",
+        "item": "Flying Gem",
+        "ability": "Defeatist",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Acrobatics",
+          "Stone Edge",
+          "Earthquake",
+          "U-turn"
+        ]
+      },
+      {
+        "species": "Aggron",
+        "name": "",
+        "gender": "",
+        "item": "Rocky Helmet",
+        "ability": "Rock Head",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Smash",
+          "Heavy Slam",
+          "Earthquake",
+          "Stealth Rock"
+        ]
+      },
+      {
+        "species": "Lapras",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Water Absorb",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Freeze-Dry",
+          "Surf",
+          "Thunderbolt",
+          "Ice Shard"
+        ]
+      },
+      {
+        "species": "Haxorus",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Mold Breaker",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Outrage",
+          "Earthquake",
+          "Poison Jab",
+          "Dragon Dance"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Hydreigon",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Levitate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Dark Pulse",
+          "Flamethrower",
+          "Flash Cannon"
+        ]
+      },
+      {
+        "species": "Druddigon",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Sheer Force",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Claw",
+          "Fire Punch",
+          "Gunk Shot",
+          "Sucker Punch"
+        ]
+      },
+      {
+        "species": "Archeops",
+        "name": "",
+        "gender": "",
+        "item": "Flying Gem",
+        "ability": "Defeatist",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Acrobatics",
+          "Stone Edge",
+          "Earthquake",
+          "U-turn"
+        ]
+      },
+      {
+        "species": "Aggron",
+        "name": "",
+        "gender": "",
+        "item": "Rocky Helmet",
+        "ability": "Rock Head",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Smash",
+          "Heavy Slam",
+          "Earthquake",
+          "Stealth Rock"
+        ]
+      },
+      {
+        "species": "Lapras",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Water Absorb",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Freeze-Dry",
+          "Surf",
+          "Thunderbolt",
+          "Ice Shard"
+        ]
+      },
+      {
+        "species": "Haxorus",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Mold Breaker",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Outrage",
+          "Earthquake",
+          "Poison Jab",
+          "Dragon Dance"
+        ]
+      }
+    ]
+  },
+  "gen9": {
+    "normal": [
+      {
+        "species": "Hydreigon",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Levitate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Dark Pulse",
+          "Flamethrower",
+          "Flash Cannon"
+        ]
+      },
+      {
+        "species": "Druddigon",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Sheer Force",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Claw",
+          "Fire Punch",
+          "Gunk Shot",
+          "Sucker Punch"
+        ]
+      },
+      {
+        "species": "Archeops",
+        "name": "",
+        "gender": "",
+        "item": "Flying Gem",
+        "ability": "Defeatist",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Acrobatics",
+          "Stone Edge",
+          "Earthquake",
+          "U-turn"
+        ]
+      },
+      {
+        "species": "Aggron",
+        "name": "",
+        "gender": "",
+        "item": "Rocky Helmet",
+        "ability": "Rock Head",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Smash",
+          "Heavy Slam",
+          "Earthquake",
+          "Stealth Rock"
+        ]
+      },
+      {
+        "species": "Lapras",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Water Absorb",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Freeze-Dry",
+          "Surf",
+          "Thunderbolt",
+          "Ice Shard"
+        ]
+      },
+      {
+        "species": "Haxorus",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Mold Breaker",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Outrage",
+          "Earthquake",
+          "Poison Jab",
+          "Dragon Dance"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Hydreigon",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Levitate",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Draco Meteor",
+          "Dark Pulse",
+          "Flamethrower",
+          "Flash Cannon"
+        ]
+      },
+      {
+        "species": "Druddigon",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Sheer Force",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Claw",
+          "Fire Punch",
+          "Gunk Shot",
+          "Sucker Punch"
+        ]
+      },
+      {
+        "species": "Archeops",
+        "name": "",
+        "gender": "",
+        "item": "Flying Gem",
+        "ability": "Defeatist",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Acrobatics",
+          "Stone Edge",
+          "Earthquake",
+          "U-turn"
+        ]
+      },
+      {
+        "species": "Aggron",
+        "name": "",
+        "gender": "",
+        "item": "Rocky Helmet",
+        "ability": "Rock Head",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Smash",
+          "Heavy Slam",
+          "Earthquake",
+          "Stealth Rock"
+        ]
+      },
+      {
+        "species": "Lapras",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Water Absorb",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Freeze-Dry",
+          "Surf",
+          "Thunderbolt",
+          "Ice Shard"
+        ]
+      },
+      {
+        "species": "Haxorus",
+        "name": "",
+        "gender": "",
+        "item": "Lum Berry",
+        "ability": "Mold Breaker",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Outrage",
+          "Earthquake",
+          "Poison Jab",
+          "Dragon Dance"
+        ]
+      }
+    ]
+  },
+  "adaptaciones": [],
+  "sprite": "iris"
+}
