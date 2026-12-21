@@ -73,7 +73,7 @@ describe('auditoría dirigida de habilidades y movimientos', () => {
   it('Multiescama reduce el daño mientras está a PS completos', () => {
     const b = battle(
       [mon('Dragonite', 'Multiscale', ['Dragon Claw'])],
-      [mon('Mamoswine', 'Thick Fat', ['Ice Beam'])],
+      [mon('Mamoswine', 'Thick Fat', ['Ice Beam'], { level: 10 })],
     );
     const log = play(b, 'move 1', 'move 1');
     expect(log).toMatch(/debug\|Multiscale weaken/);
