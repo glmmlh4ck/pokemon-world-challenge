@@ -129,6 +129,14 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
     if (!m.exists || m.category === 'Status') return 0;
     const types = tg.getTypes();
     if (!dex.getImmunity(m.type, types)) return 0;
+    // Inmunidades que no aparecen en los tipos: el globo helio, Levitación
+    // y efectos temporales que elevan al objetivo sobre el suelo.
+    if (m.type === 'Ground') {
+      const airborne = tg.hasItem?.('airballoon') || tg.hasAbility?.('levitate')
+        || tg.volatiles?.magnetrise || tg.volatiles?.telekinesis
+        || tg.volatiles?.ingrain === false;
+      if (airborne) return 0;
+    }
     const key = m.category === 'Special' ? ['spa', 'spd'] : ['atk', 'def'];
     return (m.basePower || 60) * 2 ** dex.getEffectiveness(m.type, types) * (user.hasType(m.type) ? 1.5 : 1)
       * (m.accuracy === true ? 1 : m.accuracy / 100) * (user.storedStats[key[0]] / tg.species.baseStats[key[1]]);
