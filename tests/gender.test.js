@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { prepareTeamStats, createBattle } from '../src/engine/index.js';
+import { Battle } from '@pkmn/sim';
 
 const base = (species, extra = {}) => ({ species, ability: 'Run Away', moves: ['Tackle'], level: 50, ...extra });
 
@@ -32,6 +33,19 @@ describe('géneros Pokémon', () => {
     const femaleMeowstic = prepareTeamStats([base('Meowstic', { gender: 'F', ability: 'Prankster' })], 3, true)[0];
     expect(femaleMeowstic.species).toBe('Meowstic-F');
     expect(['Keen Eye', 'Infiltrator', 'Competitive']).toContain(femaleMeowstic.ability);
+  });
+
+  it('Atracción solo funciona entre Pokémon de distinto género', () => {
+    const run = (targetGender) => {
+      const b = new Battle({ formatid: 'gen9customgame', send: () => {} });
+      b.setPlayer('p1', { name: 'Jugador', team: [base('Nidorino', { gender: 'M', ability: 'Poison Point', moves: ['Attract'] })] });
+      b.setPlayer('p2', { name: 'Rival', team: [base('Nidorina', { gender: targetGender, ability: 'Poison Point', moves: ['Splash'] })] });
+      b.makeChoices('default', 'default');
+      b.makeChoices('move 1', 'move 1');
+      return b.sides[1].active[0].volatiles.attract;
+    };
+    expect(run('F')).toBeTruthy();
+    expect(run('M')).toBeFalsy();
   });
 
   it('el estado que recibe la interfaz conserva el género y los datos de movimientos', () => {
