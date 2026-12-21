@@ -272,3 +272,38 @@ footer{text-align:center;padding:1rem}
 .battle-fx.move-encore .fx-projectile,.battle-fx.move-taunt .fx-projectile,.battle-fx.move-hypnosis .fx-projectile{width:clamp(70px,19vw,150px);height:clamp(70px,19vw,150px);border:3px dashed var(--fx-color);background:radial-gradient(circle,transparent 35%,color-mix(in srgb,var(--fx-color),transparent 65%) 65%,transparent 72%);animation:fx-spin .8s linear both}
 @keyframes fx-spin{from{transform:rotate(0) scale(.5);opacity:0}to{transform:rotate(300deg) scale(1.15);opacity:.95}}
 @keyframes fx-burst{0%{transform:scale(.1);opacity:0}35%{opacity:1}100%{transform:scale(1.7);opacity:0}}
+
+
+/* Animaciones de movimientos que colocan hazards en el campo */
+.battle-fx.move-spikes .fx-projectile,.battle-fx.move-toxicspikes .fx-projectile,.battle-fx.move-stoneaxe .fx-projectile,.battle-fx.move-ceaselessedge .fx-projectile,.battle-fx.move-gmaxsteelsurge .fx-projectile{
+ width:clamp(18px,5vw,42px);height:clamp(28px,7vw,58px);border-radius:0;
+ clip-path:polygon(50% 0,64% 38%,100% 48%,64% 59%,50% 100%,36% 59%,0 48%,36% 38%);
+ background:linear-gradient(135deg,#fff1c5 0 12%,#b7a17b 30%,#63513a 75%);
+ filter:drop-shadow(0 0 7px #d8c49b);animation:fx-hazard-rain .72s ease-in both;
+}
+.battle-fx.move-spikes .fx-impact,.battle-fx.move-toxicspikes .fx-impact,.battle-fx.move-stoneaxe .fx-impact,.battle-fx.move-ceaselessedge .fx-impact,.battle-fx.move-gmaxsteelsurge .fx-impact{
+ width:78%;height:14%;left:11%;top:72%;border:0;border-radius:50%;
+ background:radial-gradient(ellipse,#c5a77b99,transparent 70%);opacity:1;
+ animation:fx-spike-line .75s ease-out both;
+}
+.battle-fx.move-toxicspikes .fx-projectile{background:linear-gradient(135deg,#f4c8ff 0 12%,#bd50dc 32%,#54206f 78%);filter:drop-shadow(0 0 9px #ce65ed)}
+.battle-fx.move-toxicspikes .fx-impact{background:radial-gradient(ellipse,#bd50dc99,transparent 70%);box-shadow:0 0 18px #b34bd5;animation:fx-toxic-spread .85s ease-out both}
+.battle-fx.move-stealthrock .fx-projectile{
+ width:clamp(22px,6vw,50px);height:clamp(22px,6vw,50px);border-radius:25% 55% 35% 45%;
+ background:linear-gradient(135deg,#fff0c8,#a58b68 48%,#504638);
+ clip-path:polygon(50% 0,66% 27%,100% 35%,75% 59%,82% 100%,48% 78%,15% 100%,24% 58%,0 34%,38% 27%);
+ filter:drop-shadow(0 0 9px #e5c99b);animation:fx-rocks-orbit .8s ease-out both;
+}
+.battle-fx.move-stealthrock .fx-impact{height:34%;top:54%;background:radial-gradient(ellipse,transparent 42%,#e0c18c66 60%,transparent 72%);animation:fx-rock-ring .8s ease-out both}
+.battle-fx.move-stickyweb .fx-projectile,.battle-fx.move-stickyweb .fx-impact{
+ width:clamp(95px,27vw,210px);height:clamp(95px,27vw,210px);left:50%;top:50%;
+ border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0 12deg,#f4dca8 13deg 14deg,transparent 15deg 30deg);
+ border:2px solid #e8d8b5;box-shadow:0 0 12px #e8d8b5;animation:fx-web-drop .8s ease-out both;
+}
+.battle-fx.move-stickyweb .fx-impact{background:transparent;border-style:dashed;opacity:.9}
+@keyframes fx-hazard-rain{0%{transform:translateY(-65px) rotate(-35deg) scale(.5);opacity:0}65%{opacity:1}100%{transform:translateY(0) rotate(25deg) scale(1);opacity:1}}
+@keyframes fx-spike-line{0%{transform:scaleX(.1);opacity:0}55%{opacity:1}100%{transform:scaleX(1);opacity:.85}}
+@keyframes fx-toxic-spread{0%{transform:scale(.15);opacity:0}60%{opacity:1}100%{transform:scale(1.2);opacity:.65}}
+@keyframes fx-rocks-orbit{0%{transform:translateY(-35px) rotate(0) scale(.35);opacity:0}45%{opacity:1}100%{transform:translateY(0) rotate(250deg) scale(1.1);opacity:1}}
+@keyframes fx-rock-ring{0%{transform:scale(.2);opacity:0}55%{opacity:1}100%{transform:scale(1.1);opacity:.7}}
+@keyframes fx-web-drop{0%{transform:translate(-50%,-90%) scale(.25) rotate(-20deg);opacity:0}70%{opacity:1}100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:.9}}
