@@ -21,7 +21,7 @@ export function applyFx(D, fx, look) {
   cur.volatiles ||= {};
   if (k === 'switch' || k === 'drag') {
     const sp = a1.split(',')[0], info = look(side, sp) || {};
-    D[side] = { ...cur, ...info, species: sp, types: info.types || cur.types, ...parse(a2, { ...cur, status: info.status || '' }), boosts: {}, volatiles: {} };
+    D[side] = { ...cur, ...info, species: sp, types: info.types || cur.types, ...parse(a2, { ...cur, status: info.status || '' }), fainted: false, active: true, boosts: {}, volatiles: {} };
   } else if (k === '-damage' || k === '-heal' || k === '-sethp') { const h = parse(a1, cur); cur.hp = h.hp; cur.max = h.max; if (h.status) cur.status = h.status; }
   else if (k === 'detailschange' || k === '-formechange') { const sp = a1.split(',')[0], info = look(side, sp) || {}; Object.assign(cur, { species: sp, types: info.types || cur.types }); }
   else if (k === '-transform') {
