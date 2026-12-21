@@ -61,6 +61,10 @@ const VIEWS = {
   battle: () => {
     const s = S.battle.state(), P = S.play, ac = (a) => a.find((p) => p.active) || a[0];
     const me = P ? P.D.me : ac(s.me), foe = P ? P.D.foe : ac(s.foe), fb = P ? Object.values(P.D.fb) : s.foe.map((p) => p.fainted);
+    if (!P) {
+      if (S.ashBond.me && me.name === S.ashBond.me) me.ash = true;
+      if (S.ashBond.foe && foe.name === S.ashBond.foe) foe.ash = true;
+    }
     const kos = fb.filter(Boolean).length, rec = Math.max(0, ...loadResults().map((r) => r.kos || 0));
     const st = (p) => ({ psn: 'poisoned', tox: 'poisoned', par: 'paralyzed', frz: 'frozen', brn: 'burned' }[p.status] || '');
     const hp = (p, side, key = 'active') => `<div class="bar" data-hp-key="${side}:${esc(key)}" data-hp-value="${pct(p)}"><b class="${pct(p) < 20 ? 'low' : pct(p) < 50 ? 'mid' : ''}" style="width:${pct(p)}%"></b></div>`;
