@@ -136,11 +136,13 @@ function applyPlaybackStep(P, st) {
     const used = S.foeMovesUsed[speciesId] ||= [];
     if (!used.some((m) => m.id === id)) used.push({ id, name, type: known?.type || '' });
   }
-  if (st.fx?.[0] === 'faint') {
+  // Gen 9 activa Battle Bond con un evento de aumento de estadísticas.
+  // Solo transformamos a Greninja si el simulador confirma que se activó la habilidad.
+  if (st.fx?.[0] === '-boost' && st.fx.some((part) => /ability: battle bond/i.test(String(part)))) {
     const who = String(st.fx[1] || '');
-    const side = who.startsWith('p1') ? 'foe' : 'me';
-    const winner = P.D[side];
-    if (toID(winner.species) === 'greninja' && toID(winner.ability) === 'battlebond') S.ashBond[side] = winner.name;
+    const side = who.startsWith('p1') ? 'me' : 'foe';
+    const user = P.D[side];
+    if (toID(user.species) === 'greninja' && toID(user.ability) === 'battlebond') S.ashBond[side] = user.name;
   }
   applyFx(P.D, st.fx, P.look);
   for (const side of ['me', 'foe']) if (S.ashBond[side] && P.D[side].name === S.ashBond[side]) P.D[side].ash = true;
