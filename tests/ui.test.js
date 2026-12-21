@@ -1,0 +1,26 @@
+// @vitest-environment jsdom
+import { it, expect } from 'vitest';
+it('recorrido completo de la interfaz: inicio → rival → configuración → combate → resultado', async () => {
+  document.body.innerHTML = '<div id="app"></div>';
+  window.scrollTo = () => {};
+  await import('../src/main.js');
+  const $ = (s) => document.querySelector(s), click = (s) => { const el = $(s); expect(el, s).toBeTruthy(); el.click(); };
+  expect($('.hero h1').textContent).toBe('Pokémon World Challenge');
+  click('[data-act="go:trainers"]'); expect($('main').textContent).toContain('Cintia');
+  click('[data-act="pick:cintia"]'); expect(document.querySelectorAll('.teams li').length).toBe(12);
+  click('[data-act="lvl:6"]'); expect($('.lvls .on').textContent).toContain('Infernal');
+  click('[data-act="start"]'); expect($('#log').textContent).toContain('Turno 1');
+  click('[data-act^="peek:"]'); expect($('.peek').textContent).toContain('Sacar a'); click('[data-act="unpeek"]'); expect($('.peek')).toBeNull();
+  let g = 0;
+  while (!$('[data-act="result"]') && g++ < 600) {
+    if ($('[data-act="skip"]')) { $('[data-act="skip"]').click(); continue; }
+    const mv = $('[data-act^="mv:"]:not([disabled])');
+    if (mv) { mv.click(); continue; }
+    if ($('[data-act^="sw:"]')) { $('[data-act^="sw:"]').click(); continue; }
+    $('[data-act^="peek:"]').click();
+  }
+  expect($('[data-act="cfg"]')).toBeTruthy(); click('[data-act="cfg"]'); expect($('.cfg').textContent).toContain('Velocidad'); click('[data-act="theme:dark"]'); expect(document.documentElement.dataset.theme).toBe('dark');
+  click('[data-act="result"]');
+  expect($('.res h1').textContent).toMatch(/Victoria|Derrota/);
+  click('[data-act="again"]'); expect($('main').textContent).toContain('Prepara el combate');
+});

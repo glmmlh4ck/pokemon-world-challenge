@@ -1,0 +1,27 @@
+import { it, expect } from 'vitest';
+import { createBattle } from '../src/engine/index.js';
+import { decide, LEVELS } from '../src/ai/index.js';
+import { newPlayerTeam } from '../src/game/team.js';
+import { TRAINERS, trainerTeam } from '../src/data/trainers/index.js';
+import { translate } from '../src/engine/log.js';
+import { snap, applyFx } from '../src/game/playback.js';
+const norm = (o) => JSON.stringify(Object.entries(o).sort());
+const act = (a) => a.find((p) => p.active) || a[0];
+it('la reproducción por pasos termina cada turno en el mismo estado que el motor', () => {
+  const bad = [];
+  for (let g = 0; g < 6; g++) {
+    const b = createBattle({ playerTeam: newPlayerTeam(), foeTeam: trainerTeam(TRAINERS[0], 4), decide, level: LEVELS[3] });
+    b.events(); let n = 0;
+    while (!b.state().ended && n++ < 300) {
+      const before = b.state();
+      b.act(before.forced ? `switch ${before.switches[0]}` : `move ${Math.max(1, before.moves.findIndex((m) => !m.disabled) + 1)}`);
+      const after = b.state(), D = snap(before), look = (side, sp) => after[side].find((p) => p.species === sp);
+      translate(b.events(), 'Cintia').forEach((st) => applyFx(D, st.fx, look));
+      const am = act(after.me), af = act(after.foe);
+      if (D.me.species !== am.species || D.me.hp !== am.hp) bad.push(`tuyo t${after.turn}: ${D.me.species} ${D.me.hp} / motor ${am.species} ${am.hp}`);
+      if (D.foe.species !== af.species || Math.abs(D.foe.hp / D.foe.max - af.hp / af.max) > 0.011) bad.push(`rival t${after.turn}: ${D.foe.species} ${D.foe.hp}/${D.foe.max} / motor ${af.species} ${af.hp}/${af.max}`);
+      if (norm(D.fb) !== norm(Object.fromEntries(after.foe.map((p) => [p.species, p.fainted])))) bad.push(`bolitas t${after.turn}`);
+    }
+  }
+  expect(bad.slice(0, 5)).toEqual([]);
+});

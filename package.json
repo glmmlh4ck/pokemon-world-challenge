@@ -1,0 +1,24 @@
+{
+  "name": "pokemon-world-challenge",
+  "version": "0.1.0",
+  "description": "Pokémon World Challenge",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:single": "vite build --mode single && node -e \"require('fs').copyFileSync('dist/index.html','jugar.html')\"",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/pixelify-sans": "5.3.1",
+    "@pkmn/randoms": "0.11.3",
+    "@pkmn/sim": "0.11.3"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0",
+    "vite": "8.4.4",
+    "vite-plugin-singlefile": "2.3.4",
+    "vitest": "5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}

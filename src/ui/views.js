@@ -1,0 +1,135 @@
+import { t, nm } from '../i18n/index.js';
+import { TRAINERS, trainerTeam } from '../data/trainers/index.js';
+import { LEVELS, decide } from '../ai/index.js';
+import { newPlayerTeam } from '../game/team.js';
+import { describeTeam, createBattle, spriteKey, allSpriteKeys } from '../engine/index.js';
+import { BASE, idOf } from '../services/sprites.js';
+import { translate } from '../engine/log.js';
+import { saveResult, loadResults } from '../game/storage.js';
+import { snap, applyFx } from '../game/playback.js';
+import { loadSettings, saveSettings, applyTheme } from '../services/settings.js';
+
+const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d9b100', Grass: '#5fa83a', Ice: '#5fb8b4', Fighting: '#c22e28', Poison: '#a33ea1', Ground: '#c9a04a', Flying: '#8d74e8', Psychic: '#f95587', Bug: '#8a9a10', Rock: '#9a8a2c', Ghost: '#735797', Dragon: '#6f35fc', Dark: '#705746', Steel: '#8d8da8', Fairy: '#d685ad' };
+const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
+const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const S = { route: 'home', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, play: null, cfg: loadSettings(), showCfg: false };
+let root, timer = null;
+
+const emb = (types, txt, big) => `<span class="emb ${big ? 'big' : ''}" style="--a:${TC[types[0]] || '#667'};--b:${TC[types[1] || types[0]] || '#667'}">${esc(txt)}</span>`;
+const tags = (ty) => ty.map((x) => `<i style="background:${TC[x]}">${TES[x] || x}</i>`).join('');
+const pct = (p) => (p.max ? Math.round((100 * p.hp) / p.max) : 0);
+const bar = (p) => `<div class="bar"><b class="${pct(p) < 20 ? 'low' : pct(p) < 50 ? 'mid' : ''}" style="width:${pct(p)}%"></b></div>`;
+const teamList = (sets) => `<ul>${describeTeam(sets).map((p) => `<li>${pk(p.species, p.types, 'minis')}<div><b>${esc(nm('species', p.species))}</b> <small>Nv ${p.level}</small> ${tags(p.types)}<br><small>${esc(nm('abilities', p.ability))}${p.item ? ' · ' + ico(p.item) + esc(p.item) : ''}</small></div></li>`).join('')}</ul>`;
+// Sprites locales (ver services/sprites.js). Si la imagen no existe, queda el emblema de color.
+const im = (kind, key, fb, cls = '') => { const file = kind === 'trainers' ? key : String(key).toUpperCase(); return `<span class="av ${cls}">${fb}<img src="${BASE}${kind}/${esc(file)}.png" alt=""></span>`; };
+const av = (x, big) => im('trainers', x.sprite || x.id, emb(['Ghost', 'Dragon'], x.nombre[0], big), big ? 'big' : '');
+const pk = (sp, types, kind, big) => im(kind, spriteKey(sp), emb(types, sp.slice(0, 2), !!big), big === true ? 'big' : big || '');
+const ico = (item) => im('items', idOf(item), '', 'ico');
+const logo = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M2 20a18 18 0 0 1 36 0z" fill="#e0312d"/><path d="M2 20h36" stroke="#1a1d29" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="#fff" stroke="#1a1d29" stroke-width="3"/></svg>`;
+
+const VIEWS = {
+  home: () => {
+    const rs = loadResults();
+    return `<section class="hero">${logo.replace('<svg', '<svg style="width:84px;height:84px"')}<h1>Pokémon World Challenge</h1><p>${t('home.tag')}</p><button class="btn" data-act="go:trainers">${t('home.start')}</button></section>
+    ${rs.length ? `<h2 style="margin-top:1.4rem">${t('home.recent')}</h2><div class="grid">${rs.slice(0, 6).map((r) => `<div class="card"><b class="${r.win ? 'win' : 'lose'}">${r.win ? t('res.win') : t('res.lose')}</b> vs ${esc(r.trainer)}<br><small>${t('lvl.' + r.level)} · ${r.turns} turnos</small></div>`).join('')}</div>` : ''}`;
+  },
+  trainers: () => `<h1>${t('tr.title')}</h1><div class="grid">${TRAINERS.map((x) => `<article class="card"><div class="row">${av(x, true)}<div><h2>${esc(x.nombre)}</h2><small>${esc(x.clase)}</small></div></div><p><b>${esc(x.region)}</b> · ${esc(x.juego)}</p><p class="mut">${esc(x.descripcion)}</p><button class="btn" data-act="pick:${x.id}">${t('tr.pick')}</button></article>`).join('')}<div class="card mut" style="display:grid;place-items:center;text-align:center;opacity:.7">${t('tr.soon')}</div></div>`,
+  setup: () => {
+    const x = S.trainer;
+    return `<h1>${t('set.title')}</h1><div class="card"><h3>${t('set.diff')}</h3><div class="lvls">${LEVELS.map((l) => `<button class="${l.id === 6 ? 'inf' : ''} ${l.id === S.level ? 'on' : ''}" data-act="lvl:${l.id}"><b>${t('lvl.' + l.id)}</b><br><small>${t('lvl.d' + l.id)}</small></button>`).join('')}</div><small>${esc(x.variantes[S.level <= 3 ? 'normal' : 'tope'])}</small></div>
+    <div class="teams" style="margin-top:1rem"><div class="card"><div class="row"><h3 style="flex:1">${t('set.mine')}</h3><button class="btn sec" data-act="reroll">${t('set.reroll')}</button></div>${teamList(S.team)}</div><div class="card"><h3>${t('set.foe')}: ${esc(x.nombre)}</h3>${teamList(trainerTeam(x, S.level))}</div></div>
+    <p style="text-align:center"><button class="btn" data-act="start">${t('set.go')}</button></p>`;
+  },
+  battle: () => {
+    const s = S.battle.state(), P = S.play, ac = (a) => a.find((p) => p.active) || a[0];
+    const me = P ? P.D.me : ac(s.me), foe = P ? P.D.foe : ac(s.foe), fb = P ? Object.values(P.D.fb) : s.foe.map((p) => p.fainted);
+    const kos = fb.filter(Boolean).length, rec = Math.max(0, ...loadResults().map((r) => r.kos || 0));
+    const hp = (p) => `<div class="bar"><b class="${pct(p) < 20 ? 'low' : pct(p) < 50 ? 'mid' : ''}" style="width:${pct(p)}%"></b></div>`;
+    const sb = (p) => (p.status ? `<span class="sb dn">${p.status.toUpperCase()}</span>` : '') + Object.entries(p.boosts || {}).filter(([, n]) => n).map(([k, n]) => `<span class="sb ${n > 0 ? 'up' : 'dn'}">${STN[k] || k} ${n > 0 ? '+' : '−'}${Math.abs(n)}</span>`).join('');
+    const balls = `<div class="balls">${fb.map((f) => `<span class="ball${f ? ' ko' : ''}"></span>`).join('')}</div>`;
+    const card = (p, n) => {
+      const inner = `${pk(p.species, p.types, 'pokemon', 'md')}<div><b>${esc(nm('species', p.species))}</b><div>${tags(p.types)}</div>${p.fainted ? '<small>Debilitado</small>' : `${hp(p)}<small>${p.hp}/${p.max}</small>`}</div>`;
+      return s.switches.includes(n) ? `<button class="pc" data-act="peek:${n}">${inner}</button>` : `<div class="pc ko">${inner}</div>`;
+    };
+    const slot = (p, n) => { const inner = `${pk(p.species, p.types, 'minis')}${hp(p)}`; return p.active ? `<div class="sl on">${inner}</div>` : p.fainted ? `<div class="sl ko">${inner}</div>` : `<button class="sl" data-act="peek:${n}">${inner}</button>`; };
+    const pe = S.peek && s.me[S.peek - 1];
+    const panel = pe ? `<div class="card peek"><div class="row">${pk(pe.species, pe.types, 'pokemon', 'md')}<div><h3>${esc(nm('species', pe.species))}</h3>${tags(pe.types)}<br><small>${pe.hp}/${pe.max} PS · ${esc(nm('abilities', pe.ability))} · ${pe.item ? esc(pe.item) : 'Sin objeto'}</small></div></div><div class="mvl">${pe.moves.map((m) => `<span style="background:${TC[m.type]}">${esc(nm('moves', m.name))}</span>`).join('')}</div><div class="row">${s.switches.includes(S.peek) ? `<button class="btn" data-act="sw:${S.peek}">${t('b.out')} ${esc(nm('species', pe.species))}</button>` : ''}<button class="btn sec" data-act="unpeek">${t('b.back')}</button></div></div>` : '';
+    const msg = s.ended ? t('b.over') : s.forced ? t('b.pick') : `¿Qué debería hacer ${nm('species', me.species)}?`;
+    let ctl;
+    if (s.ended) ctl = `<div class="card"><button class="btn" data-act="result">${t('b.result')}</button></div>`;
+    else if (s.forced) ctl = `<div class="pgrid">${s.me.map((p, i) => card(p, i + 1)).join('')}</div>`;
+    else ctl = `<div class="acts">${s.moves.map((m) => `<button class="mv" style="background:${TC[m.type]}" data-act="mv:${m.slot}" ${m.disabled ? 'disabled' : ''}><b>${esc(nm('moves', m.name))}</b><br><i>${TES[m.type] || m.type}</i><small>PP ${m.pp}/${m.max}${m.power ? ` · potencia ${m.power}` : ''}${m.acc ? ` · acierta ${m.acc} %` : ''}</small><small>${esc(m.fx || '')}</small></button>`).join('')}</div><div class="strip">${s.me.map((p, i) => slot(p, i + 1)).join('')}</div>`;
+    return `<div class="top"><button class="lnk" data-act="go:home">${t('b.exit')}</button><div class="row trainer-top">${av(S.trainer, false)}<b>${esc(S.trainer.nombre)}</b></div><span class="cnt">${kos}/6</span><span><b>tumbados</b><br><small>${t('b.record')}: ${rec}</small></span><button class="lnk${S.cfg.speed === 2 ? ' on' : ''}" data-act="speed:${S.cfg.speed === 2 ? 1 : 2}">x2</button><button class="lnk" data-act="cfg">Ajustes</button></div>${S.showCfg ? cfgPanel() : ''}
+    <div class="field"><div class="plat f"></div><div class="plat m"></div><div class="spr f">${pk(foe.species, foe.types, 'pokemon', 'xl')}</div><div class="spr m">${pk(me.species, me.types, 'pokemon-back', 'xl')}</div>
+    <div class="box f">${balls}<b>${esc(nm('species', foe.species))}</b>${hp(foe)}<div>${tags(foe.types)}</div>${sb(foe)}</div>
+    <div class="box m"><b>${esc(nm('species', me.species))}</b>${hp(me)}<div class="hpn">${me.hp}/${me.max}</div>${sb(me)}</div></div>
+    <div class="msgb" id="log">${S.log.slice(-80).map((l) => `<p class="${l.cls}">${esc(l.txt)}</p>`).join('')}${P ? '' : `<p class="q">${esc(msg)}</p>`}</div>${P ? `<div class="row"><button class="btn sec" data-act="skip">Saltar</button></div>` : panel + ctl}`;
+  },
+  sprites: () => { setTimeout(runAudit, 0); return `<h1>Comprobación de sprites</h1><div class="card" id="audit">Comprobando…</div><p><small>Carpeta: ${BASE}</small></p>`; },
+  result: () => { const r = S.result; return `<div class="card res"><h1 class="${r.win ? 'win' : 'lose'}">${r.win ? t('res.win') : t('res.lose')}</h1><p>${esc(S.trainer.nombre)} · ${t('lvl.' + r.level)}</p><div class="stats"><div><b>${r.turns}</b><small>Turnos</small></div><div><b>${r.kos}/6</b><small>Rivales vencidos</small></div><div><b>${r.left}/6</b><small>Tus Pokémon en pie</small></div></div><button class="btn" data-act="again">${t('res.again')}</button> <button class="btn sec" data-act="go:home">${t('res.home')}</button></div>`; },
+};
+
+async function runAudit() {
+  const box = document.getElementById('audit'); if (!box) return;
+  const probe = (url) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = url; });
+  const keys = allSpriteKeys(), out = [];
+  for (const [kind, list] of [['pokemon', keys], ['pokemon-back', keys], ['minis', keys], ['trainers', TRAINERS.map((x) => x.sprite || x.id)]]) {
+    const miss = [];
+    for (let i = 0; i < list.length; i += 100) (await Promise.all(list.slice(i, i + 100).map((k) => probe(`${BASE}${kind}/${k}.png`)))).forEach((o, j) => { if (!o) miss.push(list[i + j]); });
+    if (document.getElementById('audit') !== box) return;
+    out.push(`<h3>${kind}: ${list.length - miss.length} de ${list.length}</h3>${miss.length ? `<details><summary>Faltan ${miss.length}</summary><small>${miss.slice(0, 400).join(', ')}${miss.length > 400 ? '…' : ''}</small></details>` : ''}`);
+    box.innerHTML = out.join('');
+  }
+}
+function render() {
+  const nav = [['home', 'nav.home'], ['trainers', 'nav.trainers']];
+  root.innerHTML = `<header><button class="logo" data-act="go:home">${logo}<span>Pokémon World Challenge<small>GEN 9</small></span></button><nav>${nav.map(([r, k]) => `<button class="${S.route === r ? 'on' : ''}" data-act="go:${r}">${t(k)}</button>`).join('')}</nav></header><main>${VIEWS[S.route]()}</main><footer><small>Proyecto de fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. · <button class="lnk" data-act="go:sprites">Comprobar sprites</button></small></footer>`;
+  const l = root.querySelector('#log'); if (l) l.scrollTop = l.scrollHeight;
+}
+function go(r) { clearTimeout(timer); S.play = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
+function tick() {
+  const P = S.play; if (!P) return;
+  const st = P.q.shift();
+  if (!st) { S.play = null; render(); return; }
+  if (st.txt) S.log.push(st);
+  applyFx(P.D, st.fx, P.look); render();
+  timer = setTimeout(tick, (st.txt ? 900 : 400) / S.cfg.speed);
+}
+function skip() { clearTimeout(timer); if (S.play) { S.play.q.forEach((st) => st.txt && S.log.push(st)); S.play = null; } render(); }
+function act(c) {
+  const before = S.battle.state();
+  if (!S.battle.act(c)) return;
+  const after = S.battle.state(); S.peek = null;
+  S.play = { D: snap(before), q: translate(S.battle.events(), S.trainer.nombre), look: (side, sp) => after[side].find((p) => p.species === sp) };
+  tick();
+}
+const cfgPanel = () => `<div class="card cfg"><b>Velocidad</b> ${[[1, 'Normal'], [2, 'Rápida (x2)'], [100, 'Sin animación']].map(([n, l]) => `<button class="btn sec${S.cfg.speed === n ? ' sel' : ''}" data-act="speed:${n}">${l}</button>`).join('')}<br><b>Tema</b> ${[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Oscuro']].map(([k, l]) => `<button class="btn sec${S.cfg.theme === k ? ' sel' : ''}" data-act="theme:${k}">${l}</button>`).join('')}</div>`;
+const ACTIONS = {
+  go, pick: (id) => { S.trainer = TRAINERS.find((x) => x.id === id); S.team = newPlayerTeam(); go('setup'); },
+  lvl: (n) => { S.level = +n; render(); }, reroll: () => { S.team = newPlayerTeam(); render(); },
+  start: () => {
+    const level = LEVELS[S.level - 1];
+    S.battle = createBattle({ playerTeam: S.team, foeTeam: trainerTeam(S.trainer, S.level), decide, level, names: ['Tú', S.trainer.nombre] });
+    S.log = translate(S.battle.events(), S.trainer.nombre).filter((l) => l.txt); go('battle');
+  },
+  mv: (n) => act('move ' + n), sw: (n) => act('switch ' + n), peek: (n) => { S.peek = +n; render(); }, unpeek: () => { S.peek = null; render(); },
+  forfeit: () => finish(false), skip, cfg: () => { S.showCfg = !S.showCfg; render(); },
+  speed: (n) => { S.cfg.speed = +n; saveSettings(S.cfg); render(); }, theme: (k) => { S.cfg.theme = k; saveSettings(S.cfg); applyTheme(k); render(); },
+  result: () => { const s = S.battle.state(); finish(s.winner !== S.trainer.nombre); },
+  again: () => { S.team = newPlayerTeam(); go('setup'); },
+};
+function finish(win) {
+  const s = S.battle.state();
+  S.result = { win, level: S.level, trainer: S.trainer.nombre, turns: s.turn, kos: s.foe.filter((p) => p.fainted).length, left: s.me.filter((p) => !p.fainted).length };
+  saveResult(S.result); go('result');
+}
+export function mountApp(el) {
+  root = el; applyTheme(S.cfg.theme);
+  root.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') e.target.parentNode.classList.add('ok'); }, true);
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+    const [k, v] = b.dataset.act.split(':'); ACTIONS[k]?.(v);
+  });
+  render();
+}

@@ -1,0 +1,791 @@
+{
+ "id": "cintia",
+ "nombre": "Cintia",
+ "region": "Sinnoh",
+ "juego": "Pokémon Platino",
+ "generacion": 4,
+ "clase": "Campeona de la Liga Pokémon",
+ "descripcion": "Campeona de la Liga de Sinnoh y arqueóloga apasionada. Su equipo mezcla fantasmas, dragones y cantos de sirena con una potencia devastadora.",
+ "fuentes": [
+  "Renclot/reto-cintia (rapido_nombres.js), datos de Pokémon Platino"
+ ],
+ "verificado": false,
+ "variantes": {
+  "normal": "Equipo del juego (Nv 58-62)",
+  "tope": "Equipo reforzado (Nv 80-84, con objetos)"
+ },
+ "canon": {
+  "normal": [
+   {
+    "species": "Spiritomb",
+    "name": "",
+    "gender": "",
+    "item": "",
+    "ability": "Pressure",
+    "level": 58,
+    "nature": "Timid",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Dark Pulse",
+     "Psychic",
+     "Silver Wind",
+     "Shadow Ball"
+    ]
+   },
+   {
+    "species": "Roserade",
+    "name": "",
+    "gender": "",
+    "item": "",
+    "ability": "Natural Cure",
+    "level": 58,
+    "nature": "Mild",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Energy Ball",
+     "Sludge Bomb",
+     "Toxic",
+     "Extrasensory"
+    ]
+   },
+   {
+    "species": "Togekiss",
+    "name": "",
+    "gender": "",
+    "item": "",
+    "ability": "Hustle",
+    "level": 60,
+    "nature": "Hardy",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Air Slash",
+     "Aura Sphere",
+     "Water Pulse",
+     "Shock Wave"
+    ]
+   },
+   {
+    "species": "Lucario",
+    "name": "",
+    "gender": "",
+    "item": "",
+    "ability": "Steadfast",
+    "level": 60,
+    "nature": "Careful",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Aura Sphere",
+     "Extreme Speed",
+     "Shadow Ball",
+     "Stone Edge"
+    ]
+   },
+   {
+    "species": "Milotic",
+    "name": "",
+    "gender": "",
+    "item": "",
+    "ability": "Marvel Scale",
+    "level": 58,
+    "nature": "Docile",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Surf",
+     "Ice Beam",
+     "Mirror Coat",
+     "Dragon Pulse"
+    ]
+   },
+   {
+    "species": "Garchomp",
+    "name": "",
+    "gender": "",
+    "item": "Sitrus Berry",
+    "ability": "Sand Veil",
+    "level": 62,
+    "nature": "Quirky",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Dragon Rush",
+     "Earthquake",
+     "Flamethrower",
+     "Giga Impact"
+    ]
+   }
+  ],
+  "tope": [
+   {
+    "species": "Spiritomb",
+    "name": "",
+    "gender": "",
+    "item": "Leftovers",
+    "ability": "Pressure",
+    "level": 80,
+    "nature": "Lonely",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Dark Pulse",
+     "Psychic",
+     "Silver Wind",
+     "Shadow Ball"
+    ]
+   },
+   {
+    "species": "Roserade",
+    "name": "",
+    "gender": "",
+    "item": "Black Sludge",
+    "ability": "Natural Cure",
+    "level": 80,
+    "nature": "Jolly",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Energy Ball",
+     "Sludge Bomb",
+     "Toxic",
+     "Extrasensory"
+    ]
+   },
+   {
+    "species": "Togekiss",
+    "name": "",
+    "gender": "",
+    "item": "Life Orb",
+    "ability": "Hustle",
+    "level": 82,
+    "nature": "Sassy",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Air Slash",
+     "Aura Sphere",
+     "Water Pulse",
+     "Shock Wave"
+    ]
+   },
+   {
+    "species": "Lucario",
+    "name": "",
+    "gender": "",
+    "item": "Life Orb",
+    "ability": "Steadfast",
+    "level": 82,
+    "nature": "Naughty",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Aura Sphere",
+     "Extreme Speed",
+     "Shadow Ball",
+     "Stone Edge"
+    ]
+   },
+   {
+    "species": "Milotic",
+    "name": "",
+    "gender": "",
+    "item": "Leftovers",
+    "ability": "Marvel Scale",
+    "level": 80,
+    "nature": "Sassy",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Surf",
+     "Ice Beam",
+     "Mirror Coat",
+     "Dragon Pulse"
+    ]
+   },
+   {
+    "species": "Garchomp",
+    "name": "",
+    "gender": "",
+    "item": "Sitrus Berry",
+    "ability": "Sand Veil",
+    "level": 84,
+    "nature": "Modest",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Dragon Rush",
+     "Earthquake",
+     "Flamethrower",
+     "Giga Impact"
+    ]
+   }
+  ]
+ },
+ "gen9": {
+  "normal": [
+   {
+    "species": "Spiritomb",
+    "name": "",
+    "gender": "",
+    "item": "",
+    "ability": "Pressure",
+    "level": 58,
+    "nature": "Timid",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Dark Pulse",
+     "Psychic",
+     "Silver Wind",
+     "Shadow Ball"
+    ]
+   },
+   {
+    "species": "Roserade",
+    "name": "",
+    "gender": "",
+    "item": "",
+    "ability": "Natural Cure",
+    "level": 58,
+    "nature": "Mild",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Energy Ball",
+     "Sludge Bomb",
+     "Toxic",
+     "Extrasensory"
+    ]
+   },
+   {
+    "species": "Togekiss",
+    "name": "",
+    "gender": "",
+    "item": "",
+    "ability": "Hustle",
+    "level": 60,
+    "nature": "Hardy",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Air Slash",
+     "Aura Sphere",
+     "Water Pulse",
+     "Shock Wave"
+    ]
+   },
+   {
+    "species": "Lucario",
+    "name": "",
+    "gender": "",
+    "item": "",
+    "ability": "Steadfast",
+    "level": 60,
+    "nature": "Careful",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Aura Sphere",
+     "Extreme Speed",
+     "Shadow Ball",
+     "Stone Edge"
+    ]
+   },
+   {
+    "species": "Milotic",
+    "name": "",
+    "gender": "",
+    "item": "",
+    "ability": "Marvel Scale",
+    "level": 58,
+    "nature": "Docile",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Surf",
+     "Ice Beam",
+     "Mirror Coat",
+     "Dragon Pulse"
+    ]
+   },
+   {
+    "species": "Garchomp",
+    "name": "",
+    "gender": "",
+    "item": "Sitrus Berry",
+    "ability": "Sand Veil",
+    "level": 62,
+    "nature": "Quirky",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Dragon Rush",
+     "Earthquake",
+     "Flamethrower",
+     "Giga Impact"
+    ]
+   }
+  ],
+  "tope": [
+   {
+    "species": "Spiritomb",
+    "name": "",
+    "gender": "",
+    "item": "Leftovers",
+    "ability": "Pressure",
+    "level": 80,
+    "nature": "Lonely",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Dark Pulse",
+     "Psychic",
+     "Silver Wind",
+     "Shadow Ball"
+    ]
+   },
+   {
+    "species": "Roserade",
+    "name": "",
+    "gender": "",
+    "item": "Black Sludge",
+    "ability": "Natural Cure",
+    "level": 80,
+    "nature": "Jolly",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Energy Ball",
+     "Sludge Bomb",
+     "Toxic",
+     "Extrasensory"
+    ]
+   },
+   {
+    "species": "Togekiss",
+    "name": "",
+    "gender": "",
+    "item": "Life Orb",
+    "ability": "Hustle",
+    "level": 82,
+    "nature": "Sassy",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Air Slash",
+     "Aura Sphere",
+     "Water Pulse",
+     "Shock Wave"
+    ]
+   },
+   {
+    "species": "Lucario",
+    "name": "",
+    "gender": "",
+    "item": "Life Orb",
+    "ability": "Steadfast",
+    "level": 82,
+    "nature": "Naughty",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Aura Sphere",
+     "Extreme Speed",
+     "Shadow Ball",
+     "Stone Edge"
+    ]
+   },
+   {
+    "species": "Milotic",
+    "name": "",
+    "gender": "",
+    "item": "Leftovers",
+    "ability": "Marvel Scale",
+    "level": 80,
+    "nature": "Sassy",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Surf",
+     "Ice Beam",
+     "Mirror Coat",
+     "Dragon Pulse"
+    ]
+   },
+   {
+    "species": "Garchomp",
+    "name": "",
+    "gender": "",
+    "item": "Sitrus Berry",
+    "ability": "Sand Veil",
+    "level": 84,
+    "nature": "Modest",
+    "ivs": {
+     "hp": 31,
+     "atk": 31,
+     "def": 31,
+     "spa": 31,
+     "spd": 31,
+     "spe": 31
+    },
+    "evs": {
+     "hp": 0,
+     "atk": 0,
+     "def": 0,
+     "spa": 0,
+     "spd": 0,
+     "spe": 0
+    },
+    "moves": [
+     "Dragon Rush",
+     "Earthquake",
+     "Flamethrower",
+     "Giga Impact"
+    ]
+   }
+  ]
+ },
+ "adaptaciones": [
+  {
+   "pokemon": "Togekiss",
+   "tipo": "tipo-cambiado",
+   "detalle": "Normal/Volador en Gen 4 → Hada/Volador en Gen 9 (automático por el motor)"
+  },
+  {
+   "pokemon": "Roserade",
+   "tipo": "stat-cambiada",
+   "detalle": "Defensa base 55 → 65 (automático por el motor)"
+  },
+  {
+   "pokemon": "Roserade, Togekiss, Spiritomb",
+   "tipo": "legalidad-no-gen9",
+   "detalle": "9 de 24 movimientos sin fuente de aprendizaje en Gen 9; permitidos (regla A-6)"
+  }
+ ],
+ "sprite": "cynthia-gen4"
+}

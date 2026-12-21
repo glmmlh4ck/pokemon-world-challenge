@@ -1,0 +1,70 @@
+// ÚNICO punto de contacto con @pkmn/sim (decisión D-02/D-10).
+import { Battle, Teams, Dex } from '@pkmn/sim';
+import { TeamGenerators } from '@pkmn/randoms';
+import { effectText } from './effects.js';
+Teams.setGeneratorFactory(TeamGenerators);
+export const FORMAT = 'gen9customgame';
+const dex = Dex.forGen(9);
+const toID = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+/** Nombre de archivo de sprite (convención de Showdown): 'Aegislash-Blade' → 'aegislash-blade', 'Ho-Oh' → 'hooh'. */
+export const spriteKey = (name) => { const s = dex.species.get(name); return s.exists ? toID(s.baseSpecies) + (s.forme ? '-' + toID(s.forme) : '') : toID(name); };
+export const allSpriteKeys = () => [...new Set(dex.species.all().filter((s) => s.exists && s.num > 0 && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => spriteKey(s.name)))];
+export const rawRandomTeam = () => Teams.generate('gen9randombattle');
+
+/** Resumen de un equipo para la UI. `nfe` = aún puede evolucionar. */
+export const describeTeam = (sets) => sets.map((s) => {
+  const sp = dex.species.get(s.species);
+  return { species: sp.name, level: s.level || 100, types: sp.types, nfe: !!sp.nfe, item: s.item || '', ability: s.ability || '', moves: s.moves.map((m) => dex.moves.get(m).name) };
+});
+/** Problemas de un equipo (existencia en el dex Gen 9). Los movimientos `Past` son válidos (regla A-6). */
+export const checkSets = (sets) => sets.flatMap((s) => [
+  ...(dex.species.get(s.species).exists ? [] : [`especie ${s.species}`]),
+  ...(!s.item || dex.items.get(s.item).exists ? [] : [`objeto ${s.item}`]),
+  ...(dex.abilities.get(s.ability).exists ? [] : [`habilidad ${s.ability}`]),
+  ...s.moves.filter((m) => !dex.moves.get(m).exists).map((m) => `movimiento ${m}`),
+]);
+
+export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú', 'Rival'] }) {
+  const b = new Battle({ formatid: FORMAT, send: () => {} });
+  b.setPlayer('p1', { name: names[0], team: playerTeam });
+  b.setPlayer('p2', { name: names[1], team: foeTeam });
+  b.makeChoices('default', 'default'); // vista previa de equipos
+  let cursor = 0;
+  const req = (i) => b.sides[i].activeRequest;
+  const needs = (i) => { const r = req(i); return !b.ended && !!r && !r.wait && !b.sides[i].isChoiceDone(); };
+  const benched = (r) => r.side.pokemon.map((p, i) => ({ p, i })).filter(({ p }) => !p.active && !/fnt/.test(p.condition));
+  // Puntuación de un ataque: usa solo tipos y estadísticas base del objetivo (información pública).
+  const score = (m, user, tg) => {
+    if (!m.exists || m.category === 'Status') return 0;
+    const types = tg.getTypes();
+    if (!dex.getImmunity(m.type, types)) return 0;
+    const key = m.category === 'Special' ? ['spa', 'spd'] : ['atk', 'def'];
+    return (m.basePower || 60) * 2 ** dex.getEffectiveness(m.type, types) * (user.hasType(m.type) ? 1.5 : 1)
+      * (m.accuracy === true ? 1 : m.accuracy / 100) * (user.storedStats[key[0]] / tg.species.baseStats[key[1]]);
+  };
+  // Vista que recibe la IA. `incoming` (ataques reales del jugador) SOLO se calcula si level.priv (Infernal).
+  const aiView = () => {
+    const me = b.sides[1], u = me.active[0], f = b.sides[0].active[0], r = req(1), priv = !!level.priv;
+    const best = (c, tg, own) => Math.max(0, ...c.moveSlots.map((s) => score(dex.moves.get(s.id), c, tg)));
+    const inc = (c) => (priv ? best(f, c) : 0);
+    return {
+      forced: !!r.forceSwitch, priv, canSwitch: !r.active?.[0]?.trapped, activeIncoming: inc(u),
+      moves: (r.active?.[0]?.moves || []).map((m, i) => ({ slot: i + 1, disabled: !!m.disabled, score: score(dex.moves.get(m.id), u, f) })),
+      switches: benched(r).map(({ i }) => ({ slot: i + 1, score: best(me.pokemon[i], f), incoming: inc(me.pokemon[i]) })),
+    };
+  };
+  const aiAct = () => { for (let g = 0; g < 8 && needs(1); g++) if (!b.choose('p2', decide(aiView(), level))) b.choose('p2', 'default'); };
+  const side = (i) => b.sides[i].pokemon.map((p) => ({ name: p.name, species: p.species.name, level: p.level, hp: p.hp, max: p.maxhp, status: p.status, fainted: p.fainted, active: p.isActive, types: p.getTypes(), boosts: { ...p.boosts }, ability: p.getAbility().name, item: p.item ? dex.items.get(p.item).name : '', moves: p.moveSlots.map((s) => { const m = dex.moves.get(s.id); return { name: m.name, type: m.type }; }) }));
+  return {
+    act(choice) { if (!needs(0) || !b.choose('p1', choice)) return false; aiAct(); return true; },
+    events() { const l = b.log.slice(cursor); cursor = b.log.length; return l; },
+    state() {
+      const r = req(0), live = !!r && !r.wait, a = live && r.active?.[0];
+      return {
+        turn: b.turn, ended: b.ended, winner: b.winner, me: side(0), foe: side(1), forced: live && !!r.forceSwitch, canAct: needs(0),
+        moves: a ? a.moves.map((m, i) => ({ slot: i + 1, name: m.move, pp: m.pp, max: m.maxpp, disabled: !!m.disabled, type: dex.moves.get(m.id).type, power: dex.moves.get(m.id).basePower, acc: dex.moves.get(m.id).accuracy === true ? 0 : dex.moves.get(m.id).accuracy, fx: effectText(dex.moves.get(m.id)) })) : [],
+        canSwitch: live && !(a && a.trapped), switches: live ? benched(r).map(({ i }) => i + 1) : [],
+      };
+    },
+  };
+}
