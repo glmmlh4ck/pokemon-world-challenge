@@ -32,6 +32,12 @@ export const rawRandomTeam = () => Teams.generate('gen9randombattle');
  * 6 Infernal: jugador sin IVs/EVs; rival competitivo.
  */
 /** Género estable para cada set: respeta el género explícito y las proporciones oficiales de la especie. */
+const GENDER_FORMS = {
+  Meowstic: { M: 'Meowstic', F: 'Meowstic-F' },
+  Indeedee: { M: 'Indeedee', F: 'Indeedee-F' },
+  Oinkologne: { M: 'Oinkologne', F: 'Oinkologne-F' },
+  Basculegion: { M: 'Basculegion', F: 'Basculegion-F' },
+};
 function setGender(set, species) {
   if (set.gender) return set.gender;
   if (species.gender) return species.gender;
@@ -48,7 +54,13 @@ export function prepareTeamStats(sets, difficulty = 3, player = false) {
   const infernalPlayer = player && Number(difficulty) === 6;
   return sets.map((original) => {
     const p = { ...original };
-    const sp = dex.species.get(p.species);
+    let sp = dex.species.get(p.species);
+    p.gender = setGender(p, sp);
+    const genderForms = GENDER_FORMS[sp.baseSpecies];
+    if (genderForms && !sp.forme && genderForms[p.gender]) {
+      p.species = genderForms[p.gender];
+      sp = dex.species.get(p.species);
+    }
     const base = sp.baseStats || {};
     const moves = (p.moves || []).map((m) => dex.moves.get(m));
     const physical = moves.filter((m) => m.exists && m.category === 'Physical').length;
@@ -78,7 +90,6 @@ export function prepareTeamStats(sets, difficulty = 3, player = false) {
         evs[defense] = 126;
       }
     }
-    p.gender = setGender(p, sp);
     p.ivs = ivs;
     p.evs = evs;
     return p;
