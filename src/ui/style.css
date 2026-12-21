@@ -189,3 +189,15 @@ footer{text-align:center;padding:1rem}
 .trainer-card .av.big{width:min(100%,132px);height:min(100%,132px)}
 .trainer-card:hover,.trainer-card:focus-visible{border-color:var(--acc);box-shadow:0 0 0 3px #e0312d33;transform:translateY(-2px);outline:none}
 @media(max-width:640px){.trainer-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}.trainer-card{aspect-ratio:1/1;padding:.25rem;border-radius:12px}.trainer-card .av.big{width:100%;height:100%;max-width:100px;max-height:100px}.trainer-card .av.big .emb{width:100%;height:100%;font-size:1.6rem}}
+
+
+/* Ajustes solicitados: historial legible, trampas dentro del recuadro y paneles compactos */
+.msgb .player-action{color:#2456b8;font-weight:700}.msgb .rival-action{color:#a04b16;font-weight:700}.msgb .critical{color:#9a6500;background:#fff0a8;padding:.08rem .3rem;border-radius:5px;font-weight:900}.msgb .knockout{color:#b01828;font-weight:900;text-transform:uppercase}.msgb .sw{color:#7050a8}
+.box .hazard-side{position:static;transform:none;width:100%;display:flex;justify-content:flex-start;align-items:center;gap:.2rem;margin-top:.25rem;padding:.2rem .25rem;background:#ded7ef;color:#241b35;box-shadow:none;font-size:.62rem;border-radius:6px;flex-wrap:wrap}
+.box .hazard-side>b{width:100%;text-align:left;color:#49336f;font-size:.57rem}
+.box .hazard-chip{background:#604a83;color:#fff;font-size:.6rem;padding:.05rem .25rem}
+.inspect-panel .mvl{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-bottom:.2rem;scrollbar-width:thin}
+.inspect-panel .mvl span{flex:0 0 auto;font-size:.72rem;padding:.22rem .45rem}
+.inspect-panel .item-icon{display:inline-flex;vertical-align:middle;align-items:center}
+/* La condición colorea el indicador y el sprite, nunca la barra de PS. */
+.box .bar.poisoned b,.box .bar.paralyzed b,.box .bar.frozen b,.box .bar.burned b{background:var(--ok)!important}
