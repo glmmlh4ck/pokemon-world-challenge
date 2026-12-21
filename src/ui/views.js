@@ -205,7 +205,7 @@ function act(c) {
   const after = S.battle.state(); S.peek = null;
   const D = snap(before);
   for (const side of ['me', 'foe']) if (S.ashBond[side] && D[side].name === S.ashBond[side]) D[side].ash = true;
-  S.play = { D, q: translate(S.battle.events(), S.trainer.nombre), look: (side, sp) => after[side].find((p) => p.species === sp) };
+  S.play = { D, q: translate(S.battle.events(), S.trainer.nombre, before), look: (side, sp) => after[side].find((p) => p.species === sp) };
   tick();
 }
 const cfgPanel = () => `<div class="card cfg"><b>Velocidad</b> ${[[1, 'Normal'], [2, 'Rápida (x2)'], [100, 'Sin animación']].map(([n, l]) => `<button class="btn sec${S.cfg.speed === n ? ' sel' : ''}" data-act="speed:${n}">${l}</button>`).join('')}<br><b>Tema</b> ${[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Oscuro']].map(([k, l]) => `<button class="btn sec${S.cfg.theme === k ? ' sel' : ''}" data-act="theme:${k}">${l}</button>`).join('')}</div>`;
