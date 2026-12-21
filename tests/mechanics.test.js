@@ -88,3 +88,15 @@ describe('formato del historial y cálculo de daño', () => {
     });
     expect(entries.find((entry) => entry.cls === 'player-action').txt).toContain('Quitó un 25% de PS.');
   });
+
+
+  it('la reproducción refleja la transformación de Ditto', () => {
+    const d = makeState();
+    d.me.species = 'Ditto';
+    const lookUp = (side, species) => side === 'foe' && species === 'Rhydon'
+      ? { species: 'Rhydon', types: ['Ground', 'Rock'], moves: [{ name: 'Earthquake' }] }
+      : {};
+    applyFx(d, ['-transform', 'p1a: Ditto', 'p2a: Rhydon'], lookUp);
+    expect(d.me.species).toBe('Rhydon');
+    expect(d.me.types).toEqual(['Ground', 'Rock']);
+  });
