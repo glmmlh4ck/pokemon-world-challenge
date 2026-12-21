@@ -28,7 +28,18 @@ const pct = (p) => (p.max ? Math.round((100 * p.hp) / p.max) : 0);
 const bar = (p) => `<div class="bar"><b class="${pct(p) < 20 ? 'low' : pct(p) < 50 ? 'mid' : ''}" style="width:${pct(p)}%"></b></div>`;
 const teamList = (sets) => `<ul>${describeTeam(sets).map((p) => `<li>${pk(p.species, p.types, 'minis')}<div><b>${esc(nm('species', p.species))}</b> <small>Nv ${p.level}</small> ${tags(p.types)}<br><small>${esc(nm('abilities', p.ability))}${p.item ? ' · ' + ico(p.item) + esc(p.item) : ''}</small></div></li>`).join('')}</ul>`;
 // Sprites locales (ver services/sprites.js). Si la imagen no existe, queda el emblema de color.
-const im = (kind, key, fb, cls = '') => { const file = kind === 'trainers' ? key : String(key).toUpperCase(); return `<span class="av ${cls}">${fb}<img src="${BASE}${kind}/${esc(file)}.png" alt=""></span>`; };
+const spriteFile = (kind, key) => {
+  if (kind === 'trainers') return key;
+  if (kind === 'minis') return String(key).replace(/[_-].*$/, '').toUpperCase();
+  const aliases = {
+    'AEGISLASH_SHIELD': kind === 'pokemon-back' ? 'AEGISLASH_shield' : 'AEGISLASH-SHIELD',
+    'AEGISLASH_SWORD': kind === 'pokemon-back' ? 'AEGISLASH-sword' : 'AEGISLASH_SWORD',
+    'EISCUE_ICE-FACE': kind === 'pokemon-back' ? 'EISCUE_Ice-face' : 'EISCUE',
+    'EISCUE_Noice-Face': 'EISCUE_Noice-Face'
+  };
+  return aliases[key] || String(key).toUpperCase();
+};
+const im = (kind, key, fb, cls = '') => { const file = spriteFile(kind, key); return `<span class="av ${cls}">${fb}<img src="${BASE}${kind}/${esc(file)}.png" alt=""></span>`; };
 const av = (x, big) => im('trainers', x.sprite || x.id, emb(['Ghost', 'Dragon'], x.nombre[0], big), big ? 'big' : '');
 const pk = (sp, types, kind, big) => im(kind, spriteKey(sp), emb(types, sp.slice(0, 2), !!big), big === true ? 'big' : big || '');
 const ico = (item) => im('items', idOf(item), '', 'ico');
