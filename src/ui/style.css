@@ -417,11 +417,17 @@ footer{text-align:center;padding:1rem}
 
 /* El Pokémon del jugador baja hasta el historial, como si entrara desde ese recuadro */
 .field{overflow:visible;z-index:2}
-.spr.m{bottom:-30px;z-index:6}
+.spr.m{bottom:-10px;z-index:6}
 .msgb{position:relative;z-index:1}
 @media(max-width:640px){
- .spr.m{bottom:-22px}
+ .spr.m{bottom:-6px}
 }
 @media(max-width:640px) and (orientation:landscape){
- .spr.m{bottom:-18px}
+ .spr.m{bottom:-4px}
 }
+
+
+/* El Pokémon se desliza hacia abajo cuando queda debilitado. */
+.spr.fainting,.spr.m.fainting{animation:mon-faint-slide .68s cubic-bezier(.45,0,.8,.35) forwards;pointer-events:none}
+@keyframes mon-faint-slide{0%{transform:translateY(0);opacity:1}55%{opacity:.8}100%{transform:translateY(125px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.spr.fainting{animation-duration:.01ms}}
