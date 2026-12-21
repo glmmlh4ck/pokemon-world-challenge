@@ -21,7 +21,7 @@ describe('entrenadores', () => {
 });
 describe('combates automatizados 6v6 Gen 9 (@pkmn/sim)', () => {
   it('simula 30 combates con equipos y dificultades variados', () => {
-    const report = [];
+    const report = [], movesSeen = new Set(), abilitiesSeen = new Set(), effectKinds = new Set();
     for (let run = 0; run < 30; run++) {
       const level = LEVELS[run % LEVELS.length];
       const trainer = TRAINERS[run % TRAINERS.length];
@@ -37,9 +37,17 @@ describe('combates automatizados 6v6 Gen 9 (@pkmn/sim)', () => {
       expect(b.state().ended, `el combate ${run + 1} debe terminar (turnos: ${turns})`).toBe(true);
       const events = b.events();
       expect(events.length).toBeGreaterThan(10);
+      for (const line of events) {
+        const parts = line.split('|');
+        if (parts[1] === 'move') movesSeen.add(parts[3]);
+        if (parts[1]?.startsWith('-')) effectKinds.add(parts[1]);
+        const ability = line.match(/\\[from\\] ability: ([^\\]|]+)/i);
+        if (ability) abilitiesSeen.add(ability[1]);
+      }
       report.push({ run: run + 1, difficulty: level.id, trainer: trainer.nombre, turns, events: events.length });
     }
     console.info('SIMULACIONES 6v6:', JSON.stringify(report));
+    console.info('COBERTURA DE COMBATE:', JSON.stringify({ movimientosDistintos: movesSeen.size, habilidadesActivadas: [...abilitiesSeen].sort(), tiposDeEfecto: [...effectKinds].sort() }));
   });
 });
 describe('claves de sprite (convención de Showdown)', () => {
