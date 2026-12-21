@@ -34,8 +34,8 @@ export function translate(lines, foe) {
     }
     else if (k === '-enditem') {
       const item = nm('items', a[1]) || a[1];
-      const source = a.find((part) => /^\\[from\\] move: /i.test(String(part)));
-      const move = source ? source.replace(/^\\[from\\] move: /i, '') : '';
+      const source = a.find((part) => /^\[from\] move: /i.test(String(part)));
+      const move = source ? source.replace(/^\[from\] move: /i, '') : '';
       push(`${who(a[0])} perdió ${item}${move ? ` por ${nm('moves', move) || move}` : ''}.`, 'good');
     }
     else if (k === '-heal') push(`${who(a[0])} recuperó PS.`);
