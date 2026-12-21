@@ -2,7 +2,7 @@ import { t, nm } from '../i18n/index.js';
 import { TRAINERS, trainerTeam } from '../data/trainers/index.js';
 import { LEVELS, decide } from '../ai/index.js';
 import { newPlayerTeam } from '../game/team.js';
-import { describeTeam, createBattle, spriteKey, allSpriteKeys } from '../engine/index.js';
+import { describeTeam, createBattle, spriteKey, allSpriteKeys, moveVisual } from '../engine/index.js';
 import { BASE, idOf } from '../services/sprites.js';
 import { translate } from '../engine/log.js';
 import { saveResult, loadResults } from '../game/storage.js';
@@ -13,7 +13,7 @@ const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, play: null, cfg: loadSettings(), showCfg: false };
+const S = { route: 'home', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, play: null, cfg: loadSettings(), showCfg: false };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const BATTLE_BACKGROUNDS = ['battlebgBosque.png', 'battlebgBosqueLila.png', 'battlebgCuevaCristales.png', 'battlebgCuevaSubarina.png', 'battlebgDesierto.jpg', 'battlebgEstadio.png', 'battlebgPlaya.jpg', 'battlebgSnow.png', 'battlebgTemplo.png', 'battlebgVolcan.png'];
 const randomBattleBackground = (previous) => {
@@ -105,7 +105,7 @@ const VIEWS = {
     else if (s.forced) ctl = `<div class="pgrid">${s.me.map((p, i) => card(p, i + 1)).join('')}</div>`;
     else ctl = `<div class="acts">${s.moves.map((m) => `<button class="mv" style="background:${TC[m.type]}" data-act="mv:${m.slot}" ${m.disabled || P ? 'disabled' : ''}><b>${esc(nm('moves', m.name))}</b><br><i>${TES[m.type] || m.type}</i><small>PP ${m.pp}/${m.max}${m.power ? ` · potencia ${m.power}` : ''}${m.acc ? ` · acierta ${m.acc} %` : ''}</small><small>${esc(m.fx || '')}</small></button>`).join('')}</div><div class="strip">${s.me.map((p, i) => slot(p, i + 1)).join('')}</div>`;
     return `<div class="top"><button class="lnk" data-act="go:home">${t('b.exit')}</button><div class="row trainer-top">${av(S.trainer, false)}<b>${esc(S.trainer.nombre)}</b></div><span class="cnt">${kos}/6</span><span><b>tumbados</b><br><small>${t('b.record')}: ${rec}</small></span><button class="lnk${S.cfg.speed === 2 ? ' on' : ''}" data-act="speed:${S.cfg.speed === 2 ? 1 : 2}">x2</button><button class="lnk" data-act="cfg">Ajustes</button></div>${S.showCfg ? cfgPanel() : ''}
-    <div class="field" style="background-image:linear-gradient(#251c3340,#8f84a340 45%,#e6e1ee40),url('${BASE}backgrounds/${S.background}');background-size:cover;background-position:center"><div class="plat f"></div><div class="plat m"></div><div class="spr f inspect-mon ${st(foe) ? `state-${st(foe)}` : ''}" data-act="inspect:foe" title="Ver movimientos revelados del rival">${pk(foe.ash ? 'Greninja-Ash' : foe.species, foe.types, 'pokemon', 'xl')}</div><div class="spr m inspect-mon ${st(me) ? `state-${st(me)}` : ''}" data-act="inspect:me" title="Ver información de tu Pokémon">${pk(me.ash ? 'Greninja-Ash' : me.species, me.types, 'pokemon-back', 'xl')}</div>
+    <div class="field" style="background-image:linear-gradient(#251c3340,#8f84a340 45%,#e6e1ee40),url('${BASE}backgrounds/${S.background}');background-size:cover;background-position:center"><div class="plat f"></div><div class="plat m"></div><div class="spr f inspect-mon ${st(foe) ? `state-${st(foe)}` : ''}" data-act="inspect:foe" title="Ver movimientos revelados del rival">${pk(foe.ash ? 'Greninja-Ash' : foe.species, foe.types, 'pokemon', 'xl')}</div><div class="spr m inspect-mon ${st(me) ? `state-${st(me)}` : ''}" data-act="inspect:me" title="Ver información de tu Pokémon">${pk(me.ash ? 'Greninja-Ash' : me.species, me.types, 'pokemon-back', 'xl')}</div>${S.anim ? `<div class="battle-fx type-${S.anim.type.toLowerCase()} mode-${S.anim.mode} side-${S.anim.side}" style="--fx-color:${S.anim.color}" key="${S.anim.key}"><span class="fx-projectile"></span><span class="fx-impact"></span><span class="fx-spark"></span></div>` : ''}
     <div class="box f">${balls}<b>${esc(nm('species', foe.species))}</b>${hp(foe, 'foe', 'active')}<div>${tags(foe.types)}</div>${sb(foe)}${hazardChips('foe')}</div>
     <div class="box m"><b>${esc(nm('species', me.species))}</b>${hp(me, 'me', 'active')}<div class="hpn">${me.hp}/${me.max}</div>${sb(me)}${hazardChips('me')}</div></div>
     <div class="msgb" id="log">${S.log.slice(-80).map((l) => `<p class="${l.cls}">${esc(l.txt)}</p>`).join('')}${P ? '<button class="play-skip lnk" data-act="skip">Saltar turno</button>' : `<p class="q">${esc(msg)}</p>`}</div>${panel + ctl}${inspectPanel}`;
@@ -140,8 +140,16 @@ function render() {
     }
   }
 }
-function go(r) { clearTimeout(timer); S.play = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
+function go(r) { clearTimeout(timer); S.play = null; S.anim = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
 function applyPlaybackStep(P, st) {
+  S.anim = null;
+  if (st.fx?.[0] === 'move') {
+    const who = String(st.fx[1] || '');
+    const side = who.startsWith('p1') ? 'me' : 'foe';
+    const visual = moveVisual(st.fx[2]);
+    const mode = visual.category === 'Status' ? 'aura' : visual.category === 'Physical' ? 'physical' : 'projectile';
+    S.anim = { side, type: visual.type, mode, color: visual.color, key: `${Date.now()}-${Math.random()}` };
+  }
   if (st.txt) S.log.push(st);
   if (st.fx?.[0] === 'move' && !String(st.fx[1] || '').startsWith('p1')) {
     const owner = String(st.fx[1] || '').replace(/^p\d[a-z]?:\s*/, '').split(',')[0];
@@ -167,7 +175,7 @@ function applyPlaybackStep(P, st) {
 function tick() {
   const P = S.play; if (!P) return;
   const st = P.q.shift();
-  if (!st) { S.play = null; render(); return; }
+  if (!st) { S.play = null; S.anim = null; render(); return; }
   applyPlaybackStep(P, st); render();
   timer = setTimeout(tick, (st.txt ? 900 : 400) / S.cfg.speed);
 }
@@ -176,7 +184,7 @@ function skip() {
   if (S.play) {
     const P = S.play;
     for (const st of P.q) applyPlaybackStep(P, st);
-    S.play = null;
+    S.play = null; S.anim = null;
   }
   render();
 }
