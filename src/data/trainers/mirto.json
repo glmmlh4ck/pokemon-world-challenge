@@ -1,0 +1,775 @@
+{
+  "id": "mirto",
+  "nombre": "Mirto",
+  "region": "Teselia",
+  "juego": "Pokémon Negro",
+  "generacion": 5,
+  "clase": "Campeón de Teselia",
+  "descripcion": "Un campeón veterano que confía en un equipo tan variado como imprevisible.",
+  "fuentes": [
+    "Equipo representativo del combate de campeonato; adaptado al formato Gen 9."
+  ],
+  "verificado": false,
+  "variantes": {
+    "normal": "Equipo de campeón · Nivel 50",
+    "tope": "Equipo de campeón · Nivel 50"
+  },
+  "canon": {
+    "normal": [
+      {
+        "species": "Accelgor",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Unburden",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Bug Buzz",
+          "Focus Blast",
+          "Energy Ball",
+          "U-turn"
+        ]
+      },
+      {
+        "species": "Bouffalant",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Sap Sipper",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Charge",
+          "Earthquake",
+          "Megahorn",
+          "Stone Edge"
+        ]
+      },
+      {
+        "species": "Druddigon",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Sheer Force",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Claw",
+          "Fire Punch",
+          "Gunk Shot",
+          "Sucker Punch"
+        ]
+      },
+      {
+        "species": "Vanilluxe",
+        "name": "",
+        "gender": "",
+        "item": "Light Clay",
+        "ability": "Snow Warning",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Blizzard",
+          "Freeze-Dry",
+          "Flash Cannon",
+          "Aurora Veil"
+        ]
+      },
+      {
+        "species": "Escavalier",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Overcoat",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Megahorn",
+          "Iron Head",
+          "Close Combat",
+          "Knock Off"
+        ]
+      },
+      {
+        "species": "Volcarona",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Flame Body",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Fiery Dance",
+          "Bug Buzz",
+          "Giga Drain",
+          "Quiver Dance"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Accelgor",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Unburden",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Bug Buzz",
+          "Focus Blast",
+          "Energy Ball",
+          "U-turn"
+        ]
+      },
+      {
+        "species": "Bouffalant",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Sap Sipper",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Charge",
+          "Earthquake",
+          "Megahorn",
+          "Stone Edge"
+        ]
+      },
+      {
+        "species": "Druddigon",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Sheer Force",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Claw",
+          "Fire Punch",
+          "Gunk Shot",
+          "Sucker Punch"
+        ]
+      },
+      {
+        "species": "Vanilluxe",
+        "name": "",
+        "gender": "",
+        "item": "Light Clay",
+        "ability": "Snow Warning",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Blizzard",
+          "Freeze-Dry",
+          "Flash Cannon",
+          "Aurora Veil"
+        ]
+      },
+      {
+        "species": "Escavalier",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Overcoat",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Megahorn",
+          "Iron Head",
+          "Close Combat",
+          "Knock Off"
+        ]
+      },
+      {
+        "species": "Volcarona",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Flame Body",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Fiery Dance",
+          "Bug Buzz",
+          "Giga Drain",
+          "Quiver Dance"
+        ]
+      }
+    ]
+  },
+  "gen9": {
+    "normal": [
+      {
+        "species": "Accelgor",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Unburden",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Bug Buzz",
+          "Focus Blast",
+          "Energy Ball",
+          "U-turn"
+        ]
+      },
+      {
+        "species": "Bouffalant",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Sap Sipper",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Charge",
+          "Earthquake",
+          "Megahorn",
+          "Stone Edge"
+        ]
+      },
+      {
+        "species": "Druddigon",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Sheer Force",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Claw",
+          "Fire Punch",
+          "Gunk Shot",
+          "Sucker Punch"
+        ]
+      },
+      {
+        "species": "Vanilluxe",
+        "name": "",
+        "gender": "",
+        "item": "Light Clay",
+        "ability": "Snow Warning",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Blizzard",
+          "Freeze-Dry",
+          "Flash Cannon",
+          "Aurora Veil"
+        ]
+      },
+      {
+        "species": "Escavalier",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Overcoat",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Megahorn",
+          "Iron Head",
+          "Close Combat",
+          "Knock Off"
+        ]
+      },
+      {
+        "species": "Volcarona",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Flame Body",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Fiery Dance",
+          "Bug Buzz",
+          "Giga Drain",
+          "Quiver Dance"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Accelgor",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Unburden",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Bug Buzz",
+          "Focus Blast",
+          "Energy Ball",
+          "U-turn"
+        ]
+      },
+      {
+        "species": "Bouffalant",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Sap Sipper",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Head Charge",
+          "Earthquake",
+          "Megahorn",
+          "Stone Edge"
+        ]
+      },
+      {
+        "species": "Druddigon",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Sheer Force",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Dragon Claw",
+          "Fire Punch",
+          "Gunk Shot",
+          "Sucker Punch"
+        ]
+      },
+      {
+        "species": "Vanilluxe",
+        "name": "",
+        "gender": "",
+        "item": "Light Clay",
+        "ability": "Snow Warning",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Blizzard",
+          "Freeze-Dry",
+          "Flash Cannon",
+          "Aurora Veil"
+        ]
+      },
+      {
+        "species": "Escavalier",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Overcoat",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Megahorn",
+          "Iron Head",
+          "Close Combat",
+          "Knock Off"
+        ]
+      },
+      {
+        "species": "Volcarona",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Flame Body",
+        "level": 50,
+        "nature": "Serious",
+        "ivs": {
+          "hp": 31,
+          "atk": 31,
+          "def": 31,
+          "spa": 31,
+          "spd": 31,
+          "spe": 31
+        },
+        "evs": {
+          "hp": 0,
+          "atk": 0,
+          "def": 0,
+          "spa": 0,
+          "spd": 0,
+          "spe": 0
+        },
+        "moves": [
+          "Fiery Dance",
+          "Bug Buzz",
+          "Giga Drain",
+          "Quiver Dance"
+        ]
+      }
+    ]
+  },
+  "adaptaciones": [],
+  "sprite": "alder"
+}
