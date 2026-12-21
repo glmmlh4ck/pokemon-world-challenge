@@ -42,6 +42,7 @@ export function applyFx(D, fx, look) {
   else if (k === '-boost' || k === '-unboost') cur.boosts[a1] = (cur.boosts[a1] || 0) + (k === '-boost' ? 1 : -1) * +a2;
   else if (k === 'faint') {
     cur.hp = 0;
+    cur.fainted = true;
     if (side === 'foe') D.fb[cur.species] = true;
   }
 }
