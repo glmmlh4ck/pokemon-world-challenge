@@ -30,6 +30,9 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      - name: Ejecutar pruebas automatizadas y simulaciones
+        run: npm test
+
       - name: Construir la web
         run: npm run build
 
