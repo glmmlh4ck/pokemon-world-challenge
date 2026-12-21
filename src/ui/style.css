@@ -417,13 +417,13 @@ footer{text-align:center;padding:1rem}
 
 /* El Pokémon del jugador baja hasta el historial, como si entrara desde ese recuadro */
 .field{overflow:visible;z-index:2}
-.spr.m{bottom:-10px;z-index:6}
+.spr.m{bottom:0;z-index:6}
 .msgb{position:relative;z-index:1}
 @media(max-width:640px){
- .spr.m{bottom:-6px}
+ .spr.m{bottom:0}
 }
 @media(max-width:640px) and (orientation:landscape){
- .spr.m{bottom:-4px}
+ .spr.m{bottom:0}
 }
 
 
