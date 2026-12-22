@@ -26,7 +26,23 @@ describe('audio de batalla', () => {
     audio.stopMusic();
     expect(music.pause).toHaveBeenCalled();
   });
-  it('selecciona temas regionales para entrenadores conocidos', () => {\n    expect(getTrainerMusic({ id: 'cintia' }).id).toBe('dpp-trainer');\n    expect(getTrainerMusic({ id: 'hau' }).id).toBe('sm-rival');\n    expect(getTrainerMusic({ id: 'leon' }).id).toBe('local-default');\n    expect(BATTLE_MUSIC).toHaveLength(20);\n  });\n  it('reproduce el tema seleccionado y mantiene la selección al cambiar el volumen', () => {\n    FakeAudio.instances = [];\n    const audio = createBattleAudio({ baseUrl: '/pwc/', AudioCtor: FakeAudio });\n    const track = getTrainerMusic({ id: 'cintia' });\n    const music = audio.startMusic(track);\n    expect(music.src).toBe(track.url);\n    expect(music.loop).toBe(true);\n    audio.setVolumes({ musicVolume: 0 });\n    audio.setVolumes({ musicVolume: 30 });\n    expect(FakeAudio.instances.at(-1).src).toBe(track.url);\n  });\n  it('reproduce el grito nacional del Pokémon con el volumen elegido', () => {
+  it('selecciona temas regionales para entrenadores conocidos', () => {
+    expect(getTrainerMusic({ id: 'cintia' }).id).toBe('dpp-trainer');
+    expect(getTrainerMusic({ id: 'hau' }).id).toBe('sm-rival');
+    expect(getTrainerMusic({ id: 'leon' }).id).toBe('local-default');
+    expect(BATTLE_MUSIC).toHaveLength(20);
+  });
+  it('reproduce el tema seleccionado y mantiene la selección al cambiar el volumen', () => {
+    FakeAudio.instances = [];
+    const audio = createBattleAudio({ baseUrl: '/pwc/', AudioCtor: FakeAudio });
+    const track = getTrainerMusic({ id: 'cintia' });
+    const music = audio.startMusic(track);
+    expect(music.src).toBe(track.url);
+    expect(music.loop).toBe(true);
+    audio.setVolumes({ musicVolume: 0 });
+    audio.setVolumes({ musicVolume: 30 });
+    expect(FakeAudio.instances.at(-1).src).toBe(track.url);
+  });\n  it('reproduce el grito nacional del Pokémon con el volumen elegido', () => {
     FakeAudio.instances = [];
     const audio = createBattleAudio({ baseUrl: './', AudioCtor: FakeAudio });
     audio.setVolumes({ cryVolume: 80 });
