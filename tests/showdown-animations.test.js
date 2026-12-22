@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BattleEffects, BattleMoveAnims, BattleOtherAnims } from '../src/engine/showdown-move-anims.ts';
-import { playShowdownMoveAnimation } from '../src/engine/showdown-renderer.js';
+import { playShowdownMoveAnimation, resolveShowdownAnimationId } from '../src/engine/showdown-renderer.js';
 
 describe('coreografías de Pokémon Showdown', () => {
   it('incluye animaciones específicas de movimientos habituales', () => {
@@ -20,4 +20,10 @@ describe('coreografías de Pokémon Showdown', () => {
     expect(() => playShowdownMoveAnimation(null, 'move-does-not-exist')).not.toThrow();
     expect(typeof playShowdownMoveAnimation(null, 'move-does-not-exist')).toBe('function');
   });
+});
+
+it('Rayo reutiliza la coreografía de Trueno y conserva las animaciones de embestida', () => {
+  expect(resolveShowdownAnimationId('Thunderbolt')).toBe('thunder');
+  expect(resolveShowdownAnimationId('U-turn')).toBe('uturn');
+  expect(resolveShowdownAnimationId('Quick Attack')).toBe('quickattack');
 });
