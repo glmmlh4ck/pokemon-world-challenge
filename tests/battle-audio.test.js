@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { existsSync } from 'node:fs';
 import { createBattleAudio } from '../src/services/battle-audio.js';
+import { getTrainerMusic, BATTLE_MUSIC } from '../src/services/battle-music.js';
 import { playAnimationTimings } from '../src/engine/animations.js';
 
 class FakeAudio {
@@ -25,7 +26,7 @@ describe('audio de batalla', () => {
     audio.stopMusic();
     expect(music.pause).toHaveBeenCalled();
   });
-  it('reproduce el grito nacional del Pokémon con el volumen elegido', () => {
+  it('selecciona temas regionales para entrenadores conocidos', () => {\n    expect(getTrainerMusic({ id: 'cintia' }).id).toBe('dpp-trainer');\n    expect(getTrainerMusic({ id: 'hau' }).id).toBe('sm-rival');\n    expect(getTrainerMusic({ id: 'leon' }).id).toBe('local-default');\n    expect(BATTLE_MUSIC).toHaveLength(20);\n  });\n  it('reproduce el tema seleccionado y mantiene la selección al cambiar el volumen', () => {\n    FakeAudio.instances = [];\n    const audio = createBattleAudio({ baseUrl: '/pwc/', AudioCtor: FakeAudio });\n    const track = getTrainerMusic({ id: 'cintia' });\n    const music = audio.startMusic(track);\n    expect(music.src).toBe(track.url);\n    expect(music.loop).toBe(true);\n    audio.setVolumes({ musicVolume: 0 });\n    audio.setVolumes({ musicVolume: 30 });\n    expect(FakeAudio.instances.at(-1).src).toBe(track.url);\n  });\n  it('reproduce el grito nacional del Pokémon con el volumen elegido', () => {
     FakeAudio.instances = [];
     const audio = createBattleAudio({ baseUrl: './', AudioCtor: FakeAudio });
     audio.setVolumes({ cryVolume: 80 });
