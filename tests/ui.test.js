@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { it, expect } from 'vitest';
+import { it, expect, vi } from 'vitest';
 it('recorrido completo de la interfaz: inicio → rival → configuración → combate → resultado', async () => {
   document.body.innerHTML = '<div id="app"></div>';
   window.scrollTo = () => {};
@@ -30,6 +30,7 @@ it('recorrido completo de la interfaz: inicio → rival → configuración → c
 });
 
 it('no muestra emblemas ni iniciales como sustituto de sprites ausentes', async () => {
+  vi.resetModules();
   document.body.innerHTML = '<div id="app"></div>';
   window.scrollTo = () => {};
   await import('../src/main.js');
