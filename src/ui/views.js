@@ -83,7 +83,8 @@ const im = (kind, key, fb, cls = '', gender = '') => {
   let file = spriteFile(kind, key);
   if (kind !== 'minis' && gender === 'F' && FEMALE_SPRITES.has(file)) file += '_female';
   else if (kind !== 'minis' && gender === 'M' && file === 'MEOWSTIC') file += '_male';
-  return `<span class="av ${cls}"><img loading="lazy" decoding="async" src="${BASE}${kind}/${esc(file)}.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.classList.add('img-error')"></span>`;
+  const fallback = kind === 'minis' ? `data-fallback="${BASE}pokemon/${esc(spriteFile('pokemon', key))}.png"` : '';
+  return `<span class="av ${cls}"><img loading="lazy" decoding="async" src="${BASE}${kind}/${esc(file)}.png" ${fallback} alt="" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.classList.add('img-error')"></span>`;
 };
 const av = (x, big) => im('trainers', x.sprite || x.id, emb(['Ghost', 'Dragon'], x.nombre[0], big), big ? 'big' : '');
 const pk = (sp, types, kind, big, gender = '') => im(kind, spriteKey(sp), emb(types, sp.slice(0, 2), !!big), big === true ? 'big' : big || '', gender);
@@ -408,7 +409,17 @@ export function mountApp(el) {
   root = el; applyTheme(S.cfg.theme);
   loadAnimationCatalog(`${import.meta.env.BASE_URL}animations/animations.json`).then((catalog) => { S.animationCatalog = catalog; }).catch(() => { S.animationCatalog = []; });
   root.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') e.target.parentNode.classList.add('ok'); }, true);
-  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.parentNode.classList.add('img-error'); }, true);
+  root.addEventListener('error', (e) => {
+    if (e.target.tagName !== 'IMG') return;
+    const img = e.target, fallback = img.dataset.fallback;
+    if (fallback && !img.dataset.fallbackTried) {
+      img.dataset.fallbackTried = 'true';
+      img.parentNode.classList.remove('img-error');
+      img.src = fallback;
+      return;
+    }
+    img.parentNode.classList.add('img-error');
+  }, true);
   root.addEventListener('input', (e) => {
     if (e.target.id === 'dex-filter') {
       S.dexSearch = e.target.value;
