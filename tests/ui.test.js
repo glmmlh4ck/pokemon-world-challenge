@@ -12,7 +12,10 @@ it('recorrido completo de la interfaz: inicio → rival → configuración → c
   expect(document.querySelector('.dex-row').querySelector('.dex-sprite-cell img').getAttribute('src')).toContain('/pokemon/');
   click('[data-act="go:trainers"]'); expect($('[data-act="pick:cintia"]')).toBeTruthy();
   click('[data-act="pick:cintia"]'); expect(document.querySelectorAll('.teams li').length).toBe(12);
+  const teamBeforeDifficulty = [...document.querySelectorAll('.teams .team-preview:first-of-type .team-name')].map((el) => el.textContent);
   click('[data-act="lvl:6"]'); expect($('.lvls .on').textContent).toContain('Infernal');
+  const teamAfterDifficulty = [...document.querySelectorAll('.teams .team-preview:first-of-type .team-name')].map((el) => el.textContent);
+  expect(teamAfterDifficulty).toEqual(teamBeforeDifficulty);
   click('[data-act="start"]'); expect($('#log').textContent).toContain('Turno 1');
   click('[data-act^="peek:"]'); expect($('.peek').textContent).toContain('Sacar a'); click('[data-act="unpeek"]'); expect($('.peek')).toBeNull();
   let g = 0;

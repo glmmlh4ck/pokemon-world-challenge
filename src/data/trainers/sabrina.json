@@ -1,0 +1,108 @@
+{
+  "id": "sabrina",
+  "nombre": "Sabrina",
+  "region": "Kanto",
+  "juego": "Pokémon Rojo Fuego / Verde Hoja",
+  "generacion": 1,
+  "clase": "Líder de gimnasio",
+  "descripcion": "La enigmática líder de Ciudad Azafrán, capaz de anticipar los movimientos del rival.",
+  "fuentes": [
+    "Equipo representativo del personaje, adaptado a combates 6v6 de Gen 9."
+  ],
+  "verificado": false,
+  "sprite": "sabrina",
+  "gen9": {
+    "normal": [
+      {
+        "species": "Alakazam",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Magic Guard",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Psychic",
+          "Focus Blast",
+          "Shadow Ball",
+          "Recover"
+        ]
+      },
+      {
+        "species": "Espeon",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Magic Bounce",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Psychic",
+          "Dazzling Gleam",
+          "Calm Mind",
+          "Morning Sun"
+        ]
+      },
+      {
+        "species": "Mr. Mime",
+        "name": "",
+        "gender": "",
+        "item": "Light Clay",
+        "ability": "Soundproof",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Reflect",
+          "Light Screen",
+          "Psychic",
+          "Encore"
+        ]
+      },
+      {
+        "species": "Gardevoir",
+        "name": "",
+        "gender": "",
+        "item": "Choice Scarf",
+        "ability": "Trace",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Psychic",
+          "Moonblast",
+          "Mystical Fire",
+          "Healing Wish"
+        ]
+      },
+      {
+        "species": "Hatterene",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Magic Bounce",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Psychic",
+          "Draining Kiss",
+          "Mystical Fire",
+          "Calm Mind"
+        ]
+      },
+      {
+        "species": "Slowbro",
+        "name": "",
+        "gender": "",
+        "item": "Rocky Helmet",
+        "ability": "Regenerator",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Scald",
+          "Psychic",
+          "Slack Off",
+          "Thunder Wave"
+        ]
+      }
+    ]
+  }
+}

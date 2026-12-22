@@ -1,0 +1,108 @@
+{
+  "id": "kieran",
+  "nombre": "Kieran",
+  "region": "Noroteo",
+  "juego": "El tesoro oculto del Área Cero",
+  "generacion": 9,
+  "clase": "Campeón de la Academia Arándano",
+  "descripcion": "Un rival decidido a demostrar su fuerza con un equipo preparado para el combate.",
+  "fuentes": [
+    "Equipo representativo del personaje, adaptado a combates 6v6 de Gen 9."
+  ],
+  "verificado": false,
+  "sprite": "kieran-champion",
+  "gen9": {
+    "normal": [
+      {
+        "species": "Hydrapple",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Supersweet Syrup",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Fickle Beam",
+          "Giga Drain",
+          "Earth Power",
+          "Recover"
+        ]
+      },
+      {
+        "species": "Incineroar",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Flare Blitz",
+          "Knock Off",
+          "Fake Out",
+          "U-turn"
+        ]
+      },
+      {
+        "species": "Grimmsnarl",
+        "name": "",
+        "gender": "",
+        "item": "Light Clay",
+        "ability": "Prankster",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Reflect",
+          "Light Screen",
+          "Spirit Break",
+          "Parting Shot"
+        ]
+      },
+      {
+        "species": "Politoed",
+        "name": "",
+        "gender": "",
+        "item": "Damp Rock",
+        "ability": "Drizzle",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Weather Ball",
+          "Hydro Pump",
+          "Ice Beam",
+          "Encore"
+        ]
+      },
+      {
+        "species": "Porygon-Z",
+        "name": "",
+        "gender": "",
+        "item": "Choice Specs",
+        "ability": "Adaptability",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Tri Attack",
+          "Shadow Ball",
+          "Thunderbolt",
+          "Ice Beam"
+        ]
+      },
+      {
+        "species": "Dragonite",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Multiscale",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Dragon Dance",
+          "Extreme Speed",
+          "Earthquake",
+          "Ice Spinner"
+        ]
+      }
+    ]
+  }
+}

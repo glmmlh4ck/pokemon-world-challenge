@@ -1,0 +1,108 @@
+{
+  "id": "misty",
+  "nombre": "Misty",
+  "region": "Kanto",
+  "juego": "Pokémon Rojo Fuego / Verde Hoja",
+  "generacion": 1,
+  "clase": "Líder de gimnasio",
+  "descripcion": "La líder de Ciudad Celeste, famosa por su afinidad con los Pokémon de tipo Agua.",
+  "fuentes": [
+    "Equipo representativo del personaje, adaptado a combates 6v6 de Gen 9."
+  ],
+  "verificado": false,
+  "sprite": "misty-gen1",
+  "gen9": {
+    "normal": [
+      {
+        "species": "Starmie",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Natural Cure",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Hydro Pump",
+          "Psychic",
+          "Ice Beam",
+          "Recover"
+        ]
+      },
+      {
+        "species": "Psyduck",
+        "name": "",
+        "gender": "",
+        "item": "Eviolite",
+        "ability": "Cloud Nine",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Scald",
+          "Psychic",
+          "Ice Beam",
+          "Encore"
+        ]
+      },
+      {
+        "species": "Gyarados",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Waterfall",
+          "Dragon Dance",
+          "Earthquake",
+          "Ice Fang"
+        ]
+      },
+      {
+        "species": "Quagsire",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Unaware",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Scald",
+          "Earthquake",
+          "Recover",
+          "Toxic"
+        ]
+      },
+      {
+        "species": "Lapras",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Water Absorb",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Surf",
+          "Freeze-Dry",
+          "Thunderbolt",
+          "Psychic"
+        ]
+      },
+      {
+        "species": "Milotic",
+        "name": "",
+        "gender": "",
+        "item": "Flame Orb",
+        "ability": "Marvel Scale",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Scald",
+          "Ice Beam",
+          "Recover",
+          "Haze"
+        ]
+      }
+    ]
+  }
+}

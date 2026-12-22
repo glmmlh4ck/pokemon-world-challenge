@@ -1,0 +1,108 @@
+{
+  "id": "volkner",
+  "nombre": "Lectro",
+  "region": "Sinnoh",
+  "juego": "Pokémon Platino",
+  "generacion": 4,
+  "clase": "Líder de gimnasio",
+  "descripcion": "El líder de Ciudad Marina, un especialista eléctrico que busca combates emocionantes.",
+  "fuentes": [
+    "Equipo representativo del personaje, adaptado a combates 6v6 de Gen 9."
+  ],
+  "verificado": false,
+  "sprite": "volkner",
+  "gen9": {
+    "normal": [
+      {
+        "species": "Luxray",
+        "name": "",
+        "gender": "",
+        "item": "Flame Orb",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Wild Charge",
+          "Facade",
+          "Crunch",
+          "Superpower"
+        ]
+      },
+      {
+        "species": "Electivire",
+        "name": "",
+        "gender": "",
+        "item": "Expert Belt",
+        "ability": "Motor Drive",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Wild Charge",
+          "Ice Punch",
+          "Earthquake",
+          "Cross Chop"
+        ]
+      },
+      {
+        "species": "Jolteon",
+        "name": "",
+        "gender": "",
+        "item": "Choice Specs",
+        "ability": "Volt Absorb",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Thunderbolt",
+          "Shadow Ball",
+          "Volt Switch",
+          "Hyper Voice"
+        ]
+      },
+      {
+        "species": "Rotom-Wash",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Levitate",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Hydro Pump",
+          "Volt Switch",
+          "Will-O-Wisp",
+          "Pain Split"
+        ]
+      },
+      {
+        "species": "Raichu",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Lightning Rod",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Thunderbolt",
+          "Surf",
+          "Focus Blast",
+          "Nasty Plot"
+        ]
+      },
+      {
+        "species": "Magnezone",
+        "name": "",
+        "gender": "",
+        "item": "Air Balloon",
+        "ability": "Analytic",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Thunderbolt",
+          "Flash Cannon",
+          "Volt Switch",
+          "Body Press"
+        ]
+      }
+    ]
+  }
+}

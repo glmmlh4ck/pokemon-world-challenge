@@ -1,0 +1,108 @@
+{
+  "id": "silver",
+  "nombre": "Plata",
+  "region": "Johto",
+  "juego": "Pokémon Oro HeartGold / Plata SoulSilver",
+  "generacion": 2,
+  "clase": "Rival",
+  "descripcion": "Un rival arrogante y feroz que ha aprendido a respetar la fuerza de sus Pokémon.",
+  "fuentes": [
+    "Equipo representativo del personaje, adaptado a combates 6v6 de Gen 9."
+  ],
+  "verificado": false,
+  "sprite": "silver-gen2",
+  "gen9": {
+    "normal": [
+      {
+        "species": "Feraligatr",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Sheer Force",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Liquidation",
+          "Ice Punch",
+          "Crunch",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Crobat",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Infiltrator",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Brave Bird",
+          "U-turn",
+          "Roost",
+          "Cross Poison"
+        ]
+      },
+      {
+        "species": "Weavile",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Pressure",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Icicle Crash",
+          "Knock Off",
+          "Ice Shard",
+          "Low Kick"
+        ]
+      },
+      {
+        "species": "Gengar",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Cursed Body",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Shadow Ball",
+          "Sludge Wave",
+          "Focus Blast",
+          "Destiny Bond"
+        ]
+      },
+      {
+        "species": "Magnezone",
+        "name": "",
+        "gender": "",
+        "item": "Choice Specs",
+        "ability": "Analytic",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Thunderbolt",
+          "Flash Cannon",
+          "Volt Switch",
+          "Tri Attack"
+        ]
+      },
+      {
+        "species": "Honchkrow",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Moxie",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Brave Bird",
+          "Sucker Punch",
+          "Night Slash",
+          "Superpower"
+        ]
+      }
+    ]
+  }
+}

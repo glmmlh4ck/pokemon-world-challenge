@@ -1,0 +1,108 @@
+{
+  "id": "hop",
+  "nombre": "Paul",
+  "region": "Galar",
+  "juego": "Pokémon Espada / Escudo",
+  "generacion": 8,
+  "clase": "Rival",
+  "descripcion": "El hermano de Lionel, un rival que combina perseverancia y un equipo muy equilibrado.",
+  "fuentes": [
+    "Equipo representativo del personaje, adaptado a combates 6v6 de Gen 9."
+  ],
+  "verificado": false,
+  "sprite": "hop",
+  "gen9": {
+    "normal": [
+      {
+        "species": "Dubwool",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Fluffy",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Body Press",
+          "Cotton Guard",
+          "Body Slam",
+          "Wild Charge"
+        ]
+      },
+      {
+        "species": "Corviknight",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Pressure",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Brave Bird",
+          "U-turn",
+          "Roost",
+          "Defog"
+        ]
+      },
+      {
+        "species": "Snorlax",
+        "name": "",
+        "gender": "",
+        "item": "Chesto Berry",
+        "ability": "Thick Fat",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Body Slam",
+          "Earthquake",
+          "Rest",
+          "Curse"
+        ]
+      },
+      {
+        "species": "Pincurchin",
+        "name": "",
+        "gender": "",
+        "item": "Terrain Extender",
+        "ability": "Electric Surge",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Rising Voltage",
+          "Spikes",
+          "Scald",
+          "Memento"
+        ]
+      },
+      {
+        "species": "Cramorant",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Gulp Missile",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Surf",
+          "Hurricane",
+          "Ice Beam",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Rillaboom",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Grassy Surge",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Grassy Glide",
+          "Wood Hammer",
+          "U-turn",
+          "Knock Off"
+        ]
+      }
+    ]
+  }
+}

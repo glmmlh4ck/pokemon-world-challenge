@@ -1,0 +1,108 @@
+{
+  "id": "carmine",
+  "nombre": "Carmín",
+  "region": "Noroteo",
+  "juego": "El tesoro oculto del Área Cero",
+  "generacion": 9,
+  "clase": "Entrenadora de Noroteo",
+  "descripcion": "Directa y temperamental, Carmín combate con Pokémon de distintas regiones y una gran determinación.",
+  "fuentes": [
+    "Equipo representativo del personaje, adaptado a combates 6v6 de Gen 9."
+  ],
+  "verificado": false,
+  "sprite": "carmine",
+  "gen9": {
+    "normal": [
+      {
+        "species": "Ogerpon",
+        "name": "",
+        "gender": "",
+        "item": "Wellspring Mask",
+        "ability": "Defiant",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Ivy Cudgel",
+          "Horn Leech",
+          "Knock Off",
+          "Swords Dance"
+        ]
+      },
+      {
+        "species": "Sinistcha",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Hospitality",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Matcha Gotcha",
+          "Shadow Ball",
+          "Strength Sap",
+          "Calm Mind"
+        ]
+      },
+      {
+        "species": "Mightyena",
+        "name": "",
+        "gender": "",
+        "item": "Black Glasses",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Crunch",
+          "Play Rough",
+          "Sucker Punch",
+          "Ice Fang"
+        ]
+      },
+      {
+        "species": "Morpeko",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Hunger Switch",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Aura Wheel",
+          "Parting Shot",
+          "Fake Out",
+          "Psychic Fangs"
+        ]
+      },
+      {
+        "species": "Leavanny",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Overcoat",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Leaf Blade",
+          "X-Scissor",
+          "Sticky Web",
+          "Knock Off"
+        ]
+      },
+      {
+        "species": "Ninetales",
+        "name": "",
+        "gender": "",
+        "item": "Heat Rock",
+        "ability": "Flash Fire",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Flamethrower",
+          "Energy Ball",
+          "Will-O-Wisp",
+          "Nasty Plot"
+        ]
+      }
+    ]
+  }
+}
