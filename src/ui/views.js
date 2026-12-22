@@ -72,6 +72,11 @@ const im = (kind, key, fb, cls = '', gender = '') => {
 };
 const av = (x, big) => im('trainers', x.sprite || x.id, emb(['Ghost', 'Dragon'], x.nombre[0], big), big ? 'big' : '');
 const pk = (sp, types, kind, big, gender = '') => im(kind, spriteKey(sp), emb(types, sp.slice(0, 2), !!big), big === true ? 'big' : big || '', gender);
+const substituteSprite = (side) => {
+  const folder = side === 'me' ? 'gen5-back' : 'gen5';
+  const src = `https://play.pokemonshowdown.com/sprites/substitutes/${folder}/substitute.png`;
+  return `<span class="av xl substitute-sprite"><img loading="eager" decoding="async" src="${src}" alt="Sustituto" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.classList.add('img-error')"></span>`;
+};
 const ico = (item) => im('items', idOf(item), '', 'ico');
 const logo = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M2 20a18 18 0 0 1 36 0z" fill="#e0312d"/><path d="M2 20h36" stroke="#1a1d29" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="#fff" stroke="#1a1d29" stroke-width="3"/></svg>`;
 
@@ -177,7 +182,7 @@ const VIEWS = {
     else ctl = `<div class="acts">${s.moves.map((m) => `<button class="mv" style="background:${TC[m.type]}" data-act="mv:${m.slot}" ${m.disabled || P ? 'disabled' : ''}><b>${esc(nm('moves', m.name))}</b><br><i>${TES[m.type] || m.type}</i><small>PP ${m.pp}/${m.max}${m.power ? ` · potencia ${m.power}` : ''}${m.acc ? ` · acierta ${m.acc} %` : ''}</small><small>${esc(m.fx || '')}</small></button>`).join('')}</div><div class="strip">${s.me.map((p, i) => slot(p, i + 1)).join('')}</div>`;
     if (S.practice) ctl += `<div class="practice-controls"><button class="btn sec" data-act="choosePractice">Elegir otro movimiento</button></div>`;
     return `<div class="top"><button class="lnk" data-act="go:home">${t('b.exit')}</button><div class="row trainer-top">${av(S.trainer, false)}<b>${esc(S.trainer.nombre)}</b></div><span class="cnt">${S.practice ? '∞' : `${kos}/6`}</span><span><b>${S.practice ? 'PS infinitos' : 'tumbados'}</b><br><small>${S.practice ? 'Modo de pruebas' : `${t('b.record')}: ${rec}`}</small></span><button class="lnk${S.cfg.speed === 2 ? ' on' : ''}" data-act="speed:${S.cfg.speed === 2 ? 1 : 2}">x2</button><button class="lnk" data-act="cfg">Ajustes</button></div>${S.showCfg ? cfgPanel() : ''}
-    <div class="field" style="background-image:linear-gradient(#251c3340,#8f84a340 45%,#e6e1ee40),url('${BASE}backgrounds/${S.background}');background-size:cover;background-position:center">${atmosphere}<div class="plat f"></div><div class="plat m"></div>${fieldHazards('foe')}${fieldHazards('me')}${foe ? `<div class="spr f inspect-mon ${S.fainting === 'foe' ? 'fainting' : ''} ${st(foe) ? `state-${st(foe)}` : ''}" data-act="inspect:foe" title="Ver movimientos revelados del rival">${pk(foe.ash ? 'Greninja-Ash' : foe.species, foe.types, 'pokemon', 'xl', foe.gender)}</div>` : ''}${me ? `<div class="spr m inspect-mon ${S.fainting === 'me' ? 'fainting' : ''} ${st(me) ? `state-${st(me)}` : ''}" data-act="inspect:me" title="Ver información de tu Pokémon">${pk(me.ash ? 'Greninja-Ash' : me.species, me.types, 'pokemon-back', 'xl', me.gender)}</div>` : ''}${screenBarrier('foe', !!foe)}${screenBarrier('me', !!me)}${S.anim ? `<div class="battle-fx type-${S.anim.type.toLowerCase()} mode-${S.anim.mode} move-${S.anim.move || ''} ability-${S.anim.ability || ''} side-${S.anim.side}" data-animation-id="${S.anim.animationId}" style="--fx-color:${S.anim.color}" key="${S.anim.key}"><span class="fx-projectile"></span><span class="fx-impact"></span><span class="fx-spark"></span></div>` : ''}
+    <div class="field" style="background-image:linear-gradient(#251c3340,#8f84a340 45%,#e6e1ee40),url('${BASE}backgrounds/${S.background}');background-size:cover;background-position:center">${atmosphere}<div class="plat f"></div><div class="plat m"></div>${fieldHazards('foe')}${fieldHazards('me')}${foe ? `<div class="spr f inspect-mon ${S.fainting === 'foe' ? 'fainting' : ''} ${st(foe) ? `state-${st(foe)}` : ''}" data-act="inspect:foe" title="Ver movimientos revelados del rival">${foe.volatiles?.substitute ? substituteSprite('foe') : pk(foe.ash ? 'Greninja-Ash' : foe.species, foe.types, 'pokemon', 'xl', foe.gender)}</div>` : ''}${me ? `<div class="spr m inspect-mon ${S.fainting === 'me' ? 'fainting' : ''} ${st(me) ? `state-${st(me)}` : ''}" data-act="inspect:me" title="Ver información de tu Pokémon">${me.volatiles?.substitute ? substituteSprite('me') : pk(me.ash ? 'Greninja-Ash' : me.species, me.types, 'pokemon-back', 'xl', me.gender)}</div>` : ''}${screenBarrier('foe', !!foe)}${screenBarrier('me', !!me)}${S.anim ? `<div class="battle-fx type-${S.anim.type.toLowerCase()} mode-${S.anim.mode} move-${S.anim.move || ''} ability-${S.anim.ability || ''} side-${S.anim.side}" data-animation-id="${S.anim.animationId}" style="--fx-color:${S.anim.color}" key="${S.anim.key}"><span class="fx-projectile"></span><span class="fx-impact"></span><span class="fx-spark"></span></div>` : ''}
     ${foe ? `<div class="box f">${balls}<b>${esc(nm('species', foe.species))} <small class="gender-mark">${genderMark(foe.gender)}</small></b>${S.practice ? '<small class="practice-infinite">PS ∞ · No puede debilitarse</small>' : hp(foe, 'foe', 'active-' + (s.foe.indexOf(foe) + 1))}<div>${tags(foe.types)}</div>${sb(foe)}${hazardChips('foe')}</div>` : ''}
     ${me ? `<div class="box m"><b>${esc(nm('species', me.species))} <small class="gender-mark">${genderMark(me.gender)}</small></b>${hp(me, 'me', 'active-' + (s.me.indexOf(activeMe || me) + 1))}<div class="hpn">${me.hp}/${me.max}</div>${sb(me)}${hazardChips('me')}</div>` : ''}</div>
     <div class="msgb" id="log">${S.log.slice(-80).map((l) => `<p class="${l.cls}">${esc(l.txt)}</p>`).join('')}${P ? '<button class="play-skip lnk" data-act="skip">Saltar turno</button>' : `<p class="q">${esc(msg)}</p>`}</div>${panel + ctl}${inspectPanel}`;
@@ -226,7 +231,7 @@ function render() {
   const showdownLayer = root.querySelector('.battle-fx');
   if (showdownLayer && S.anim?.move && S.renderedAnimationKey !== S.anim.key) {
     S.stopAnimationVisual?.();
-    S.stopAnimationVisual = playShowdownMoveAnimation(showdownLayer, S.anim.move, S.anim.side);
+    S.stopAnimationVisual = playShowdownMoveAnimation(showdownLayer, S.anim.move, S.anim.side, S.anim.hits || 1);
     S.renderedAnimationKey = S.anim.key;
   } else if (!showdownLayer || !S.anim?.move) {
     S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null;
@@ -267,7 +272,25 @@ function applyPlaybackStep(P, st) {
     const animation = animationForMove(S.animationCatalog, st.fx[2], visual.type);
     S.stopAnimationAudio?.();
     S.stopAnimationAudio = playAnimationTimings(animation, import.meta.env.BASE_URL);
-    S.anim = { side, type: visual.type, mode, move: toID(st.fx[2]), animationId: animation?.id || null, animationName: animation?.animation_name || '', color: visual.color, key: `${Date.now()}-${Math.random()}` };
+    S.anim = { side, type: visual.type, mode, move: toID(st.fx[2]), hits: st.hits || 1, animationId: animation?.id || null, animationName: animation?.animation_name || '', color: visual.color, key: `${Date.now()}-${Math.random()}` };
+  }
+  if (st.fx?.[0] === '-damage' && S.activeMoveAnimation?.hits > 1) {
+    const target = String(st.fx[1] || '');
+    if (target === S.activeMoveAnimation.target && S.activeMoveAnimation.remaining > 1) {
+      S.activeMoveAnimation.remaining -= 1;
+      S.anim = { ...S.activeMoveAnimation.anim, key: `${Date.now()}-${Math.random()}`, hits: 1 };
+    }
+  }
+  if (st.fx?.[0] === 'move') {
+    S.activeMoveAnimation = null;
+    if (st.hits > 1) {
+      S.activeMoveAnimation = {
+        target: String(st.fx[3] || ''),
+        hits: st.hits,
+        remaining: st.hits - 1,
+        anim: S.anim ? { ...S.anim, hits: 1 } : null,
+      };
+    }
   }
   if (st.txt) S.log.push(st);
   if (st.fx?.[0] === 'move' && !String(st.fx[1] || '').startsWith('p1')) {
@@ -294,7 +317,7 @@ function applyPlaybackStep(P, st) {
 function tick() {
   const P = S.play; if (!P) return;
   const st = P.q.shift();
-  if (!st) { S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null; S.play = null; S.anim = null; S.fainting = null; render(); return; }
+  if (!st) { S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null; S.play = null; S.anim = null; S.activeMoveAnimation = null; S.fainting = null; render(); return; }
   applyPlaybackStep(P, st); render();
   const delay = S.fainting ? Math.max(700, 900 / S.cfg.speed) : (st.txt ? 900 : 400) / S.cfg.speed;
   timer = setTimeout(() => { if (S.fainting) { S.fainting = null; render(); } tick(); }, delay);
