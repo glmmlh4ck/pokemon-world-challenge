@@ -44,6 +44,7 @@ const bar = (p) => `<div class="bar"><b class="${pct(p) < 20 ? 'low' : pct(p) < 
 const genderMark = (g) => g === 'M' ? '♂' : g === 'F' ? '♀' : '⚪';
 const genderName = (g) => g === 'M' ? 'Macho' : g === 'F' ? 'Hembra' : 'Sin género';
 const teamList = (sets) => `<ul class="team-preview">${describeTeam(sets).map((p) => `<li>${pk(p.species, p.types, 'minis')}<div><b class="team-name" title="${esc(nm('species', p.species))}">${esc(nm('species', p.species))} <small class="gender-mark">${genderMark(p.gender)}</small></b><small>Nv ${p.level}</small><span class="team-types">${tags(p.types)}</span><small class="team-extra">${esc(nm('abilities', p.ability))}${p.item ? ' · ' + ico(p.item) + esc(p.item) : ''}</small></div></li>`).join('')}</ul>`;
+const editableTeamList = (sets) => `<p class="team-order-hint">↕️ Cambia el orden con las flechas. El Pokémon de la posición 1 será el primero en salir.</p><ul class="team-preview team-preview-editable">${describeTeam(sets).map((p, i) => `<li data-team-slot="${i}" data-team-species="${esc(p.species)}"><div class="team-order-controls"><b>${i+1}º</b><button class="team-move" data-act="teamUp:${i}" aria-label="Subir ${esc(nm('species',p.species))}" title="Subir" ${i===0?'disabled':''}>↑</button><button class="team-move" data-act="teamDown:${i}" aria-label="Bajar ${esc(nm('species',p.species))}" title="Bajar" ${i===sets.length-1?'disabled':''}>↓</button></div>${pk(p.species,p.types,'minis')}<div><b class="team-name" title="${esc(nm('species',p.species))}">${esc(nm('species',p.species))} <small class="gender-mark">${genderMark(p.gender)}</small></b><small>Nv ${p.level}</small><span class="team-types">${tags(p.types)}</span><small class="team-extra">${esc(nm('abilities',p.ability))}${p.item ? ' · '+ico(p.item)+esc(p.item):''}</small></div></li>`).join('')}</ul>`;
 // Sprites locales (ver services/sprites.js). Si falta el archivo, el espacio queda vacío.
 const spriteFile = (kind, key) => {
   if (kind === 'trainers') return key;
@@ -121,7 +122,7 @@ const VIEWS = {
   setup: () => {
     const x = S.trainer;
     return `<h1>${t('set.title')}</h1><div class="card difficulty-card"><h3>${t('set.diff')}</h3><div class="difficulty-description"><b>${t('lvl.' + S.level)}</b><span>${t('lvl.d' + S.level)}</span></div><div class="lvls">${LEVELS.map((l) => `<button class="difficulty-choice ${l.id === 6 ? 'inf' : ''} ${l.id === S.level ? 'on' : ''}" data-act="lvl:${l.id}" aria-label="${t('lvl.' + l.id)}" aria-pressed="${l.id === S.level}"><b>${l.id}</b><small>${t('lvl.' + l.id)}</small></button>`).join('')}</div><small class="difficulty-note">Todos los Pokémon combatirán al nivel 50. La dificultad modifica la IA y los IVs/EVs de ambos equipos.</small></div>
-    <div class="teams" style="margin-top:1rem"><div class="card"><div class="row"><h3 style="flex:1">${t('set.mine')}</h3><button class="btn sec" data-act="reroll">${t('set.reroll')}</button></div>${teamList(S.team)}</div><div class="card"><h3>${t('set.foe')}: ${esc(x.nombre)}</h3>${teamList(trainerTeam(x, S.level))}</div></div>
+    <div class="teams" style="margin-top:1rem"><div class="card"><div class="row"><h3 style="flex:1">${t('set.mine')}</h3><button class="btn sec" data-act="reroll">${t('set.reroll')}</button></div>${editableTeamList(S.team)}</div><div class="card"><h3>${t('set.foe')}: ${esc(x.nombre)}</h3>${teamList(trainerTeam(x, S.level))}</div></div>
     <p style="text-align:center"><button class="btn" data-act="start">${t('set.go')}</button></p>`;
   },
   battle: () => {
@@ -381,6 +382,7 @@ const ACTIONS = {
   choosePractice: () => go('practice'),
   pick: (id) => { S.trainer = TRAINERS.find((x) => x.id === id); S.team = newPlayerTeam(S.level); go('setup'); },
   lvl: (n) => { S.level = +n; S.team = newPlayerTeam(S.level); render(); }, reroll: () => { S.team = newPlayerTeam(S.level); render(); },
+  teamUp: (n) => reorderTeam(Number(n), -1), teamDown: (n) => reorderTeam(Number(n), 1),
   start: () => {
     S.background = randomBattleBackground(S.background);
     S.foeMovesUsed = {}; S.ashBond = { me: null, foe: null }; S.inspect = null;
@@ -395,6 +397,12 @@ const ACTIONS = {
   result: () => { const s = S.battle.state(); finish(s.winner !== S.trainer.nombre); },
   again: () => { S.team = newPlayerTeam(S.level); go('setup'); },
 };
+function reorderTeam(index, direction) {
+  const target = index + direction;
+  if (!Array.isArray(S.team) || index < 0 || target < 0 || index >= S.team.length || target >= S.team.length) return;
+  [S.team[index], S.team[target]] = [S.team[target], S.team[index]];
+  render();
+}
 function finish(win) {
   const s = S.battle.state();
   S.result = { win, level: S.level, trainer: S.trainer.nombre, turns: s.turn, kos: s.foe.filter((p) => p.fainted).length, left: s.me.filter((p) => !p.fainted).length, team: win ? s.me.map((p) => ({ species: p.species, types: p.types || [], fainted: p.fainted })) : [] };
