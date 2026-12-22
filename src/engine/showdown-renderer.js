@@ -1,5 +1,7 @@
 import { BattleEffects, BattleMoveAnims, BattleOtherAnims } from './showdown-move-anims.ts';
 
+export const SHOWDOWN_ANIMATED_MOVE_IDS = Object.keys(BattleMoveAnims).sort();
+
 const BLOCKED_ASSETS = new Set(['icicle.png', 'lightning.png', 'bone.png', 'rocks.png', 'rock1.png', 'rock2.png']);
 const easing = (name) => ({
   linear: 'linear', accel: 'cubic-bezier(.4,0,1,1)', decel: 'cubic-bezier(0,0,.2,1)',
