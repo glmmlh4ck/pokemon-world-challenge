@@ -43,9 +43,6 @@ jobs:
       - name: Incluir efectos de sonido en el artefacto de Pages
         run: mkdir -p dist/audio && cp -R audio/se dist/audio/se
 
-      - name: Incluir efectos de sonido en el artefacto de Pages
-        run: mkdir -p dist/audio && cp -R audio/se dist/audio/se
-
       - name: Comprobar assets de animación publicados
         run: node scripts/check-animation-build.mjs
 
