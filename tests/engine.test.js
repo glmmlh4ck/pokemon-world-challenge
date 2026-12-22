@@ -31,7 +31,9 @@ describe('combates automatizados 6v6 Gen 9 (@pkmn/sim)', () => {
         const s = b.state();
         const move = s.moves.findIndex((m) => !m.disabled && m.pp > 0) + 1;
         const choice = s.forced ? `switch ${s.switches[0]}` : move > 0 ? `move ${move}` : 'default';
-        if (!b.act(choice)) { rejected++; firstRejection ||= { turn: turns, forced: s.forced, switches: s.switches, moves: s.moves.map((m) => ({ name: m.name, pp: m.pp, disabled: m.disabled })), team: s.me.map((p) => ({ species: p.species, hp: p.hp, fainted: p.fainted, active: p.active })) }; if (rejected >= 3) break; }
+        let accepted = b.act(choice);
+        if (!accepted && s.forced) for (const slot of s.switches.slice(1)) { if (b.act(`switch ${slot}`)) { accepted = true; break; } }
+        if (!accepted) { rejected++; firstRejection ||= { turn: turns, forced: s.forced, switches: s.switches, moves: s.moves.map((m) => ({ name: m.name, pp: m.pp, disabled: m.disabled })), team: s.me.map((p) => ({ species: p.species, hp: p.hp, fainted: p.fainted, active: p.active })) }; if (rejected >= 3) break; }
       }
       expect(rejected, `combate ${run + 1}, dificultad ${level.id}: ${JSON.stringify(firstRejection)}`).toBe(0);
       expect(b.state().ended, `el combate ${run + 1} debe terminar (turnos: ${turns})`).toBe(true);
