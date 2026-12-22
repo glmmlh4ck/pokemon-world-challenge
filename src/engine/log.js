@@ -76,7 +76,7 @@ export function translate(lines, foe, initialState = null) {
     } else if (kind === '-heal' || kind === '-sethp') {
       const current = condition(a[1]);
       if (current) hp.set(a[0], current);
-    } else if (kind === 'turn' || kind === 'upkeep' || kind === 'faint') {
+    } else if (kind === 'turn' || kind === 'upkeep') {
       activeMove = null;
     }
   }
