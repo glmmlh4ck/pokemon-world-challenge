@@ -97,6 +97,7 @@ it('detecta el número de golpes de un movimiento múltiple para repetir su core
     '|-damage|p2a: Snorlax|80/100',
     '|-damage|p2a: Snorlax|70/100',
     '|-damage|p2a: Snorlax|60/100',
+    '|faint|p2a: Snorlax',
     '|-hitcount|p2a: Snorlax|4',
   ], 'Rival');
   expect(steps.find((step) => step.fx[0] === 'move')?.hits).toBe(4);
