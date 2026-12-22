@@ -8,13 +8,13 @@ import { translate } from '../engine/log.js';
 import { saveResult, loadResults } from '../game/storage.js';
 import { snap, applyFx } from '../game/playback.js';
 import { loadSettings, saveSettings, applyTheme } from '../services/settings.js';
-import { loadAnimationCatalog, animationForMove, playAnimationTimings } from '../engine/animations.js';
+import { loadAnimationCatalog, animationForMove, playAnimationTimings, playSpriteAnimation } from '../engine/animations.js';
 
 const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d9b100', Grass: '#5fa83a', Ice: '#5fb8b4', Fighting: '#c22e28', Poison: '#a33ea1', Ground: '#c9a04a', Flying: '#8d74e8', Psychic: '#f95587', Bug: '#8a9a10', Rock: '#9a8a2c', Ghost: '#735797', Dragon: '#6f35fc', Dark: '#705746', Steel: '#8d8da8', Fairy: '#d685ad' };
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', dexSearch: '', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null };
+const S = { route: 'home', dexSearch: '', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const BATTLE_BACKGROUNDS = ['battlebgBosque.png', 'battlebgBosqueLila.png', 'battlebgCuevaCristales.png', 'battlebgCuevaSubarina.png', 'battlebgDesierto.jpg', 'battlebgEstadio.png', 'battlebgPlaya.jpg', 'battlebgSnow.png', 'battlebgTemplo.png', 'battlebgVolcan.png'];
 const randomBattleBackground = (previous) => {
@@ -160,7 +160,7 @@ const VIEWS = {
     else if (s.forced) ctl = `<div class="pgrid forced-pick">${s.me.map((p, i) => ({ p, n: i + 1 })).map(({ p, n }) => card(p, n)).join('')}</div>`;
     else ctl = `<div class="acts">${s.moves.map((m) => `<button class="mv" style="background:${TC[m.type]}" data-act="mv:${m.slot}" ${m.disabled || P ? 'disabled' : ''}><b>${esc(nm('moves', m.name))}</b><br><i>${TES[m.type] || m.type}</i><small>PP ${m.pp}/${m.max}${m.power ? ` · potencia ${m.power}` : ''}${m.acc ? ` · acierta ${m.acc} %` : ''}</small><small>${esc(m.fx || '')}</small></button>`).join('')}</div><div class="strip">${s.me.map((p, i) => slot(p, i + 1)).join('')}</div>`;
     return `<div class="top"><button class="lnk" data-act="go:home">${t('b.exit')}</button><div class="row trainer-top">${av(S.trainer, false)}<b>${esc(S.trainer.nombre)}</b></div><span class="cnt">${kos}/6</span><span><b>tumbados</b><br><small>${t('b.record')}: ${rec}</small></span><button class="lnk${S.cfg.speed === 2 ? ' on' : ''}" data-act="speed:${S.cfg.speed === 2 ? 1 : 2}">x2</button><button class="lnk" data-act="cfg">Ajustes</button></div>${S.showCfg ? cfgPanel() : ''}
-    <div class="field" style="background-image:linear-gradient(#251c3340,#8f84a340 45%,#e6e1ee40),url('${BASE}backgrounds/${S.background}');background-size:cover;background-position:center">${atmosphere}<div class="plat f"></div><div class="plat m"></div>${fieldHazards('foe')}${fieldHazards('me')}${foe ? `<div class="spr f inspect-mon ${S.fainting === 'foe' ? 'fainting' : ''} ${st(foe) ? `state-${st(foe)}` : ''}" data-act="inspect:foe" title="Ver movimientos revelados del rival">${pk(foe.ash ? 'Greninja-Ash' : foe.species, foe.types, 'pokemon', 'xl', foe.gender)}</div>` : ''}${me ? `<div class="spr m inspect-mon ${S.fainting === 'me' ? 'fainting' : ''} ${st(me) ? `state-${st(me)}` : ''}" data-act="inspect:me" title="Ver información de tu Pokémon">${pk(me.ash ? 'Greninja-Ash' : me.species, me.types, 'pokemon-back', 'xl', me.gender)}</div>` : ''}${S.anim ? `<div class="battle-fx type-${S.anim.type.toLowerCase()} mode-${S.anim.mode} move-${S.anim.move || ''} ability-${S.anim.ability || ''} side-${S.anim.side}" style="--fx-color:${S.anim.color}" key="${S.anim.key}"><span class="fx-projectile"></span><span class="fx-impact"></span><span class="fx-spark"></span></div>` : ''}
+    <div class="field" style="background-image:linear-gradient(#251c3340,#8f84a340 45%,#e6e1ee40),url('${BASE}backgrounds/${S.background}');background-size:cover;background-position:center">${atmosphere}<div class="plat f"></div><div class="plat m"></div>${fieldHazards('foe')}${fieldHazards('me')}${foe ? `<div class="spr f inspect-mon ${S.fainting === 'foe' ? 'fainting' : ''} ${st(foe) ? `state-${st(foe)}` : ''}" data-act="inspect:foe" title="Ver movimientos revelados del rival">${pk(foe.ash ? 'Greninja-Ash' : foe.species, foe.types, 'pokemon', 'xl', foe.gender)}</div>` : ''}${me ? `<div class="spr m inspect-mon ${S.fainting === 'me' ? 'fainting' : ''} ${st(me) ? `state-${st(me)}` : ''}" data-act="inspect:me" title="Ver información de tu Pokémon">${pk(me.ash ? 'Greninja-Ash' : me.species, me.types, 'pokemon-back', 'xl', me.gender)}</div>` : ''}${S.anim ? `<div class="battle-fx type-${S.anim.type.toLowerCase()} mode-${S.anim.mode} move-${S.anim.move || ''} ability-${S.anim.ability || ''} side-${S.anim.side}" data-animation-id="${S.anim.animationId}" style="--fx-color:${S.anim.color}" key="${S.anim.key}"><canvas class="animation-canvas" aria-hidden="true"></canvas><span class="fx-projectile"></span><span class="fx-impact"></span><span class="fx-spark"></span></div>` : ''}
     ${foe ? `<div class="box f">${balls}<b>${esc(nm('species', foe.species))} <small class="gender-mark">${genderMark(foe.gender)}</small></b>${hp(foe, 'foe', 'active-' + (s.foe.indexOf(foe) + 1))}<div>${tags(foe.types)}</div>${sb(foe)}${hazardChips('foe')}</div>` : ''}
     ${me ? `<div class="box m"><b>${esc(nm('species', me.species))} <small class="gender-mark">${genderMark(me.gender)}</small></b>${hp(me, 'me', 'active-' + (s.me.indexOf(activeMe || me) + 1))}<div class="hpn">${me.hp}/${me.max}</div>${sb(me)}${hazardChips('me')}</div>` : ''}</div>
     <div class="msgb" id="log">${S.log.slice(-80).map((l) => `<p class="${l.cls}">${esc(l.txt)}</p>`).join('')}${P ? '<button class="play-skip lnk" data-act="skip">Saltar turno</button>' : `<p class="q">${esc(msg)}</p>`}</div>${panel + ctl}${inspectPanel}`;
@@ -206,6 +206,15 @@ function render() {
       fresh.parentNode.classList.add(fresh.naturalWidth > 0 ? 'ok' : 'img-error');
     }
   });
+  const animationCanvas = root.querySelector('.animation-canvas');
+  if (animationCanvas && S.anim?.animationId && S.animationCatalog.length && S.renderedAnimationKey !== S.anim.key) {
+    S.stopAnimationVisual?.();
+    const animation = S.animationCatalog.find((entry) => entry.id === S.anim.animationId);
+    S.stopAnimationVisual = playSpriteAnimation(animationCanvas, animation, `${import.meta.env.BASE_URL}animations/sprites/`, S.anim.side);
+    S.renderedAnimationKey = S.anim.key;
+  } else if (!animationCanvas || !S.anim) {
+    S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null;
+  }
   const l = root.querySelector('#log'); if (l) l.scrollTop = l.scrollHeight;
   for (const el of root.querySelectorAll('.bar[data-hp-key]')) {
     const fill = el.querySelector('b'), before = previousBars.get(el.dataset.hpKey), target = el.dataset.hpValue;
@@ -216,8 +225,9 @@ function render() {
     }
   }
 }
-function go(r) { clearTimeout(timer); S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.play = null; S.anim = null; S.fainting = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
+function go(r) { clearTimeout(timer); S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null; S.play = null; S.anim = null; S.fainting = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
 function applyPlaybackStep(P, st) {
+  S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null;
   S.anim = null;
   if (st.fx?.[0] === 'faint') S.fainting = String(st.fx[1] || '').startsWith('p1') ? 'me' : 'foe';
   const abilityFx = st.fx?.[0] === '-activate' || st.fx?.[0] === '-ability' || st.fx?.[0] === '-formechange' || st.fx?.[0] === '-weather' || st.fx?.[0] === '-start';
@@ -268,13 +278,13 @@ function applyPlaybackStep(P, st) {
 function tick() {
   const P = S.play; if (!P) return;
   const st = P.q.shift();
-  if (!st) { S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.play = null; S.anim = null; S.fainting = null; render(); return; }
+  if (!st) { S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null; S.play = null; S.anim = null; S.fainting = null; render(); return; }
   applyPlaybackStep(P, st); render();
   const delay = S.fainting ? Math.max(700, 900 / S.cfg.speed) : (st.txt ? 900 : 400) / S.cfg.speed;
   timer = setTimeout(() => { if (S.fainting) { S.fainting = null; render(); } tick(); }, delay);
 }
 function skip() {
-  clearTimeout(timer); S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.fainting = null;
+  clearTimeout(timer); S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null; S.fainting = null;
   if (S.play) {
     const P = S.play;
     for (const st of P.q) applyPlaybackStep(P, st);
