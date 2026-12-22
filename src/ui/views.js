@@ -113,8 +113,8 @@ const VIEWS = {
     const sb = (p) => (p.status ? `<span class="sb state-${st(p)}">${statusNames[p.status] || p.status.toUpperCase()}</span>` : '') + Object.entries(p.volatiles || {}).map(([k, v]) => `<span class="sb volatile">${k === 'encore' ? `OTRA VEZ · ${v.turns || 0}T` : volatileNames[k] || esc(v.label || k.toUpperCase())}${k === 'perish' && v.count ? ` · ${v.count}` : ''}</span>`).join('') + Object.entries(p.boosts || {}).filter(([, n]) => n).map(([k, n]) => `<span class="sb ${n > 0 ? 'up' : 'dn'}">${STN[k] || k} ${n > 0 ? '+' : '−'}${Math.abs(n)}</span>`).join('');
     const hazardNames = { stealthrock: 'Trampa Rocas', spikes: 'Púas', toxicspikes: 'Púas Tóxicas', stickyweb: 'Red Viscosa' };
     const weatherId = toID(P ? P.D.weather : s.weather);
-    const terrainId = toID(P ? P.D.terrain : s.terrain);
-    const weatherNames = { raindance: 'Lluvia', sunnyday: 'Sol', desolateland: 'Sol abrasador', primordialsea: 'Lluvia torrencial', sandstorm: 'Tormenta de arena', hail: 'Granizo', snowscape: 'Nieve', deltastream: 'Vientos fuertes' };
+    const terrainId = toID(P ? P.D.terrain : s.terrain).replace(/terrain$/, '');
+    const weatherNames = { raindance: 'Lluvia', sunnyday: 'Sol', desolateland: 'Sol abrasador', primordialsea: 'Lluvia torrencial', sandstorm: 'Tormenta de arena', hail: 'Granizo', snow: 'Nieve', snowscape: 'Nieve', deltastream: 'Vientos fuertes' };
     const terrainNames = { electric: 'Campo eléctrico', grassy: 'Campo de hierba', psychic: 'Campo psíquico', misty: 'Campo de niebla' };
     const atmosphere = weatherId || terrainId ? `<div class="field-atmosphere weather-${weatherId} terrain-${terrainId}" aria-hidden="true"><span>${weatherNames[weatherId] || ''}${weatherId && terrainId ? ' · ' : ''}${terrainNames[terrainId] || ''}</span>${Array.from({ length: 12 }, () => '<i></i>').join('')}</div>` : '';
     const hazardChips = (side) => { const hs = s.hazards?.[side] || []; return hs.length ? `<div class="hazard-side"><b>Trampas en su campo</b>${hs.map((h) => `<span class="hazard-chip">${hazardNames[h.id] || h.id}${h.id === 'spikes' || h.id === 'toxicspikes' ? ` ×${h.layers}` : ''}</span>`).join('')}</div>` : ''; };
