@@ -170,7 +170,7 @@ const VIEWS = {
     const balls = `<div class="balls">${fb.map((f) => `<span class="ball${f ? ' ko' : ''}"></span>`).join('')}</div>`;
     const card = (p, n) => {
       const selectable = s.switches.includes(n) && !p.fainted && p.hp > 0;
-      const inner = `${pk(p.species, p.types, 'pokemon', 'md', p.gender)}<div><b>${esc(nm('species', p.species))} ${genderBadge(p.gender)}<small>${p.fainted || p.hp <= 0 ? 'Debilitado' : `PS ${p.hp}/${p.max}`}</small><small>${esc(nm('abilities', p.ability) || p.ability || '—')} · ${p.item ? esc(nm('items', p.item) || p.item) : 'Sin objeto'}</small></div>`;
+      const inner = `${pk(p.species, p.types, 'pokemon', 'md', p.gender)}<div><b>${esc(nm('species', p.species))} ${genderBadge(p.gender)}</b><small>${p.fainted || p.hp <= 0 ? 'Debilitado' : `PS ${p.hp}/${p.max}`}</small><small>${esc(nm('abilities', p.ability) || p.ability || '—')} · ${p.item ? esc(nm('items', p.item) || p.item) : 'Sin objeto'}</small></div>`;
       return selectable ? `<button class="pc" data-act="peek:${n}">${inner}</button>` : `<div class="pc ko" aria-disabled="true">${inner}</div>`;
     };
     const slot = (p, n) => { const inner = `${pk(p.species, p.types, 'minis')}${hp(p, 'me', 'team-' + n)}`; return p.active ? `<div class="sl on">${inner}</div>` : p.fainted ? `<div class="sl ko">${inner}</div>` : `<button class="sl" data-act="peek:${n}" ${P ? 'disabled' : ''}>${inner}</button>`; };
