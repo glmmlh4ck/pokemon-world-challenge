@@ -216,7 +216,7 @@ function render() {
     }
   }
 }
-function go(r) { clearTimeout(timer); S.play = null; S.anim = null; S.fainting = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
+function go(r) { clearTimeout(timer); S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.play = null; S.anim = null; S.fainting = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
 function applyPlaybackStep(P, st) {
   S.anim = null;
   if (st.fx?.[0] === 'faint') S.fainting = String(st.fx[1] || '').startsWith('p1') ? 'me' : 'foe';
@@ -268,13 +268,13 @@ function applyPlaybackStep(P, st) {
 function tick() {
   const P = S.play; if (!P) return;
   const st = P.q.shift();
-  if (!st) { S.play = null; S.anim = null; S.fainting = null; render(); return; }
+  if (!st) { S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.play = null; S.anim = null; S.fainting = null; render(); return; }
   applyPlaybackStep(P, st); render();
   const delay = S.fainting ? Math.max(700, 900 / S.cfg.speed) : (st.txt ? 900 : 400) / S.cfg.speed;
   timer = setTimeout(() => { if (S.fainting) { S.fainting = null; render(); } tick(); }, delay);
 }
 function skip() {
-  clearTimeout(timer); S.fainting = null;
+  clearTimeout(timer); S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.fainting = null;
   if (S.play) {
     const P = S.play;
     for (const st of P.q) applyPlaybackStep(P, st);
