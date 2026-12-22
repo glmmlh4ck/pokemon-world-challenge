@@ -125,6 +125,11 @@ export function translate(lines, foe, initialState = null) {
       const label = field.replace(/ Terrain$/i, '');
       const terrainNames = { Electric: 'Campo eléctrico', Grassy: 'Campo de hierba', Psychic: 'Campo psíquico', Misty: 'Campo de niebla' };
       push(start ? `¡Se activa ${terrainNames[label] || field}!` : `Terminó ${terrainNames[label] || field}.`, 'weather');
+    } else if (k === '-sidestart' || k === '-sideend') {
+      const field = String(a[1] || '').replace(/^move: /i, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const labels = { reflect: 'Reflejo', lightscreen: 'Pantalla de Luz', auroraveil: 'Velo Aurora', safeguard: 'Salvaguarda', mist: 'Neblina', tailwind: 'Viento Afín', wideguard: 'Vastaguardia', quickguard: 'Anticipo', craftyshield: 'Truco Defensa', matblock: 'Velo Defensa' };
+      const label = labels[field] || String(a[1] || '').replace(/^move: /i, '');
+      push(k === '-sidestart' ? `${label} protege el campo de ${a[0].startsWith('p1') ? 'tu equipo' : foe}.` : `El efecto de ${label} terminó en el campo de ${a[0].startsWith('p1') ? 'tu equipo' : foe}.`, 'weather');
     } else if (k === '-start') {
       const ability = String(a[1] || '').match(/^ability: (Protosynthesis|Quark Drive)$/i);
       if (ability) activeAbilities.add(`${a[0]}|${ability[1].toLowerCase().replace(/\s/g, '')}`);

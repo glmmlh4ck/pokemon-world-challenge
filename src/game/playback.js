@@ -1,7 +1,7 @@
 // Reproducción por pasos: parte de la foto anterior al turno y aplica los eventos uno a uno (función pura, testable).
 const act = (a) => a.find((p) => p.active) || a[0];
 const cp = (p) => ({ ...p, boosts: { ...p.boosts }, volatiles: { ...(p.volatiles || {}) } });
-export const snap = (s) => ({ turn: s.turn || 0, weather: s.weather || '', terrain: s.terrain || '', me: cp(act(s.me)), foe: cp(act(s.foe)), fb: Object.fromEntries(s.foe.map((p) => [p.species, p.fainted])) });
+export const snap = (s) => ({ turn: s.turn || 0, weather: s.weather || '', terrain: s.terrain || '', sideConditions: { me: (s.sideConditions?.me || []).map((x) => ({ ...x })), foe: (s.sideConditions?.foe || []).map((x) => ({ ...x })) }, me: cp(act(s.me)), foe: cp(act(s.foe)), fb: Object.fromEntries(s.foe.map((p) => [p.species, p.fainted])) });
 const parse = (str, cur) => {
   const [f = '', st = ''] = (str || '').split(' '), m = /^(\d+)(?:\/(\d+))?$/.exec(f);
   return { hp: m ? +m[1] : cur.hp, max: m && m[2] ? +m[2] : cur.max, status: st === 'fnt' ? '' : st };
@@ -17,6 +17,18 @@ export function applyFx(D, fx, look) {
     return;
   }
   if (k === '-fieldend') { D.terrain = ''; return; }
+  if (k === '-sidestart' || k === '-sideend') {
+    const side = String(who || '').startsWith('p1') ? 'me' : 'foe';
+    const id = String(a1 || '').replace(/^move: /i, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    D.sideConditions ||= { me: [], foe: [] };
+    D.sideConditions[side] ||= [];
+    if (k === '-sidestart') {
+      if (!D.sideConditions[side].some((entry) => entry.id === id)) D.sideConditions[side].push({ id, turns: 0 });
+    } else {
+      D.sideConditions[side] = D.sideConditions[side].filter((entry) => entry.id !== id);
+    }
+    return;
+  }
   if (k === 'turn') {
     D.turn = +(a1 || D.turn + 1);
     for (const side of ['me', 'foe']) for (const [id, v] of Object.entries(D[side].volatiles || {})) {
