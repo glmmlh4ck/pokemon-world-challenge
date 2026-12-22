@@ -400,7 +400,7 @@ const ACTIONS = {
     S.log = translate(S.battle.events(), S.trainer.nombre).filter((l) => l.txt); go('battle');
     startBattleSound();
   },
-  mv: (n) => act('move ' + n), inspect: (side) => { S.inspect = S.inspect === side ? null : side; render(); }, noop: () => {}, closeinspect: () => { S.inspect = null; render(); }, sw: (n) => act('switch ' + n), peek: (n) => { S.peek = S.peek === +n ? null : +n; render(); }, unpeek: () => { S.peek = null; render(); },
+  mv: (n) => act('move ' + n), inspect: (side) => { S.inspect = S.inspect === side ? null : side; render(); }, noop: () => {}, closeinspect: () => { S.inspect = null; render(); }, sw: (n) => { S.inspect = null; S.peek = null; act('switch ' + n); }, peek: (n) => { S.peek = S.peek === +n ? null : +n; render(); }, unpeek: () => { S.peek = null; render(); },
   forfeit: () => finish(false), skip, cfg: () => { S.showCfg = !S.showCfg; render(); },
   speed: (n) => { S.cfg.speed = +n; saveSettings(S.cfg); render(); }, theme: (k) => { S.cfg.theme = k; saveSettings(S.cfg); applyTheme(k); render(); },
   result: () => { const s = S.battle.state(); finish(s.winner !== S.trainer.nombre); },
