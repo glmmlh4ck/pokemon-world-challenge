@@ -151,8 +151,8 @@ export function playAnimationTimings(animation, baseUrl = './', AudioCtor = glob
       const loadNext = () => {
         if (index >= extensions.length) return;
         audio.src = `${baseUrl}audio/se/${encodeURIComponent(sound)}.${extensions[index++]}`;
-        const master = typeof masterVolume === 'function' ? masterVolume() : masterVolume;
-      audio.volume = volume * Math.max(0, Math.min(1, (Number(master) || 0) / 100));
+          const master = typeof masterVolume === 'function' ? masterVolume() : masterVolume;
+        audio.volume = volume * Math.max(0, Math.min(1, (Number(master) || 0) / 100));
         try { audio.playbackRate = pitch; } catch { /* No compatible en todos los navegadores. */ }
         const result = audio.play?.();
         if (result?.catch) result.catch(() => {});
