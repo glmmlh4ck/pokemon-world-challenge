@@ -33,7 +33,7 @@ export function animationForMove(catalog, moveName, type = 'Normal') {
   const move = normalize(moveName);
   const preferred = ({
     explosion: 8, selfdestruct: 8, mindblown: 8,
-    swordsdance: 14, calm mind: 14, recover: 15, roost: 15,
+    swordsdance: 14, calmmind: 14, recover: 15, roost: 15,
     transform: 17, cut: 19, smokescreen: 23, protect: 32,
     megavolution: 34, flamethrower: 35, fireblast: 35,
     blizzard: 36, icebeam: 36, thunder: 10, thunderbolt: 10,
