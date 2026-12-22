@@ -29,3 +29,21 @@ it('la reproducción por pasos termina cada turno en el mismo estado que el moto
   }
   expect(bad.slice(0, 5)).toEqual([]);
 });
+
+
+it('conserva las pantallas defensivas al iniciar y terminar Reflejo, Pantalla de Luz y Velo Aurora', () => {
+  const D = snap({
+    turn: 1, weather: '', terrain: '',
+    sideConditions: { me: [], foe: [] },
+    me: [{ active: true, hp: 100, max: 100, boosts: {}, volatiles: {} }],
+    foe: [{ active: true, hp: 100, max: 100, boosts: {}, volatiles: {} }],
+  });
+  applyFx(D, ['-sidestart', 'p1: Jugador', 'move: Reflect']);
+  applyFx(D, ['-sidestart', 'p1: Jugador', 'move: Light Screen']);
+  applyFx(D, ['-sidestart', 'p2: Rival', 'move: Aurora Veil']);
+  expect(D.sideConditions.me.map((x) => x.id)).toEqual(['reflect', 'lightscreen']);
+  expect(D.sideConditions.foe.map((x) => x.id)).toEqual(['auroraveil']);
+  applyFx(D, ['-sideend', 'p1: Jugador', 'move: Reflect']);
+  expect(D.sideConditions.me.map((x) => x.id)).toEqual(['lightscreen']);
+  expect(D.sideConditions.foe.map((x) => x.id)).toEqual(['auroraveil']);
+});
