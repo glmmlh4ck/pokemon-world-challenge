@@ -677,3 +677,21 @@ footer{text-align:center;padding:1rem}
 .practice-controls{display:flex;justify-content:center;margin-top:.65rem}
 .practice-infinite{display:block;color:#198b4b;font-weight:800;margin:.2rem 0}
 @media(max-width:640px){.practice-heading{align-items:flex-start;flex-direction:column;gap:.15rem}.practice-heading>b{font-size:.78rem}.practice-moves{grid-template-columns:repeat(2,minmax(0,1fr));max-height:58vh}.practice-move{padding:.45rem}.practice-move b{font-size:.78rem}}
+
+
+/* Pantallas defensivas: barreras translúcidas en primer plano, como en Showdown. */
+.screen-barrier{position:absolute;z-index:8;pointer-events:none;width:48%;height:46%;isolation:isolate}
+.screen-barrier.me{left:2%;bottom:2%;transform:perspective(520px) rotateY(-12deg)}
+.screen-barrier.foe{right:2%;top:1%;transform:perspective(520px) rotateY(12deg)}
+.screen-plane{position:absolute;inset:0;display:block;border:2px solid #fff9;border-radius:48% 48% 8px 8px;clip-path:polygon(13% 0,87% 0,100% 100%,0 100%);opacity:.7;backdrop-filter:blur(1.2px);box-shadow:inset 0 0 18px #fff8,0 0 12px currentColor;transform:translateX(calc(var(--screen-index,0)*5px)) scaleX(calc(1 - var(--screen-index,0)*.025));animation:screen-shimmer 2.4s ease-in-out infinite alternate}
+.screen-plane:before,.screen-plane:after{content:"";position:absolute;inset:8% 12%;border:1px solid currentColor;clip-path:polygon(13% 0,87% 0,100% 100%,0 100%);opacity:.65}
+.screen-plane:after{inset:0;background:repeating-linear-gradient(115deg,transparent 0 17px,#ffffff20 18px 20px,transparent 21px 34px);border:0}
+.screen-plane.reflect{color:#ff777e;border-color:#ffc1c4;background:linear-gradient(105deg,#ff526d22,#ff8e9b9c 48%,#ff526d35)}
+.screen-plane.lightscreen{color:#ffe66c;border-color:#fff2a1;background:linear-gradient(105deg,#ffe66c22,#fff09a99 48%,#ffdf4530)}
+.screen-plane.auroraveil{color:#8cf4ff;border-color:#f6caff;background:linear-gradient(115deg,#55e8ff66,#c88dff72 48%,#a7fff17a);box-shadow:inset 0 0 24px #fff9,0 0 18px #8cf4ff}
+.screen-plane.safeguard{color:#b4f7bd;border-color:#e1ffe4;background:linear-gradient(105deg,#8af2a522,#b7ffd18c 48%,#72e5a533)}
+.screen-plane.mist{color:#d5e0ed;border-color:#fff;background:linear-gradient(105deg,#b9c8d933,#f2f7ff99 48%,#a6bbd744)}
+.screen-plane.wideguard,.screen-plane.quickguard,.screen-plane.craftyshield,.screen-plane.matblock{color:#8fd8ff;border-color:#d8f6ff;background:linear-gradient(105deg,#55caff22,#a8e9ff9c 48%,#55caff35)}
+@keyframes screen-shimmer{from{filter:brightness(.92);opacity:.58}to{filter:brightness(1.18);opacity:.82}}
+@media(max-width:640px){.screen-barrier{width:49%;height:43%}.screen-barrier.me{left:0;bottom:2%}.screen-barrier.foe{right:0;top:1%}.screen-plane{border-width:1.5px}}
+@media(prefers-reduced-motion:reduce){.screen-plane{animation:none}}
