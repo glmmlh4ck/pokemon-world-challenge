@@ -38,18 +38,19 @@ export function createBattleAudio({ baseUrl = './', AudioCtor = globalThis.Audio
     const number = Number(nationalDexNumber);
     if (!Number.isInteger(number) || number < 1 || cryVolume <= 0) return null;
     const stem = `audio/se/Cries/${String(number).padStart(3, '0')}Cry`;
-    const audio = make(url(`${stem}.ogg`), cryVolume);
-    if (!audio) return null;
-    let fallbackUsed = false;
-    audio.onerror = () => {
-      if (fallbackUsed) return;
-      fallbackUsed = true;
-      const fallback = make(url(`${stem}.wav`), cryVolume);
-      if (fallback) play(fallback);
+    const candidates = [`${stem}.ogg`, `${stem}.mp3`, `${stem}.wav`,
+      `audio/se/Cries/${number}.ogg`, `audio/se/Cries/${number}.mp3`, `audio/se/Cries/${number}.wav`];
+    let index = 0;
+    const playNext = () => {
+      if (index >= candidates.length) return null;
+      const current = make(url(candidates[index++]), cryVolume);
+      if (!current) return null;
+      cries.add(current);
+      current.onended = () => cries.delete(current);
+      current.onerror = () => { cries.delete(current); playNext(); };
+      return play(current);
     };
-    cries.add(audio);
-    audio.onended = () => cries.delete(audio);
-    return play(audio);
+    return playNext();
   };
   const setVolumes = (settings = {}) => {
     if (Number.isFinite(Number(settings.musicVolume))) musicVolume = Math.max(0, Math.min(100, Number(settings.musicVolume)));

@@ -55,3 +55,17 @@ it('aplica el volumen general a los efectos de movimientos', () => {
   expect(FakeAudio.instances[0].volume).toBeCloseTo(0.4);
   expect(FakeAudio.instances[0].src).toBe('./audio/se/Impact.ogg');
 });
+
+it('prueba MP3 y nombres alternativos cuando el OGG estándar no existe', () => {
+  FakeAudio.instances = [];
+  const audio = createBattleAudio({ baseUrl: './', AudioCtor: FakeAudio });
+  const meltan = audio.playCry(808);
+  expect(meltan.src).toBe('./audio/se/Cries/808Cry.ogg');
+  meltan.onerror();
+  expect(FakeAudio.instances.at(-1).src).toBe('./audio/se/Cries/808Cry.mp3');
+  const ogerpon = audio.playCry(1005);
+  ogerpon.onerror();
+  ogerpon.onerror();
+  ogerpon.onerror();
+  expect(FakeAudio.instances.at(-1).src).toBe('./audio/se/Cries/1005.ogg');
+});
