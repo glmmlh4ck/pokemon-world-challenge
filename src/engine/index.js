@@ -261,5 +261,5 @@ const MOVE_FX_COLORS = { Normal: '#d8d2bd', Fire: '#ff7138', Water: '#48b9ff', E
 export function moveVisual(name) {
   const move = dex.moves.get(name);
   const type = move.exists ? move.type : 'Normal';
-  return { type, category: move.exists ? move.category : 'Physical', color: MOVE_FX_COLORS[type] || MOVE_FX_COLORS.Normal };
+  return { exists: move.exists, name: move.name, type, category: move.exists ? move.category : 'Physical', color: MOVE_FX_COLORS[type] || MOVE_FX_COLORS.Normal };
 }
