@@ -42,7 +42,8 @@ describe('audio de batalla', () => {
     audio.setVolumes({ musicVolume: 0 });
     audio.setVolumes({ musicVolume: 30 });
     expect(FakeAudio.instances.at(-1).src).toBe(track.url);
-  });\n  it('reproduce el grito nacional del Pokémon con el volumen elegido', () => {
+  });
+  it('reproduce el grito nacional del Pokémon con el volumen elegido', () => {
     FakeAudio.instances = [];
     const audio = createBattleAudio({ baseUrl: './', AudioCtor: FakeAudio });
     audio.setVolumes({ cryVolume: 80 });
