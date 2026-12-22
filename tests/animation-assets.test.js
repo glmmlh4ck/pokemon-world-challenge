@@ -35,7 +35,7 @@ describe('integración de animaciones', () => {
     const usable = normalizeAnimationCatalog(source);
     expect(animationForMove(usable, 'Flamethrower', 'Fire')?.id).toBe(35);
     expect(animationForMove(usable, 'Terremoto', 'Ground')?.id).toBe(27);
-    expect(animationForMove(usable, 'movimiento inventado', 'Fairy')?.id).toBe(31);
+    expect(animationForMove(usable, 'movimiento inventado', 'Normal')?.id).toBe(31);
     expect(animationForMove([], 'Tackle')).toBeNull();
   });
 
