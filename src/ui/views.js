@@ -66,7 +66,7 @@ const im = (kind, key, fb, cls = '', gender = '') => {
   let file = spriteFile(kind, key);
   if (kind !== 'minis' && gender === 'F' && FEMALE_SPRITES.has(file)) file += '_female';
   else if (kind !== 'minis' && gender === 'M' && file === 'MEOWSTIC') file += '_male';
-  return `<span class="av ${cls}"><img loading="lazy" decoding="async" src="${BASE}${kind}/${esc(file)}.png" alt="">${fb || ""}</span>`;
+  return `<span class="av ${cls}"><img loading="lazy" decoding="async" src="${BASE}${kind}/${esc(file)}.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.classList.add('img-error')">${fb || ""}</span>`;
 };
 const av = (x, big) => im('trainers', x.sprite || x.id, emb(['Ghost', 'Dragon'], x.nombre[0], big), big ? 'big' : '');
 const pk = (sp, types, kind, big, gender = '') => im(kind, spriteKey(sp), emb(types, sp.slice(0, 2), !!big), big === true ? 'big' : big || '', gender);
@@ -182,6 +182,7 @@ function render() {
   const previousBars = new Map([...root.querySelectorAll('.bar[data-hp-key]')].map((el) => [el.dataset.hpKey, el.dataset.hpValue]));
   const nav = [['home', 'nav.home'], ['trainers', 'nav.trainers'], ['dex', 'Pokédex']];
   root.innerHTML = `<header><button class="logo" data-act="go:home">${logo}<span>Pokémon World Challenge<small>GEN 9</small></span></button><nav>${nav.map(([r, k]) => `<button class="${S.route === r ? 'on' : ''}" data-act="go:${r}">${t(k)}</button>`).join('')}</nav></header><main>${VIEWS[S.route]()}</main><footer><small>Proyecto de fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. · <button class="lnk" data-act="go:sprites">Comprobar sprites</button></small></footer>`;
+  root.querySelectorAll('.av img').forEach((img) => { if (img.complete) img.parentNode.classList.add(img.naturalWidth > 0 ? 'ok' : 'img-error'); });
   const l = root.querySelector('#log'); if (l) l.scrollTop = l.scrollHeight;
   for (const el of root.querySelectorAll('.bar[data-hp-key]')) {
     const fill = el.querySelector('b'), before = previousBars.get(el.dataset.hpKey), target = el.dataset.hpValue;
