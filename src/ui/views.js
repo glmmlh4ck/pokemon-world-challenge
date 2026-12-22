@@ -17,7 +17,7 @@ const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', dexSearch: '', practiceSearch: '', practice: false, practiceMove: '', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
+const S = { route: 'home', dexSearch: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const POKEMON_CRY_NUMBERS = new Map(allPokemonDex().map((p) => [toID(p.name), p.num]));
 const cryNumber = (species) => POKEMON_CRY_NUMBERS.get(toID(species)) || POKEMON_CRY_NUMBERS.get(toID(String(species).split('-')[0])) || 0;
@@ -44,7 +44,7 @@ const bar = (p) => `<div class="bar"><b class="${pct(p) < 20 ? 'low' : pct(p) < 
 const genderMark = (g) => g === 'M' ? '♂' : g === 'F' ? '♀' : '⚪';
 const genderName = (g) => g === 'M' ? 'Macho' : g === 'F' ? 'Hembra' : 'Sin género';
 const teamList = (sets) => `<ul class="team-preview">${describeTeam(sets).map((p) => `<li>${pk(p.species, p.types, 'minis')}<div><b class="team-name" title="${esc(nm('species', p.species))}">${esc(nm('species', p.species))} <small class="gender-mark">${genderMark(p.gender)}</small></b><small>Nv ${p.level}</small><span class="team-types">${tags(p.types)}</span><small class="team-extra">${esc(nm('abilities', p.ability))}${p.item ? ' · ' + ico(p.item) + esc(p.item) : ''}</small></div></li>`).join('')}</ul>`;
-const editableTeamList = (sets) => `<p class="team-order-hint">↕️ Cambia el orden con las flechas. El Pokémon de la posición 1 será el primero en salir.</p><ul class="team-preview team-preview-editable">${describeTeam(sets).map((p, i) => `<li data-team-slot="${i}" data-team-species="${esc(p.species)}"><div class="team-order-controls"><b>${i+1}º</b><button class="team-move" data-act="teamUp:${i}" aria-label="Subir ${esc(nm('species',p.species))}" title="Subir" ${i===0?'disabled':''}>↑</button><button class="team-move" data-act="teamDown:${i}" aria-label="Bajar ${esc(nm('species',p.species))}" title="Bajar" ${i===sets.length-1?'disabled':''}>↓</button></div>${pk(p.species,p.types,'minis')}<div><b class="team-name" title="${esc(nm('species',p.species))}">${esc(nm('species',p.species))} <small class="gender-mark">${genderMark(p.gender)}</small></b><small>Nv ${p.level}</small><span class="team-types">${tags(p.types)}</span><small class="team-extra">${esc(nm('abilities',p.ability))}${p.item ? ' · '+ico(p.item)+esc(p.item):''}</small></div></li>`).join('')}</ul>`;
+const editableTeamList = (sets) => `<p class="team-order-hint">👆 Toca un Pokémon y después otro para intercambiar sus posiciones. El de la posición 1 saldrá primero.</p><ul class="team-preview team-preview-editable">${describeTeam(sets).map((p, i) => `<li class="team-touch-slot ${S.teamSelection === i ? 'selected' : ''}" data-team-slot="${i}" data-team-species="${esc(p.species)}" role="button" tabindex="0" aria-pressed="${S.teamSelection === i}" aria-label="Posición ${i+1}: ${esc(nm('species',p.species))}">${pk(p.species,p.types,'minis')}<div><b class="team-name" title="${esc(nm('species',p.species))}"><span class="team-position">${i+1}º</span> ${esc(nm('species',p.species))} <small class="gender-mark">${genderMark(p.gender)}</small></b><small>Nv ${p.level}</small><span class="team-types">${tags(p.types)}</span><small class="team-extra">${esc(nm('abilities',p.ability))}${p.item ? ' · '+ico(p.item)+esc(p.item):''}</small></div></li>`).join('')}</ul>`;
 // Sprites locales (ver services/sprites.js). Si falta el archivo, el espacio queda vacío.
 const spriteFile = (kind, key) => {
   if (kind === 'trainers') return key;
@@ -382,7 +382,6 @@ const ACTIONS = {
   choosePractice: () => go('practice'),
   pick: (id) => { S.trainer = TRAINERS.find((x) => x.id === id); S.team = newPlayerTeam(S.level); go('setup'); },
   lvl: (n) => { S.level = +n; S.team = newPlayerTeam(S.level); render(); }, reroll: () => { S.team = newPlayerTeam(S.level); render(); },
-  teamUp: (n) => reorderTeam(Number(n), -1), teamDown: (n) => reorderTeam(Number(n), 1),
   start: () => {
     S.background = randomBattleBackground(S.background);
     S.foeMovesUsed = {}; S.ashBond = { me: null, foe: null }; S.inspect = null;
@@ -397,12 +396,6 @@ const ACTIONS = {
   result: () => { const s = S.battle.state(); finish(s.winner !== S.trainer.nombre); },
   again: () => { S.team = newPlayerTeam(S.level); go('setup'); },
 };
-function reorderTeam(index, direction) {
-  const target = index + direction;
-  if (!Array.isArray(S.team) || index < 0 || target < 0 || index >= S.team.length || target >= S.team.length) return;
-  [S.team[index], S.team[target]] = [S.team[target], S.team[index]];
-  render();
-}
 function finish(win) {
   const s = S.battle.state();
   S.result = { win, level: S.level, trainer: S.trainer.nombre, turns: s.turn, kos: s.foe.filter((p) => p.fainted).length, left: s.me.filter((p) => !p.fainted).length, team: win ? s.me.map((p) => ({ species: p.species, types: p.types || [], fainted: p.fainted })) : [] };
@@ -431,7 +424,23 @@ export function mountApp(el) {
       S.battleAudio.setVolumes(S.cfg);
     }
   });
+  const handleTeamSlot = (e) => {
+    const slot = e.target.closest('[data-team-slot]');
+    if (!slot || S.route !== 'setup') return false;
+    const index = Number(slot.dataset.teamSlot);
+    if (!Number.isInteger(index) || index < 0 || index >= S.team.length) return true;
+    if (S.teamSelection === null) S.teamSelection = index;
+    else if (S.teamSelection === index) S.teamSelection = null;
+    else {
+      [S.team[S.teamSelection], S.team[index]] = [S.team[index], S.team[S.teamSelection]];
+      S.teamSelection = null;
+    }
+    render();
+    return true;
+  };
+  root.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-team-slot]')) { e.preventDefault(); handleTeamSlot(e); } });
   root.addEventListener('click', (e) => {
+    if (handleTeamSlot(e)) return;
     const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
     const [k, v] = b.dataset.act.split(':'); ACTIONS[k]?.(v);
   });
