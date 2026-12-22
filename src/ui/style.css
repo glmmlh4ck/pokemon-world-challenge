@@ -655,3 +655,11 @@ footer{text-align:center;padding:1rem}
 /* Los sprites inexistentes no muestran emblemas, iniciales ni círculos de sustitución. */
 .av.img-error img{display:none!important}
 .av .emb{display:none!important}
+
+
+/* Renderizador compatible con las coreografías de movimientos de Pokémon Showdown */
+.showdown-fx-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.showdown-effect{position:absolute;display:block;max-width:none;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 3px #0005)}
+.showdown-bg-flash{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;animation:showdown-flash .42s ease-out forwards}
+@keyframes showdown-flash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.showdown-effect,.showdown-bg-flash{animation-duration:.01ms!important;transition-duration:.01ms!important}}
