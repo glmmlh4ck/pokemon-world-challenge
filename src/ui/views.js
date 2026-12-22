@@ -84,7 +84,7 @@ const im = (kind, key, fb, cls = '', gender = '') => {
   if (kind !== 'minis' && gender === 'F' && FEMALE_SPRITES.has(file)) file += '_female';
   else if (kind !== 'minis' && gender === 'M' && file === 'MEOWSTIC') file += '_male';
   const fallback = kind === 'minis' ? `data-fallback="${BASE}pokemon/${esc(spriteFile('pokemon', key))}.png"` : '';
-  return `<span class="av ${cls}"><img loading="lazy" decoding="async" src="${BASE}${kind}/${esc(file)}.png" ${fallback} alt="" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.classList.add('img-error')"></span>`;
+  return `<span class="av ${cls}"><img loading="lazy" decoding="async" src="${BASE}${kind}/${esc(file)}.png" ${fallback} alt="" onload="this.parentNode.classList.add('ok')"></span>`;
 };
 const av = (x, big) => im('trainers', x.sprite || x.id, emb(['Ghost', 'Dragon'], x.nombre[0], big), big ? 'big' : '');
 const pk = (sp, types, kind, big, gender = '') => im(kind, spriteKey(sp), emb(types, sp.slice(0, 2), !!big), big === true ? 'big' : big || '', gender);
