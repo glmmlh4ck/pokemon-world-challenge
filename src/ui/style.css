@@ -695,3 +695,8 @@ footer{text-align:center;padding:1rem}
 @keyframes screen-shimmer{from{filter:brightness(.92);opacity:.58}to{filter:brightness(1.18);opacity:.82}}
 @media(max-width:640px){.screen-barrier{width:49%;height:43%}.screen-barrier.me{left:0;bottom:2%}.screen-barrier.foe{right:0;top:1%}.screen-plane{border-width:1.5px}}
 @media(prefers-reduced-motion:reduce){.screen-plane{animation:none}}
+
+
+/* Sprite de Sustituto: conserva la escala del Pokémon activo. */
+.substitute-sprite{display:block;filter:drop-shadow(0 3px 4px #0007)}
+.substitute-sprite img{object-fit:contain;image-rendering:pixelated}
