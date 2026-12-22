@@ -647,3 +647,8 @@ footer{text-align:center;padding:1rem}
 .field-atmosphere:before{display:none!important;content:none!important}
 .field-atmosphere>span{position:static;display:grid;place-items:center;transform:none;padding:3px 5px;border:1px solid #ffffff55;border-radius:9px;background:#151525d9;color:#fff;font-size:clamp(1rem,3vw,1.35rem);font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 2px 7px #0006}
 .field-atmosphere>i{display:none!important;animation:none!important}
+
+
+/* Los sprites inexistentes no muestran emblemas, iniciales ni círculos de sustitución. */
+.av.img-error img{display:none!important}
+.av .emb{display:none!important}
