@@ -77,3 +77,43 @@ it('el estado real del combate expone Reflejo activo en el lado correcto', () =>
   expect(battle.events().some((line) => line.includes('|-sidestart|p1:'))).toBe(true);
   expect(battle.state().sideConditions.me.map((entry) => entry.id)).toContain('reflect');
 });
+
+it('activa y retira el sprite de Sustituto durante la reproducción', () => {
+  const D = snap({
+    turn: 1, weather: '', terrain: '', sideConditions: { me: [], foe: [] },
+    me: [{ active: true, hp: 100, max: 100, boosts: {}, volatiles: {} }],
+    foe: [{ active: true, hp: 100, max: 100, boosts: {}, volatiles: {} }],
+  });
+  applyFx(D, ['-start', 'p1a: Pikachu', 'Substitute']);
+  expect(D.me.volatiles.substitute).toBeTruthy();
+  applyFx(D, ['-end', 'p1a: Pikachu', 'Substitute']);
+  expect(D.me.volatiles.substitute).toBeUndefined();
+});
+
+it('detecta el número de golpes de un movimiento múltiple para repetir su coreografía', () => {
+  const steps = translate([
+    '|move|p1a: Pikachu|Fury Attack|p2a: Snorlax',
+    '|-damage|p2a: Snorlax|90/100',
+    '|-damage|p2a: Snorlax|80/100',
+    '|-damage|p2a: Snorlax|70/100',
+    '|-damage|p2a: Snorlax|60/100',
+    '|faint|p2a: Snorlax',
+    '|-hitcount|p2a: Snorlax|4',
+  ], 'Rival');
+  expect(steps.find((step) => step.fx[0] === 'move')?.hits).toBe(4);
+});
+
+it('el estado del motor conserva Sustituto después de resolver el turno', () => {
+  const set = (species, moves) => ({
+    species, level: 50, ability: 'Static', nature: 'Serious', moves,
+    ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 },
+    evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+  });
+  const battle = createBattle({
+    playerTeam: [set('Pikachu', ['Substitute'])],
+    foeTeam: [set('Snorlax', ['Splash'])],
+    decide, level: LEVELS[3],
+  });
+  expect(battle.act('move 1')).toBe(true);
+  expect(battle.state().me[0].volatiles.substitute).toBe(true);
+});
