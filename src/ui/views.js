@@ -258,7 +258,7 @@ function render() {
     }
   }
 }
-function go(r) { if (r !== 'battle' && r !== 'practice') { S.practice = false; S.battleAudio.stopMusic(); } clearTimeout(timer); S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null; S.play = null; S.anim = null; S.activeMoveAnimation = null; S.fainting = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
+function go(r) { if (r !== 'battle') S.battleAudio.stopMusic(); if (r !== 'battle' && r !== 'practice') S.practice = false; clearTimeout(timer); S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null; S.play = null; S.anim = null; S.activeMoveAnimation = null; S.fainting = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
 function applyPlaybackStep(P, st) {
   S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null;
   S.anim = null;
