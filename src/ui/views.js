@@ -380,8 +380,8 @@ const ACTIONS = {
     act('move 1');
   },
   choosePractice: () => go('practice'),
-  pick: (id) => { S.trainer = TRAINERS.find((x) => x.id === id); S.team = newPlayerTeam(S.level); go('setup'); },
-  lvl: (n) => { S.level = +n; S.team = newPlayerTeam(S.level); render(); }, reroll: () => { S.team = newPlayerTeam(S.level); render(); },
+  pick: (id) => { S.trainer = TRAINERS.find((x) => x.id === id); S.team = newPlayerTeam(S.level); S.teamSelection = null; go('setup'); },
+  lvl: (n) => { S.level = +n; S.team = newPlayerTeam(S.level); S.teamSelection = null; render(); }, reroll: () => { S.team = newPlayerTeam(S.level); S.teamSelection = null; render(); },
   start: () => {
     S.background = randomBattleBackground(S.background);
     S.foeMovesUsed = {}; S.ashBond = { me: null, foe: null }; S.inspect = null;
