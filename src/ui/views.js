@@ -2,7 +2,7 @@ import { t, nm } from '../i18n/index.js';
 import { TRAINERS, trainerTeam } from '../data/trainers/index.js';
 import { LEVELS, decide } from '../ai/index.js';
 import { newPlayerTeam } from '../game/team.js';
-import { describeTeam, createBattle, spriteKey, allSpriteKeys, moveVisual } from '../engine/index.js';
+import { describeTeam, createBattle, spriteKey, allSpriteKeys, allPokemonDex, moveVisual } from '../engine/index.js';
 import { BASE, idOf } from '../services/sprites.js';
 import { translate } from '../engine/log.js';
 import { saveResult, loadResults } from '../game/storage.js';
@@ -13,7 +13,7 @@ const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false };
+const S = { route: 'home', dexSearch: '', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const BATTLE_BACKGROUNDS = ['battlebgBosque.png', 'battlebgBosqueLila.png', 'battlebgCuevaCristales.png', 'battlebgCuevaSubarina.png', 'battlebgDesierto.jpg', 'battlebgEstadio.png', 'battlebgPlaya.jpg', 'battlebgSnow.png', 'battlebgTemplo.png', 'battlebgVolcan.png'];
 const randomBattleBackground = (previous) => {
@@ -66,7 +66,7 @@ const im = (kind, key, fb, cls = '', gender = '') => {
   let file = spriteFile(kind, key);
   if (kind !== 'minis' && gender === 'F' && FEMALE_SPRITES.has(file)) file += '_female';
   else if (kind !== 'minis' && gender === 'M' && file === 'MEOWSTIC') file += '_male';
-  return `<span class="av ${cls}"><img src="${BASE}${kind}/${esc(file)}.png" alt=""></span>`;
+  return `<span class="av ${cls}"><img loading="lazy" decoding="async" src="${BASE}${kind}/${esc(file)}.png" alt="">${fb || ""}</span>`;
 };
 const av = (x, big) => im('trainers', x.sprite || x.id, emb(['Ghost', 'Dragon'], x.nombre[0], big), big ? 'big' : '');
 const pk = (sp, types, kind, big, gender = '') => im(kind, spriteKey(sp), emb(types, sp.slice(0, 2), !!big), big === true ? 'big' : big || '', gender);
@@ -80,6 +80,18 @@ const VIEWS = {
     ${rs.length ? `<h2 style="margin-top:1.4rem">${t('home.recent')}</h2><div class="grid">${rs.slice(0, 6).map((r) => `<div class="card"><b class="${r.win ? 'win' : 'lose'}">${r.win ? t('res.win') : t('res.lose')}</b> vs ${esc(r.trainer)}<br><small>${t('lvl.' + r.level)} · ${r.turns} turnos</small></div>`).join('')}</div>` : ''}`;
   },
   trainers: () => `<h1>${t('tr.title')}</h1><div class="trainer-grid">${TRAINERS.map((x) => `<button class="trainer-card" data-act="pick:${x.id}" aria-label="Desafiar a ${esc(x.nombre)}" title="${esc(x.nombre)}">${av(x, true)}</button>`).join('')}</div>`,
+  dex: () => {
+    const list = allPokemonDex();
+    return `<section class="dex-heading"><div><h1>Pokédex de sprites</h1><p>Comprueba de un vistazo los sprites frontales, traseros y mini de cada Pokémon y sus formas.</p></div><b>${list.length} entradas</b></section>
+    <input id="dex-filter" class="dex-filter" type="search" placeholder="Buscar Pokémon o forma…" value="${esc(S.dexSearch)}" autocomplete="off">
+    <div class="dex-legend"><span>Frontal</span><span>Espalda</span><span>Mini</span></div>
+    <div class="dex-list">${list.map((p) => {
+      const label = nm('species', p.name) || p.name;
+      const fallback = emb(p.types, p.name.slice(0, 2), false);
+      const search = toID(p.name + ' ' + label);
+      return `<article class="dex-row" data-search="${esc(search)}"><div class="dex-title"><small>#${String(p.num).padStart(4, '0')}</small><b>${esc(label)}</b><small>${esc(p.name !== label ? p.name : p.types.join(' / '))}</small></div><div class="dex-sprite-cell"><small>Frontal</small>${im('pokemon', p.sprite, fallback, 'dex-av')}</div><div class="dex-sprite-cell"><small>Espalda</small>${im('pokemon-back', p.sprite, fallback, 'dex-av')}</div><div class="dex-sprite-cell"><small>Mini</small>${im('minis', p.sprite, fallback, 'dex-av')}</div></article>`;
+    }).join('')}</div>`;
+  },
   setup: () => {
     const x = S.trainer;
     return `<h1>${t('set.title')}</h1><div class="card difficulty-card"><h3>${t('set.diff')}</h3><div class="difficulty-description"><b>${t('lvl.' + S.level)}</b><span>${t('lvl.d' + S.level)}</span></div><div class="lvls">${LEVELS.map((l) => `<button class="difficulty-choice ${l.id === 6 ? 'inf' : ''} ${l.id === S.level ? 'on' : ''}" data-act="lvl:${l.id}" aria-label="${t('lvl.' + l.id)}" aria-pressed="${l.id === S.level}"><b>${l.id}</b><small>${t('lvl.' + l.id)}</small></button>`).join('')}</div><small class="difficulty-note">Todos los Pokémon combatirán al nivel 50. La dificultad modifica la IA y los IVs/EVs de ambos equipos.</small></div>
