@@ -28,3 +28,15 @@ it('recorrido completo de la interfaz: inicio → rival → configuración → c
   expect($('.res h1').textContent).toMatch(/Victoria|Derrota/);
   click('[data-act="again"]'); expect($('main').textContent).toContain('Prepara el combate');
 });
+
+it('no muestra emblemas ni iniciales como sustituto de sprites ausentes', async () => {
+  document.body.innerHTML = '<div id="app"></div>';
+  window.scrollTo = () => {};
+  await import('../src/main.js');
+  document.querySelector('[data-act="go:dex"]').click();
+  expect(document.querySelector('.dex-row .av .emb')).toBeNull();
+  const img = document.querySelector('.dex-row .av img');
+  img.dispatchEvent(new Event('error'));
+  expect(img.parentElement.classList.contains('img-error')).toBe(true);
+  expect(img.parentElement.querySelector('.emb')).toBeNull();
+});
