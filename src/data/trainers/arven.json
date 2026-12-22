@@ -1,0 +1,108 @@
+{
+  "id": "arven",
+  "nombre": "Mencía",
+  "region": "Paldea",
+  "juego": "Pokémon Escarlata / Púrpura",
+  "generacion": 9,
+  "clase": "Cocinero y rival",
+  "descripcion": "Un entrenador que lucha junto a su inseparable Mabosstiff y sus Pokémon de apoyo.",
+  "fuentes": [
+    "Equipo representativo del personaje, adaptado a combates 6v6 de Gen 9."
+  ],
+  "verificado": false,
+  "sprite": "arven-s",
+  "gen9": {
+    "normal": [
+      {
+        "species": "Mabosstiff",
+        "name": "",
+        "gender": "",
+        "item": "Black Glasses",
+        "ability": "Intimidate",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Jaw Lock",
+          "Crunch",
+          "Play Rough",
+          "Psychic Fangs"
+        ]
+      },
+      {
+        "species": "Greedent",
+        "name": "",
+        "gender": "",
+        "item": "Sitrus Berry",
+        "ability": "Cheek Pouch",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Body Slam",
+          "Earthquake",
+          "Stuff Cheeks",
+          "Seed Bomb"
+        ]
+      },
+      {
+        "species": "Garganacl",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Purifying Salt",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Salt Cure",
+          "Recover",
+          "Earthquake",
+          "Body Press"
+        ]
+      },
+      {
+        "species": "Toedscruel",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Mycelium Might",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Earth Power",
+          "Giga Drain",
+          "Spore",
+          "Rapid Spin"
+        ]
+      },
+      {
+        "species": "Cloyster",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Skill Link",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Icicle Spear",
+          "Rock Blast",
+          "Liquidation",
+          "Shell Smash"
+        ]
+      },
+      {
+        "species": "Scovillain",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Chlorophyll",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Overheat",
+          "Solar Beam",
+          "Spicy Extract",
+          "Sleep Powder"
+        ]
+      }
+    ]
+  }
+}
