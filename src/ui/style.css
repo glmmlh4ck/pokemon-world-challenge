@@ -640,3 +640,10 @@ footer{text-align:center;padding:1rem}
 .field-atmosphere.weather-snow>i:nth-of-type(6){left:70%;animation-delay:-.4s}
 .field-atmosphere.weather-snow>i:nth-of-type(7){left:84%;animation-delay:-1.8s}
 .field-atmosphere.weather-snow>i:nth-of-type(8){left:94%;animation-delay:-.9s}
+
+
+/* El clima y el terreno se indican con iconos fijos: sin overlays ni partículas. */
+.field-atmosphere{position:absolute;inset:8px 8px auto auto;z-index:8;display:flex;align-items:center;justify-content:flex-end;gap:5px;width:auto;height:auto;overflow:visible;background:none!important;box-shadow:none!important;pointer-events:none}
+.field-atmosphere:before{display:none!important;content:none!important}
+.field-atmosphere>span{position:static;display:grid;place-items:center;transform:none;padding:3px 5px;border:1px solid #ffffff55;border-radius:9px;background:#151525d9;color:#fff;font-size:clamp(1rem,3vw,1.35rem);font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 2px 7px #0006}
+.field-atmosphere>i{display:none!important;animation:none!important}
