@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BattleEffects, BattleMoveAnims, BattleOtherAnims } from '../src/engine/showdown-move-anims.js';
+import { BattleEffects, BattleMoveAnims, BattleOtherAnims } from '../src/engine/showdown-move-anims.ts';
 import { playShowdownMoveAnimation } from '../src/engine/showdown-renderer.js';
 
 describe('coreografías de Pokémon Showdown', () => {
