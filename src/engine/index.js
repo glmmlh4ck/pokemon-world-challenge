@@ -169,6 +169,13 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
       * (m.accuracy === true ? 1 : m.accuracy / 100) * (user.storedStats[key[0]] / tg.species.baseStats[key[1]]);
     const resistBerries = { Fire: 'occa', Water: 'passho', Electric: 'wacan', Grass: 'rindo', Ice: 'yache', Fighting: 'chople', Poison: 'kebia', Ground: 'shuca', Flying: 'coba', Psychic: 'payapa', Bug: 'tanga', Rock: 'charti', Ghost: 'kasib', Dragon: 'haban', Dark: 'colbur', Steel: 'babiri', Fairy: 'roseli' };
     if (tg.item && toID(tg.item).includes(resistBerries[m.type] || '__none__')) value *= .55;
+    const userItem = toID(user.item), targetItem = toID(tg.item);
+    if (userItem === 'lifeorb') value *= 1.3;
+    if (userItem === 'choiceband' && m.category === 'Physical') value *= 1.5;
+    if (userItem === 'choicespecs' && m.category === 'Special') value *= 1.5;
+    if (userItem === 'expertbelt' && effectiveness > 0) value *= 1.2;
+    if (targetItem === 'assaultvest' && m.category === 'Special') value *= .67;
+    if (targetItem === 'eviolite' && tg.species.nfe) value *= .67;
     const priority = Number(m.priority || 0);
     if (priority > 0) value *= 1 + Math.min(.5, priority * .18);
     if (priority > 0 && user.hp / user.maxhp < .3) value *= 1.25;
@@ -182,7 +189,7 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
     const inc = (c) => best(f, c);
     return {
       forced: forced(r), priv, canSwitch: !r.active?.[0]?.trapped, activeIncoming: inc(u),
-      moves: (r.active?.[0]?.moves || []).map((m, i) => { const move = dex.moves.get(m.id), value = score(move, u, f); return { slot: i + 1, disabled: !!m.disabled, score: value, priority: move.priority || 0, ko: value > f.hp * .9 }; }),
+      moves: (r.active?.[0]?.moves || []).map((m, i) => { const move = dex.moves.get(m.id), value = score(move, u, f); return { slot: i + 1, disabled: !!m.disabled, score: value, priority: move.priority || 0, ko: move.category !== 'Status' && value > f.hp * .9 && !(f.hp === f.maxhp && (toID(f.item) === 'focussash' || f.hasAbility('sturdy'))) }; }),
       lastPokemon: me.pokemon.filter((p) => !p.fainted).length === 1,
       switches: benched(r).map(({ i }) => ({ slot: i + 1, score: best(me.pokemon[i], f), incoming: inc(me.pokemon[i]) })),
     };
