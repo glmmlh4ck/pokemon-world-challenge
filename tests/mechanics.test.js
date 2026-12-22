@@ -195,7 +195,7 @@ describe('mensajes de habilidades, objetos, clima y terrenos', () => {
   it('distingue consumir una baya de perder un objeto por Desarme', () => {
     const [entry] = translate(['|-enditem|p1a: Gengar|Sitrus Berry|[eat]'], 'Rival');
     expect(entry.txt).toMatch(/consumió/i);
-    expect(entry.txt).toMatch(/Sitrus Berry/i);
+    expect(entry.txt).toMatch(/Baya Zidra|Sitrus Berry/i);
   });
   it('reproduce el clima y el terreno como estado persistente', () => {
     const d = makeState();
