@@ -10,12 +10,13 @@ import kukui from './kukui.json';
 import hau from './hau.json';
 import leon from './leon.json';
 import sagita from './sagita.json';
+import pruebaAnimaciones from './prueba-animaciones.json';
 
 import { prepareTeamStats } from '../../engine/index.js';
 
 // Campeones y campeones honoríficos de las nueve regiones.
 export const TRAINERS = [
-  azul, lance, maximo, wallace, cintia, mirto, iris, dianta, kukui, hau, leon, sagita,
+  azul, lance, maximo, wallace, cintia, mirto, iris, dianta, kukui, hau, leon, sagita, pruebaAnimaciones,
 ];
 
 /** Equipos de seis Pokémon al nivel 50, con IVs/EVs adaptados a la dificultad. */
