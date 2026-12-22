@@ -1,0 +1,197 @@
+{
+  "id": "prueba-animaciones",
+  "nombre": "Entrenador de pruebas",
+  "sprite": "acetrainer",
+  "region": "Especial",
+  "juego": "Pokémon World Challenge",
+  "generacion": 9,
+  "clase": "Entrenador de pruebas",
+  "descripcion": "Un equipo preparado para probar una gran variedad de animaciones de movimientos. ¡No representa un equipo competitivo!",
+  "verificado": true,
+  "gen9": {
+    "normal": [
+      {
+        "species": "Charizard",
+        "name": "",
+        "gender": "M",
+        "item": "",
+        "ability": "Blaze",
+        "level": 50,
+        "nature": "Modest",
+        "moves": [
+          "Flamethrower",
+          "Heat Wave",
+          "Overheat",
+          "Air Slash"
+        ]
+      },
+      {
+        "species": "Blastoise",
+        "name": "",
+        "gender": "M",
+        "item": "",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Modest",
+        "moves": [
+          "Scald",
+          "Surf",
+          "Waterfall",
+          "Ice Beam"
+        ]
+      },
+      {
+        "species": "Jolteon",
+        "name": "",
+        "gender": "M",
+        "item": "",
+        "ability": "Volt Absorb",
+        "level": 50,
+        "nature": "Timid",
+        "moves": [
+          "Thunderbolt",
+          "Volt Switch",
+          "Wild Charge",
+          "Thunder Wave"
+        ]
+      },
+      {
+        "species": "Venusaur",
+        "name": "",
+        "gender": "M",
+        "item": "",
+        "ability": "Overgrow",
+        "level": 50,
+        "nature": "Modest",
+        "moves": [
+          "Energy Ball",
+          "Seed Bomb",
+          "Power Whip",
+          "Leech Seed"
+        ]
+      },
+      {
+        "species": "Lucario",
+        "name": "",
+        "gender": "M",
+        "item": "",
+        "ability": "Inner Focus",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Close Combat",
+          "Swords Dance",
+          "Dragon Pulse",
+          "Meteor Mash"
+        ]
+      },
+      {
+        "species": "Gengar",
+        "name": "",
+        "gender": "M",
+        "item": "",
+        "ability": "Cursed Body",
+        "level": 50,
+        "nature": "Timid",
+        "moves": [
+          "Shadow Ball",
+          "Psychic",
+          "Hypnosis",
+          "Focus Blast"
+        ]
+      }
+    ],
+    "tope": [
+      {
+        "species": "Charizard",
+        "name": "",
+        "gender": "M",
+        "item": "Charcoal",
+        "ability": "Blaze",
+        "level": 50,
+        "nature": "Modest",
+        "moves": [
+          "Flamethrower",
+          "Heat Wave",
+          "Overheat",
+          "Air Slash"
+        ]
+      },
+      {
+        "species": "Blastoise",
+        "name": "",
+        "gender": "M",
+        "item": "Mystic Water",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Modest",
+        "moves": [
+          "Scald",
+          "Surf",
+          "Waterfall",
+          "Ice Beam"
+        ]
+      },
+      {
+        "species": "Jolteon",
+        "name": "",
+        "gender": "M",
+        "item": "Magnet",
+        "ability": "Volt Absorb",
+        "level": 50,
+        "nature": "Timid",
+        "moves": [
+          "Thunderbolt",
+          "Volt Switch",
+          "Wild Charge",
+          "Thunder Wave"
+        ]
+      },
+      {
+        "species": "Venusaur",
+        "name": "",
+        "gender": "M",
+        "item": "Miracle Seed",
+        "ability": "Overgrow",
+        "level": 50,
+        "nature": "Modest",
+        "moves": [
+          "Energy Ball",
+          "Seed Bomb",
+          "Power Whip",
+          "Leech Seed"
+        ]
+      },
+      {
+        "species": "Lucario",
+        "name": "",
+        "gender": "M",
+        "item": "Black Belt",
+        "ability": "Inner Focus",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Close Combat",
+          "Swords Dance",
+          "Dragon Pulse",
+          "Meteor Mash"
+        ]
+      },
+      {
+        "species": "Gengar",
+        "name": "",
+        "gender": "M",
+        "item": "Spell Tag",
+        "ability": "Cursed Body",
+        "level": 50,
+        "nature": "Timid",
+        "moves": [
+          "Shadow Ball",
+          "Psychic",
+          "Hypnosis",
+          "Focus Blast"
+        ]
+      }
+    ]
+  }
+}

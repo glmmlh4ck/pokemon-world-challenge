@@ -1,12 +1,16 @@
 // @vitest-environment jsdom
-import { it, expect } from 'vitest';
+import { it, expect, vi } from 'vitest';
 it('recorrido completo de la interfaz: inicio → rival → configuración → combate → resultado', async () => {
   document.body.innerHTML = '<div id="app"></div>';
   window.scrollTo = () => {};
   await import('../src/main.js');
   const $ = (s) => document.querySelector(s), click = (s) => { const el = $(s); expect(el, s).toBeTruthy(); el.click(); };
   expect($('.hero h1').textContent).toBe('Pokémon World Challenge');
-  click('[data-act="go:trainers"]'); expect($('main').textContent).toContain('Cintia');
+  click('[data-act="go:dex"]');
+  expect(document.querySelectorAll('.dex-row').length).toBeGreaterThan(1000);
+  expect(document.querySelector('.dex-row').querySelectorAll('.dex-av')).toHaveLength(3);
+  expect(document.querySelector('.dex-row').querySelector('.dex-sprite-cell img').getAttribute('src')).toContain('/pokemon/');
+  click('[data-act="go:trainers"]'); expect($('[data-act="pick:cintia"]')).toBeTruthy();
   click('[data-act="pick:cintia"]'); expect(document.querySelectorAll('.teams li').length).toBe(12);
   click('[data-act="lvl:6"]'); expect($('.lvls .on').textContent).toContain('Infernal');
   click('[data-act="start"]'); expect($('#log').textContent).toContain('Turno 1');
@@ -23,4 +27,17 @@ it('recorrido completo de la interfaz: inicio → rival → configuración → c
   click('[data-act="result"]');
   expect($('.res h1').textContent).toMatch(/Victoria|Derrota/);
   click('[data-act="again"]'); expect($('main').textContent).toContain('Prepara el combate');
+});
+
+it('no muestra emblemas ni iniciales como sustituto de sprites ausentes', async () => {
+  vi.resetModules();
+  document.body.innerHTML = '<div id="app"></div>';
+  window.scrollTo = () => {};
+  await import('../src/main.js');
+  document.querySelector('[data-act="go:dex"]').click();
+  expect(document.querySelector('.dex-row .av .emb')).toBeNull();
+  const img = document.querySelector('.dex-row .av img');
+  img.dispatchEvent(new Event('error'));
+  expect(img.parentElement.classList.contains('img-error')).toBe(true);
+  expect(img.parentElement.querySelector('.emb')).toBeNull();
 });

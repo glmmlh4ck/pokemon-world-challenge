@@ -7,9 +7,16 @@ const top = (xs, f) => xs.reduce((a, x) => (f(x) > f(a) ? x : a));
 export function decide(v, L) {
   if (v.forced) return `switch ${top(v.switches, (s) => s.score - s.incoming).slot}`;
   const mv = v.moves.filter((m) => !m.disabled);
-  const bestSw = v.switches.length && v.canSwitch ? top(v.switches, (s) => s.score - s.incoming) : null;
-  const pick = mv.length ? top(mv, (m) => m.score * (1 + L.noise * (Math.random() - 0.5)) + Math.random()) : null;
-  if (L.id === 1 && pick) return `move ${mv[Math.floor(Math.random() * mv.length)].slot}`;
+  const viable = mv.filter((m) => m.score > 0);
+  const winning = viable.filter((m) => m.ko);
+  if (winning.length) return `move ${top(winning, (m) => m.score + (m.priority || 0) * 25).slot}`;
+  const bestSw = v.switches.length && v.canSwitch && !v.lastPokemon ? top(v.switches, (s) => s.score - s.incoming) : null;
+  // Incluso en Novato, la aleatoriedad nunca debe elegir un ataque que sabemos
+  // que no afecta al rival (por ejemplo, Tierra contra Globo Helio).
+  if (!viable.length && bestSw) return `switch ${bestSw.slot}`;
+  const choices = viable.length ? viable : mv;
+  const pick = choices.length ? top(choices, (m) => m.score * (1 + L.noise * (Math.random() - 0.5)) + Math.random()) : null;
+  if (L.id === 1 && viable.length) return `move ${viable[Math.floor(Math.random() * viable.length)].slot}`;
   if (L.sw && bestSw && (!pick || (pick.score < 25 && bestSw.score > 60) || (L.priv && v.activeIncoming > 1.5 * bestSw.incoming + 60))) return `switch ${bestSw.slot}`;
   return pick ? `move ${pick.slot}` : 'default';
 }
