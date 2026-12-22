@@ -6,6 +6,10 @@ it('recorrido completo de la interfaz: inicio → rival → configuración → c
   await import('../src/main.js');
   const $ = (s) => document.querySelector(s), click = (s) => { const el = $(s); expect(el, s).toBeTruthy(); el.click(); };
   expect($('.hero h1').textContent).toBe('Pokémon World Challenge');
+  click('[data-act="go:dex"]');
+  expect(document.querySelectorAll('.dex-row').length).toBeGreaterThan(1000);
+  expect(document.querySelector('.dex-row').querySelectorAll('.dex-av')).toHaveLength(3);
+  expect(document.querySelector('.dex-row').querySelector('.dex-sprite-cell img').getAttribute('src')).toContain('/pokemon/');
   click('[data-act="go:trainers"]'); expect($('[data-act="pick:cintia"]')).toBeTruthy();
   click('[data-act="pick:cintia"]'); expect(document.querySelectorAll('.teams li').length).toBe(12);
   click('[data-act="lvl:6"]'); expect($('.lvls .on').textContent).toContain('Infernal');
