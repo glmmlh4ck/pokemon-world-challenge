@@ -15,6 +15,7 @@ describe('entrenadores', () => {
   for (const tr of TRAINERS) for (const v of ['normal', 'tope']) {
     it(`${tr.nombre} ${v}: 6 Pokémon y todo existe en Gen 9`, () => { expect(tr.gen9[v]).toHaveLength(6); expect(checkSets(tr.gen9[v])).toEqual([]); });
   }
+  it('el entrenador de pruebas recibe un equipo aleatorio de seis Pokémon', () => { const testTrainer = TRAINERS.find((x) => x.id === 'prueba-animaciones'); const team = trainerTeam(testTrainer, 3); expect(team).toHaveLength(6); expect(team.every((p) => p.ivs && p.evs)).toBe(true); });
   it('el canon no se modifica al crear el equipo de combate', () => {
     const t = TRAINERS[0], antes = JSON.stringify(t.canon); trainerTeam(t, 6)[0].level = 1; expect(JSON.stringify(t.canon)).toBe(antes);
   });
@@ -66,10 +67,10 @@ describe('combates automatizados 6v6 Gen 9 (@pkmn/sim)', () => {
 describe('claves de sprite (convención de Showdown)', () => {
   it('formas y nombres con símbolos', () => {
     expect(spriteKey('Ho-Oh')).toBe('hooh'); expect(spriteKey('Mr. Mime')).toBe('mrmime'); expect(spriteKey('Aegislash-Blade')).toBe('AEGISLASH_SWORD');
-    expect(spriteKey('Blastoise-Mega')).toBe('BLASTOISE_MEGA'); expect(spriteKey('Charizard-Mega-X')).toBe('CHARIZARD_MEGA-X'); expect(spriteKey('Charizard-Mega-Y')).toBe('CHARIZARD_MEGA-Y'); expect(spriteKey('Garchomp')).toBe('garchomp');
+    expect(spriteKey('Venusaur-Gmax')).toBe('VENUSAUR_GIGA'); expect(spriteKey('Blastoise-Mega')).toBe('BLASTOISE_MEGA'); expect(spriteKey('Charizard-Mega-X')).toBe('CHARIZARD_MEGA-X'); expect(spriteKey('Charizard-Mega-Y')).toBe('CHARIZARD_MEGA-Y'); expect(spriteKey('Garchomp')).toBe('garchomp');
   });
   it('lista completa sin duplicados', () => { const k = allSpriteKeys(); expect(k.length).toBeGreaterThan(1000); expect(new Set(k).size).toBe(k.length); });
-  it('la Pokédex visual incluye todas las especies y formas con sus tipos', () => { const p = allPokemonDex(); expect(p.length).toBeGreaterThan(1000); expect(p.every((x) => x.name && x.sprite && x.types.length)).toBe(true); });
+  it('la Pokédex visual incluye todas las especies y formas con sus tipos', () => { const p = allPokemonDex(); expect(p.length).toBeGreaterThan(1000); expect(p.every((x) => x.name && x.sprite && x.types.length)).toBe(true); expect(p.every((x) => !/-Totem$/i.test(x.name))).toBe(true); expect(allSpriteKeys().every((key) => !/-TOTEM$/i.test(key))).toBe(true); });
 });
 describe('texto de efectos en español', () => {
   const fx = (id) => effectText(Dex.forGen(9).moves.get(id));
