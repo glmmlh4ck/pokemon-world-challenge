@@ -50,6 +50,7 @@ export function translate(lines, foe, initialState = null) {
     }
   }
   let activeMove = null;
+  const hitsByMove = new Map();
   for (let i = 0; i < normalized.length; i++) {
     const [, kind, ...a] = normalized[i].split('|');
     if (kind === 'switch' || kind === 'drag') {
@@ -58,6 +59,8 @@ export function translate(lines, foe, initialState = null) {
       activeMove = null;
     } else if (kind === 'move') {
       activeMove = { target: a[2], line: i, damage: 0, max: hp.get(a[2])?.max || 0 };
+    } else if (kind === '-hitcount' && activeMove) {
+      hitsByMove.set(activeMove.line, Math.max(1, Math.min(5, Number(a[1]) || 1)));
     } else if (kind === '-damage') {
       const current = condition(a[1]);
       const source = a.slice(2).join('|');
@@ -91,6 +94,7 @@ export function translate(lines, foe, initialState = null) {
       const owner = a[0].startsWith('p1') ? 'tu equipo' : foe;
       const damage = damageByMove.get(i);
       push(`${actor} de ${owner} usó ${nm('moves', a[1])}.${damage ? ` Quitó un ${damage}% de PS.` : ''}`, a[0].startsWith('p1') ? 'player-action' : 'rival-action');
+      out[out.length - 1].hits = hitsByMove.get(i) || 1;
     }
     else if (k === '-supereffective') push('¡Es muy eficaz!', 'good');
     else if (k === '-resisted') push('No es muy eficaz…');
