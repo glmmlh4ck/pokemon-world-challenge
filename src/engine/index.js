@@ -156,14 +156,16 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
     if (!dex.getImmunity(m.type, types)) return 0;
     if (m.type === 'Ground' && hasGroundImmunity(tg)) return 0;
     const ability = toID(tg.getAbility().id);
+    const effectiveness = dex.getEffectiveness(m.type, types);
+    if (ability === 'wonderguard' && effectiveness <= 0) return 0;
     const abilityImmunities = {
       fire: ['flashfire'], water: ['waterabsorb','stormdrain','dryskin'],
       electric: ['voltabsorb','motordrive','lightningrod'], grass: ['sapsipper'],
-      ground: ['levitate'], psychic: ['wonderguard']
+      ground: ['levitate']
     };
     if ((abilityImmunities[toID(m.type)] || []).includes(ability)) return 0;
     const key = m.category === 'Special' ? ['spa', 'spd'] : ['atk', 'def'];
-    let value = (m.basePower || 60) * 2 ** dex.getEffectiveness(m.type, types) * (user.hasType(m.type) ? 1.5 : 1)
+    let value = (m.basePower || 60) * 2 ** effectiveness * (user.hasType(m.type) ? 1.5 : 1)
       * (m.accuracy === true ? 1 : m.accuracy / 100) * (user.storedStats[key[0]] / tg.species.baseStats[key[1]]);
     const resistBerries = { Fire: 'occa', Water: 'passho', Electric: 'wacan', Grass: 'rindo', Ice: 'yache', Fighting: 'chople', Poison: 'kebia', Ground: 'shuca', Flying: 'coba', Psychic: 'payapa', Bug: 'tanga', Rock: 'charti', Ghost: 'kasib', Dragon: 'haban', Dark: 'colbur', Steel: 'babiri', Fairy: 'roseli' };
     if (tg.item && toID(tg.item).includes(resistBerries[m.type] || '__none__')) value *= .55;
