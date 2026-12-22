@@ -58,3 +58,21 @@ it('el traductor conserva los eventos de inicio y fin de Reflejo para animar la 
   expect(events[0].fx).toEqual(['-sidestart', 'p1: Jugador', 'move: Reflect']);
   expect(events[1].fx).toEqual(['-sideend', 'p1: Jugador', 'move: Reflect']);
 });
+
+
+it('el estado real del combate expone Reflejo activo en el lado correcto', () => {
+  const set = (species, moves) => ({
+    species, level: 50, ability: 'Soundproof', nature: 'Serious', moves,
+    ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 },
+    evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+  });
+  const battle = createBattle({
+    playerTeam: [set('Mr. Mime', ['Reflect', 'Light Screen', 'Aurora Veil'])],
+    foeTeam: [set('Pikachu', ['Tackle'])],
+    decide, level: LEVELS[3],
+  });
+  expect(battle.state().sideConditions.me).toEqual([]);
+  expect(battle.act('move 1')).toBe(true);
+  expect(battle.events().some((line) => line.includes('|-sidestart|p1:'))).toBe(true);
+  expect(battle.state().sideConditions.me.map((entry) => entry.id)).toContain('reflect');
+});
