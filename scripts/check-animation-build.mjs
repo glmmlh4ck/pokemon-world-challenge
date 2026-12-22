@@ -19,3 +19,6 @@ const missingSounds = [...new Set(animations.flatMap((a) => (a.timings || []).ma
 console.log(`Assets de animación publicados: ${animations.length} registros JSON, ${sheets.size} hojas, ${soundFiles.size} sonidos.`);
 console.log(`Sonidos referenciados sin archivo: ${missingSounds.length ? missingSounds.join(', ') : 'ninguno'}`);
 if (missingSounds.some((name) => name !== 'VozSuryaHmm')) throw new Error('Hay sonidos referenciados que faltan.');
+
+const musicPath = join(dist, 'audio', 'battle_music_01-loop.ogg');
+if (!existsSync(musicPath)) throw new Error('Falta la música de batalla en dist/audio/battle_music_01-loop.ogg');

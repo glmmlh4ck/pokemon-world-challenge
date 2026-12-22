@@ -135,7 +135,7 @@ export function playSpriteAnimation(canvas, animation, sheetsBase = './animation
   return () => { stopped = true; if (raf) cancel(raf); clear(); };
 }
 
-export function playAnimationTimings(animation, baseUrl = './', AudioCtor = globalThis.Audio, schedule = globalThis.setTimeout) {
+export function playAnimationTimings(animation, baseUrl = './', AudioCtor = globalThis.Audio, schedule = globalThis.setTimeout, masterVolume = 100) {
   if (!animation || !Array.isArray(animation.timings) || typeof AudioCtor !== 'function') return () => {};
   const timers = [];
   for (const timing of animation.timings) {
@@ -151,7 +151,8 @@ export function playAnimationTimings(animation, baseUrl = './', AudioCtor = glob
       const loadNext = () => {
         if (index >= extensions.length) return;
         audio.src = `${baseUrl}audio/se/${encodeURIComponent(sound)}.${extensions[index++]}`;
-        audio.volume = volume;
+          const master = typeof masterVolume === 'function' ? masterVolume() : masterVolume;
+        audio.volume = volume * Math.max(0, Math.min(1, (Number(master) || 0) / 100));
         try { audio.playbackRate = pitch; } catch { /* No compatible en todos los navegadores. */ }
         const result = audio.play?.();
         if (result?.catch) result.catch(() => {});
