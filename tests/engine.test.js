@@ -70,7 +70,7 @@ describe('claves de sprite (convención de Showdown)', () => {
     expect(spriteKey('Venusaur-Gmax')).toBe('VENUSAUR_GIGA'); expect(spriteKey('Blastoise-Mega')).toBe('BLASTOISE_MEGA'); expect(spriteKey('Charizard-Mega-X')).toBe('CHARIZARD_MEGA-X'); expect(spriteKey('Charizard-Mega-Y')).toBe('CHARIZARD_MEGA-Y'); expect(spriteKey('Garchomp')).toBe('garchomp');
   });
   it('lista completa sin duplicados', () => { const k = allSpriteKeys(); expect(k.length).toBeGreaterThan(1000); expect(new Set(k).size).toBe(k.length); });
-  it('la Pokédex visual incluye todas las especies y formas con sus tipos', () => { const p = allPokemonDex(); expect(p.length).toBeGreaterThan(1000); expect(p.every((x) => x.name && x.sprite && x.types.length)).toBe(true); expect(p.every((x) => !/-Totem$/i.test(x.name))).toBe(true); expect(p.some((x) => /-Totem$/i.test(x.name))).toBe(false); });
+  it('la Pokédex visual incluye todas las especies y formas con sus tipos', () => { const p = allPokemonDex(); expect(p.length).toBeGreaterThan(1000); expect(p.every((x) => x.name && x.sprite && x.types.length)).toBe(true); expect(p.every((x) => !/-Totem$/i.test(x.name))).toBe(true); });
 });
 describe('texto de efectos en español', () => {
   const fx = (id) => effectText(Dex.forGen(9).moves.get(id));
