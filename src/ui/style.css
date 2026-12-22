@@ -704,3 +704,6 @@ footer{text-align:center;padding:1rem}
 
 /* Rayo vectorial propio para la coreografía de Trueno de Showdown. */
 .showdown-lightning{background:linear-gradient(90deg,#fff 0%,#fff8a8 42%,#ffd52a 70%,#fff 100%);clip-path:polygon(58% 0,28% 42%,52% 42%,18% 100%,76% 51%,52% 51%,82% 0);filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 14px #ffe34d)}
+
+/* Sueño: azul más intenso para distinguirlo del panel blanco de PS. */
+.sb.state-sleep{background:#1769c2;color:#fff;border:1px solid #0b4388;box-shadow:0 0 0 1px #ffffff30;text-shadow:0 1px 2px #08284f}
