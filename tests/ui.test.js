@@ -12,6 +12,16 @@ it('recorrido completo de la interfaz: inicio → rival → configuración → c
   expect(document.querySelector('.dex-row').querySelector('.dex-sprite-cell img').getAttribute('src')).toContain('/pokemon/');
   click('[data-act="go:trainers"]'); expect($('[data-act="pick:cintia"]')).toBeTruthy();
   click('[data-act="pick:cintia"]'); expect(document.querySelectorAll('.teams li').length).toBe(12);
+  const beforeOrder = [...document.querySelectorAll('.team-preview-editable [data-team-species]')].map((el) => el.dataset.teamSpecies);
+  expect(beforeOrder).toHaveLength(6);
+  click('[data-act="teamDown:0"]');
+  const reordered = [...document.querySelectorAll('.team-preview-editable [data-team-species]')].map((el) => el.dataset.teamSpecies);
+  expect(reordered[0]).toBe(beforeOrder[1]);
+  expect(reordered[1]).toBe(beforeOrder[0]);
+  expect($('[data-act="teamUp:0"]').disabled).toBe(true);
+  expect($('[data-act="teamDown:5"]').disabled).toBe(true);
+  click('[data-act="teamUp:1"]');
+  expect([...document.querySelectorAll('.team-preview-editable [data-team-species]')].map((el) => el.dataset.teamSpecies)).toEqual(beforeOrder);
   click('[data-act="lvl:6"]'); expect($('.lvls .on').textContent).toContain('Infernal');
   click('[data-act="start"]'); expect($('#log').textContent).toContain('Turno 1');
   click('[data-act^="peek:"]'); expect($('.peek').textContent).toContain('Sacar a'); click('[data-act="unpeek"]'); expect($('.peek')).toBeNull();
