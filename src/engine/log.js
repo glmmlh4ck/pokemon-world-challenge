@@ -60,7 +60,8 @@ export function translate(lines, foe, initialState = null) {
     } else if (kind === 'move') {
       activeMove = { target: a[2], line: i, damage: 0, max: hp.get(a[2])?.max || 0 };
     } else if (kind === '-hitcount' && activeMove) {
-      hitsByMove.set(activeMove.line, Math.max(1, Math.min(5, Number(a[1]) || 1)));
+      hitsByMove.set(activeMove.line, Math.max(1, Math.min(10, Number(a[1]) || 1)));
+      activeMove = null;
     } else if (kind === '-damage') {
       const current = condition(a[1]);
       const source = a.slice(2).join('|');
