@@ -89,7 +89,7 @@ export function playSpriteAnimation(canvas, animation, sheetsBase = './animation
   const position = Number(animation.position);
   const centerY = height * (position === 0 ? 0.27 : position === 2 ? 0.73 : 0.5);
   const frameMs = ANIMATION_FRAME_MS;
-  const request = globalThis.requestAnimationFrame || ((fn) => globalThis.setTimeout(() => fn(Date.now()), 16));
+  const request = globalThis.requestAnimationFrame || ((fn) => globalThis.setTimeout(() => fn(globalThis.performance?.now?.() || Date.now()), 16));
   const cancel = globalThis.cancelAnimationFrame || globalThis.clearTimeout;
   const clear = () => ctx.clearRect(0, 0, width, height);
 
@@ -125,11 +125,12 @@ export function playSpriteAnimation(canvas, animation, sheetsBase = './animation
   image = new ImageCtor();
   image.onload = () => {
     if (stopped) return;
+    canvas.parentElement?.classList.remove('animation-fallback');
     start.time = (globalThis.performance?.now?.() || Date.now());
     draw(animation.frames[0]);
     raf = request((now) => start(now));
   };
-  image.onerror = () => { clear(); };
+  image.onerror = () => { canvas.parentElement?.classList.add('animation-fallback'); clear(); };
   image.src = `${sheetsBase}${encodeURIComponent(animation.animation_name)}.png`;
   return () => { stopped = true; if (raf) cancel(raf); clear(); };
 }
