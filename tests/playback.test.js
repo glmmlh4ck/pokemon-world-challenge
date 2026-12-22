@@ -47,3 +47,14 @@ it('conserva las pantallas defensivas al iniciar y terminar Reflejo, Pantalla de
   expect(D.sideConditions.me.map((x) => x.id)).toEqual(['lightscreen']);
   expect(D.sideConditions.foe.map((x) => x.id)).toEqual(['auroraveil']);
 });
+
+
+it('el traductor conserva los eventos de inicio y fin de Reflejo para animar la barrera', () => {
+  const events = translate([
+    '|-sidestart|p1: Jugador|move: Reflect',
+    '|-sideend|p1: Jugador|move: Reflect',
+  ], 'Rival');
+  expect(events[0].txt).toContain('Reflejo');
+  expect(events[0].fx).toEqual(['-sidestart', 'p1: Jugador', 'move: Reflect']);
+  expect(events[1].fx).toEqual(['-sideend', 'p1: Jugador', 'move: Reflect']);
+});
