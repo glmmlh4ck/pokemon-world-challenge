@@ -289,6 +289,7 @@ function finish(win) {
 export function mountApp(el) {
   root = el; applyTheme(S.cfg.theme);
   root.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') e.target.parentNode.classList.add('ok'); }, true);
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.parentNode.classList.add('img-error'); }, true);
   root.addEventListener('input', (e) => {
     if (e.target.id !== 'dex-filter') return;
     S.dexSearch = e.target.value;
