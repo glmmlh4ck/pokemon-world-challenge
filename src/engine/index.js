@@ -25,6 +25,8 @@ export const spriteKey = (name) => {
   return toID(s.baseSpecies) + (s.forme ? '-' + toID(s.forme) : '');
 };
 export const allSpriteKeys = () => [...new Set(dex.species.all().filter((s) => s.exists && s.num > 0 && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => spriteKey(s.name)))];
+/** Catálogo completo de especies y formas presentes en la Pokédex de la generación 9. */
+export const allPokemonDex = () => dex.species.all().filter((s) => s.exists && s.num > 0 && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => ({ name: s.name, num: s.num, types: [...s.types], sprite: spriteKey(s.name) }));
 export const rawRandomTeam = () => Teams.generate('gen9randombattle');
 
 /** Inmunidades a Tierra que dependen del objeto, habilidad o estado del objetivo. */
@@ -131,25 +133,51 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
   const needs = (i) => { const r = req(i); return !b.ended && !!r && !r.wait && !b.sides[i].isChoiceDone(); };
   const forced = (r) => Array.isArray(r?.forceSwitch) ? r.forceSwitch.some(Boolean) : !!r?.forceSwitch;
   const benched = (r) => r.side.pokemon.map((p, i) => ({ p, i })).filter(({ p }) => !p.active && !/fnt/.test(p.condition));
-  // Puntuación de un ataque: usa solo tipos y estadísticas base del objetivo (información pública).
+  // Puntuación táctica: tipos, habilidades, objetos, prioridad y utilidad del movimiento.
   const score = (m, user, tg) => {
-    if (!m.exists || m.category === 'Status') return 0;
+    if (!m.exists) return 0;
+    const id = m.id;
+    if (m.category === 'Status') {
+      const hpRatio = user.hp / Math.max(1, user.maxhp);
+      if (['recover','roost','softboiled','slackoff','synthesis','moonlight','morningsun'].includes(id)) return hpRatio < .55 ? 34 + (1 - hpRatio) * 45 : 0;
+      if (['swordsdance','nastyplot','calmmind','dragondance','quiverdance','bulkup'].includes(id)) {
+        const offensive = (user.boosts.atk || 0) + (user.boosts.spa || 0) + (user.boosts.spe || 0);
+        return offensive < 2 && user.hp / user.maxhp > .45 ? 22 : 0;
+      }
+      if (['stealthrock','spikes','toxicspikes','stickyweb'].includes(id)) {
+        const side = b.sides[0].sideConditions;
+        return side[id] ? 0 : (b.sides[0].pokemon.length > 2 ? 18 : 8);
+      }
+      if (['thunderwave','willowisp','toxic','stunspore','glare'].includes(id)) return !tg.status && !tg.hasAbility('guts') ? 16 : 0;
+      if (['taunt'].includes(id)) return tg.moveSlots.some((slot) => dex.moves.get(slot.id).category === 'Status') ? 13 : 0;
+      return 0;
+    }
     const types = tg.getTypes();
     if (!dex.getImmunity(m.type, types)) return 0;
-    // Inmunidades que no aparecen en los tipos: el globo helio, Levitación
-    // y efectos temporales que elevan al objetivo sobre el suelo.
-    if (m.type === 'Ground') {
-      if (hasGroundImmunity(tg)) return 0;
-    }
+    if (m.type === 'Ground' && hasGroundImmunity(tg)) return 0;
+    const ability = toID(tg.getAbility().id);
+    const abilityImmunities = {
+      fire: ['flashfire'], water: ['waterabsorb','stormdrain','dryskin'],
+      electric: ['voltabsorb','motordrive','lightningrod'], grass: ['sapsipper'],
+      ground: ['levitate'], psychic: ['wonderguard']
+    };
+    if ((abilityImmunities[toID(m.type)] || []).includes(ability)) return 0;
     const key = m.category === 'Special' ? ['spa', 'spd'] : ['atk', 'def'];
-    return (m.basePower || 60) * 2 ** dex.getEffectiveness(m.type, types) * (user.hasType(m.type) ? 1.5 : 1)
+    let value = (m.basePower || 60) * 2 ** dex.getEffectiveness(m.type, types) * (user.hasType(m.type) ? 1.5 : 1)
       * (m.accuracy === true ? 1 : m.accuracy / 100) * (user.storedStats[key[0]] / tg.species.baseStats[key[1]]);
+    const resistBerries = { Fire: 'occa', Water: 'passho', Electric: 'wacan', Grass: 'rindo', Ice: 'yache', Fighting: 'chople', Poison: 'kebia', Ground: 'shuca', Flying: 'coba', Psychic: 'payapa', Bug: 'tanga', Rock: 'charti', Ghost: 'kasib', Dragon: 'haban', Dark: 'colbur', Steel: 'babiri', Fairy: 'roseli' };
+    if (tg.item && toID(tg.item).includes(resistBerries[m.type] || '__none__')) value *= .55;
+    const priority = Number(m.priority || 0);
+    if (priority > 0) value *= 1 + Math.min(.5, priority * .18);
+    if (priority > 0 && user.hp / user.maxhp < .3) value *= 1.25;
+    if (m.basePower && user.hp / user.maxhp < .25 && ['reckless','ironfist','adaptability'].some((a) => user.hasAbility(a))) value *= 1.08;
+    return value;
   };
   // Vista que recibe la IA. `incoming` (ataques reales del jugador) SOLO se calcula si level.priv (Infernal).
   const aiView = () => {
     const me = b.sides[1], u = me.active[0], f = b.sides[0].active[0], r = req(1), priv = !!level.priv;
     const best = (c, tg, own) => Math.max(0, ...c.moveSlots.map((s) => score(dex.moves.get(s.id), c, tg)));
-    const inc = (c) => (priv ? best(f, c) : 0);
+    const inc = (c) => best(f, c);
     return {
       forced: forced(r), priv, canSwitch: !r.active?.[0]?.trapped, activeIncoming: inc(u),
       moves: (r.active?.[0]?.moves || []).map((m, i) => ({ slot: i + 1, disabled: !!m.disabled, score: score(dex.moves.get(m.id), u, f) })),
@@ -165,7 +193,7 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
     state() {
       const r = req(0), live = !!r && !r.wait, a = live && r.active?.[0];
       return {
-        turn: b.turn, ended: b.ended, winner: b.winner, me: side(0), foe: side(1), hazards: { me: hazardList(b.sides[0]), foe: hazardList(b.sides[1]) }, forced: live && forced(r), canAct: needs(0),
+        turn: b.turn, ended: b.ended, winner: b.winner, me: side(0), foe: side(1), hazards: { me: hazardList(b.sides[0]), foe: hazardList(b.sides[1]) }, weather: b.field.weather || '', terrain: b.field.terrain || '', forced: live && forced(r), canAct: needs(0),
         moves: a ? a.moves.map((m, i) => ({ slot: i + 1, name: m.move, pp: m.pp, max: m.maxpp, disabled: !!m.disabled, type: dex.moves.get(m.id).type, power: dex.moves.get(m.id).basePower, acc: dex.moves.get(m.id).accuracy === true ? 0 : dex.moves.get(m.id).accuracy, fx: effectText(dex.moves.get(m.id)) })) : [],
         canSwitch: live && !(a && a.trapped), switches: live ? benched(r).map(({ i }) => i + 1) : [],
       };
