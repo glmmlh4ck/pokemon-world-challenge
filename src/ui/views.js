@@ -196,6 +196,18 @@ function go(r) { clearTimeout(timer); S.play = null; S.anim = null; S.fainting =
 function applyPlaybackStep(P, st) {
   S.anim = null;
   if (st.fx?.[0] === 'faint') S.fainting = String(st.fx[1] || '').startsWith('p1') ? 'me' : 'foe';
+  const abilityFx = st.fx?.[0] === '-activate' || st.fx?.[0] === '-ability' || st.fx?.[0] === '-formechange' || st.fx?.[0] === '-weather';
+  if (abilityFx) {
+    const parts = st.fx || [];
+    const source = parts.find((part) => /ability: /i.test(String(part)));
+    const raw = st.fx[0] === '-ability' ? st.fx[2] : source || parts[2] || '';
+    const ability = String(raw).replace(/^.*ability: /i, '').trim();
+    if (ability) {
+      const side = String(st.fx[1] || '').startsWith('p1') ? 'me' : 'foe';
+      const colors = { intimidate: '#f05b50', drought: '#ffb52e', drizzle: '#55c9ff', sandstream: '#c4a16a', snowwarning: '#b8f5ff', stanceswitch: '#9a82df', stancechange: '#9a82df', electricsurge: '#ffe34d', grassysurge: '#68d66b', psychicsurge: '#ff78b7', mistysurge: '#ffb6df' };
+      S.anim = { side, type: 'Normal', mode: 'aura', ability: toID(ability), color: colors[toID(ability)] || '#f4d35e', key: `${Date.now()}-${Math.random()}` };
+    }
+  }
   if (st.fx?.[0] === 'move') {
     const who = String(st.fx[1] || '');
     const side = who.startsWith('p1') ? 'me' : 'foe';
