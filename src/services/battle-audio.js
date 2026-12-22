@@ -1,16 +1,13 @@
-// Audio de combate: los recursos viven en audio/se y se copian al artefacto de Pages.
+// Audio de combate: los recursos propios se sirven desde el proyecto; la música puede
+// usar una pista alojada por Pokémon Showdown y conserva una pista local de respaldo.
 export function createBattleAudio({ baseUrl = './', AudioCtor = globalThis.Audio } = {}) {
-  let music = null;
-  let musicRequested = false;
+  let music = null, musicRequested = false, requestedTrack = null;
   const cries = new Set();
-  let musicVolume = 25;
-  let cryVolume = 75;
+  let musicVolume = 25, cryVolume = 75;
   const url = (path) => `${String(baseUrl).replace(/\/?$/, '/')}${path}`;
   const play = (audio) => {
-    try {
-      const result = audio.play();
-      if (result && typeof result.catch === 'function') result.catch(() => {});
-    } catch { /* El navegador puede bloquear audio o no tener salida disponible. */ }
+    try { const result = audio.play(); if (result && typeof result.catch === 'function') result.catch(() => {}); }
+    catch { /* El navegador puede bloquear audio o no tener salida disponible. */ }
     return audio;
   };
   const make = (src, volume) => {
@@ -24,14 +21,20 @@ export function createBattleAudio({ baseUrl = './', AudioCtor = globalThis.Audio
     try { music.pause(); music.currentTime = 0; } catch { /* */ }
     music = null;
   };
-  const stopMusic = () => { musicRequested = false; pauseMusic(); };
-  const startMusic = () => {
-    musicRequested = true;
-    pauseMusic();
+  const stopMusic = () => { musicRequested = false; requestedTrack = null; pauseMusic(); };
+  const startMusic = (track = null) => {
+    musicRequested = true; requestedTrack = track || null; pauseMusic();
     if (musicVolume <= 0) return null;
-    music = make(url('audio/battle_music_01-loop.ogg'), musicVolume);
+    const fallback = url('audio/battle_music_01-loop.ogg');
+    music = make(requestedTrack?.url || fallback, musicVolume);
     if (!music) return null;
     music.loop = true;
+    if (requestedTrack?.url) music.onerror = () => {
+      if (!musicRequested) return;
+      pauseMusic();
+      music = make(fallback, musicVolume);
+      if (music) { music.loop = true; play(music); }
+    };
     return play(music);
   };
   const playCry = (nationalDexNumber) => {
@@ -58,7 +61,7 @@ export function createBattleAudio({ baseUrl = './', AudioCtor = globalThis.Audio
     if (music) {
       if (musicVolume <= 0) pauseMusic();
       else music.volume = musicVolume / 100;
-    } else if (musicRequested && musicVolume > 0) startMusic();
+    } else if (musicRequested && musicVolume > 0) startMusic(requestedTrack);
     for (const cry of cries) cry.volume = cryVolume / 100;
   };
   return { startMusic, stopMusic, playCry, setVolumes };
