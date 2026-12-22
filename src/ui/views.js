@@ -8,6 +8,7 @@ import { translate } from '../engine/log.js';
 import { saveResult, loadResults } from '../game/storage.js';
 import { snap, applyFx } from '../game/playback.js';
 import { loadSettings, saveSettings, applyTheme } from '../services/settings.js';
+import { createBattleAudio } from '../services/battle-audio.js';
 import { loadAnimationCatalog, animationForMove, playAnimationTimings } from '../engine/animations.js';
 import { playShowdownMoveAnimation, SHOWDOWN_ANIMATED_MOVE_IDS } from '../engine/showdown-renderer.js';
 
@@ -15,8 +16,19 @@ const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', dexSearch: '', practiceSearch: '', practice: false, practiceMove: '', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null };
+const S = { route: 'home', dexSearch: '', practiceSearch: '', practice: false, practiceMove: '', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const POKEMON_CRY_NUMBERS = new Map(allPokemonDex().map((p) => [toID(p.name), p.num]));
+const cryNumber = (species) => POKEMON_CRY_NUMBERS.get(toID(species)) || POKEMON_CRY_NUMBERS.get(toID(String(species).split('-')[0])) || 0;
+const playPokemonCry = (species) => { const num = cryNumber(species); if (num) S.battleAudio.playCry(num, S.cfg.cryVolume); };
+const startBattleSound = () => {
+  S.battleAudio.setVolumes(S.cfg);
+  S.battleAudio.startMusic();
+  const state = S.battle.state();
+  const me = state.me.find((p) => p.active) || state.me[0], foe = state.foe.find((p) => p.active) || state.foe[0];
+  if (me) playPokemonCry(me.species);
+  if (foe) setTimeout(() => { if (S.route === 'battle') playPokemonCry(foe.species); }, 450);
+};
 const BATTLE_BACKGROUNDS = ['battlebgBosque.png', 'battlebgBosqueLila.png', 'battlebgCuevaCristales.png', 'battlebgCuevaSubarina.png', 'battlebgDesierto.jpg', 'battlebgEstadio.png', 'battlebgPlaya.jpg', 'battlebgSnow.png', 'battlebgTemplo.png', 'battlebgVolcan.png'];
 const randomBattleBackground = (previous) => {
   const options = BATTLE_BACKGROUNDS.filter((name) => name !== previous);
@@ -246,11 +258,18 @@ function render() {
     }
   }
 }
-function go(r) { if (r !== 'battle' && r !== 'practice') S.practice = false; clearTimeout(timer); S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null; S.play = null; S.anim = null; S.activeMoveAnimation = null; S.fainting = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
+function go(r) { if (r !== 'battle' && r !== 'practice') { S.practice = false; S.battleAudio.stopMusic(); } clearTimeout(timer); S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null; S.play = null; S.anim = null; S.activeMoveAnimation = null; S.fainting = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
 function applyPlaybackStep(P, st) {
   S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null;
   S.anim = null;
-  if (st.fx?.[0] === 'faint') S.fainting = String(st.fx[1] || '').startsWith('p1') ? 'me' : 'foe';
+  if (st.fx?.[0] === 'faint') {
+    S.fainting = String(st.fx[1] || '').startsWith('p1') ? 'me' : 'foe';
+    playPokemonCry(P.D[S.fainting]?.species);
+  }
+  if (st.fx?.[0] === 'switch' || st.fx?.[0] === 'drag') {
+    const species = String(st.fx[2] || '').split(',')[0].trim();
+    if (species) playPokemonCry(species);
+  }
   const abilityFx = st.fx?.[0] === '-activate' || st.fx?.[0] === '-ability' || st.fx?.[0] === '-formechange' || st.fx?.[0] === '-weather' || st.fx?.[0] === '-start';
   if (abilityFx) {
     const parts = st.fx || [];
@@ -271,7 +290,7 @@ function applyPlaybackStep(P, st) {
     const mode = visual.category === 'Status' ? 'aura' : visual.category === 'Physical' ? 'physical' : 'projectile';
     const animation = animationForMove(S.animationCatalog, st.fx[2], visual.type);
     S.stopAnimationAudio?.();
-    S.stopAnimationAudio = playAnimationTimings(animation, import.meta.env.BASE_URL);
+    S.stopAnimationAudio = playAnimationTimings(animation, import.meta.env.BASE_URL, globalThis.Audio, globalThis.setTimeout, () => S.cfg.effectsVolume);
     S.anim = { side, type: visual.type, mode, move: toID(st.fx[2]), hits: 1, animationId: animation?.id || null, animationName: animation?.animation_name || '', color: visual.color, key: `${Date.now()}-${Math.random()}` };
   }
   if (st.fx?.[0] === '-damage' && S.activeMoveAnimation?.hits > 1) {
@@ -340,7 +359,7 @@ function act(c) {
   S.play = { D, q: translate(S.battle.events(), S.trainer.nombre, before), look: (side, sp) => after[side].find((p) => p.species === sp) };
   tick();
 }
-const cfgPanel = () => `<div class="card cfg"><b>Velocidad</b> ${[[1, 'Normal'], [2, 'Rápida (x2)'], [100, 'Sin animación']].map(([n, l]) => `<button class="btn sec${S.cfg.speed === n ? ' sel' : ''}" data-act="speed:${n}">${l}</button>`).join('')}<br><b>Tema</b> ${[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Oscuro']].map(([k, l]) => `<button class="btn sec${S.cfg.theme === k ? ' sel' : ''}" data-act="theme:${k}">${l}</button>`).join('')}</div>`;
+const cfgPanel = () => `<div class="card cfg"><b>Velocidad</b> ${[[1, 'Normal'], [2, 'Rápida (x2)'], [100, 'Sin animación']].map(([n, l]) => `<button class="btn sec${S.cfg.speed === n ? ' sel' : ''}" data-act="speed:${n}">${l}</button>`).join('')}<br><b>Tema</b> ${[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Oscuro']].map(([k, l]) => `<button class="btn sec${S.cfg.theme === k ? ' sel' : ''}" data-act="theme:${k}">${l}</button>`).join('')}<section class="audio-settings"><b>Sonido de batalla</b><label>Gritos Pokémon <span><output data-volume-label="cryVolume">${S.cfg.cryVolume}%</output><input type="range" min="0" max="100" step="5" value="${S.cfg.cryVolume}" data-audio-setting="cryVolume" aria-label="Volumen de gritos Pokémon"></span></label><label>Música de batalla <span><output data-volume-label="musicVolume">${S.cfg.musicVolume}%</output><input type="range" min="0" max="100" step="5" value="${S.cfg.musicVolume}" data-audio-setting="musicVolume" aria-label="Volumen de música de batalla"></span></label><label>Efectos de movimientos <span><output data-volume-label="effectsVolume">${S.cfg.effectsVolume}%</output><input type="range" min="0" max="100" step="5" value="${S.cfg.effectsVolume}" data-audio-setting="effectsVolume" aria-label="Volumen de efectos de movimientos"></span></label><small>0 % desactiva ese sonido.</small></section></div>`;
 const ACTIONS = {
   go, practice: () => { S.practice = false; S.practiceSearch = ''; go('practice'); },
   practiceMove: (id) => {
@@ -355,6 +374,7 @@ const ACTIONS = {
     S.battle = createBattle({ playerTeam: [pikachu], foeTeam: [bag], practice: true, names: ['Tú', 'Saco de boxeo'] });
     S.log = translate(S.battle.events(), 'Saco de boxeo').filter((entry) => entry.txt);
     go('battle');
+    startBattleSound();
     act('move 1');
   },
   choosePractice: () => go('practice'),
@@ -366,6 +386,7 @@ const ACTIONS = {
     const level = LEVELS[S.level - 1];
     S.battle = createBattle({ playerTeam: S.team, foeTeam: trainerTeam(S.trainer, S.level), decide, level, names: ['Tú', S.trainer.nombre] });
     S.log = translate(S.battle.events(), S.trainer.nombre).filter((l) => l.txt); go('battle');
+    startBattleSound();
   },
   mv: (n) => act('move ' + n), inspect: (side) => { S.inspect = S.inspect === side ? null : side; render(); }, noop: () => {}, closeinspect: () => { S.inspect = null; render(); }, sw: (n) => act('switch ' + n), peek: (n) => { S.peek = S.peek === +n ? null : +n; render(); }, unpeek: () => { S.peek = null; render(); },
   forfeit: () => finish(false), skip, cfg: () => { S.showCfg = !S.showCfg; render(); },
@@ -392,6 +413,13 @@ export function mountApp(el) {
       S.practiceSearch = e.target.value;
       const query = toID(S.practiceSearch);
       root.querySelectorAll('.practice-move').forEach((button) => { button.hidden = !toID(button.textContent).includes(query); });
+    } else if (e.target.dataset.audioSetting) {
+      const key = e.target.dataset.audioSetting;
+      S.cfg[key] = Number(e.target.value);
+      const label = root.querySelector(`[data-volume-label="${key}"]`);
+      if (label) label.textContent = `${S.cfg[key]}%`;
+      saveSettings(S.cfg);
+      S.battleAudio.setVolumes(S.cfg);
     }
   });
   root.addEventListener('click', (e) => {

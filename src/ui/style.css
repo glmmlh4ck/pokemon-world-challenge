@@ -705,5 +705,15 @@ footer{text-align:center;padding:1rem}
 /* Rayo vectorial propio para la coreografía de Trueno de Showdown. */
 .showdown-lightning{background:linear-gradient(90deg,#fff 0%,#fff8a8 42%,#ffd52a 70%,#fff 100%);clip-path:polygon(58% 0,28% 42%,52% 42%,18% 100%,76% 51%,52% 51%,82% 0);filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 14px #ffe34d)}
 
+/* Ajustes de sonido: controles separados para música y gritos. */
+.audio-settings{display:grid;gap:.45rem;width:100%;margin-top:.65rem;padding-top:.55rem;border-top:1px solid var(--line)}
+.audio-settings> b{font-size:.9rem}
+.audio-settings label{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,1.1fr);align-items:center;gap:.65rem;font-size:.8rem;font-weight:700}
+.audio-settings label span{display:grid;grid-template-columns:42px 1fr;align-items:center;gap:.35rem}
+.audio-settings output{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.audio-settings input[type=range]{width:100%;min-width:0;accent-color:var(--acc)}
+.audio-settings small{color:var(--muted);font-size:.68rem}
+@media(max-width:520px){.audio-settings label{grid-template-columns:1fr;gap:.15rem}.audio-settings label span{grid-template-columns:38px 1fr}}
+
 /* Sueño: azul más intenso para distinguirlo del panel blanco de PS. */
 .sb.state-sleep{background:#1769c2;color:#fff;border:1px solid #0b4388;box-shadow:0 0 0 1px #ffffff30;text-shadow:0 1px 2px #08284f}

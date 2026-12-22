@@ -23,7 +23,7 @@ it('recorrido completo de la interfaz: inicio → rival → configuración → c
     if ($('[data-act^="sw:"]')) { $('[data-act^="sw:"]').click(); continue; }
     $('[data-act^="peek:"]').click();
   }
-  expect($('[data-act="cfg"]')).toBeTruthy(); click('[data-act="cfg"]'); expect($('.cfg').textContent).toContain('Velocidad'); click('[data-act="theme:dark"]'); expect(document.documentElement.dataset.theme).toBe('dark');
+  expect($('[data-act="cfg"]')).toBeTruthy(); click('[data-act="cfg"]'); expect($('.cfg').textContent).toContain('Velocidad'); expect($('.audio-settings').textContent).toContain('Gritos Pokémon'); expect($('.audio-settings').textContent).toContain('Música de batalla'); expect($('.audio-settings').textContent).toContain('Efectos de movimientos'); const effectsSlider = $('[data-audio-setting="effectsVolume"]'); effectsSlider.value = '35'; effectsSlider.dispatchEvent(new Event('input', { bubbles: true })); expect(JSON.parse(localStorage.getItem('pwc.settings')).effectsVolume).toBe(35); const crySlider = $('[data-audio-setting="cryVolume"]'); crySlider.value = '55'; crySlider.dispatchEvent(new Event('input', { bubbles: true })); expect(JSON.parse(localStorage.getItem('pwc.settings')).cryVolume).toBe(55); click('[data-act="theme:dark"]'); expect(document.documentElement.dataset.theme).toBe('dark');
   click('[data-act="result"]');
   expect($('.res h1').textContent).toMatch(/Victoria|Derrota/);
   click('[data-act="again"]'); expect($('main').textContent).toContain('Prepara el combate');
