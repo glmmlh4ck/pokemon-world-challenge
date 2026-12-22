@@ -38,8 +38,9 @@ describe('modo saco de boxeo para animaciones', () => {
     for (let turn = 0; turn < 3; turn++) {
       expect(battle.act('move 1')).toBe(true);
       const events = battle.events().join('\n');
-      expect(events).toMatch(/\\|move\\|p2a:.*\\|Splash/);
-      expect(events).not.toMatch(/\\|move\\|p2a:.*\\|(?!Splash\\|)/);
+      const rivalMoves = events.split('\n').filter((line) => line.startsWith('|move|p2'));
+      expect(rivalMoves.length).toBeGreaterThan(0);
+      expect(rivalMoves.every((line) => line.includes('|Splash|'))).toBe(true);
       const foe = battle.state().foe[0];
       expect(foe.hp).toBe(1_000_000_000);
       expect(foe.fainted).toBe(false);
