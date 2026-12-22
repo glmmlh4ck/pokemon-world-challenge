@@ -1,6 +1,24 @@
 import { nm } from '../i18n/index.js';
 const ST = { brn: 'quemado', par: 'paralizado', slp: 'dormido', frz: 'congelado', psn: 'envenenado', tox: 'gravemente envenenado' };
 const STAT = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
+const ABILITIES = {
+  intimidate: 'Intimidación', drought: 'Sequía', drizzle: 'Llovizna', sandstream: 'Chorro Arena',
+  snowwarning: 'Nevada', drizzle: 'Llovizna', drought: 'Sequía', electicsurge: 'Electrogénesis',
+  electricsurge: 'Electrogénesis', grassysurge: 'Herbogénesis', psychicsurge: 'Psicogénesis',
+  stanceswitch: 'Cambio Táctico', stancechange: 'Cambio Táctico', protosynthesis: 'Paleosíntesis',
+  quarkdrive: 'Carga Cuark', speedboost: 'Impulso', download: 'Descarga', trace: 'Rastro',
+  frisk: 'Cacheo', pressure: 'Presión', battlebond: 'Fuerte Afecto', flashfire: 'Absorbe Fuego',
+  waterabsorb: 'Absorbe Agua', voltabsorb: 'Absorbe Electricidad', levitate: 'Levitación',
+};
+const abilityLabel = (value) => {
+  const raw = String(value || '').replace(/^ability: /i, '').trim();
+  return ABILITIES[raw.toLowerCase().replace(/[^a-z]/g, '')] || raw;
+};
+const weatherLabel = (value) => ({
+  raindance: 'lluvia', primordialsea: 'lluvia torrencial', sunnyday: 'sol', desolateland: 'sol abrasador',
+  sandstorm: 'tormenta de arena', hail: 'granizo', snowscape: 'nieve', deltastream: 'vientos fuertes',
+  none: 'el clima normal',
+}[String(value || '').toLowerCase().replace(/[^a-z]/g, '')] || value);
 const condition = (value) => {
   const match = /^(\d+)\/(\d+)/.exec(String(value || ''));
   return match ? { hp: +match[1], max: +match[2] } : null;
@@ -77,6 +95,24 @@ export function translate(lines, foe, initialState = null) {
     else if (k === '-activate') {
       const ability = String(a[1] || '').replace(/^ability: /i, '').toLowerCase().replace(/\\s/g, '');
       if (['protosynthesis', 'quarkdrive'].includes(ability)) activeAbilities.add(`${a[0]}|${ability}`);
+      const raw = String(a[1] || '');
+      if (/^ability: /i.test(raw)) {
+        const label = abilityLabel(raw);
+        push(`¡Se activa ${label} de ${mon(a[0])}!`, 'ability');
+      }
+    } else if (k === '-weather') {
+      const weather = String(a[0] || '');
+      const source = a.find((part) => /^\\[from\\] ability: /i.test(String(part)));
+      const sourceName = source ? abilityLabel(source.replace(/^\\[from\\] /i, '')) : '';
+      const owner = a.find((part) => /^\\[of\\] /i.test(String(part)));
+      const sourceMon = owner ? mon(owner.replace(/^\\[of\\] /i, '')) : '';
+      push(sourceName ? `${sourceName} de ${sourceMon} provoca ${weatherLabel(weather)}.` : `El clima cambia: ${weatherLabel(weather)}.`, 'weather');
+    } else if (k === '-fieldstart' || k === '-fieldend') {
+      const field = String(a[0] || '').replace(/^move: /i, '');
+      const start = k === '-fieldstart';
+      const label = field.replace(/ Terrain$/i, '');
+      const terrainNames = { Electric: 'Campo Eléctrico', Grassy: 'Campo de Hierba', Psychic: 'Campo Psíquico', Misty: 'Campo de Niebla' };
+      push(start ? `¡Se activa ${terrainNames[label] || field}!` : `Terminó ${terrainNames[label] || field}.`, 'weather');
     } else if (k === '-start') {
       const ability = String(a[1] || '').match(/^ability: (Protosynthesis|Quark Drive)$/i);
       if (ability) activeAbilities.add(`${a[0]}|${ability[1].toLowerCase().replace(/\\s/g, '')}`);
@@ -103,10 +139,16 @@ export function translate(lines, foe, initialState = null) {
       const item = nm('items', a[1]) || a[1];
       const source = a.find((part) => /^\[from\] move: /i.test(String(part)));
       const move = source ? source.replace(/^\[from\] move: /i, '') : '';
-      push(`${who(a[0])} perdió ${item}${move ? ` por ${nm('moves', move) || move}` : ''}.`, 'good');
+      const consumed = a.some((part) => /^\\[eat\\]$/i.test(String(part))) || a.some((part) => /^\\[from\\] item:/i.test(String(part)));
+      push(consumed ? `${who(a[0])} consumió ${item}.` : `${who(a[0])} perdió ${item}${move ? ` por ${nm('moves', move) || move}` : ''}.`, 'good');
     }
     else if (k === '-heal') push(`${who(a[0])} recuperó PS.`);
-    else if (k === '-boost' || k === '-unboost') push(`${STAT[a[1]] || a[1]} de ${mon(a[0])} ${k === '-boost' ? 'sube' : 'baja'}.`);
+    else if (k === '-boost' || k === '-unboost') {
+      const source = a.find((part) => /^\\[from\\] ability: /i.test(String(part)));
+      const reason = source ? ` por ${abilityLabel(source.replace(/^\\[from\\] /i, ''))}` : '';
+      const amount = Math.abs(Number(a[2]) || 1);
+      push(`${STAT[a[1]] || a[1]} de ${mon(a[0])} ${k === '-boost' ? 'sube' : 'baja'} ${amount} nivel(es)${reason}.`, k === '-unboost' ? 'bad' : 'good');
+    }
     else if (k === 'cant') push(`${who(a[0])} no puede moverse.`);
     else if (k === 'faint') push(`${mon(a[0])} ${a[0].startsWith('p1') ? 'de tu equipo' : `de ${foe}`} se debilitó.`, 'knockout');
     else if (k === 'turn') push(`— Turno ${a[0]} —`, 'turn');
