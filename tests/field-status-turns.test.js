@@ -44,7 +44,7 @@ describe('auditoría de campo, estados y turnos', () => {
 
   it('Fuego Fatuo aplica quemadura y el estado queda registrado', () => {
     const b = battle(
-      [mon('Rotom', 'Levitate', ['Will-O-Wisp'])],
+      [mon('Machamp', 'No Guard', ['Will-O-Wisp'])],
       [mon('Snorlax', 'Thick Fat', ['Splash'])],
     );
     const log = turn(b);
