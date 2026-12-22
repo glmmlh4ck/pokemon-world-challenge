@@ -10,7 +10,7 @@ const ABILITIES = {
   protean: 'Mutatipo', libero: 'Líbero', orichalcumpulse: 'Pulso Oricalco', hadronengine: 'Motor Hadrónico',
   stormdrain: 'Colector', sapsipper: 'Herbívoro', moldbreaker: 'Rompemoldes', defiant: 'Competitivo',
   competitive: 'Tenacidad', regenerator: 'Regeneración', naturalcure: 'Cura Natural', multiscale: 'Compensación',
-  static: 'Electricidad Estática', flamebody: 'Cuerpo Llama', roughskin: 'Piel Tosca', ironbarbs: ' punta Acero',
+  static: 'Electricidad Estática', flamebody: 'Cuerpo Llama', roughskin: 'Piel Tosca', ironbarbs: 'Punta Acero',
   magicbounce: 'Espejo Mágico', magicguard: 'Muro Mágico', unaware: 'Ignorante', sturdy: 'Robustez',
   disguise: 'Disfraz', imposter: 'Impostor', prankster: 'Bromista', toxicchain: 'Cadena Tóxica',
   frisk: 'Cacheo', pressure: 'Presión', battlebond: 'Fuerte Afecto', flashfire: 'Absorbe Fuego',
@@ -123,7 +123,7 @@ export function translate(lines, foe, initialState = null) {
       const field = String(a[0] || '').replace(/^move: /i, '');
       const start = k === '-fieldstart';
       const label = field.replace(/ Terrain$/i, '');
-      const terrainNames = { Electric: 'Campo Eléctrico', Grassy: 'Campo de Hierba', Psychic: 'Campo Psíquico', Misty: 'Campo de Niebla' };
+      const terrainNames = { Electric: 'Campo eléctrico', Grassy: 'Campo de hierba', Psychic: 'Campo psíquico', Misty: 'Campo de niebla' };
       push(start ? `¡Se activa ${terrainNames[label] || field}!` : `Terminó ${terrainNames[label] || field}.`, 'weather');
     } else if (k === '-start') {
       const ability = String(a[1] || '').match(/^ability: (Protosynthesis|Quark Drive)$/i);
