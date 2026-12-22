@@ -113,12 +113,13 @@ describe('cambios de Pokémon', () => {
       names: ['Jugador', 'Rival'],
     });
     const before = b.state();
-    expect(before.me[0].active).toBe(true);
-    expect(before.me[1].active).toBe(false);
+    const outgoing = before.me.find((p) => p.active);
+    const incoming = before.me.find((p) => p.species === 'Bulbasaur');
+    expect(outgoing?.species).toBe('Pikachu');
+    expect(incoming?.active).toBe(false);
     expect(b.act('switch 2')).toBe(true);
     const after = b.state();
-    expect(after.me[0].active).toBe(false);
-    expect(after.me[1].active).toBe(true);
-    expect(after.me[1].species).toBe('Bulbasaur');
+    expect(after.me.find((p) => p.species === 'Pikachu')?.active).toBe(false);
+    expect(after.me.find((p) => p.species === 'Bulbasaur')?.active).toBe(true);
   });
 });
