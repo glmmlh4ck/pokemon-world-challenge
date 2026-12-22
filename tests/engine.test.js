@@ -55,7 +55,7 @@ describe('combates automatizados 6v6 Gen 9 (@pkmn/sim)', () => {
 describe('claves de sprite (convención de Showdown)', () => {
   it('formas y nombres con símbolos', () => {
     expect(spriteKey('Ho-Oh')).toBe('hooh'); expect(spriteKey('Mr. Mime')).toBe('mrmime'); expect(spriteKey('Aegislash-Blade')).toBe('AEGISLASH_SWORD');
-    expect(spriteKey('Charizard-Mega-X')).toBe('charizard-megax'); expect(spriteKey('Garchomp')).toBe('garchomp');
+    expect(spriteKey('Blastoise-Mega')).toBe('BLASTOISE_MEGA'); expect(spriteKey('Charizard-Mega-X')).toBe('CHARIZARD_MEGA-X'); expect(spriteKey('Charizard-Mega-Y')).toBe('CHARIZARD_MEGA-Y'); expect(spriteKey('Garchomp')).toBe('garchomp');
   });
   it('lista completa sin duplicados', () => { const k = allSpriteKeys(); expect(k.length).toBeGreaterThan(1000); expect(new Set(k).size).toBe(k.length); });
   it('la Pokédex visual incluye todas las especies y formas con sus tipos', () => { const p = allPokemonDex(); expect(p.length).toBeGreaterThan(1000); expect(p.every((x) => x.name && x.sprite && x.types.length)).toBe(true); });
