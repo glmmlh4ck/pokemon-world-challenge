@@ -116,7 +116,9 @@ const VIEWS = {
     const terrainId = toID(P ? P.D.terrain : s.terrain).replace(/terrain$/, '');
     const weatherNames = { raindance: 'Lluvia', sunnyday: 'Sol', desolateland: 'Sol abrasador', primordialsea: 'Lluvia torrencial', sandstorm: 'Tormenta de arena', hail: 'Granizo', snow: 'Nieve', snowscape: 'Nieve', deltastream: 'Vientos fuertes' };
     const terrainNames = { electric: 'Campo eléctrico', grassy: 'Campo de hierba', psychic: 'Campo psíquico', misty: 'Campo de niebla' };
-    const atmosphere = weatherId || terrainId ? `<div class="field-atmosphere weather-${weatherId} terrain-${terrainId}" aria-hidden="true"><span>${weatherNames[weatherId] || ''}${weatherId && terrainId ? ' · ' : ''}${terrainNames[terrainId] || ''}</span>${Array.from({ length: 12 }, () => '<i></i>').join('')}</div>` : '';
+    const weatherIcons = { raindance: '🌧️', sunnyday: '☀️', desolateland: '☀️', primordialsea: '🌊', sandstorm: '🌪️', hail: '🧊', snow: '❄️', snowscape: '❄️', deltastream: '🌬️' };
+    const terrainIcons = { electric: '⚡', grassy: '🌿', psychic: '🧠', misty: '🌫️' };
+    const atmosphere = weatherId || terrainId ? `<div class="field-atmosphere" aria-label="${[weatherNames[weatherId], terrainNames[terrainId]].filter(Boolean).join(' y ')}">${weatherId ? `<span title="${weatherNames[weatherId] || 'Clima'}">${weatherIcons[weatherId] || '☁️'}</span>` : ''}${terrainId ? `<span title="${terrainNames[terrainId] || 'Terreno'}">${terrainIcons[terrainId] || '✨'}</span>` : ''}</div>` : '';
     const hazardChips = (side) => { const hs = s.hazards?.[side] || []; return hs.length ? `<div class="hazard-side"><b>Trampas en su campo</b>${hs.map((h) => `<span class="hazard-chip">${hazardNames[h.id] || h.id}${h.id === 'spikes' || h.id === 'toxicspikes' ? ` ×${h.layers}` : ''}</span>`).join('')}</div>` : ''; };
     const fieldHazards = (side) => {
       const hs = s.hazards?.[side] || [];
