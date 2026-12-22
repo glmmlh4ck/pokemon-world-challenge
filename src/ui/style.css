@@ -726,3 +726,8 @@ footer{text-align:center;padding:1rem}
 .teams ul.team-preview-editable>li.team-touch-slot.selected{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,var(--card));box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 18%,transparent)}
 .team-position{display:inline-block;margin-right:.15rem;color:var(--acc);font-weight:900}
 @media(max-width:640px){.team-order-hint{font-size:.65rem;margin:.25rem 0 .4rem}.teams ul.team-preview-editable>li.team-touch-slot{padding:.25rem .08rem .3rem}}
+
+
+/* Tipos en columna en las tarjetas de previsualización para evitar solapamientos. */
+.teams li .team-types-vertical{flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;gap:3px!important}
+.inspect-nature{margin:.45rem 0;color:var(--mut);font-size:.8rem}

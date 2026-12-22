@@ -15,6 +15,7 @@ export const spriteKey = (name) => {
   if (toID(name) === 'greninjaash') return 'GRENINJA_ASH';
   if (!s.exists) return toID(name);
   const base = toID(s.baseSpecies).toUpperCase(), form = String(s.forme || '').toLowerCase();
+  if (form === 'gmax') return `${base}_GIGA`;
   if (base === 'AEGISLASH') return form === 'blade' ? 'AEGISLASH_SWORD' : 'AEGISLASH_SHIELD';
   if (base === 'EISCUE') return form === 'noice' ? 'EISCUE_NOICE-FACE' : 'EISCUE_ICE-FACE';
   if (base === 'URSHIFU') return form.includes('rapid') ? 'URSHIFU_WATER' : 'URSHIFU_DARK';
@@ -27,9 +28,9 @@ export const spriteKey = (name) => {
   if (base === 'ROTOM' && form) return 'ROTOM_' + form.toUpperCase();
   return toID(s.baseSpecies) + (s.forme ? '-' + toID(s.forme) : '');
 };
-export const allSpriteKeys = () => [...new Set(dex.species.all().filter((s) => s.exists && s.num > 0 && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => spriteKey(s.name)))];
+export const allSpriteKeys = () => [...new Set(dex.species.all().filter((s) => s.exists && s.num > 0 && !/-Totem$/i.test(s.name) && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => spriteKey(s.name)))];
 /** Catálogo completo de especies y formas presentes en la Pokédex de la generación 9. */
-export const allPokemonDex = () => dex.species.all().filter((s) => s.exists && s.num > 0 && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => ({ name: s.name, num: s.num, types: [...s.types], sprite: spriteKey(s.name) }));
+export const allPokemonDex = () => dex.species.all().filter((s) => s.exists && s.num > 0 && !/-Totem$/i.test(s.name) && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => ({ name: s.name, num: s.num, types: [...s.types], sprite: spriteKey(s.name) }));
 export const rawRandomTeam = () => Teams.generate('gen9randombattle');
 
 /** Inmunidades a Tierra que dependen del objeto, habilidad o estado del objetivo. */

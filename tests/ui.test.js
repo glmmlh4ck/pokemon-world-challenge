@@ -24,8 +24,8 @@ it('recorrido completo de la interfaz: inicio → rival → configuración → c
   click('[data-team-slot="2"]');
   click('[data-team-slot="0"]');
   expect([...document.querySelectorAll('.team-preview-editable [data-team-species]')].map((el) => el.dataset.teamSpecies)).toEqual(beforeOrder);
-  click('[data-act="lvl:6"]'); expect($('.lvls .on').textContent).toContain('Infernal');
-  click('[data-act="start"]'); expect($('#log').textContent).toContain('Turno 1');
+  click('[data-act="lvl:6"]'); expect($('.lvls .on').textContent).toContain('Infernal'); expect([...document.querySelectorAll('.team-preview-editable [data-team-species]')].map((el) => el.dataset.teamSpecies)).toEqual(beforeOrder);
+  click('[data-act="start"]'); expect($('#log').textContent).toContain('Turno 1'); click('[data-act="inspect:foe"]'); expect($('.inspect-panel').textContent).toContain('Estadísticas de combate'); expect($('.inspect-panel').textContent).toContain('IVs'); expect($('.inspect-panel').textContent).toContain('EVs'); click('[data-act="closeinspect"]');
   click('[data-act^="peek:"]'); expect($('.peek').textContent).toContain('Sacar a'); click('[data-act="unpeek"]'); expect($('.peek')).toBeNull();
   let g = 0;
   while (!$('[data-act="result"]') && g++ < 600) {
