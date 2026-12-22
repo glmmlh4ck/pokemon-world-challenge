@@ -24,7 +24,7 @@ i{font-style:normal;font-size:.68rem;font-weight:700;color:#fff;padding:.12rem .
 .res{text-align:center;padding:2rem 1rem}.res h1{font-size:2.6rem}.win{color:var(--ok)}.lose{color:var(--bad)}.stats{display:flex;justify-content:center;gap:2rem;margin:1rem 0}.stats b{display:block;font-size:1.8rem}
 @media(max-width:640px){.teams{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}.teams>.card{min-width:0;padding:.45rem}.teams>.card h3{font-size:.88rem}.teams>.card .row{gap:.2rem}.teams>.card .btn{padding:.35rem .45rem;font-size:.68rem}.teams ul{gap:.2rem}.teams li{padding:.2rem .05rem}.teams li .av{width:38px;height:38px}.teams li div{font-size:.62rem}.teams li b{font-size:.65rem}.teams li .team-extra{display:none}.teams li i{font-size:.48rem;padding:.05rem .16rem}nav{margin-left:0;width:100%}.log{height:150px}}
 .av{position:relative;display:inline-block;flex:none;width:44px;height:44px}.av.big{width:96px;height:96px}.av.big .emb{width:96px;height:96px}
-.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;display:none}.av.ok img{display:block}.av.ok .emb{visibility:hidden}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;display:block;opacity:0;transition:opacity .12s}.av.ok img{opacity:1}.av.ok .emb{visibility:hidden}.av.img-error img{display:none}
 footer{text-align:center;padding:1rem}
 .av.ico{display:none;width:20px;height:20px;vertical-align:middle;margin-right:3px}.av.ico.ok{display:inline-block}.lnk{background:none;border:0;color:inherit;text-decoration:underline;padding:0;font-size:inherit}
 
