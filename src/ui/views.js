@@ -231,7 +231,7 @@ function render() {
   const showdownLayer = root.querySelector('.battle-fx');
   if (showdownLayer && S.anim?.move && S.renderedAnimationKey !== S.anim.key) {
     S.stopAnimationVisual?.();
-    S.stopAnimationVisual = playShowdownMoveAnimation(showdownLayer, S.anim.move, S.anim.side, S.anim.hits || 1);
+    S.stopAnimationVisual = playShowdownMoveAnimation(showdownLayer, S.anim.move, S.anim.side, 1);
     S.renderedAnimationKey = S.anim.key;
   } else if (!showdownLayer || !S.anim?.move) {
     S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null;
@@ -272,7 +272,7 @@ function applyPlaybackStep(P, st) {
     const animation = animationForMove(S.animationCatalog, st.fx[2], visual.type);
     S.stopAnimationAudio?.();
     S.stopAnimationAudio = playAnimationTimings(animation, import.meta.env.BASE_URL);
-    S.anim = { side, type: visual.type, mode, move: toID(st.fx[2]), hits: st.hits || 1, animationId: animation?.id || null, animationName: animation?.animation_name || '', color: visual.color, key: `${Date.now()}-${Math.random()}` };
+    S.anim = { side, type: visual.type, mode, move: toID(st.fx[2]), hits: 1, animationId: animation?.id || null, animationName: animation?.animation_name || '', color: visual.color, key: `${Date.now()}-${Math.random()}` };
   }
   if (st.fx?.[0] === '-damage' && S.activeMoveAnimation?.hits > 1) {
     const target = String(st.fx[1] || '');
