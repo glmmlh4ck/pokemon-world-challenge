@@ -1,0 +1,108 @@
+{
+  "id": "giovanni",
+  "nombre": "Giovanni",
+  "region": "Kanto",
+  "juego": "Pokémon Rojo Fuego / Verde Hoja",
+  "generacion": 1,
+  "clase": "Jefe del Team Rocket",
+  "descripcion": "El implacable líder del Team Rocket, especialista en Pokémon de tipo Tierra.",
+  "fuentes": [
+    "Equipo representativo del personaje, adaptado a combates 6v6 de Gen 9."
+  ],
+  "verificado": false,
+  "sprite": "giovanni",
+  "gen9": {
+    "normal": [
+      {
+        "species": "Persian",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Technician",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Fake Out",
+          "Slash",
+          "U-turn",
+          "Play Rough"
+        ]
+      },
+      {
+        "species": "Nidoking",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Sheer Force",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Earth Power",
+          "Sludge Wave",
+          "Ice Beam",
+          "Flamethrower"
+        ]
+      },
+      {
+        "species": "Nidoqueen",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Sheer Force",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Earth Power",
+          "Sludge Bomb",
+          "Ice Beam",
+          "Thunderbolt"
+        ]
+      },
+      {
+        "species": "Dugtrio",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Arena Trap",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Earthquake",
+          "Stone Edge",
+          "Sucker Punch",
+          "Stealth Rock"
+        ]
+      },
+      {
+        "species": "Rhyperior",
+        "name": "",
+        "gender": "",
+        "item": "Weakness Policy",
+        "ability": "Solid Rock",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Earthquake",
+          "Rock Slide",
+          "Megahorn",
+          "Fire Punch"
+        ]
+      },
+      {
+        "species": "Kangaskhan",
+        "name": "",
+        "gender": "",
+        "item": "Silk Scarf",
+        "ability": "Scrappy",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Fake Out",
+          "Double-Edge",
+          "Sucker Punch",
+          "Drain Punch"
+        ]
+      }
+    ]
+  }
+}
