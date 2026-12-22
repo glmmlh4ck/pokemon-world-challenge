@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { existsSync } from 'node:fs';
 import { createBattleAudio } from '../src/services/battle-audio.js';
-import { getTrainerMusic, BATTLE_MUSIC } from '../src/services/battle-music.js';
+import { getRandomBattleMusic, BATTLE_MUSIC } from '../src/services/battle-music.js';
 import { playAnimationTimings } from '../src/engine/animations.js';
 
 class FakeAudio {
@@ -26,16 +26,18 @@ describe('audio de batalla', () => {
     audio.stopMusic();
     expect(music.pause).toHaveBeenCalled();
   });
-  it('selecciona temas regionales para entrenadores conocidos', () => {
-    expect(getTrainerMusic({ id: 'cintia' }).id).toBe('dpp-trainer');
-    expect(getTrainerMusic({ id: 'hau' }).id).toBe('sm-rival');
-    expect(getTrainerMusic({ id: 'leon' }).id).toBe('local-default');
+  it('elige canciones aleatorias del catálogo y evita repetir la anterior', () => {
+    const first = getRandomBattleMusic(() => 0);
+    const second = getRandomBattleMusic(() => 0);
     expect(BATTLE_MUSIC).toHaveLength(20);
+    expect(first.url).toMatch(/^https:\/\/play\.pokemonshowdown\.com\/audio\//);
+    expect(second.url).toMatch(/^https:\/\/play\.pokemonshowdown\.com\/audio\//);
+    expect(second.id).not.toBe(first.id);
   });
-  it('reproduce el tema seleccionado y mantiene la selección al cambiar el volumen', () => {
+  it('reproduce la pista aleatoria y mantiene la selección al cambiar el volumen', () => {
     FakeAudio.instances = [];
     const audio = createBattleAudio({ baseUrl: '/pwc/', AudioCtor: FakeAudio });
-    const track = getTrainerMusic({ id: 'cintia' });
+    const track = getRandomBattleMusic();
     const music = audio.startMusic(track);
     expect(music.src).toBe(track.url);
     expect(music.loop).toBe(true);

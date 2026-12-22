@@ -29,21 +29,20 @@ export const BATTLE_MUSIC = [
   make('xy-trainer', 'Entrenador', 'X e Y'),
 ];
 
-const TRAINER_TRACKS = {
-  azul: 'hgss-kanto-trainer',
-  lance: 'hgss-johto-trainer',
-  maximo: 'oras-trainer',
-  wallace: 'oras-trainer',
-  cintia: 'dpp-trainer',
-  mirto: 'bw-trainer',
-  iris: 'bw-trainer',
-  dianta: 'xy-trainer',
-  kukui: 'sm-trainer',
-  hau: 'sm-rival',
+// Se elige una pista distinta a la del combate anterior para que la música
+// vaya variando incluso cuando se desafía varias veces al mismo entrenador.
+const RANDOM_TRACKS = BATTLE_MUSIC.filter((track) => track.url);
+let previousRandomTrackId = null;
+
+// El argumento random permite probar la selección de forma determinista.
+export const getRandomBattleMusic = (random = Math.random) => {
+  const options = RANDOM_TRACKS.filter((track) => track.id !== previousRandomTrackId);
+  const pool = options.length ? options : RANDOM_TRACKS;
+  const index = Math.min(pool.length - 1, Math.floor(random() * pool.length));
+  const track = pool[index];
+  previousRandomTrackId = track.id;
+  return track;
 };
 
-const BY_ID = new Map(BATTLE_MUSIC.map((track) => [track.id, track]));
-export const getTrainerMusic = (trainer) => {
-  const id = TRAINER_TRACKS[trainer?.id] || 'local-default';
-  return BY_ID.get(id) || BY_ID.get('local-default');
-};
+// Compatibilidad con la llamada existente desde la vista de combate.
+export const getTrainerMusic = () => getRandomBattleMusic();
