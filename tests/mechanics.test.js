@@ -169,3 +169,43 @@ describe('mensajes de habilidades Paradoja', () => {
     expect(log.map((x) => x.txt).join(' ')).toContain('Terminó la activación de Paleosíntesis');
   });
 });
+
+
+describe('mensajes de habilidades, objetos, clima y terrenos', () => {
+  it('muestra la activación de Intimidación y el descenso de Ataque causado por ella', () => {
+    const log = translate([
+      '|-ability|p1a: Incineroar|Intimidate|boost',
+      '|-unboost|p2a: Gengar|atk|1|[from] ability: Intimidate|[of] p1a: Incineroar',
+    ], 'Rival');
+    expect(log.map((x) => x.txt).join(' ')).toContain('Intimidación');
+    expect(log.map((x) => x.txt).join(' ')).toMatch(/Ataque.*baja.*Intimidación/i);
+  });
+  it('identifica Sequía, Llovizna y los terrenos', () => {
+    const log = translate([
+      '|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal',
+      '|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper',
+      '|-fieldstart|move: Electric Terrain',
+      '|-fieldend|move: Electric Terrain',
+    ], 'Rival').map((x) => x.txt).join(' ');
+    expect(log).toContain('Sequía');
+    expect(log).toContain('Llovizna');
+    expect(log).toContain('Campo eléctrico');
+    expect(log).toContain('Terminó Campo eléctrico');
+  });
+  it('distingue consumir una baya de perder un objeto por Desarme', () => {
+    const [entry] = translate(['|-enditem|p1a: Gengar|Sitrus Berry|[eat]'], 'Rival');
+    expect(entry.txt).toMatch(/consumió/i);
+    expect(entry.txt).toMatch(/Sitrus Berry/i);
+  });
+  it('reproduce el clima y el terreno como estado persistente', () => {
+    const d = makeState();
+    applyFx(d, ['-weather', 'RainDance'], look);
+    applyFx(d, ['-fieldstart', 'move: Electric Terrain'], look);
+    expect(d.weather).toBe('RainDance');
+    expect(d.terrain).toBe('Electric');
+    applyFx(d, ['-weather', 'none'], look);
+    applyFx(d, ['-fieldend', 'move: Electric Terrain'], look);
+    expect(d.weather).toBe('');
+    expect(d.terrain).toBe('');
+  });
+});
