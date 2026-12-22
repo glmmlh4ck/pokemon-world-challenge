@@ -120,7 +120,7 @@ const VIEWS = {
       if (S.ashBond.foe && foe.name === S.ashBond.foe) foe.ash = true;
     }
     const kos = fb.filter(Boolean).length, rec = Math.max(0, ...loadResults().map((r) => r.kos || 0));
-    const st = (p) => ({ psn: 'poisoned', tox: 'poisoned', par: 'paralyzed', frz: 'frozen', brn: 'burned' }[p.status] || '');
+    const st = (p) => ({ psn: 'poisoned', tox: 'poisoned', par: 'paralyzed', frz: 'frozen', brn: 'burned', slp: 'sleep' }[p.status] || '');
     const hp = (p, side, key = 'active') => { const value = S.practice && side === 'foe' ? 100 : pct(p); return `<div class="bar" data-hp-key="${side}:${esc(key)}" data-hp-value="${value}"><b class="${value < 20 ? 'low' : value < 50 ? 'mid' : ''}" style="width:${value}%"></b></div>`; };
     const statusNames = { psn: 'ENVENENADO', tox: 'ENV. GRAVE', par: 'PARALIZADO', frz: 'CONGELADO', brn: 'QUEMADO', slp: 'DORMIDO' };
     const volatileNames = { substitute: 'SUSTITUTO', encore: 'OTRA VEZ · 3T', perish: 'CANTO MORTAL', taunt: 'MOFA', confusion: 'CONFUSIÓN', leechseed: 'DRENADORAS', yawn: 'BOSTEZO', disable: 'ANULADO', torment: 'TORMENTO', nightmare: 'PESADILLA', attract: 'ENAMORADO', trapped: 'ATRAPADO' };
