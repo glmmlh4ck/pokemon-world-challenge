@@ -93,7 +93,7 @@ export function translate(lines, foe, initialState = null) {
     else if (k === '-miss') push(`${who(a[0])} falló.`);
     else if (k === '-status') push(`${who(a[0])} está ${ST[a[1]] || a[1]}.`);
     else if (k === '-activate') {
-      const ability = String(a[1] || '').replace(/^ability: /i, '').toLowerCase().replace(/\\s/g, '');
+      const ability = String(a[1] || '').replace(/^ability: /i, '').toLowerCase().replace(/\s/g, '');
       if (['protosynthesis', 'quarkdrive'].includes(ability)) activeAbilities.add(`${a[0]}|${ability}`);
       const raw = String(a[1] || '');
       if (/^ability: /i.test(raw)) {
@@ -102,10 +102,10 @@ export function translate(lines, foe, initialState = null) {
       }
     } else if (k === '-weather') {
       const weather = String(a[0] || '');
-      const source = a.find((part) => /^\\[from\\] ability: /i.test(String(part)));
-      const sourceName = source ? abilityLabel(source.replace(/^\\[from\\] /i, '')) : '';
-      const owner = a.find((part) => /^\\[of\\] /i.test(String(part)));
-      const sourceMon = owner ? mon(owner.replace(/^\\[of\\] /i, '')) : '';
+      const source = a.find((part) => /^\[from\] ability: /i.test(String(part)));
+      const sourceName = source ? abilityLabel(source.replace(/^\[from\] /i, '')) : '';
+      const owner = a.find((part) => /^\[of\] /i.test(String(part)));
+      const sourceMon = owner ? mon(owner.replace(/^\[of\] /i, '')) : '';
       push(sourceName ? `${sourceName} de ${sourceMon} provoca ${weatherLabel(weather)}.` : `El clima cambia: ${weatherLabel(weather)}.`, 'weather');
     } else if (k === '-fieldstart' || k === '-fieldend') {
       const field = String(a[0] || '').replace(/^move: /i, '');
@@ -115,7 +115,7 @@ export function translate(lines, foe, initialState = null) {
       push(start ? `¡Se activa ${terrainNames[label] || field}!` : `Terminó ${terrainNames[label] || field}.`, 'weather');
     } else if (k === '-start') {
       const ability = String(a[1] || '').match(/^ability: (Protosynthesis|Quark Drive)$/i);
-      if (ability) activeAbilities.add(`${a[0]}|${ability[1].toLowerCase().replace(/\\s/g, '')}`);
+      if (ability) activeAbilities.add(`${a[0]}|${ability[1].toLowerCase().replace(/\s/g, '')}`);
       const v = String(a[1] || '').replace(/^move: /, ''), p = /^perish([0-3])$/i.exec(v);
       const labels = { Substitute: 'creó un Sustituto.', Encore: 'ha quedado bajo el efecto de Otra Vez (3 turnos).', Taunt: 'ha quedado afectado por Mofa.', Confusion: 'está confundido.', LeechSeed: 'ha sido alcanzado por Drenadoras.', Yawn: 'se está quedando dormido.', Disable: 'tiene un movimiento anulado.', Torment: 'está bajo Tormento.', Nightmare: 'está sufriendo Pesadilla.', Attract: 'está enamorado.' };
       push(p ? `${who(a[0])} tiene ${p[1]} turnos de Canto Mortal.` : `${who(a[0])} ${labels[v.replace(/\s/g, '')] || `está bajo el efecto de ${v}.`}`, 'sw');
@@ -139,13 +139,13 @@ export function translate(lines, foe, initialState = null) {
       const item = nm('items', a[1]) || a[1];
       const source = a.find((part) => /^\[from\] move: /i.test(String(part)));
       const move = source ? source.replace(/^\[from\] move: /i, '') : '';
-      const consumed = a.some((part) => /^\\[eat\\]$/i.test(String(part))) || a.some((part) => /^\\[from\\] item:/i.test(String(part)));
+      const consumed = a.some((part) => /^\[eat\]$/i.test(String(part))) || a.some((part) => /^\[from\] item:/i.test(String(part)));
       push(consumed ? `${who(a[0])} consumió ${item}.` : `${who(a[0])} perdió ${item}${move ? ` por ${nm('moves', move) || move}` : ''}.`, 'good');
     }
     else if (k === '-heal') push(`${who(a[0])} recuperó PS.`);
     else if (k === '-boost' || k === '-unboost') {
-      const source = a.find((part) => /^\\[from\\] ability: /i.test(String(part)));
-      const reason = source ? ` por ${abilityLabel(source.replace(/^\\[from\\] /i, ''))}` : '';
+      const source = a.find((part) => /^\[from\] ability: /i.test(String(part)));
+      const reason = source ? ` por ${abilityLabel(source.replace(/^\[from\] /i, ''))}` : '';
       const amount = Math.abs(Number(a[2]) || 1);
       push(`${STAT[a[1]] || a[1]} de ${mon(a[0])} ${k === '-boost' ? 'sube' : 'baja'} ${amount} nivel(es)${reason}.`, k === '-unboost' ? 'bad' : 'good');
     }
