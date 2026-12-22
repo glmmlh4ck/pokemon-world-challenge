@@ -7,6 +7,12 @@ const ABILITIES = {
   electricsurge: 'Electrogénesis', grassysurge: 'Herbogénesis', psychicsurge: 'Psicogénesis',
   stanceswitch: 'Cambio Táctico', stancechange: 'Cambio Táctico', protosynthesis: 'Paleosíntesis',
   quarkdrive: 'Carga Cuark', speedboost: 'Impulso', download: 'Descarga', trace: 'Rastro',
+  protean: 'Mutatipo', libero: 'Líbero', orichalcumpulse: 'Pulso Oricalco', hadronengine: 'Motor Hadrónico',
+  stormdrain: 'Colector', sapsipper: 'Herbívoro', moldbreaker: 'Rompemoldes', defiant: 'Competitivo',
+  competitive: 'Tenacidad', regenerator: 'Regeneración', naturalcure: 'Cura Natural', multiscale: 'Compensación',
+  static: 'Electricidad Estática', flamebody: 'Cuerpo Llama', roughskin: 'Piel Tosca', ironbarbs: ' punta Acero',
+  magicbounce: 'Espejo Mágico', magicguard: 'Muro Mágico', unaware: 'Ignorante', sturdy: 'Robustez',
+  disguise: 'Disfraz', imposter: 'Impostor', prankster: 'Bromista', toxicchain: 'Cadena Tóxica',
   frisk: 'Cacheo', pressure: 'Presión', battlebond: 'Fuerte Afecto', flashfire: 'Absorbe Fuego',
   waterabsorb: 'Absorbe Agua', voltabsorb: 'Absorbe Electricidad', levitate: 'Levitación',
 };
