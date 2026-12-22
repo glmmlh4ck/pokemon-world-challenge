@@ -180,7 +180,8 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
     const inc = (c) => best(f, c);
     return {
       forced: forced(r), priv, canSwitch: !r.active?.[0]?.trapped, activeIncoming: inc(u),
-      moves: (r.active?.[0]?.moves || []).map((m, i) => ({ slot: i + 1, disabled: !!m.disabled, score: score(dex.moves.get(m.id), u, f) })),
+      moves: (r.active?.[0]?.moves || []).map((m, i) => { const move = dex.moves.get(m.id), value = score(move, u, f); return { slot: i + 1, disabled: !!m.disabled, score: value, priority: move.priority || 0, ko: value > f.hp * .9 }; }),
+      lastPokemon: me.pokemon.filter((p) => !p.fainted).length === 1,
       switches: benched(r).map(({ i }) => ({ slot: i + 1, score: best(me.pokemon[i], f), incoming: inc(me.pokemon[i]) })),
     };
   };
