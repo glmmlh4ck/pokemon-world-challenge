@@ -12,7 +12,7 @@ import leon from './leon.json';
 import sagita from './sagita.json';
 import pruebaAnimaciones from './prueba-animaciones.json';
 
-import { prepareTeamStats } from '../../engine/index.js';
+import { prepareTeamStats, rawRandomTeam } from '../../engine/index.js';
 
 // Campeones y campeones honoríficos de las nueve regiones.
 export const TRAINERS = [
@@ -20,4 +20,7 @@ export const TRAINERS = [
 ];
 
 /** Equipos de seis Pokémon al nivel 50, con IVs/EVs adaptados a la dificultad. */
-export const trainerTeam = (t, difficulty = 3) => prepareTeamStats(JSON.parse(JSON.stringify(t.gen9.normal)).map((p) => ({ ...p, level: 50 })), difficulty, false);
+export const trainerTeam = (t, difficulty = 3, previousTeam = null) => {
+  const source = previousTeam || (t.id === 'prueba-animaciones' ? rawRandomTeam() : t.gen9.normal);
+  return prepareTeamStats(JSON.parse(JSON.stringify(source)).map((p) => ({ ...p, level: 50 })), difficulty, false);
+};
