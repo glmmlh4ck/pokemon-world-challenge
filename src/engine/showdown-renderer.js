@@ -1,4 +1,4 @@
-import { BattleEffects, BattleMoveAnims, BattleOtherAnims } from './showdown-move-anims.js';
+import { BattleEffects, BattleMoveAnims, BattleOtherAnims } from './showdown-move-anims.ts';
 
 const BLOCKED_ASSETS = new Set(['icicle.png', 'lightning.png', 'bone.png', 'rocks.png', 'rock1.png', 'rock2.png']);
 const easing = (name) => ({
