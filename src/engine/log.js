@@ -94,8 +94,8 @@ export function translate(lines, foe, initialState = null) {
     else if (k === '-status') push(`${who(a[0])} está ${ST[a[1]] || a[1]}.`);
     else if (k === '-ability') push(`¡Se activa ${abilityLabel(a[1])} de ${mon(a[0])}!`, 'ability');
     else if (k === '-formechange') {
-      const source = a.find((part) => /^\\[from\\] ability: /i.test(String(part)));
-      if (source) push(`¡${abilityLabel(source.replace(/^\\[from\\] /i, ''))} cambia la forma de ${mon(a[0])}!`, 'ability');
+      const source = a.find((part) => /^\[from\] ability: /i.test(String(part)));
+      if (source) push(`¡${abilityLabel(source.replace(/^\[from\] /i, ''))} cambia la forma de ${mon(a[0])}!`, 'ability');
       else push(`${mon(a[0])} cambia de forma.`, 'sw');
     }
     else if (k === '-activate') {
