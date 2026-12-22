@@ -731,3 +731,12 @@ footer{text-align:center;padding:1rem}
 /* Tipos en columna en las tarjetas de previsualización para evitar solapamientos. */
 .teams li .team-types-vertical{flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;gap:3px!important}
 .inspect-nature{margin:.45rem 0;color:var(--mut);font-size:.8rem}
+
+
+/* Equipo de combate: seis puestos estables y sprites siempre visibles. */
+body:has(.top) .strip{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;align-items:start;width:100%;min-width:0;gap:clamp(3px,1vw,8px)}
+body:has(.top) .strip>.sl-wrap{display:block;width:100%;min-width:0;max-width:none}
+body:has(.top) .strip .sl{display:grid;width:100%;min-width:0;min-height:62px;box-sizing:border-box;align-content:center;justify-items:center;overflow:visible}
+body:has(.top) .strip .sl .av{display:flex;width:100%;height:46px;align-items:center;justify-content:center;min-width:0}
+body:has(.top) .strip .sl .av img{display:block;width:100%;height:100%;object-fit:contain}
+body:has(.top) .strip .sl-info{right:0;top:-5px}
