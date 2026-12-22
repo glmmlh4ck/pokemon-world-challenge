@@ -186,11 +186,17 @@ describe('mensajes de habilidades, objetos, clima y terrenos', () => {
       '|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper',
       '|-fieldstart|move: Electric Terrain',
       '|-fieldend|move: Electric Terrain',
+      '|-weather|Snow',
     ], 'Rival').map((x) => x.txt).join(' ');
     expect(log).toContain('Sequía');
     expect(log).toContain('Llovizna');
     expect(log).toContain('Campo eléctrico');
     expect(log).toContain('Terminó Campo eléctrico');
+    expect(log).toContain('nieve');
+  });
+  it('traduce Cambio Táctico al cambiar de forma', () => {
+    const log = translate(['|-formechange|p1a: Aegislash|Aegislash-Blade|[from] ability: Stance Change'], 'Rival');
+    expect(log[0].txt).toContain('Cambio Táctico');
   });
   it('distingue consumir una baya de perder un objeto por Desarme', () => {
     const [entry] = translate(['|-enditem|p1a: Gengar|Sitrus Berry|[eat]'], 'Rival');
