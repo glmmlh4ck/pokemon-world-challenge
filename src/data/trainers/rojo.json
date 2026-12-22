@@ -1,0 +1,108 @@
+{
+  "id": "rojo",
+  "nombre": "Rojo",
+  "region": "Kanto",
+  "juego": "Pokémon Oro HeartGold / Plata SoulSilver",
+  "generacion": 2,
+  "clase": "Entrenador legendario",
+  "descripcion": "El protagonista de Kanto, convertido en el rival definitivo del Monte Plateado.",
+  "fuentes": [
+    "Equipo representativo del personaje, adaptado a combates 6v6 de Gen 9."
+  ],
+  "verificado": false,
+  "sprite": "red-gen2",
+  "gen9": {
+    "normal": [
+      {
+        "species": "Pikachu",
+        "name": "",
+        "gender": "",
+        "item": "Light Ball",
+        "ability": "Static",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Thunderbolt",
+          "Volt Tackle",
+          "Iron Tail",
+          "Quick Attack"
+        ]
+      },
+      {
+        "species": "Snorlax",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Thick Fat",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Body Slam",
+          "Earthquake",
+          "Crunch",
+          "Rest"
+        ]
+      },
+      {
+        "species": "Venusaur",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Overgrow",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Giga Drain",
+          "Sludge Bomb",
+          "Earth Power",
+          "Sleep Powder"
+        ]
+      },
+      {
+        "species": "Charizard",
+        "name": "",
+        "gender": "",
+        "item": "Heavy-Duty Boots",
+        "ability": "Blaze",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Flamethrower",
+          "Air Slash",
+          "Dragon Pulse",
+          "Roost"
+        ]
+      },
+      {
+        "species": "Blastoise",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Hydro Pump",
+          "Ice Beam",
+          "Aura Sphere",
+          "Rapid Spin"
+        ]
+      },
+      {
+        "species": "Espeon",
+        "name": "",
+        "gender": "",
+        "item": "Choice Specs",
+        "ability": "Synchronize",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Psychic",
+          "Dazzling Gleam",
+          "Shadow Ball",
+          "Morning Sun"
+        ]
+      }
+    ]
+  }
+}
