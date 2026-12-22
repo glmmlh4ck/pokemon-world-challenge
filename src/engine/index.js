@@ -8,6 +8,9 @@ const dex = Dex.forGen(9);
 const toID = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 /** Nombre de archivo de sprite (convención de Showdown): 'Aegislash-Blade' → 'aegislash-blade', 'Ho-Oh' → 'hooh'. */
 export const spriteKey = (name) => {
+  // Las formas Mega usan archivos propios: BLASTOISE_MEGA, CHARIZARD_MEGA-X, etc.
+  const mega = String(name).trim().match(/^(.+?)[-_ ]Mega(?:[-_ ]([XY]))?$/i);
+  if (mega) return `${toID(mega[1]).toUpperCase()}_MEGA${mega[2] ? `-${mega[2].toUpperCase()}` : ''}`;
   const s = dex.species.get(name);
   if (toID(name) === 'greninjaash') return 'GRENINJA_ASH';
   if (!s.exists) return toID(name);
