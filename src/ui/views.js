@@ -29,7 +29,7 @@ const bar = (p) => `<div class="bar"><b class="${pct(p) < 20 ? 'low' : pct(p) < 
 const genderMark = (g) => g === 'M' ? '♂' : g === 'F' ? '♀' : '⚪';
 const genderName = (g) => g === 'M' ? 'Macho' : g === 'F' ? 'Hembra' : 'Sin género';
 const teamList = (sets) => `<ul class="team-preview">${describeTeam(sets).map((p) => `<li>${pk(p.species, p.types, 'minis')}<div><b class="team-name" title="${esc(nm('species', p.species))}">${esc(nm('species', p.species))} <small class="gender-mark">${genderMark(p.gender)}</small></b><small>Nv ${p.level}</small><span class="team-types">${tags(p.types)}</span><small class="team-extra">${esc(nm('abilities', p.ability))}${p.item ? ' · ' + ico(p.item) + esc(p.item) : ''}</small></div></li>`).join('')}</ul>`;
-// Sprites locales (ver services/sprites.js). Si la imagen no existe, queda el emblema de color.
+// Sprites locales (ver services/sprites.js). Si falta el archivo, el espacio queda vacío.
 const spriteFile = (kind, key) => {
   if (kind === 'trainers') return key;
   if (kind === 'minis') return String(key).replace(/[_-].*$/, '').toUpperCase();
@@ -66,7 +66,7 @@ const im = (kind, key, fb, cls = '', gender = '') => {
   let file = spriteFile(kind, key);
   if (kind !== 'minis' && gender === 'F' && FEMALE_SPRITES.has(file)) file += '_female';
   else if (kind !== 'minis' && gender === 'M' && file === 'MEOWSTIC') file += '_male';
-  return `<span class="av ${cls}"><img loading="lazy" decoding="async" src="${BASE}${kind}/${esc(file)}.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.classList.add('img-error')">${fb || ""}</span>`;
+  return `<span class="av ${cls}"><img loading="lazy" decoding="async" src="${BASE}${kind}/${esc(file)}.png" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.parentNode.classList.add('img-error')"></span>`;
 };
 const av = (x, big) => im('trainers', x.sprite || x.id, emb(['Ghost', 'Dragon'], x.nombre[0], big), big ? 'big' : '');
 const pk = (sp, types, kind, big, gender = '') => im(kind, spriteKey(sp), emb(types, sp.slice(0, 2), !!big), big === true ? 'big' : big || '', gender);
