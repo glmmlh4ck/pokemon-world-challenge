@@ -182,9 +182,29 @@ async function runAudit() {
 }
 function render() {
   const previousBars = new Map([...root.querySelectorAll('.bar[data-hp-key]')].map((el) => [el.dataset.hpKey, el.dataset.hpValue]));
+  // Conserva los nodos IMG que siguen representando el mismo sprite. Así una
+  // acción no destruye y vuelve a crear cientos de imágenes ya cargadas.
+  const reusableSprites = new Map();
+  root.querySelectorAll('.av img').forEach((img) => {
+    const src = img.getAttribute('src');
+    if (!src) return;
+    if (!reusableSprites.has(src)) reusableSprites.set(src, []);
+    reusableSprites.get(src).push({ img, loaded: img.complete && img.naturalWidth > 0, failed: img.parentNode?.classList.contains('img-error') });
+  });
   const nav = [['home', 'nav.home'], ['trainers', 'nav.trainers'], ['dex', 'Pokédex']];
   root.innerHTML = `<header><button class="logo" data-act="go:home">${logo}<span>Pokémon World Challenge<small>GEN 9</small></span></button><nav>${nav.map(([r, k]) => `<button class="${S.route === r ? 'on' : ''}" data-act="go:${r}">${t(k)}</button>`).join('')}</nav></header><main>${VIEWS[S.route]()}</main><footer><small>Proyecto de fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. · <button class="lnk" data-act="go:sprites">Comprobar sprites</button></small></footer>`;
-  root.querySelectorAll('.av img').forEach((img) => { if (img.complete) img.parentNode.classList.add(img.naturalWidth > 0 ? 'ok' : 'img-error'); });
+  root.querySelectorAll('.av img').forEach((fresh) => {
+    const src = fresh.getAttribute('src');
+    const queue = reusableSprites.get(src);
+    const cached = queue?.shift();
+    if (cached) {
+      fresh.replaceWith(cached.img);
+      if (cached.loaded) cached.img.parentNode.classList.add('ok');
+      else if (cached.failed) cached.img.parentNode.classList.add('img-error');
+    } else if (fresh.complete) {
+      fresh.parentNode.classList.add(fresh.naturalWidth > 0 ? 'ok' : 'img-error');
+    }
+  });
   const l = root.querySelector('#log'); if (l) l.scrollTop = l.scrollHeight;
   for (const el of root.querySelectorAll('.bar[data-hp-key]')) {
     const fill = el.querySelector('b'), before = previousBars.get(el.dataset.hpKey), target = el.dataset.hpValue;
