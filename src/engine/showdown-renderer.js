@@ -88,7 +88,7 @@ export function playShowdownMoveAnimation(field, moveName, side = 'me') {
       if (!data || data.rawHTML) return;
       const file = String(data.url || '');
       if (!file || BLOCKED_ASSETS.has(file.split('/').pop())) return;
-      const src = file.startsWith('http') ? file : `https://play.pokemonshowdown.com/fx/${file}`;
+      const src = `${import.meta.env.BASE_URL}animations/showdown/fx/${file}`;
       const img = document.createElement('img');
       img.className = 'showdown-effect';
       img.alt = '';
