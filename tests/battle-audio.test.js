@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { existsSync } from 'node:fs';
 import { createBattleAudio } from '../src/services/battle-audio.js';
+import { getTrainerMusic, BATTLE_MUSIC } from '../src/services/battle-music.js';
 import { playAnimationTimings } from '../src/engine/animations.js';
 
 class FakeAudio {
@@ -24,6 +25,23 @@ describe('audio de batalla', () => {
     expect(FakeAudio.instances.at(-1).volume).toBeCloseTo(0.35);
     audio.stopMusic();
     expect(music.pause).toHaveBeenCalled();
+  });
+  it('selecciona temas regionales para entrenadores conocidos', () => {
+    expect(getTrainerMusic({ id: 'cintia' }).id).toBe('dpp-trainer');
+    expect(getTrainerMusic({ id: 'hau' }).id).toBe('sm-rival');
+    expect(getTrainerMusic({ id: 'leon' }).id).toBe('local-default');
+    expect(BATTLE_MUSIC).toHaveLength(20);
+  });
+  it('reproduce el tema seleccionado y mantiene la selección al cambiar el volumen', () => {
+    FakeAudio.instances = [];
+    const audio = createBattleAudio({ baseUrl: '/pwc/', AudioCtor: FakeAudio });
+    const track = getTrainerMusic({ id: 'cintia' });
+    const music = audio.startMusic(track);
+    expect(music.src).toBe(track.url);
+    expect(music.loop).toBe(true);
+    audio.setVolumes({ musicVolume: 0 });
+    audio.setVolumes({ musicVolume: 30 });
+    expect(FakeAudio.instances.at(-1).src).toBe(track.url);
   });
   it('reproduce el grito nacional del Pokémon con el volumen elegido', () => {
     FakeAudio.instances = [];
