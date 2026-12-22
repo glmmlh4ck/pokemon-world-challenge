@@ -6,7 +6,7 @@ export const resolveShowdownAnimationId = (moveName) => {
   return id === 'thunderbolt' ? 'thunder' : id;
 };
 
-const BLOCKED_ASSETS = new Set(['icicle.png', 'lightning.png', 'bone.png', 'rocks.png', 'rock1.png', 'rock2.png']);
+const BLOCKED_ASSETS = new Set(['icicle.png', 'bone.png', 'rocks.png', 'rock1.png', 'rock2.png']);
 const easing = (name) => ({
   linear: 'linear', accel: 'cubic-bezier(.4,0,1,1)', decel: 'cubic-bezier(0,0,.2,1)',
   ballistic: 'cubic-bezier(.2,.8,.2,1)', ballistic2Back: 'cubic-bezier(.3,0,.6,1)',
@@ -98,12 +98,14 @@ export function playShowdownMoveAnimation(field, moveName, side = 'me', hitCount
       if (!data || data.rawHTML) return;
       const file = String(data.url || '');
       if (!file || BLOCKED_ASSETS.has(file.split('/').pop())) return;
-      const src = `${import.meta.env.BASE_URL}animations/showdown/fx/${file}`;
-      const img = document.createElement('img');
-      img.className = 'showdown-effect';
-      img.alt = '';
-      img.draggable = false;
-      img.src = src;
+      const isLightning = file.split('/').pop() === 'lightning.png';
+      const img = document.createElement(isLightning ? 'i' : 'img');
+      img.className = `showdown-effect${isLightning ? ' showdown-lightning' : ''}`;
+      if (!isLightning) {
+        img.alt = '';
+        img.draggable = false;
+        img.src = `${import.meta.env.BASE_URL}animations/showdown/fx/${file}`;
+      }
       const a = pos(start), b = pos({ ...start, ...end });
       const w = Number(data.w) || 100, h = Number(data.h) || 100;
       img.style.width = `${w * scale}px`; img.style.height = `${h * scale}px`;
