@@ -9,6 +9,7 @@ import { saveResult, loadResults } from '../game/storage.js';
 import { snap, applyFx } from '../game/playback.js';
 import { loadSettings, saveSettings, applyTheme } from '../services/settings.js';
 import { createBattleAudio } from '../services/battle-audio.js';
+import { getTrainerMusic } from '../services/battle-music.js';
 import { loadAnimationCatalog, animationForMove, playAnimationTimings } from '../engine/animations.js';
 import { playShowdownMoveAnimation, SHOWDOWN_ANIMATED_MOVE_IDS } from '../engine/showdown-renderer.js';
 
@@ -23,7 +24,7 @@ const cryNumber = (species) => POKEMON_CRY_NUMBERS.get(toID(species)) || POKEMON
 const playPokemonCry = (species) => { const num = cryNumber(species); if (num) S.battleAudio.playCry(num, S.cfg.cryVolume); };
 const startBattleSound = () => {
   S.battleAudio.setVolumes(S.cfg);
-  S.battleAudio.startMusic();
+  S.battleAudio.startMusic(getTrainerMusic(S.trainer));
   const state = S.battle.state();
   const me = state.me.find((p) => p.active) || state.me[0], foe = state.foe.find((p) => p.active) || state.foe[0];
   if (me) playPokemonCry(me.species);
