@@ -1,5 +1,8 @@
-// Catálogo de animaciones exportado desde RPG Maker. Los datos incompletos se ignoran
-// sin bloquear el combate; el efecto CSS existente sigue siendo el fallback visual.
+// Reproductor de animaciones RPG Maker XP exportadas a JSON.
+export const ANIMATION_FRAME_MS = 80;
+const SHEET_COLUMNS = 5;
+const SHEET_ROWS = 2;
+
 export function normalizeAnimationCatalog(raw) {
   if (!Array.isArray(raw)) return [];
   return raw.filter((entry) =>
@@ -7,6 +10,7 @@ export function normalizeAnimationCatalog(raw) {
     typeof entry.name === 'string' && entry.name.trim() &&
     typeof entry.animation_name === 'string' && entry.animation_name.trim() &&
     Number(entry.frame_max) > 0 && Array.isArray(entry.frames) &&
+    entry.frames.length > 0 &&
     entry.frames.some((frame) => Number(frame?.cell_max) > 0 && Array.isArray(frame?.cell_data?.data))
   );
 }
@@ -24,26 +28,112 @@ export async function loadAnimationCatalog(url, fetcher = globalThis.fetch) {
 
 const TYPE_ANIMATION = {
   Fire: 35, Water: 33, Electric: 24, Dark: 11, Ghost: 11,
-  Psychic: 14, Ground: 27, Poison: 29, Ice: 36,
+  Psychic: 14, Ground: 27, Poison: 29, Ice: 36, Grass: 38,
+  Fighting: 6, Rock: 27, Fairy: 26, Flying: 18,
 };
 const normalize = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
+const MOVE_ANIMATION = {
+  flamethrower: 35, fireblast: 35, blastburn: 35, overheat: 35, eruption: 35,
+  surf: 33, hydropump: 33, waterfall: 33, scald: 33, muddywater: 33,
+  thunder: 10, thunderbolt: 24, wildcharge: 24, voltswitch: 24, discharge: 24,
+  earthquake: 27, bulldoze: 27, stompingtantrum: 27, highhorsepower: 27,
+  icebeam: 36, blizzard: 36, freezedry: 36, iciclecrash: 36,
+  shadowball: 11, darkpulse: 11, nightdaze: 11,
+  psychic: 14, psyshock: 14, futuresight: 14, storedpower: 14,
+  toxic: 29, sludgebomb: 29, sludgewave: 29, venoshock: 29,
+  leafstorm: 38, energyball: 38, gigadrain: 38, leafblade: 38,
+  explosion: 8, selfdestruct: 8, mindblown: 8,
+  swordsdance: 14, calmmind: 14, recover: 15, roost: 15,
+  transform: 17, cut: 19, smokescreen: 23, protect: 32,
+  megavolution: 34, closecombat: 6, brickbreak: 6, machpunch: 6,
+  moonblast: 26, dazzlinggleam: 26, playrough: 26,
+};
+
 export function animationForMove(catalog, moveName, type = 'Normal') {
   if (!Array.isArray(catalog) || !catalog.length) return null;
-  const move = normalize(moveName);
-  const preferred = ({
-    explosion: 8, selfdestruct: 8, mindblown: 8,
-    swordsdance: 14, calmmind: 14, recover: 15, roost: 15,
-    transform: 17, cut: 19, smokescreen: 23, protect: 32,
-    megavolution: 34, flamethrower: 35, fireblast: 35,
-    blizzard: 36, icebeam: 36, thunder: 10, thunderbolt: 10,
-    earthquake: 27, surf: 33, hydropump: 33,
-  })[move] || TYPE_ANIMATION[type] || 31;
+  const preferred = MOVE_ANIMATION[normalize(moveName)] || TYPE_ANIMATION[type] || 31;
   return catalog.find((entry) => entry.id === preferred) || catalog.find((entry) => entry.id === 31) || null;
 }
 
-// RPG Maker XP expresa los tiempos en frames de 20 fps. Se prueba OGG, MP3 y WAV
-// porque el repositorio contiene mezclas de formatos y GitHub Pages distingue mayúsculas.
+// La tabla RPG Maker está serializada por columnas: primero todos los patrones,
+// después las X, las Y, el zoom, el ángulo, el espejo, la opacidad y la mezcla.
+export function readAnimationCell(frame, index) {
+  const count = Math.max(0, Number(frame?.cell_max) || 0);
+  const data = frame?.cell_data?.data;
+  if (!Array.isArray(data) || index < 0 || index >= count || data.length < count * 8) return null;
+  const field = (n) => Number(data[n * count + index]) || 0;
+  const pattern = field(0);
+  if (!Number.isInteger(pattern) || pattern < 0 || pattern >= SHEET_COLUMNS * SHEET_ROWS) return null;
+  return {
+    pattern, x: field(1), y: field(2), zoom: field(3) || 100,
+    angle: field(4), mirror: !!field(5), opacity: Math.max(0, Math.min(255, field(6) || 0)),
+    blend: Math.max(0, Math.min(2, field(7))),
+  };
+}
+
+export function playSpriteAnimation(canvas, animation, sheetsBase = './animations/sprites/', side = 'me', ImageCtor = globalThis.Image) {
+  if (!canvas || !animation || !Array.isArray(animation.frames) || !animation.frames.length || typeof ImageCtor !== 'function') return () => {};
+  const ctx = canvas.getContext?.('2d');
+  if (!ctx) return () => {};
+  let stopped = false, raf = 0, image = null;
+  const dpr = Math.min(2, Math.max(1, globalThis.devicePixelRatio || 1));
+  const rect = canvas.getBoundingClientRect();
+  const width = Math.max(1, rect.width || canvas.parentElement?.clientWidth || 320);
+  const height = Math.max(1, rect.height || canvas.parentElement?.clientHeight || 220);
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const scale = Math.min(1.05, Math.max(0.58, height / 260));
+  const centerX = side === 'me' ? width * 0.75 : width * 0.25;
+  const position = Number(animation.position);
+  const centerY = height * (position === 0 ? 0.27 : position === 2 ? 0.73 : 0.5);
+  const frameMs = ANIMATION_FRAME_MS;
+  const request = globalThis.requestAnimationFrame || ((fn) => globalThis.setTimeout(() => fn(Date.now()), 16));
+  const cancel = globalThis.cancelAnimationFrame || globalThis.clearTimeout;
+  const clear = () => ctx.clearRect(0, 0, width, height);
+
+  const draw = (frame) => {
+    clear();
+    const cellWidth = image.naturalWidth / SHEET_COLUMNS;
+    const cellHeight = image.naturalHeight / SHEET_ROWS;
+    const count = Math.min(16, Math.max(0, Number(frame?.cell_max) || 0));
+    for (let i = 0; i < count; i++) {
+      const cell = readAnimationCell(frame, i);
+      if (!cell) continue;
+      const sx = (cell.pattern % SHEET_COLUMNS) * cellWidth;
+      const sy = Math.floor(cell.pattern / SHEET_COLUMNS) * cellHeight;
+      ctx.save();
+      ctx.globalAlpha = cell.opacity / 255;
+      ctx.globalCompositeOperation = cell.blend === 1 ? 'lighter' : cell.blend === 2 ? 'difference' : 'source-over';
+      ctx.translate(centerX + cell.x * scale, centerY + cell.y * scale);
+      ctx.rotate(cell.angle * Math.PI / 180);
+      ctx.scale((cell.mirror ? -1 : 1) * cell.zoom / 100 * scale, cell.zoom / 100 * scale);
+      ctx.drawImage(image, sx, sy, cellWidth, cellHeight, -cellWidth / 2, -cellHeight / 2, cellWidth, cellHeight);
+      ctx.restore();
+    }
+  };
+
+  const start = (now) => {
+    if (stopped) return;
+    const frameIndex = Math.floor((now - start.time) / frameMs);
+    if (frameIndex >= animation.frames.length) { clear(); return; }
+    draw(animation.frames[frameIndex]);
+    raf = request((next) => start(next));
+  };
+  start.time = 0;
+  image = new ImageCtor();
+  image.onload = () => {
+    if (stopped) return;
+    start.time = (globalThis.performance?.now?.() || Date.now());
+    draw(animation.frames[0]);
+    raf = request((now) => start(now));
+  };
+  image.onerror = () => { clear(); };
+  image.src = `${sheetsBase}${encodeURIComponent(animation.animation_name)}.png`;
+  return () => { stopped = true; if (raf) cancel(raf); clear(); };
+}
+
 export function playAnimationTimings(animation, baseUrl = './', AudioCtor = globalThis.Audio, schedule = globalThis.setTimeout) {
   if (!animation || !Array.isArray(animation.timings) || typeof AudioCtor !== 'function') return () => {};
   const timers = [];
@@ -67,7 +157,7 @@ export function playAnimationTimings(animation, baseUrl = './', AudioCtor = glob
       };
       audio.onerror = loadNext;
       loadNext();
-    }, frame * 50);
+    }, frame * ANIMATION_FRAME_MS);
     timers.push(timer);
   }
   return () => timers.forEach((timer) => globalThis.clearTimeout(timer));
