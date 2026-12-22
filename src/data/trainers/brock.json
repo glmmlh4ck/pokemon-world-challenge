@@ -1,0 +1,108 @@
+{
+  "id": "brock",
+  "nombre": "Brock",
+  "region": "Kanto",
+  "juego": "Pokémon Rojo Fuego / Verde Hoja",
+  "generacion": 1,
+  "clase": "Líder de gimnasio",
+  "descripcion": "El experto en Pokémon de tipo Roca de Ciudad Plateada.",
+  "fuentes": [
+    "Equipo representativo del personaje, adaptado a combates 6v6 de Gen 9."
+  ],
+  "verificado": false,
+  "sprite": "brock-gen3",
+  "gen9": {
+    "normal": [
+      {
+        "species": "Onix",
+        "name": "",
+        "gender": "",
+        "item": "Eviolite",
+        "ability": "Sturdy",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Stealth Rock",
+          "Earthquake",
+          "Rock Tomb",
+          "Dragon Tail"
+        ]
+      },
+      {
+        "species": "Golem",
+        "name": "",
+        "gender": "",
+        "item": "Custap Berry",
+        "ability": "Sturdy",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Earthquake",
+          "Stone Edge",
+          "Explosion",
+          "Fire Punch"
+        ]
+      },
+      {
+        "species": "Steelix",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Sturdy",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Iron Head",
+          "Earthquake",
+          "Stealth Rock",
+          "Body Press"
+        ]
+      },
+      {
+        "species": "Sudowoodo",
+        "name": "",
+        "gender": "",
+        "item": "Choice Band",
+        "ability": "Rock Head",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Head Smash",
+          "Wood Hammer",
+          "Sucker Punch",
+          "Low Kick"
+        ]
+      },
+      {
+        "species": "Tyranitar",
+        "name": "",
+        "gender": "",
+        "item": "Smooth Rock",
+        "ability": "Sand Stream",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Stone Edge",
+          "Crunch",
+          "Earthquake",
+          "Dragon Dance"
+        ]
+      },
+      {
+        "species": "Aerodactyl",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Pressure",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Stone Edge",
+          "Dual Wingbeat",
+          "Earthquake",
+          "Taunt"
+        ]
+      }
+    ]
+  }
+}
