@@ -5,6 +5,8 @@ name: Publicar Pokémon World Challenge
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -38,6 +40,12 @@ jobs:
       - name: Construir la web
         run: npm run build
 
+      - name: Incluir efectos de sonido en el artefacto de Pages
+        run: mkdir -p dist/audio && cp -R audio/se dist/audio/se
+
+      - name: Comprobar assets de animación publicados
+        run: node scripts/check-animation-build.mjs
+
       - name: Preparar GitHub Pages
         uses: actions/configure-pages@v5
 
@@ -47,6 +55,7 @@ jobs:
           path: ./dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
