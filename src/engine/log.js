@@ -22,7 +22,7 @@ const abilityLabel = (value) => {
 };
 const weatherLabel = (value) => ({
   raindance: 'lluvia', primordialsea: 'lluvia torrencial', sunnyday: 'sol', desolateland: 'sol abrasador',
-  sandstorm: 'tormenta de arena', hail: 'granizo', snowscape: 'nieve', deltastream: 'vientos fuertes',
+  sandstorm: 'tormenta de arena', hail: 'granizo', snow: 'nieve', snowscape: 'nieve', deltastream: 'vientos fuertes',
   none: 'el clima normal',
 }[String(value || '').toLowerCase().replace(/[^a-z]/g, '')] || value);
 const condition = (value) => {
