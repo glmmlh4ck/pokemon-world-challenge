@@ -28,7 +28,7 @@ export const spriteKey = (name) => {
   if (base === 'ROTOM' && form) return 'ROTOM_' + form.toUpperCase();
   return toID(s.baseSpecies) + (s.forme ? '-' + toID(s.forme) : '');
 };
-export const allSpriteKeys = () => [...new Set(dex.species.all().filter((s) => s.exists && s.num > 0 && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => spriteKey(s.name)))];
+export const allSpriteKeys = () => [...new Set(dex.species.all().filter((s) => s.exists && s.num > 0 && !/-Totem$/i.test(s.name) && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => spriteKey(s.name)))];
 /** Catálogo completo de especies y formas presentes en la Pokédex de la generación 9. */
 export const allPokemonDex = () => dex.species.all().filter((s) => s.exists && s.num > 0 && !/-Totem$/i.test(s.name) && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => ({ name: s.name, num: s.num, types: [...s.types], sprite: spriteKey(s.name) }));
 export const rawRandomTeam = () => Teams.generate('gen9randombattle');
