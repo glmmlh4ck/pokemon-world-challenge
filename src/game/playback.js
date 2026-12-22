@@ -1,7 +1,7 @@
 // Reproducción por pasos: parte de la foto anterior al turno y aplica los eventos uno a uno (función pura, testable).
 const act = (a) => a.find((p) => p.active) || a[0];
 const cp = (p) => ({ ...p, boosts: { ...p.boosts }, volatiles: { ...(p.volatiles || {}) } });
-export const snap = (s) => ({ turn: s.turn || 0, me: cp(act(s.me)), foe: cp(act(s.foe)), fb: Object.fromEntries(s.foe.map((p) => [p.species, p.fainted])) });
+export const snap = (s) => ({ turn: s.turn || 0, weather: s.weather || '', terrain: s.terrain || '', me: cp(act(s.me)), foe: cp(act(s.foe)), fb: Object.fromEntries(s.foe.map((p) => [p.species, p.fainted])) });
 const parse = (str, cur) => {
   const [f = '', st = ''] = (str || '').split(' '), m = /^(\d+)(?:\/(\d+))?$/.exec(f);
   return { hp: m ? +m[1] : cur.hp, max: m && m[2] ? +m[2] : cur.max, status: st === 'fnt' ? '' : st };
@@ -10,6 +10,13 @@ const parse = (str, cur) => {
 export function applyFx(D, fx, look) {
   if (!fx) return;
   const [k, who, a1, a2] = fx;
+  if (k === '-weather') { D.weather = String(who || '').toLowerCase() === 'none' ? '' : who || ''; return; }
+  if (k === '-fieldstart') {
+    const field = String(who || '').replace(/^move: /i, '');
+    if (/terrain$/i.test(field)) D.terrain = field.replace(/ terrain$/i, '');
+    return;
+  }
+  if (k === '-fieldend') { D.terrain = ''; return; }
   if (k === 'turn') {
     D.turn = +(a1 || D.turn + 1);
     for (const side of ['me', 'foe']) for (const [id, v] of Object.entries(D[side].volatiles || {})) {
