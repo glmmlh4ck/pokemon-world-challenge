@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { animationForMove, loadAnimationCatalog, normalizeAnimationCatalog, playAnimationTimings } from '../src/engine/animations.js';
+import { animationForMove, loadAnimationCatalog, normalizeAnimationCatalog, playAnimationTimings, playSpriteAnimation, readAnimationCell, ANIMATION_FRAME_MS } from '../src/engine/animations.js';
 
 const root = process.cwd();
 const raw = readFileSync(join(root, 'public/animations/animations.json'), 'utf8');
@@ -51,7 +51,41 @@ describe('integración de animaciones', () => {
     class FakeAudio { play() {} }
     const stop = playAnimationTimings({ timings: [{ frame: 2, se: { name: '', volume: 80, pitch: 100 } }, { frame: 3, se: { name: 'Cut', volume: 80, pitch: 100 } }] }, './', FakeAudio, schedule);
     expect(schedule).toHaveBeenCalledTimes(1);
-    expect(schedule.mock.calls[0][1]).toBe(150);
+    expect(schedule.mock.calls[0][1]).toBe(ANIMATION_FRAME_MS * 3);
     expect(typeof stop).toBe('function');
   });
+  it('lee correctamente las celdas serializadas por columnas', () => {
+    const cell = readAnimationCell({
+      cell_max: 2,
+      cell_data: { data: [0, 1, -21, 11, -43, 13, 122, 102, 8, 8, 0, 0, 255, 150, 1, 1] }
+    }, 1);
+    expect(cell).toEqual({ pattern: 1, x: 11, y: 13, zoom: 102, angle: 8, mirror: false, opacity: 150, blend: 1 });
+    expect(readAnimationCell({ cell_max: 1, cell_data: { data: [-1, 0, 0, 100, 0, 0, 255, 0] } }, 0)).toBeNull();
+  });
+
+  it('dibuja el fotograma real de la hoja PNG en el canvas', () => {
+    const drawImage = vi.fn();
+    const ctx = { setTransform: vi.fn(), clearRect: vi.fn(), save: vi.fn(), restore: vi.fn(), translate: vi.fn(), rotate: vi.fn(), scale: vi.fn(), drawImage };
+    const canvas = { width: 0, height: 0, getContext: () => ctx, getBoundingClientRect: () => ({ width: 400, height: 200 }) };
+    let loadedImage;
+    class FakeImage {
+      naturalWidth = 960;
+      naturalHeight = 384;
+      set src(value) { this.url = value; }
+      constructor() { loadedImage = this; }
+    }
+    vi.stubGlobal('requestAnimationFrame', () => 1);
+    vi.stubGlobal('cancelAnimationFrame', () => {});
+    const stop = playSpriteAnimation(canvas, {
+      animation_name: '003-Attack01', position: 1,
+      frames: [{ cell_max: 1, cell_data: { data: [1, -21, -43, 102, 0, 0, 255, 0] } }]
+    }, '/assets/animations/sprites/', 'me', FakeImage);
+    loadedImage.onload();
+    expect(loadedImage.url).toBe('/assets/animations/sprites/003-Attack01.png');
+    expect(drawImage).toHaveBeenCalled();
+    expect(drawImage.mock.calls[0].slice(1, 5)).toEqual([192, 0, 192, 192]);
+    stop();
+    vi.unstubAllGlobals();
+  });
+
 });
