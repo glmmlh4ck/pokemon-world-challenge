@@ -154,7 +154,7 @@ export function playShowdownMoveAnimation(field, moveName, side = 'me', hitCount
       defender.anim({ z: defender.behind(24), time: 100 }, 'swing');
       defender.anim({ time: 180 }, 'swing');
     } else {
-      const repeats = Math.max(1, Math.min(5, Number(hitCount) || 1));
+      const repeats = Math.max(1, Math.min(10, Number(hitCount) || 1));
       for (let hit = 0; hit < repeats; hit++) {
         if (hit) scene.wait(650);
         entry.anim(scene, [attacker, defender]);
