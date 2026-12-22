@@ -27190,7 +27190,7 @@ export const BattleMoveAnims = {
 		prepareAnim: BattleOtherAnims.selfstatus.anim,
 	},
 	razorwind: {
-		anim: null!,
+		anim: null,
 		prepareAnim: BattleOtherAnims.selfstatus.anim,
 	},
 	overheat: {
