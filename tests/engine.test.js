@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { Dex } from '@pkmn/sim';
 import { effectText } from '../src/engine/effects.js';
-import { createBattle, checkSets, describeTeam, spriteKey, allSpriteKeys } from '../src/engine/index.js';
+import { createBattle, checkSets, describeTeam, spriteKey, allSpriteKeys, allPokemonDex } from '../src/engine/index.js';
 import { decide, LEVELS } from '../src/ai/index.js';
 import { newPlayerTeam, isAllowed } from '../src/game/team.js';
 import { TRAINERS, trainerTeam } from '../src/data/trainers/index.js';
@@ -56,6 +56,7 @@ describe('claves de sprite (convención de Showdown)', () => {
     expect(spriteKey('Charizard-Mega-X')).toBe('charizard-megax'); expect(spriteKey('Garchomp')).toBe('garchomp');
   });
   it('lista completa sin duplicados', () => { const k = allSpriteKeys(); expect(k.length).toBeGreaterThan(1000); expect(new Set(k).size).toBe(k.length); });
+  it('la Pokédex visual incluye todas las especies y formas con sus tipos', () => { const p = allPokemonDex(); expect(p.length).toBeGreaterThan(1000); expect(p.every((x) => x.name && x.sprite && x.types.length)).toBe(true); });
 });
 describe('texto de efectos en español', () => {
   const fx = (id) => effectText(Dex.forGen(9).moves.get(id));
