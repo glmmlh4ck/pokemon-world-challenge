@@ -100,6 +100,98 @@
           "Focus Blast"
         ]
       }
+    ],
+    "tope": [
+      {
+        "species": "Charizard",
+        "name": "",
+        "gender": "M",
+        "item": "Charcoal",
+        "ability": "Blaze",
+        "level": 50,
+        "nature": "Modest",
+        "moves": [
+          "Flamethrower",
+          "Heat Wave",
+          "Overheat",
+          "Air Slash"
+        ]
+      },
+      {
+        "species": "Blastoise",
+        "name": "",
+        "gender": "M",
+        "item": "Mystic Water",
+        "ability": "Torrent",
+        "level": 50,
+        "nature": "Modest",
+        "moves": [
+          "Scald",
+          "Surf",
+          "Waterfall",
+          "Ice Beam"
+        ]
+      },
+      {
+        "species": "Jolteon",
+        "name": "",
+        "gender": "M",
+        "item": "Magnet",
+        "ability": "Volt Absorb",
+        "level": 50,
+        "nature": "Timid",
+        "moves": [
+          "Thunderbolt",
+          "Volt Switch",
+          "Wild Charge",
+          "Thunder Wave"
+        ]
+      },
+      {
+        "species": "Venusaur",
+        "name": "",
+        "gender": "M",
+        "item": "Miracle Seed",
+        "ability": "Overgrow",
+        "level": 50,
+        "nature": "Modest",
+        "moves": [
+          "Energy Ball",
+          "Seed Bomb",
+          "Power Whip",
+          "Leech Seed"
+        ]
+      },
+      {
+        "species": "Lucario",
+        "name": "",
+        "gender": "M",
+        "item": "Black Belt",
+        "ability": "Inner Focus",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Close Combat",
+          "Swords Dance",
+          "Dragon Pulse",
+          "Meteor Mash"
+        ]
+      },
+      {
+        "species": "Gengar",
+        "name": "",
+        "gender": "M",
+        "item": "Spell Tag",
+        "ability": "Cursed Body",
+        "level": 50,
+        "nature": "Timid",
+        "moves": [
+          "Shadow Ball",
+          "Psychic",
+          "Hypnosis",
+          "Focus Blast"
+        ]
+      }
     ]
   }
 }
