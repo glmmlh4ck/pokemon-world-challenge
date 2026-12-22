@@ -8,7 +8,9 @@ export function decide(v, L) {
   if (v.forced) return `switch ${top(v.switches, (s) => s.score - s.incoming).slot}`;
   const mv = v.moves.filter((m) => !m.disabled);
   const viable = mv.filter((m) => m.score > 0);
-  const bestSw = v.switches.length && v.canSwitch ? top(v.switches, (s) => s.score - s.incoming) : null;
+  const winning = viable.filter((m) => m.ko);
+  if (winning.length) return `move ${top(winning, (m) => m.score + (m.priority || 0) * 25).slot}`;
+  const bestSw = v.switches.length && v.canSwitch && !v.lastPokemon ? top(v.switches, (s) => s.score - s.incoming) : null;
   // Incluso en Novato, la aleatoriedad nunca debe elegir un ataque que sabemos
   // que no afecta al rival (por ejemplo, Tierra contra Globo Helio).
   if (!viable.length && bestSw) return `switch ${bestSw.slot}`;
