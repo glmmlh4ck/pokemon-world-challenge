@@ -1,0 +1,108 @@
+{
+  "id": "nemona",
+  "nombre": "Némona",
+  "region": "Paldea",
+  "juego": "Pokémon Escarlata / Púrpura",
+  "generacion": 9,
+  "clase": "Rival y campeona",
+  "descripcion": "Una entrenadora incansable que busca rivales capaces de llevarla al límite.",
+  "fuentes": [
+    "Equipo representativo del personaje, adaptado a combates 6v6 de Gen 9."
+  ],
+  "verificado": false,
+  "sprite": "nemona-v",
+  "gen9": {
+    "normal": [
+      {
+        "species": "Pawmot",
+        "name": "",
+        "gender": "",
+        "item": "Life Orb",
+        "ability": "Iron Fist",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Double Shock",
+          "Close Combat",
+          "Mach Punch",
+          "Ice Punch"
+        ]
+      },
+      {
+        "species": "Lycanroc",
+        "name": "",
+        "gender": "",
+        "item": "Focus Sash",
+        "ability": "Tough Claws",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Accelerock",
+          "Stone Edge",
+          "Close Combat",
+          "Swords Dance"
+        ]
+      },
+      {
+        "species": "Goodra",
+        "name": "",
+        "gender": "",
+        "item": "Assault Vest",
+        "ability": "Sap Sipper",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Draco Meteor",
+          "Muddy Water",
+          "Fire Blast",
+          "Sludge Bomb"
+        ]
+      },
+      {
+        "species": "Orthworm",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Earth Eater",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Body Press",
+          "Iron Head",
+          "Earthquake",
+          "Stealth Rock"
+        ]
+      },
+      {
+        "species": "Dudunsparce",
+        "name": "",
+        "gender": "",
+        "item": "Leftovers",
+        "ability": "Serene Grace",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Boomburst",
+          "Glare",
+          "Roost",
+          "Ice Beam"
+        ]
+      },
+      {
+        "species": "Quaquaval",
+        "name": "",
+        "gender": "",
+        "item": "Clear Amulet",
+        "ability": "Moxie",
+        "level": 50,
+        "nature": "Jolly",
+        "moves": [
+          "Aqua Step",
+          "Close Combat",
+          "Ice Spinner",
+          "Swords Dance"
+        ]
+      }
+    ]
+  }
+}
