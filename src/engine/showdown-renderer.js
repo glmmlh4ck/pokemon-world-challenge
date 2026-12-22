@@ -148,6 +148,7 @@ export function playShowdownMoveAnimation(field, moveName, side = 'me', hitCount
         scale: 1.25, opacity: 0, time: duration + 220,
       }, 'linear');
       attacker.anim({ x: defender.x + direction * 52, y: defender.y + 28, time: duration, opacity: 1 }, 'accel');
+      attacker.delay(duration);
       attacker.anim({ x: homeX, y: homeY, time: moveId === 'uturn' ? 290 : 210, opacity: 1 }, 'decel');
       defender.delay(duration - 20);
       defender.anim({ z: defender.behind(24), time: 100 }, 'swing');
