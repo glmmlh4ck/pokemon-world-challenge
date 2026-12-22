@@ -22,7 +22,8 @@ it('la reproducción por pasos termina cada turno en el mismo estado que el moto
       const am = act(after.me), af = act(after.foe);
       const meIsIllusion = am.ability === 'Illusion' && baseSpecies(D.me.species) !== baseSpecies(am.species);
       if ((!meIsIllusion && baseSpecies(D.me.species) !== baseSpecies(am.species)) || D.me.hp !== am.hp) bad.push(`tuyo t${after.turn}: ${D.me.species} ${D.me.hp} / motor ${am.species} ${am.hp}`);
-      if (baseSpecies(D.foe.species) !== baseSpecies(af.species) || Math.abs(D.foe.hp / D.foe.max - af.hp / af.max) > 0.011) bad.push(`rival t${after.turn}: ${D.foe.species} ${D.foe.hp}/${D.foe.max} / motor ${af.species} ${af.hp}/${af.max}`);
+      const foeIsIllusion = af.ability === 'Illusion' && baseSpecies(D.foe.species) !== baseSpecies(af.species);
+      if ((!foeIsIllusion && baseSpecies(D.foe.species) !== baseSpecies(af.species)) || Math.abs(D.foe.hp / D.foe.max - af.hp / af.max) > 0.011) bad.push(`rival t${after.turn}: ${D.foe.species} ${D.foe.hp}/${D.foe.max} / motor ${af.species} ${af.hp}/${af.max}`);
       if (norm(D.fb) !== norm(Object.fromEntries(after.foe.map((p) => [p.species, p.fainted])))) bad.push(`bolitas t${after.turn}`);
     }
   }
