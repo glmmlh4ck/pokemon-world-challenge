@@ -2,7 +2,7 @@ import { t, nm } from '../i18n/index.js';
 import { TRAINERS, trainerTeam } from '../data/trainers/index.js';
 import { LEVELS, decide } from '../ai/index.js';
 import { newPlayerTeam } from '../game/team.js';
-import { describeTeam, createBattle, spriteKey, allSpriteKeys, allPokemonDex, moveVisual } from '../engine/index.js';
+import { describeTeam, createBattle, spriteKey, allSpriteKeys, allPokemonDex, moveVisual, prepareTeamStats } from '../engine/index.js';
 import { BASE, idOf } from '../services/sprites.js';
 import { translate } from '../engine/log.js';
 import { saveResult, loadResults } from '../game/storage.js';
@@ -359,7 +359,7 @@ const ACTIONS = {
   },
   choosePractice: () => go('practice'),
   pick: (id) => { S.trainer = TRAINERS.find((x) => x.id === id); S.team = newPlayerTeam(S.level); go('setup'); },
-  lvl: (n) => { S.level = +n; S.team = newPlayerTeam(S.level); render(); }, reroll: () => { S.team = newPlayerTeam(S.level); render(); },
+  lvl: (n) => { S.level = +n; S.team = prepareTeamStats(S.team, S.level, true); render(); }, reroll: () => { S.team = newPlayerTeam(S.level); render(); },
   start: () => {
     S.background = randomBattleBackground(S.background);
     S.foeMovesUsed = {}; S.ashBond = { me: null, foe: null }; S.inspect = null;
