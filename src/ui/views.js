@@ -276,7 +276,7 @@ function applyPlaybackStep(P, st) {
   }
   if (st.fx?.[0] === '-damage' && S.activeMoveAnimation?.hits > 1) {
     const target = String(st.fx[1] || '');
-    if (target === S.activeMoveAnimation.target && S.activeMoveAnimation.remaining > 1) {
+    if (target === S.activeMoveAnimation.target && S.activeMoveAnimation.remaining > 0) {
       S.activeMoveAnimation.remaining -= 1;
       S.anim = { ...S.activeMoveAnimation.anim, key: `${Date.now()}-${Math.random()}`, hits: 1 };
     }
