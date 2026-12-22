@@ -187,7 +187,22 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
       switches: benched(r).map(({ i }) => ({ slot: i + 1, score: best(me.pokemon[i], f), incoming: inc(me.pokemon[i]) })),
     };
   };
-  const aiAct = () => { for (let g = 0; g < 8 && needs(1); g++) if (!b.choose('p2', decide(aiView(), level))) b.choose('p2', 'default'); };
+  const aiAct = () => {
+    for (let g = 0; g < 8 && needs(1); g++) {
+      const request = req(1);
+      const choice = decide(aiView(), level);
+      if (b.choose('p2', choice)) continue;
+      // Último recurso legal: la IA nunca debe bloquear la resolución del turno.
+      if (forced(request)) {
+        const first = benched(request)[0];
+        if (first) b.choose('p2', `switch ${first.i + 1}`);
+      } else {
+        const firstMove = (request.active?.[0]?.moves || []).findIndex((m) => !m.disabled && m.pp > 0);
+        if (firstMove >= 0) b.choose('p2', `move ${firstMove + 1}`);
+        else b.choose('p2', 'default');
+      }
+    }
+  };
   const hazardList = (s) => Object.entries(s.sideConditions || {}).filter(([id]) => ['stealthrock', 'spikes', 'toxicspikes', 'stickyweb'].includes(id)).map(([id, v]) => ({ id, layers: v.layers || 1 }));
   const side = (i) => b.sides[i].pokemon.map((p) => ({ name: p.name, species: p.species.name, gender: p.gender || 'N', nature: p.set?.nature || '', evs: { ...(p.set?.evs || {}) }, ivs: { ...(p.set?.ivs || {}) }, level: p.level, hp: p.hp, max: p.maxhp, status: p.status, fainted: p.fainted, active: p.isActive, types: p.getTypes(), stats: { hp: p.maxhp, ...p.storedStats }, boosts: { ...p.boosts }, ability: p.getAbility().name, item: p.item ? dex.items.get(p.item).name : '', moves: p.moveSlots.map((s) => { const m = dex.moves.get(s.id); return { name: m.name, type: m.type, pp: s.pp, maxpp: s.maxpp }; }) }));
   return {
