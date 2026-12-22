@@ -112,6 +112,11 @@ const VIEWS = {
     const volatileNames = { substitute: 'SUSTITUTO', encore: 'OTRA VEZ · 3T', perish: 'CANTO MORTAL', taunt: 'MOFA', confusion: 'CONFUSIÓN', leechseed: 'DRENADORAS', yawn: 'BOSTEZO', disable: 'ANULADO', torment: 'TORMENTO', nightmare: 'PESADILLA', attract: 'ENAMORADO', trapped: 'ATRAPADO' };
     const sb = (p) => (p.status ? `<span class="sb state-${st(p)}">${statusNames[p.status] || p.status.toUpperCase()}</span>` : '') + Object.entries(p.volatiles || {}).map(([k, v]) => `<span class="sb volatile">${k === 'encore' ? `OTRA VEZ · ${v.turns || 0}T` : volatileNames[k] || esc(v.label || k.toUpperCase())}${k === 'perish' && v.count ? ` · ${v.count}` : ''}</span>`).join('') + Object.entries(p.boosts || {}).filter(([, n]) => n).map(([k, n]) => `<span class="sb ${n > 0 ? 'up' : 'dn'}">${STN[k] || k} ${n > 0 ? '+' : '−'}${Math.abs(n)}</span>`).join('');
     const hazardNames = { stealthrock: 'Trampa Rocas', spikes: 'Púas', toxicspikes: 'Púas Tóxicas', stickyweb: 'Red Viscosa' };
+    const weatherId = toID(P ? P.D.weather : s.weather);
+    const terrainId = toID(P ? P.D.terrain : s.terrain);
+    const weatherNames = { raindance: 'Lluvia', sunnyday: 'Sol', desolateland: 'Sol abrasador', primordialsea: 'Lluvia torrencial', sandstorm: 'Tormenta de arena', hail: 'Granizo', snowscape: 'Nieve', deltastream: 'Vientos fuertes' };
+    const terrainNames = { electric: 'Campo eléctrico', grassy: 'Campo de hierba', psychic: 'Campo psíquico', misty: 'Campo de niebla' };
+    const atmosphere = weatherId || terrainId ? `<div class="field-atmosphere weather-${weatherId} terrain-${terrainId}" aria-hidden="true"><span>${weatherNames[weatherId] || ''}${weatherId && terrainId ? ' · ' : ''}${terrainNames[terrainId] || ''}</span>${Array.from({ length: 12 }, () => '<i></i>').join('')}</div>` : '';
     const hazardChips = (side) => { const hs = s.hazards?.[side] || []; return hs.length ? `<div class="hazard-side"><b>Trampas en su campo</b>${hs.map((h) => `<span class="hazard-chip">${hazardNames[h.id] || h.id}${h.id === 'spikes' || h.id === 'toxicspikes' ? ` ×${h.layers}` : ''}</span>`).join('')}</div>` : ''; };
     const fieldHazards = (side) => {
       const hs = s.hazards?.[side] || [];
@@ -152,7 +157,7 @@ const VIEWS = {
     else if (s.forced) ctl = `<div class="pgrid forced-pick">${s.me.map((p, i) => ({ p, n: i + 1 })).map(({ p, n }) => card(p, n)).join('')}</div>`;
     else ctl = `<div class="acts">${s.moves.map((m) => `<button class="mv" style="background:${TC[m.type]}" data-act="mv:${m.slot}" ${m.disabled || P ? 'disabled' : ''}><b>${esc(nm('moves', m.name))}</b><br><i>${TES[m.type] || m.type}</i><small>PP ${m.pp}/${m.max}${m.power ? ` · potencia ${m.power}` : ''}${m.acc ? ` · acierta ${m.acc} %` : ''}</small><small>${esc(m.fx || '')}</small></button>`).join('')}</div><div class="strip">${s.me.map((p, i) => slot(p, i + 1)).join('')}</div>`;
     return `<div class="top"><button class="lnk" data-act="go:home">${t('b.exit')}</button><div class="row trainer-top">${av(S.trainer, false)}<b>${esc(S.trainer.nombre)}</b></div><span class="cnt">${kos}/6</span><span><b>tumbados</b><br><small>${t('b.record')}: ${rec}</small></span><button class="lnk${S.cfg.speed === 2 ? ' on' : ''}" data-act="speed:${S.cfg.speed === 2 ? 1 : 2}">x2</button><button class="lnk" data-act="cfg">Ajustes</button></div>${S.showCfg ? cfgPanel() : ''}
-    <div class="field" style="background-image:linear-gradient(#251c3340,#8f84a340 45%,#e6e1ee40),url('${BASE}backgrounds/${S.background}');background-size:cover;background-position:center"><div class="plat f"></div><div class="plat m"></div>${fieldHazards('foe')}${fieldHazards('me')}${foe ? `<div class="spr f inspect-mon ${S.fainting === 'foe' ? 'fainting' : ''} ${st(foe) ? `state-${st(foe)}` : ''}" data-act="inspect:foe" title="Ver movimientos revelados del rival">${pk(foe.ash ? 'Greninja-Ash' : foe.species, foe.types, 'pokemon', 'xl', foe.gender)}</div>` : ''}${me ? `<div class="spr m inspect-mon ${S.fainting === 'me' ? 'fainting' : ''} ${st(me) ? `state-${st(me)}` : ''}" data-act="inspect:me" title="Ver información de tu Pokémon">${pk(me.ash ? 'Greninja-Ash' : me.species, me.types, 'pokemon-back', 'xl', me.gender)}</div>` : ''}${S.anim ? `<div class="battle-fx type-${S.anim.type.toLowerCase()} mode-${S.anim.mode} move-${S.anim.move} side-${S.anim.side}" style="--fx-color:${S.anim.color}" key="${S.anim.key}"><span class="fx-projectile"></span><span class="fx-impact"></span><span class="fx-spark"></span></div>` : ''}
+    <div class="field" style="background-image:linear-gradient(#251c3340,#8f84a340 45%,#e6e1ee40),url('${BASE}backgrounds/${S.background}');background-size:cover;background-position:center">${atmosphere}<div class="plat f"></div><div class="plat m"></div>${fieldHazards('foe')}${fieldHazards('me')}${foe ? `<div class="spr f inspect-mon ${S.fainting === 'foe' ? 'fainting' : ''} ${st(foe) ? `state-${st(foe)}` : ''}" data-act="inspect:foe" title="Ver movimientos revelados del rival">${pk(foe.ash ? 'Greninja-Ash' : foe.species, foe.types, 'pokemon', 'xl', foe.gender)}</div>` : ''}${me ? `<div class="spr m inspect-mon ${S.fainting === 'me' ? 'fainting' : ''} ${st(me) ? `state-${st(me)}` : ''}" data-act="inspect:me" title="Ver información de tu Pokémon">${pk(me.ash ? 'Greninja-Ash' : me.species, me.types, 'pokemon-back', 'xl', me.gender)}</div>` : ''}${S.anim ? `<div class="battle-fx type-${S.anim.type.toLowerCase()} mode-${S.anim.mode} move-${S.anim.move || ''} ability-${S.anim.ability || ''} side-${S.anim.side}" style="--fx-color:${S.anim.color}" key="${S.anim.key}"><span class="fx-projectile"></span><span class="fx-impact"></span><span class="fx-spark"></span></div>` : ''}
     ${foe ? `<div class="box f">${balls}<b>${esc(nm('species', foe.species))} <small class="gender-mark">${genderMark(foe.gender)}</small></b>${hp(foe, 'foe', 'active-' + (s.foe.indexOf(foe) + 1))}<div>${tags(foe.types)}</div>${sb(foe)}${hazardChips('foe')}</div>` : ''}
     ${me ? `<div class="box m"><b>${esc(nm('species', me.species))} <small class="gender-mark">${genderMark(me.gender)}</small></b>${hp(me, 'me', 'active-' + (s.me.indexOf(activeMe || me) + 1))}<div class="hpn">${me.hp}/${me.max}</div>${sb(me)}${hazardChips('me')}</div>` : ''}</div>
     <div class="msgb" id="log">${S.log.slice(-80).map((l) => `<p class="${l.cls}">${esc(l.txt)}</p>`).join('')}${P ? '<button class="play-skip lnk" data-act="skip">Saltar turno</button>' : `<p class="q">${esc(msg)}</p>`}</div>${panel + ctl}${inspectPanel}`;
@@ -175,7 +180,7 @@ async function runAudit() {
 }
 function render() {
   const previousBars = new Map([...root.querySelectorAll('.bar[data-hp-key]')].map((el) => [el.dataset.hpKey, el.dataset.hpValue]));
-  const nav = [['home', 'nav.home'], ['trainers', 'nav.trainers']];
+  const nav = [['home', 'nav.home'], ['trainers', 'nav.trainers'], ['dex', 'Pokédex']];
   root.innerHTML = `<header><button class="logo" data-act="go:home">${logo}<span>Pokémon World Challenge<small>GEN 9</small></span></button><nav>${nav.map(([r, k]) => `<button class="${S.route === r ? 'on' : ''}" data-act="go:${r}">${t(k)}</button>`).join('')}</nav></header><main>${VIEWS[S.route]()}</main><footer><small>Proyecto de fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. · <button class="lnk" data-act="go:sprites">Comprobar sprites</button></small></footer>`;
   const l = root.querySelector('#log'); if (l) l.scrollTop = l.scrollHeight;
   for (const el of root.querySelectorAll('.bar[data-hp-key]')) {
@@ -271,6 +276,12 @@ function finish(win) {
 export function mountApp(el) {
   root = el; applyTheme(S.cfg.theme);
   root.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') e.target.parentNode.classList.add('ok'); }, true);
+  root.addEventListener('input', (e) => {
+    if (e.target.id !== 'dex-filter') return;
+    S.dexSearch = e.target.value;
+    const query = toID(S.dexSearch);
+    root.querySelectorAll('.dex-row').forEach((row) => { row.hidden = !row.dataset.search.includes(query); });
+  });
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
     const [k, v] = b.dataset.act.split(':'); ACTIONS[k]?.(v);
