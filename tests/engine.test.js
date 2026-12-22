@@ -99,3 +99,26 @@ describe('decisiones de la IA ante inmunidades', () => {
     expect(decide(view, LEVELS[0])).toBe('switch 3');
   });
 });
+
+describe('cambios de Pokémon', () => {
+  it('un cambio voluntario activa el Pokémon elegido y deja al anterior en la banca', () => {
+    const b = createBattle({
+      playerTeam: [
+        { species: 'Pikachu', level: 50, moves: ['Thunderbolt'] },
+        { species: 'Bulbasaur', level: 50, moves: ['Tackle'] },
+      ],
+      foeTeam: [{ species: 'Snorlax', level: 50, moves: ['Splash'] }],
+      decide: () => 'move 1',
+      level: { priv: false },
+      names: ['Jugador', 'Rival'],
+    });
+    const before = b.state();
+    expect(before.me[0].active).toBe(true);
+    expect(before.me[1].active).toBe(false);
+    expect(b.act('switch 2')).toBe(true);
+    const after = b.state();
+    expect(after.me[0].active).toBe(false);
+    expect(after.me[1].active).toBe(true);
+    expect(after.me[1].species).toBe('Bulbasaur');
+  });
+});
