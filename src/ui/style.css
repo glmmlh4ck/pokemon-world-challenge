@@ -627,3 +627,16 @@ footer{text-align:center;padding:1rem}
 @keyframes ability-sand{0%{transform:scale(.25) rotate(0);opacity:0}30%{opacity:1}100%{transform:scale(1.5) rotate(220deg);opacity:0}}
 @keyframes ability-snow{0%{transform:scale(.2);opacity:0}35%{opacity:1}100%{transform:scale(1.4);opacity:0}}
 @media(prefers-reduced-motion:reduce){.field-atmosphere>i,.field-atmosphere:before{animation-duration:.01ms!important}.battle-fx.ability-intimidate .fx-projectile,.battle-fx.ability-drought .fx-projectile,.battle-fx.ability-drizzle .fx-projectile,.battle-fx.ability-sandstream .fx-projectile,.battle-fx.ability-snowwarning .fx-projectile{animation-duration:.01ms!important}}
+
+
+/* En Gen 9 el clima de nieve se identifica como "snow" en el simulador. */
+.field-atmosphere.weather-snow{background:linear-gradient(180deg,#d7f4ff44,#8ed8ed35 65%,transparent)}
+.field-atmosphere.weather-snow>i{top:-10%;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff;animation:weather-snow 2.8s linear infinite}
+.field-atmosphere.weather-snow>i:nth-of-type(1){left:7%;animation-delay:-.3s}
+.field-atmosphere.weather-snow>i:nth-of-type(2){left:19%;animation-delay:-1.5s}
+.field-atmosphere.weather-snow>i:nth-of-type(3){left:31%;animation-delay:-.8s}
+.field-atmosphere.weather-snow>i:nth-of-type(4){left:44%;animation-delay:-2s}
+.field-atmosphere.weather-snow>i:nth-of-type(5){left:58%;animation-delay:-1.1s}
+.field-atmosphere.weather-snow>i:nth-of-type(6){left:70%;animation-delay:-.4s}
+.field-atmosphere.weather-snow>i:nth-of-type(7){left:84%;animation-delay:-1.8s}
+.field-atmosphere.weather-snow>i:nth-of-type(8){left:94%;animation-delay:-.9s}
