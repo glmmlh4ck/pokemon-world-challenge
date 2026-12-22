@@ -8,12 +8,13 @@ import { translate } from '../engine/log.js';
 import { saveResult, loadResults } from '../game/storage.js';
 import { snap, applyFx } from '../game/playback.js';
 import { loadSettings, saveSettings, applyTheme } from '../services/settings.js';
+import { loadAnimationCatalog, animationForMove, playAnimationTimings } from '../engine/animations.js';
 
 const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d9b100', Grass: '#5fa83a', Ice: '#5fb8b4', Fighting: '#c22e28', Poison: '#a33ea1', Ground: '#c9a04a', Flying: '#8d74e8', Psychic: '#f95587', Bug: '#8a9a10', Rock: '#9a8a2c', Ghost: '#735797', Dragon: '#6f35fc', Dark: '#705746', Steel: '#8d8da8', Fairy: '#d685ad' };
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', dexSearch: '', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false };
+const S = { route: 'home', dexSearch: '', trainer: null, level: 3, team: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const BATTLE_BACKGROUNDS = ['battlebgBosque.png', 'battlebgBosqueLila.png', 'battlebgCuevaCristales.png', 'battlebgCuevaSubarina.png', 'battlebgDesierto.jpg', 'battlebgEstadio.png', 'battlebgPlaya.jpg', 'battlebgSnow.png', 'battlebgTemplo.png', 'battlebgVolcan.png'];
 const randomBattleBackground = (previous) => {
@@ -237,7 +238,10 @@ function applyPlaybackStep(P, st) {
     const side = who.startsWith('p1') ? 'me' : 'foe';
     const visual = moveVisual(st.fx[2]);
     const mode = visual.category === 'Status' ? 'aura' : visual.category === 'Physical' ? 'physical' : 'projectile';
-    S.anim = { side, type: visual.type, mode, move: toID(st.fx[2]), color: visual.color, key: `${Date.now()}-${Math.random()}` };
+    const animation = animationForMove(S.animationCatalog, st.fx[2], visual.type);
+    S.stopAnimationAudio?.();
+    S.stopAnimationAudio = playAnimationTimings(animation, import.meta.env.BASE_URL);
+    S.anim = { side, type: visual.type, mode, move: toID(st.fx[2]), animationId: animation?.id || null, animationName: animation?.animation_name || '', color: visual.color, key: `${Date.now()}-${Math.random()}` };
   }
   if (st.txt) S.log.push(st);
   if (st.fx?.[0] === 'move' && !String(st.fx[1] || '').startsWith('p1')) {
@@ -311,6 +315,7 @@ function finish(win) {
 }
 export function mountApp(el) {
   root = el; applyTheme(S.cfg.theme);
+  loadAnimationCatalog(`${import.meta.env.BASE_URL}animations/animations.json`).then((catalog) => { S.animationCatalog = catalog; }).catch(() => { S.animationCatalog = []; });
   root.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') e.target.parentNode.classList.add('ok'); }, true);
   root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') e.target.parentNode.classList.add('img-error'); }, true);
   root.addEventListener('input', (e) => {
