@@ -663,3 +663,17 @@ footer{text-align:center;padding:1rem}
 .showdown-bg-flash{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;animation:showdown-flash .42s ease-out forwards}
 @keyframes showdown-flash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.showdown-effect,.showdown-bg-flash{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Selector compacto para probar todas las coreografías de Showdown. */
+.practice-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:.8rem}
+.practice-heading p{margin:.35rem 0;color:var(--mut)}
+.practice-heading>b{white-space:nowrap;color:var(--acc);font-size:.9rem}
+.practice-moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.45rem;max-height:62vh;overflow:auto;padding:.1rem}
+.practice-move{display:flex;flex-direction:column;align-items:flex-start;gap:.12rem;min-width:0;padding:.55rem .65rem;border:1px solid var(--line);border-left:4px solid var(--move-color);border-radius:10px;background:var(--card);text-align:left}
+.practice-move b{font-size:.86rem;line-height:1.2}
+.practice-move small{font-size:.68rem}
+.practice-move[hidden]{display:none}
+.practice-controls{display:flex;justify-content:center;margin-top:.65rem}
+.practice-infinite{display:block;color:#198b4b;font-weight:800;margin:.2rem 0}
+@media(max-width:640px){.practice-heading{align-items:flex-start;flex-direction:column;gap:.15rem}.practice-heading>b{font-size:.78rem}.practice-moves{grid-template-columns:repeat(2,minmax(0,1fr));max-height:58vh}.practice-move{padding:.45rem}.practice-move b{font-size:.78rem}}

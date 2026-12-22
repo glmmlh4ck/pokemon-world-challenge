@@ -126,11 +126,27 @@ export const checkSets = (sets) => sets.flatMap((s) => [
   ...s.moves.filter((m) => !dex.moves.get(m).exists).map((m) => `movimiento ${m}`),
 ]);
 
-export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú', 'Rival'] }) {
+export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú', 'Rival'], practice = false }) {
   const b = new Battle({ formatid: FORMAT, send: () => {} });
   b.setPlayer('p1', { name: names[0], team: playerTeam });
   b.setPlayer('p2', { name: names[1], team: foeTeam });
   b.makeChoices('default', 'default'); // vista previa de equipos
+  const practiceBag = practice ? b.sides[1].pokemon[0] : null;
+  const PRACTICE_HP = 1_000_000_000;
+  if (practiceBag) {
+    practiceBag.maxhp = PRACTICE_HP;
+    practiceBag.hp = PRACTICE_HP;
+  }
+  const restorePracticeBag = () => {
+    if (!practiceBag) return;
+    practiceBag.maxhp = PRACTICE_HP;
+    practiceBag.hp = PRACTICE_HP;
+    practiceBag.status = '';
+    practiceBag.statusState = {};
+    practiceBag.fainted = false;
+    practiceBag.volatiles = {};
+    practiceBag.boosts = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, accuracy: 0, evasion: 0 };
+  };
   let cursor = 0;
   const req = (i) => b.sides[i].activeRequest;
   const needs = (i) => { const r = req(i); return !b.ended && !!r && !r.wait && !b.sides[i].isChoiceDone(); };
@@ -198,6 +214,16 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
     };
   };
   const aiAct = () => {
+    if (practice) {
+      for (let g = 0; g < 4 && needs(1); g++) {
+        const request = req(1);
+        if (forced(request)) break;
+        if (!b.choose('p2', 'move 1')) break; // Splash: el saco nunca ataca.
+        for (const slot of (b.sides[1].active[0]?.moveSlots || [])) slot.pp = slot.maxpp;
+      }
+      restorePracticeBag();
+      return;
+    }
     for (let g = 0; g < 8 && needs(1); g++) {
       const request = req(1);
       const choice = decide(aiView(), level);
@@ -216,12 +242,12 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
   const hazardList = (s) => Object.entries(s.sideConditions || {}).filter(([id]) => ['stealthrock', 'spikes', 'toxicspikes', 'stickyweb'].includes(id)).map(([id, v]) => ({ id, layers: v.layers || 1 }));
   const side = (i) => b.sides[i].pokemon.map((p) => ({ name: p.name, species: p.species.name, gender: p.gender || 'N', nature: p.set?.nature || '', evs: { ...(p.set?.evs || {}) }, ivs: { ...(p.set?.ivs || {}) }, level: p.level, hp: p.hp, max: p.maxhp, status: p.status, fainted: p.fainted, active: p.isActive, types: p.getTypes(), stats: { hp: p.maxhp, ...p.storedStats }, boosts: { ...p.boosts }, ability: p.getAbility().name, item: p.item ? dex.items.get(p.item).name : '', moves: p.moveSlots.map((s) => { const m = dex.moves.get(s.id); return { name: m.name, type: m.type, pp: s.pp, maxpp: s.maxpp }; }) }));
   return {
-    act(choice) { if (!needs(0) || !b.choose('p1', choice)) return false; aiAct(); return true; },
+    act(choice) { if (!needs(0) || !b.choose('p1', choice)) return false; aiAct(); restorePracticeBag(); return true; },
     events() { const l = b.log.slice(cursor); cursor = b.log.length; return l; },
     state() {
       const r = req(0), live = !!r && !r.wait, a = live && r.active?.[0];
       return {
-        turn: b.turn, ended: b.ended, winner: b.winner, me: side(0), foe: side(1), hazards: { me: hazardList(b.sides[0]), foe: hazardList(b.sides[1]) }, weather: b.field.weather || '', terrain: b.field.terrain || '', forced: live && forced(r), canAct: needs(0),
+        turn: b.turn, ended: b.ended, winner: b.winner, practice, me: side(0), foe: side(1), hazards: { me: hazardList(b.sides[0]), foe: hazardList(b.sides[1]) }, weather: b.field.weather || '', terrain: b.field.terrain || '', forced: live && forced(r), canAct: needs(0),
         moves: a ? a.moves.map((m, i) => ({ slot: i + 1, name: m.move, pp: m.pp, max: m.maxpp, disabled: !!m.disabled, type: dex.moves.get(m.id).type, power: dex.moves.get(m.id).basePower, acc: dex.moves.get(m.id).accuracy === true ? 0 : dex.moves.get(m.id).accuracy, fx: effectText(dex.moves.get(m.id)) })) : [],
         canSwitch: live && !(a && a.trapped), switches: live ? benched(r).map(({ i }) => i + 1) : [],
       };
@@ -235,5 +261,5 @@ const MOVE_FX_COLORS = { Normal: '#d8d2bd', Fire: '#ff7138', Water: '#48b9ff', E
 export function moveVisual(name) {
   const move = dex.moves.get(name);
   const type = move.exists ? move.type : 'Normal';
-  return { type, category: move.exists ? move.category : 'Physical', color: MOVE_FX_COLORS[type] || MOVE_FX_COLORS.Normal };
+  return { exists: move.exists, name: move.name, type, category: move.exists ? move.category : 'Physical', color: MOVE_FX_COLORS[type] || MOVE_FX_COLORS.Normal };
 }
