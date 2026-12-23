@@ -508,3 +508,12 @@ La selección de dificultad y sus resultados forman parte de CampaignProgress y 
 3. Conectar `fullTournamentWins` con el futuro sistema de resultados de campaña regional.
 4. Integrar la partida versionada con el progreso regional y el historial de combates sin duplicar ni borrar datos anteriores.
 5. Implementar la campaña regional Kanto vertical y la generación de equipo inicial permanente.
+
+
+## Logros del perfil (primera entrega)
+
+El perfil dispone de una vitrina de logros calculados a partir de la partida local. Los retos de colección y victorias usan rangos progresivos en una única medalla cada uno, en lugar de duplicar logros por hito:
+- Coleccionista: Bronce (10), Plata (25), Oro (50), Platino (100), Diamante (250) y Maestro (500) Pokémon distintos.
+- Victorioso: Bronce (1), Plata (10), Oro (25), Platino (50), Diamante (100) y Maestro (250) victorias.
+
+Los resultados de combates finalizados se guardan en `history.battles` dentro de `pwc.save`, por lo que las victorias cuentan entre sesiones y se incluyen en exportaciones/importaciones. Los combates de práctica no cuentan. Los rangos son visuales y no otorgan PB.
