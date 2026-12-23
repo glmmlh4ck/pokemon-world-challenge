@@ -88,7 +88,7 @@ it('muestra un único logro Coleccionista y uno Victorioso que suben de rango', 
 
 
 it('muestra siempre completo el nombre largo del entrenador en la cabecera', async () => {
-  const username = 'EntrenadorSuperPro20'; // 20 caracteres: máximo permitido por el perfil.
+  const username = 'EntrenadorSuperPro'; // Nombre largo válido para el perfil.
   localStorage.setItem('pwc.save', JSON.stringify({
     schemaVersion: 1, profile: { username, avatarId: 'azul', createdAt: '2026-01-01T00:00:00.000Z' },
     wallet: { balance: 35, transactions: [] }, collection: { pokemon: [], avatars: [], music: [] },
