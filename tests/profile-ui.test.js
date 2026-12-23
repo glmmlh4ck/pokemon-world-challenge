@@ -52,7 +52,8 @@ it('muestra las pestañas General, Colección y Logros, ordena la colección y e
   }));
   await import('../src/main.js');
   const $ = (s) => document.querySelector(s);
-  $('.header-player').click();
+  $('.settings-button').click();
+  $('[data-act="go:profile"]').click();
   expect($('.profile-tabs').textContent).toContain('General');
   expect($('.profile-tabs').textContent).toContain('Colección');
   expect($('.profile-tabs').textContent).toContain('Logros');
