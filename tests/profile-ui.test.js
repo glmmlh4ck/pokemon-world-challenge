@@ -45,15 +45,14 @@ it('permite editar el perfil y muestra herramientas de exportación/importación
 
 it('muestra las pestañas General, Colección y Logros, ordena la colección y explica cada logro', async () => {
   localStorage.setItem('pwc.save', JSON.stringify({
-    schemaVersion: 1, profile: { username: 'Entrenador con nombre largo', avatarId: 'azul', createdAt: '2026-01-01T00:00:00.000Z' },
+    schemaVersion: 1, profile: { username: 'EntrenadorSuperPro', avatarId: 'azul', createdAt: '2026-01-01T00:00:00.000Z' },
     wallet: { balance: 35, transactions: [{ id: 'credit:daily:2026-12-23', type: 'credit', amount: 35, reason: 'Desafío diario', reference: 'daily:2026-12-23', createdAt: '2026-12-23T00:00:00.000Z' }] },
     collection: { pokemon: [{ id: 'Pikachu', source: 'shop', acquiredAt: '2026-01-01' }, { id: 'Bulbasaur', source: 'shop', acquiredAt: '2026-01-01' }], avatars: [], music: [] },
     progression: { regions: {} }, history: { battles: [] }, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z'
   }));
   await import('../src/main.js');
   const $ = (s) => document.querySelector(s);
-  $('.settings-button').click();
-  $('[data-act="go:profile"]').click();
+  $('.header-player').click();
   expect($('.profile-tabs').textContent).toContain('General');
   expect($('.profile-tabs').textContent).toContain('Colección');
   expect($('.profile-tabs').textContent).toContain('Logros');
@@ -64,7 +63,7 @@ it('muestra las pestañas General, Colección y Logros, ordena la colección y e
   $('[data-act="achievement:daily-1"]').click();
   expect($('.achievement-detail').textContent).toContain('Gana un Desafío Diario');
   $('[data-act="profileTab:general"]').click();
-  expect($('#profile-name').value).toBe('Entrenador con nombre largo');
+  expect($('#profile-name').value).toBe('EntrenadorSuperPro');
   expect($('[data-act="exportSave"]')).toBeTruthy();
 });
 
