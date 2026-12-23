@@ -66,3 +66,22 @@ it('muestra las pestañas General, Colección y Logros, ordena la colección y e
   expect($('#profile-name').value).toBe('Entrenador con nombre largo');
   expect($('[data-act="exportSave"]')).toBeTruthy();
 });
+
+it('muestra un único logro Coleccionista y uno Victorioso que suben de rango', async () => {
+  const pokemon = Array.from({length: 25}, (_, i) => ({ id: 'Pokemon' + i, source: 'test', acquiredAt: '2026-01-01' }));
+  localStorage.setItem('pwc.save', JSON.stringify({
+    schemaVersion: 1, profile: { username: 'Jugador', avatarId: 'azul', createdAt: '2026-01-01T00:00:00.000Z' },
+    wallet: { balance: 0, transactions: [] }, collection: { pokemon, avatars: [], music: [] },
+    progression: { regions: {} }, history: { battles: Array.from({length:10},()=>({win:true})) },
+    createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z'
+  }));
+  await import('../src/main.js');
+  document.querySelector('.header-player').click();
+  document.querySelector('[data-act="profileTab:achievements"]').click();
+  expect(document.querySelectorAll('[data-act="achievement:collector"]')).toHaveLength(1);
+  expect(document.querySelectorAll('[data-act^="achievement:collector-"]')).toHaveLength(0);
+  expect(document.querySelector('[data-act="achievement:collector"]').className).toContain('tier-silver');
+  expect(document.querySelector('[data-act="achievement:victories"]').className).toContain('tier-silver');
+  document.querySelector('[data-act="achievement:victories"]').click();
+  expect(document.querySelector('.achievement-detail').textContent).toContain('Plata');
+});
