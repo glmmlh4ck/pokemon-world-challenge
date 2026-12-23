@@ -280,8 +280,8 @@ function render() {
     if (!reusableSprites.has(src)) reusableSprites.set(src, []);
     reusableSprites.get(src).push({ img, loaded: img.complete && img.naturalWidth > 0, failed: img.parentNode?.classList.contains('img-error') });
   });
-  const nav = [['home', 'nav.home'], ['profile', 'Perfil'], ['trainers', 'nav.trainers'], ['practice', 'Saco de boxeo'], ['dex', 'Pokédex']];
   const account = loadSave();
+  const nav = account.profile ? [['home', 'nav.home'], ['profile', 'Perfil'], ['trainers', 'nav.trainers'], ['practice', 'Saco de boxeo'], ['dex', 'Pokédex']] : [];
   root.innerHTML = `<header><button class="logo" data-act="go:home">${logo}<span>Pokémon World Challenge<small>GEN 9</small></span></button><div class="header-account">${account.profile ? `<span class="header-player">${esc(account.profile.username)}</span><b class="header-pb">${account.wallet.balance} PB</b>` : ''}</div><nav>${nav.map(([r, k]) => `<button class="${S.route === r ? 'on' : ''}" data-act="go:${r}">${t(k)}</button>`).join('')}</nav></header><main>${VIEWS[S.route]()}</main><footer><small>Proyecto de fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. · <button class="lnk" data-act="go:sprites">Comprobar sprites</button></small></footer>`;
   root.querySelectorAll('.av img').forEach((fresh) => {
     const src = fresh.getAttribute('src');
@@ -313,7 +313,7 @@ function render() {
     }
   }
 }
-function go(r) { if (r !== 'battle') S.battleAudio.stopMusic(); if (r !== 'battle' && r !== 'practice') S.practice = false; clearTimeout(timer); S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null; S.play = null; S.anim = null; S.activeMoveAnimation = null; S.fainting = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
+function go(r) { if (!loadSave().profile && r !== 'profile') r = 'profile'; if (r !== 'battle') S.battleAudio.stopMusic(); if (r !== 'battle' && r !== 'practice') S.practice = false; clearTimeout(timer); S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null; S.play = null; S.anim = null; S.activeMoveAnimation = null; S.fainting = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
 function applyPlaybackStep(P, st) {
   S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null;
   S.anim = null;
