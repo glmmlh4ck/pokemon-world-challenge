@@ -147,10 +147,11 @@ export function purchasePokemon(id, price, reference = `pokemon:${id}`) {
   const requestedId = String(id || '').trim();
   if (!requestedId || !Number.isSafeInteger(price) || price <= 0 || typeof reference !== 'string' || !reference.trim()) throw new Error('Artículo o precio no válido.');
   const item = getShopCatalog().find((entry) => entry.id.toLowerCase().replace(/[^a-z0-9]/g, '') === requestedId.toLowerCase().replace(/[^a-z0-9]/g, ''));
-  if (!item || item.price !== price) throw new Error('El artículo o su precio no coincide con el catálogo.');
+  if (!item) throw new Error('El artículo no existe en el catálogo.');
   const save = loadSave();
   const state = getShopItemState(item, save);
   if (state.owned) throw new Error('Este Pokémon ya forma parte de tu colección.');
+  if (item.price !== price) throw new Error('El precio no coincide con el catálogo.');
   if (state.locked) throw new Error(`Necesitas ganar 5 veces el torneo regional completo de ${item.regionName} para comprar este Pokémon.`);
   if (save.wallet.balance < price) throw new Error('No tienes suficientes PB.');
   if (save.wallet.transactions.some((tx) => tx.reference === reference)) throw new Error('Esta compra ya se ha procesado.');
