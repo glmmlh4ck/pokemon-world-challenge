@@ -442,5 +442,5 @@ Los Pokémon comprados se añaden a la colección permanente, pero siguen sujeto
 
 | Fecha | Cambio |
 |---|---|
-| 23/12/2026 | Se define equipo inicial aleatorio permanente por región, motor Gen 9 universal, recompensa intermedia de 1 PB + curación, premio regional moderado, lista PWT curada por el propietario, guardado local con importación/exportación JSON y reglas estrictas de equipo temporal/curación en infinito. Se añade recomendación de catálogo de tienda pendiente de aprobación. |
+| 23/12/2026 | Se define equipo inicial aleatorio permanente por región, motor Gen 9 universal, recompensa intermedia de 1 PB + curación, premio regional moderado, lista PWT curada por el propietario, guardado local con importación/exportación JSON y reglas estrictas de equipo temporal/curación en infinito. Se aprueba que todo el catálogo Pokémon sea comprable desde el principio, con precios variables y selección revisable posteriormente. |
 
