@@ -24,7 +24,7 @@ Type-Null Silvally Tapu-Koko Tapu-Lele Tapu-Bulu Tapu-Fini Cosmog Cosmoem Solgal
 Zacian Zamazenta Eternatus Kubfu Urshifu Zarude Regieleki Regidrago Glastrier Spectrier Calyrex
 Enamorus Wo-Chien Chien-Pao Ting-Lu Chi-Yu Koraidon Miraidon Walking-Wake Iron-Leaves
 Wo-Chien Chien-Pao Ting-Lu Chi-Yu
-`.trim().split(/\\s+/).map(normalizeSpecies));
+`.trim().split(/\s+/).map(normalizeSpecies));
 
 export const isLegendaryFamily = (pokemon) => LEGENDARY_FAMILIES.has(normalizeSpecies(pokemon.baseSpecies || pokemon.name));
 
