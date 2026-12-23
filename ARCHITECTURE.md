@@ -438,6 +438,8 @@ Los Pokémon comprados se añaden a la colección permanente, pero siguen sujeto
 3. ¿Cuántos combates y qué criterio de clasificación tendrá la fase clasificatoria?
 4. ¿Se confirma el formato de 16 participantes, cuatro grupos de cuatro, para el cuadro principal?
 
+### 14.9 Registro de cambios
+
 ### 14.10 Dificultades de los torneos regionales
 
 Cada torneo regional ofrece cuatro niveles de dificultad, con identidad visual basada en las Poké Balls:
@@ -456,8 +458,6 @@ El progreso y el desbloqueo se registran de forma independiente para cada regió
 La selección de dificultad y sus resultados forman parte de CampaignProgress y del guardado local/exportación JSON. La UI presenta Poké Ball, Super Ball y Ultra Ball desde el principio; Master Ball no aparece como opción seleccionable hasta desbloquearse en esa región.
 
 **La dificultad no cambia el motor de combate:** todos los niveles usan el mismo motor y reglas Gen 9. La diferencia se implementará mediante parámetros de dificultad configurables por datos, como la calidad/optimización de los equipos rivales y el nivel estratégico de la IA. La definición concreta de esos parámetros y su balance se realizará antes de implementar cada dificultad; no se deben alterar las reglas del motor para simular dificultad.
-
-### 14.9 Registro de cambios
 
 | Fecha | Cambio |
 |---|---|
