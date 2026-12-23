@@ -6,7 +6,7 @@ import { describeTeam, createBattle, spriteKey, allSpriteKeys, allPokemonDex, mo
 import { BASE, idOf } from '../services/sprites.js';
 import { translate } from '../engine/log.js';
 import { saveResult, loadResults } from '../game/storage.js';
-import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave, importSave as importPlayerSave, validateSave, getSaveSummary, purchasePokemon, creditPB } from '../game/account.js';
+import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave, importSave as importPlayerSave, validateSave, getSaveSummary, purchasePokemon, creditPB, recordBattleResult } from '../game/account.js';
 import { getDailyChallenge, millisecondsUntilMadridReset } from '../game/daily.js';
 import { getShopCatalog, getShopItemState } from '../game/shop.js';
 import { snap, applyFx } from '../game/playback.js';
@@ -111,17 +111,42 @@ const REGIONAL_TOURNAMENTS = [
   { id: 'paldea', name: 'Paldea', generation: 'Novena generación', number: '09', emblem: '🏫', tagline: 'Tu propia aventura por descubrir', available: false },
 ];
 
-const PROFILE_ACHIEVEMENTS = [
- {id:'profile',title:'Nuevo entrenador',icon:'🎒',description:'Crea tu perfil de entrenador.',unlocked:s=>Boolean(s.profile)},
- {id:'first-pokemon',title:'Mi primer compañero',icon:'⚡',description:'Consigue tu primer Pokémon y añádelo a tu colección.',unlocked:s=>s.collection.pokemon.length>=1},
- {id:'collector-10',title:'Coleccionista',icon:'📦',description:'Consigue 10 Pokémon diferentes.',unlocked:s=>s.collection.pokemon.length>=10,progress:s=>Math.min(10,s.collection.pokemon.length),target:10},
- {id:'collector-50',title:'Gran colección',icon:'🏅',description:'Consigue 50 Pokémon diferentes.',unlocked:s=>s.collection.pokemon.length>=50,progress:s=>Math.min(50,s.collection.pokemon.length),target:50},
- {id:'first-pb',title:'A por los PB',icon:'🪙',description:'Consigue tus primeros Puntos de Batalla.',unlocked:s=>s.wallet.transactions.some(tx=>tx.type==='credit')},
- {id:'pb-100',title:'Ahorro de entrenador',icon:'💰',description:'Consigue 100 PB acumulados en recompensas.',unlocked:s=>s.wallet.transactions.filter(tx=>tx.type==='credit').reduce((n,tx)=>n+tx.amount,0)>=100,progress:s=>Math.min(100,s.wallet.transactions.filter(tx=>tx.type==='credit').reduce((n,tx)=>n+tx.amount,0)),target:100},
- {id:'daily-1',title:'Rival diario',icon:'📅',description:'Gana un Desafío Diario y consigue su recompensa.',unlocked:s=>s.wallet.transactions.some(tx=>tx.type==='credit'&&/^daily:/.test(tx.reference))},
- {id:'daily-7',title:'Constancia',icon:'🔥',description:'Consigue la recompensa del Desafío Diario en siete días diferentes.',unlocked:s=>new Set(s.wallet.transactions.filter(tx=>tx.type==='credit'&&/^daily:/.test(tx.reference)).map(tx=>tx.reference)).size>=7,progress:s=>Math.min(7,new Set(s.wallet.transactions.filter(tx=>tx.type==='credit'&&/^daily:/.test(tx.reference)).map(tx=>tx.reference)).size),target:7}
+const ACHIEVEMENT_RANKS = [
+  { id: 'bronze', name: 'Bronce', target: 10 },
+  { id: 'silver', name: 'Plata', target: 25 },
+  { id: 'gold', name: 'Oro', target: 50 },
+  { id: 'platinum', name: 'Platino', target: 100 },
+  { id: 'diamond', name: 'Diamante', target: 250 },
+  { id: 'master', name: 'Maestro', target: 500 },
 ];
-const profileAchievementState=save=>PROFILE_ACHIEVEMENTS.map(item=>({...item,earned:Boolean(item.unlocked(save)),current:item.progress?item.progress(save):null}));
+const VICTORY_RANKS = [
+  { id: 'bronze', name: 'Bronce', target: 1 },
+  { id: 'silver', name: 'Plata', target: 10 },
+  { id: 'gold', name: 'Oro', target: 25 },
+  { id: 'platinum', name: 'Platino', target: 50 },
+  { id: 'diamond', name: 'Diamante', target: 100 },
+  { id: 'master', name: 'Maestro', target: 250 },
+];
+const rankProgress = (value, ranks) => {
+  const reached = [...ranks].reverse().find((rank) => value >= rank.target);
+  const next = ranks.find((rank) => value < rank.target);
+  return { tier: reached?.id || 'locked', tierName: reached?.name || 'Sin rango', next, nextProgress: next ? Math.min(value, next.target) : value };
+};
+const PROFILE_ACHIEVEMENTS = [
+  { id: 'profile', title: 'Nuevo entrenador', icon: '🎒', description: 'Crea tu perfil de entrenador.', unlocked: (save) => Boolean(save.profile) },
+  { id: 'first-pokemon', title: 'Mi primer compañero', icon: '⚡', description: 'Consigue tu primer Pokémon y añádelo a tu colección.', unlocked: (save) => save.collection.pokemon.length >= 1 },
+  { id: 'collector', title: 'Coleccionista', icon: '📦', description: 'Consigue Pokémon diferentes para subir de rango.', unlocked: (save) => save.collection.pokemon.length >= 10, progress: (save) => save.collection.pokemon.length, ranks: ACHIEVEMENT_RANKS },
+  { id: 'victories', title: 'Victorioso', icon: '🏆', description: 'Gana combates para ascender de rango.', unlocked: (save) => save.history.battles.filter((battle) => battle.win).length >= 1, progress: (save) => save.history.battles.filter((battle) => battle.win).length, ranks: VICTORY_RANKS },
+  { id: 'first-pb', title: 'A por los PB', icon: '🪙', description: 'Consigue tus primeros Puntos de Batalla.', unlocked: (save) => save.wallet.transactions.some((tx) => tx.type === 'credit') },
+  { id: 'pb-100', title: 'Ahorro de entrenador', icon: '💰', description: 'Consigue 100 PB acumulados en recompensas.', unlocked: (save) => save.wallet.transactions.filter((tx) => tx.type === 'credit').reduce((sum, tx) => sum + tx.amount, 0) >= 100, progress: (save) => Math.min(100, save.wallet.transactions.filter((tx) => tx.type === 'credit').reduce((sum, tx) => sum + tx.amount, 0)), target: 100 },
+  { id: 'daily-1', title: 'Rival diario', icon: '📅', description: 'Gana un Desafío Diario y consigue su recompensa.', unlocked: (save) => save.wallet.transactions.some((tx) => tx.type === 'credit' && /^daily:/.test(tx.reference)) },
+  { id: 'daily-7', title: 'Constancia', icon: '🔥', description: 'Consigue la recompensa del Desafío Diario en siete días diferentes.', unlocked: (save) => new Set(save.wallet.transactions.filter((tx) => tx.type === 'credit' && /^daily:/.test(tx.reference)).map((tx) => tx.reference)).size >= 7, progress: (save) => Math.min(7, new Set(save.wallet.transactions.filter((tx) => tx.type === 'credit' && /^daily:/.test(tx.reference)).map((tx) => tx.reference)).size), target: 7 },
+];
+const profileAchievementState = (save) => PROFILE_ACHIEVEMENTS.map((item) => {
+  const value = item.progress ? item.progress(save) : null;
+  const rank = item.ranks ? rankProgress(value, item.ranks) : null;
+  return { ...item, earned: Boolean(item.unlocked(save)), current: value, ...(rank || {}), nextTarget: rank?.next?.target || item.target || null };
+});
 
 const VIEWS = {
   profile: () => {
@@ -142,8 +167,8 @@ const VIEWS = {
       content='<section class="profile-collection"><div class="profile-section-intro"><div><h2>Tu colección Pokémon</h2><p>Ordenada según el número de la Pokédex.</p></div><b>'+owned.length+' Pokémon</b></div><input id="profile-collection-filter" class="dex-filter" type="search" placeholder="Buscar Pokémon…" value="'+esc(S.collectionSearch)+'" autocomplete="off">'+
       (owned.length?'<div class="shop-grid collection-grid">'+owned.map(item=>'<article class="shop-card is-owned" data-profile-pokemon data-search="'+esc(toID(item.name+' '+(nm('species',item.name)||item.name)))+'"><div class="shop-card-top"><span>'+(item.generation?'GEN '+item.generation:'POKÉMON')+'</span><b class="collection-owned">✓ ADQUIRIDO</b></div><div class="shop-mon">'+pk(item.name,item.types,'minis')+'</div><h3>'+esc(nm('species',item.name)||item.name)+'</h3><small class="shop-species-name">'+esc(item.name)+'</small><div class="shop-types">'+tags(item.types)+'</div></article>').join('')+'</div>':'<div class="collection-empty card"><span>📦</span><h2>Tu colección está vacía</h2><p>Cuando consigas Pokémon, aparecerán aquí.</p><button class="btn" data-act="go:shop">Explorar la tienda</button></div>')+'</section>';
     }else{
-      content='<section class="profile-achievements"><div class="profile-section-intro"><div><h2>Logros</h2><p>Completa retos para llenar tu vitrina de medallas.</p></div><b>'+earned+' / '+achievements.length+'</b></div><div class="achievement-grid">'+achievements.map(item=>'<button class="achievement-card '+(item.earned?'is-earned':'is-locked')+'" data-act="achievement:'+item.id+'" aria-label="'+esc(item.title)+'. '+(item.earned?'Completado':'Bloqueado')+'. Ver cómo conseguirlo"><span class="achievement-icon">'+item.icon+'</span><b>'+esc(item.title)+'</b><small>'+(item.earned?'¡Conseguido!':'Por conseguir')+'</small>'+(item.target?'<span class="achievement-progress">'+item.current+'/'+item.target+'</span>':'')+'</button>').join('')+'</div>'+
-      (selectedAchievement?'<div class="achievement-detail card" role="status"><button class="lnk achievement-close" data-act="achievementClose" aria-label="Cerrar">✕</button><span class="achievement-icon">'+selectedAchievement.icon+'</span><div><b>'+esc(selectedAchievement.title)+' · '+(selectedAchievement.earned?'Completado':'Bloqueado')+'</b><p>'+esc(selectedAchievement.description)+'</p>'+(selectedAchievement.target?'<small>Progreso: '+selectedAchievement.current+' / '+selectedAchievement.target+'</small>':'')+'</div></div>':'')+'</section>';
+      content='<section class="profile-achievements"><div class="profile-section-intro"><div><h2>Logros</h2><p>Completa retos para llenar tu vitrina de medallas.</p></div><b>'+earned+' / '+achievements.length+'</b></div><div class="achievement-grid">'+achievements.map(item=>'<button class="achievement-card '+(item.earned?'is-earned':'is-locked')+(item.ranks?' tier-'+item.tier:'')+'" data-act="achievement:'+item.id+'" aria-label="'+esc(item.title)+'. '+(item.earned?esc(item.tierName):'Bloqueado')+'. Ver cómo conseguirlo"><span class="achievement-icon">'+item.icon+'</span><b>'+esc(item.title)+'</b>'+(item.ranks?'<strong class="achievement-rank">'+(item.earned?esc(item.tierName):'Sin rango')+'</strong>':'<small>'+(item.earned?'¡Conseguido!':'Por conseguir')+'</small>')+(item.nextTarget?'<span class="achievement-progress">'+item.current+'/'+item.nextTarget+'</span>':'')+'</button>').join('')+'</div>'+
+      (selectedAchievement?'<div class="achievement-detail card" role="status"><button class="lnk achievement-close" data-act="achievementClose" aria-label="Cerrar">✕</button><span class="achievement-icon">'+selectedAchievement.icon+'</span><div><b>'+esc(selectedAchievement.title)+' · '+(selectedAchievement.ranks?esc(selectedAchievement.tierName):(selectedAchievement.earned?'Completado':'Bloqueado'))+'</b><p>'+esc(selectedAchievement.description)+'</p>'+(selectedAchievement.ranks?'<small>Progreso: '+selectedAchievement.current+' / '+(selectedAchievement.nextTarget||selectedAchievement.current)+' · '+(selectedAchievement.next?'Siguiente rango: '+esc(selectedAchievement.next.name):'Rango máximo alcanzado')+'</small>':selectedAchievement.target?'<small>Progreso: '+selectedAchievement.current+' / '+selectedAchievement.target+'</small>':'')+'</div></div>':'')+'</section>';
     }
     return '<section class="profile-screen"><div class="profile-heading"><span class="regional-kicker">TU IDENTIDAD DE ENTRENADOR</span><h1>'+(current?'Mi perfil':'Comienza tu aventura')+'</h1><p>'+(current?'Gestiona tu identidad, tus Pokémon y tus logros.':'Crea tu partida para empezar tu viaje por el mundo Pokémon.')+'</p></div>'+tabs+content+'</section>';
   },
@@ -571,6 +596,7 @@ function finish(win) {
   const s = S.battle.state();
   S.result = { win, level: S.level, trainer: S.trainer.nombre, turns: s.turn, kos: s.foe.filter((p) => p.fainted).length, left: s.me.filter((p) => !p.fainted).length, team: win ? s.me.map((p) => ({ species: p.species, types: p.types || [], fainted: p.fainted })) : [] };
   if (S.dailyMode && win) { try { const alreadyPaid = loadSave().wallet.transactions.some((tx) => tx.reference === `daily:${S.dailyDate}`); if (!alreadyPaid) { creditPB(35, 'Primera victoria del Desafío Diario', `daily:${S.dailyDate}`); S.result.dailyReward = true; } } catch (error) { S.result.dailyRewardError = error.message; } }
+  if (!S.practice) { try { recordBattleResult({ win, trainer: S.trainer.nombre, level: S.level, daily: S.dailyMode, turns: s.turn }); } catch { /* el resultado del combate sigue disponible aunque falle el guardado */ } }
   saveResult(S.result); go('result');
 }
 function updateDailyCountdown() {
