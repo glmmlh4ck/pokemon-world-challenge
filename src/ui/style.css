@@ -893,3 +893,61 @@ body:has(.top) .strip .sl-info{right:0;top:-5px}
   .collection-toolbar{align-items:stretch;flex-direction:column}
   .collection-toolbar .btn{width:100%}
 }
+
+
+/* Rediseño de inicio inspirado en la referencia del jugador. */
+header.app-header{display:block;padding:1.05rem 1.15rem .8rem;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+.header-main{display:flex;align-items:center;gap:.65rem;min-height:62px}
+header.app-header .logo{gap:.65rem;color:var(--ink);font-size:clamp(1rem,3.8vw,1.42rem);line-height:1.12;text-align:left;letter-spacing:-.35px}
+header.app-header .logo svg{width:48px;height:48px;flex:none}
+header.app-header .logo small{font-size:.68rem;letter-spacing:1.8px;color:var(--mut);margin-top:.18rem}
+header.app-header .header-account{display:flex;align-items:center;gap:.45rem;margin-left:auto;margin-right:0}
+header.app-header .header-player{font-size:clamp(.85rem,2.7vw,1.05rem);font-weight:850;max-width:100px}
+header.app-header .header-pb{font-size:.88rem;padding:.38rem .62rem;background:#ffdc68;color:#3b2b08}
+.settings-button{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:17px;background:var(--card);color:var(--ink);font-size:1.65rem;line-height:1}
+header.app-header .main-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin:.9rem 0 0;padding:.3rem;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+header.app-header .main-nav button{min-width:0;padding:.65rem .35rem;border:0;border-radius:999px;background:transparent;color:var(--mut);font-size:clamp(.88rem,3.3vw,1.12rem);opacity:1}
+header.app-header .main-nav button.on{background:#465b80;color:#fff;box-shadow:0 2px 6px #0002}
+main{max-width:720px;padding:1.2rem 1.05rem 2rem}
+.home-player-card{margin:1.25rem 0 1rem;padding:.8rem 1rem;border-radius:23px;background:var(--card);border-color:var(--line)}
+.home-player-card .btn{min-width:128px;padding:.7rem 1rem;border-radius:15px}
+.daily-entry,.regional-entry{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin:1rem 0;padding:1.25rem 1.15rem;border-radius:24px;min-height:255px;overflow:hidden}
+.daily-entry{background:linear-gradient(125deg,color-mix(in srgb,#293caa 18%,var(--card)),var(--card) 76%);border-color:color-mix(in srgb,#5364d8 28%,var(--line))}
+.daily-entry-copy,.regional-entry-copy{position:relative;z-index:1;max-width:calc(100% - 112px)}
+.daily-entry h2,.regional-entry h2{margin:.35rem 0 .45rem;font-size:clamp(1.35rem,4.7vw,1.9rem);line-height:1.2}
+.daily-entry p,.regional-entry p{margin:.45rem 0 .95rem;color:var(--mut);font-size:clamp(.95rem,3.6vw,1.18rem);line-height:1.55}
+.daily-entry-button,.regional-entry-button{padding:.75rem 1rem;border-radius:15px;font-size:1rem;white-space:nowrap;box-shadow:none}
+.daily-entry-button span,.regional-entry-button span{margin-left:.45rem;font-size:1.15em}
+.daily-entry-mark,.regional-entry-mark{display:grid;place-items:center;gap:.2rem;flex:none;width:108px;height:108px;border-radius:27px;background:linear-gradient(145deg,#2939b9,#4a2ca1);color:#fff;box-shadow:0 12px 30px #18245b35;transform:rotate(6deg)}
+.daily-entry-mark span,.regional-entry-mark span{font-size:3.2rem;line-height:1}
+.daily-entry-mark small,.regional-entry-mark small{color:#fff;font-size:.62rem;font-weight:900;letter-spacing:1.5px}
+.regional-entry{margin-top:1rem;background:linear-gradient(115deg,color-mix(in srgb,var(--acc) 10%,var(--card)),var(--card) 72%);border-color:color-mix(in srgb,var(--acc) 20%,var(--line))}
+.regional-entry-mark{background:linear-gradient(145deg,#2939b9,#4a2ca1)}
+.home-secondary-actions{display:none}
+.settings-screen{max-width:680px;margin:.5rem auto}
+.settings-links{display:grid;grid-template-columns:1fr;gap:.55rem;margin:1rem 0}
+.settings-links .btn{text-align:left}
+.settings-screen>.cfg{position:static;display:block;margin:0;box-shadow:none}
+.settings-screen h2{margin:1.25rem 0 .6rem}
+@media(max-width:640px){
+ header.app-header{padding:.85rem .8rem .7rem}
+ .header-main{gap:.4rem;min-height:56px}
+ header.app-header .logo svg{width:42px;height:42px}
+ header.app-header .logo{font-size:1rem;gap:.45rem}
+ header.app-header .logo small{font-size:.62rem}
+ header.app-header .header-account{gap:.3rem}
+ header.app-header .header-player{max-width:68px;font-size:.85rem}
+ header.app-header .header-pb{font-size:.78rem;padding:.32rem .48rem}
+ .settings-button{width:44px;height:44px;border-radius:15px;font-size:1.45rem}
+ header.app-header .main-nav{margin-top:.75rem}
+ main{padding:1rem .85rem 1.6rem}
+ .home-player-card{padding:.65rem .8rem;margin:1.1rem 0 .9rem}
+ .home-player-card .btn{min-width:104px;padding:.65rem .75rem}
+ .daily-entry,.regional-entry{min-height:0;padding:1.15rem .95rem;border-radius:22px;gap:.45rem}
+ .daily-entry-copy,.regional-entry-copy{max-width:calc(100% - 92px)}
+ .daily-entry-mark,.regional-entry-mark{width:88px;height:88px;border-radius:23px}
+ .daily-entry-mark span,.regional-entry-mark span{font-size:2.7rem}
+ .daily-entry h2,.regional-entry h2{font-size:1.42rem}
+ .daily-entry p,.regional-entry p{font-size:1rem;line-height:1.52}
+ .daily-entry-button,.regional-entry-button{font-size:.9rem;padding:.68rem .78rem}
+}

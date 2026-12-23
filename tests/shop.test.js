@@ -8,14 +8,16 @@ describe('catálogo de la tienda Pokémon', () => {
     expect(new Set(catalog.map((item) => item.id)).size).toBe(catalog.length);
     expect(new Set(catalog.map((item) => item.generation))).toEqual(new Set([1,2,3,4,5,6,7,8,9]));
     expect(catalog.every((item) => Number.isSafeInteger(item.price) && item.price > 0)).toBe(true);
-    expect(catalog.some((item) => item.id === 'Charizard-Mega-X')).toBe(true);
+    expect(catalog.some((item) => /-Mega(?:-|$)/i.test(item.id) || /gmax/i.test(item.forme))).toBe(false);
+    expect(catalog.filter((item) => item.baseSpecies === 'Pikachu')).toHaveLength(1);
+    expect(catalog.find((item) => item.baseSpecies === 'Pikachu')?.id).toBe('Pikachu');
   });
 
-  it('marca como legendarias todas las formas de Mewtwo y asocia Kanto', () => {
+  it('mantiene Mewtwo normal como única entrada y lo asocia a Kanto', () => {
     const catalog = getShopCatalog();
     const mewtwo = catalog.filter((item) => item.name.startsWith('Mewtwo'));
-    expect(mewtwo.length).toBeGreaterThan(1);
-    expect(mewtwo.every((item) => item.legendary && item.regionId === 'kanto'), JSON.stringify(mewtwo.map((item) => ({ name: item.name, legendary: item.legendary, generation: item.generation, regionGeneration: item.regionGeneration, regionId: item.regionId })))).toBe(true);
+    expect(mewtwo.map((item) => item.id)).toEqual(['Mewtwo']);
+    expect(mewtwo.every((item) => item.legendary && item.regionId === 'kanto')).toBe(true);
   });
 
   it('bloquea la compra legendaria hasta cinco victorias completas de su región', () => {

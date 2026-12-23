@@ -6,7 +6,8 @@ it('recorrido completo de la interfaz: inicio → rival → configuración → c
   window.scrollTo = () => {};
   await import('../src/main.js');
   const $ = (s) => document.querySelector(s), click = (s) => { const el = $(s); expect(el, s).toBeTruthy(); el.click(); };
-  expect($('.hero h1').textContent).toBe('Pokémon World Challenge');
+  expect($('.app-header .logo').textContent).toContain('Pokémon World Challenge');
+  click('[data-act="go:settings"]');
   click('[data-act="go:dex"]');
   expect(document.querySelectorAll('.dex-row').length).toBeGreaterThan(1000);
   expect(document.querySelector('.dex-row').querySelectorAll('.dex-av')).toHaveLength(3);
@@ -59,6 +60,7 @@ it('no muestra emblemas ni iniciales como sustituto de sprites ausentes', async 
   localStorage.setItem('pwc.save', JSON.stringify({ schemaVersion: 1, profile: { username: 'Test', avatarId: 'azul', createdAt: '2026-01-01T00:00:00.000Z' }, wallet: { balance: 0, transactions: [] }, collection: { pokemon: [], avatars: [], music: [] }, progression: { regions: {} }, history: { battles: [] }, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' }));
   window.scrollTo = () => {};
   await import('../src/main.js');
+  document.querySelector('[data-act="go:settings"]').click();
   document.querySelector('[data-act="go:dex"]').click();
   expect(document.querySelector('.dex-row .av .emb')).toBeNull();
   const img = document.querySelector('.dex-row .av img');
