@@ -30,6 +30,17 @@ it('recorrido completo de la interfaz: inicio → rival → configuración → c
   let g = 0;
   while (!$('[data-act="result"]') && g++ < 600) {
     if ($('[data-act="skip"]')) { $('[data-act="skip"]').click(); continue; }
+    if ($('.forced-pick')) {
+      const available = $('.forced-pick .pc:not(.ko)');
+      if (available) {
+        available.click();
+        expect($('.inspect-panel h4').textContent).toContain('Estadísticas');
+        expect($('.inspect-panel').textContent).toContain('Movimientos');
+        expect($('.inspect-panel [data-act^="sw:"]')).toBeTruthy();
+        click($('.inspect-panel [data-act^="sw:"]').getAttribute('data-act').replace(':', ':') && '.inspect-panel [data-act^="sw:"]');
+      } else click('[data-act="result"]');
+      continue;
+    }
     const mv = $('[data-act^="mv:"]:not([disabled])');
     if (mv) { mv.click(); continue; }
     if ($('[data-act^="sw:"]')) { $('[data-act^="sw:"]').click(); continue; }
