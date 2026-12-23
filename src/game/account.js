@@ -163,6 +163,14 @@ export function purchasePokemon(id, price, reference = `pokemon:${id}`) {
   return clone(save);
 }
 
+export function recordBattleResult({ win, trainer = '', level = 3, daily = false, turns = 0 }) {
+  const save = loadSave();
+  save.history.battles.push({ win: Boolean(win), trainer: String(trainer), level: Number(level) || 3, daily: Boolean(daily), turns: Number(turns) || 0, playedAt: now() });
+  save.updatedAt = now();
+  writeRaw(save);
+  return clone(save);
+}
+
 export function exportSave() {
   const save = loadSave();
   if (!save.profile) throw new Error('No hay ninguna partida que exportar.');
