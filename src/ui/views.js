@@ -6,7 +6,7 @@ import { describeTeam, createBattle, spriteKey, allSpriteKeys, allPokemonDex, mo
 import { BASE, idOf } from '../services/sprites.js';
 import { translate } from '../engine/log.js';
 import { saveResult, loadResults } from '../game/storage.js';
-import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave, importSave as importPlayerSave, validateSave, getSaveSummary, purchasePokemon, creditPB } from '../game/account.js';
+import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave, importSave as importPlayerSave, validateSave, getSaveSummary, purchasePokemon, creditPB, recordBattleResult } from '../game/account.js';
 import { getDailyChallenge, millisecondsUntilMadridReset } from '../game/daily.js';
 import { getShopCatalog, getShopItemState } from '../game/shop.js';
 import { snap, applyFx } from '../game/playback.js';
@@ -20,7 +20,7 @@ const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', dailyMode: false, dailyDate: null, profile: null, profileName: '', avatarSelection: null, pendingImport: null, dexSearch: '', shopSearch: '', collectionSearch: '', shopGeneration: 'all', shopFilter: 'all', shopPage: 0, shopMessage: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, trainer: null, level: 3, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
+const S = { route: 'home', profileTab: 'general', selectedAchievement: null, dailyMode: false, dailyDate: null, profile: null, profileName: '', avatarSelection: null, pendingImport: null, dexSearch: '', shopSearch: '', collectionSearch: '', shopGeneration: 'all', shopFilter: 'all', shopPage: 0, shopMessage: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, trainer: null, level: 3, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const POKEMON_CRY_NUMBERS = new Map(allPokemonDex().map((p) => [toID(p.name), p.num]));
 const cryNumber = (species) => POKEMON_CRY_NUMBERS.get(toID(species)) || POKEMON_CRY_NUMBERS.get(toID(String(species).split('-')[0])) || 0;
@@ -111,11 +111,66 @@ const REGIONAL_TOURNAMENTS = [
   { id: 'paldea', name: 'Paldea', generation: 'Novena generación', number: '09', emblem: '🏫', tagline: 'Tu propia aventura por descubrir', available: false },
 ];
 
+const ACHIEVEMENT_RANKS = [
+  { id: 'bronze', name: 'Bronce', target: 10 },
+  { id: 'silver', name: 'Plata', target: 25 },
+  { id: 'gold', name: 'Oro', target: 50 },
+  { id: 'platinum', name: 'Platino', target: 100 },
+  { id: 'diamond', name: 'Diamante', target: 250 },
+  { id: 'master', name: 'Maestro', target: 500 },
+];
+const VICTORY_RANKS = [
+  { id: 'bronze', name: 'Bronce', target: 1 },
+  { id: 'silver', name: 'Plata', target: 10 },
+  { id: 'gold', name: 'Oro', target: 25 },
+  { id: 'platinum', name: 'Platino', target: 50 },
+  { id: 'diamond', name: 'Diamante', target: 100 },
+  { id: 'master', name: 'Maestro', target: 250 },
+];
+const rankProgress = (value, ranks) => {
+  const reached = [...ranks].reverse().find((rank) => value >= rank.target);
+  const next = ranks.find((rank) => value < rank.target);
+  return { tier: reached?.id || 'locked', tierName: reached?.name || 'Sin rango', next, nextProgress: next ? Math.min(value, next.target) : value };
+};
+const PROFILE_ACHIEVEMENTS = [
+  { id: 'profile', title: 'Nuevo entrenador', icon: '🎒', description: 'Crea tu perfil de entrenador.', unlocked: (save) => Boolean(save.profile) },
+  { id: 'first-pokemon', title: 'Mi primer compañero', icon: '⚡', description: 'Consigue tu primer Pokémon y añádelo a tu colección.', unlocked: (save) => save.collection.pokemon.length >= 1 },
+  { id: 'collector', title: 'Coleccionista', icon: '📦', description: 'Consigue Pokémon diferentes para subir de rango.', unlocked: (save) => save.collection.pokemon.length >= 10, progress: (save) => save.collection.pokemon.length, ranks: ACHIEVEMENT_RANKS },
+  { id: 'victories', title: 'Victorioso', icon: '🏆', description: 'Gana combates para ascender de rango.', unlocked: (save) => save.history.battles.filter((battle) => battle.win).length >= 1, progress: (save) => save.history.battles.filter((battle) => battle.win).length, ranks: VICTORY_RANKS },
+  { id: 'first-pb', title: 'A por los PB', icon: '🪙', description: 'Consigue tus primeros Puntos de Batalla.', unlocked: (save) => save.wallet.transactions.some((tx) => tx.type === 'credit') },
+  { id: 'pb-100', title: 'Ahorro de entrenador', icon: '💰', description: 'Consigue 100 PB acumulados en recompensas.', unlocked: (save) => save.wallet.transactions.filter((tx) => tx.type === 'credit').reduce((sum, tx) => sum + tx.amount, 0) >= 100, progress: (save) => Math.min(100, save.wallet.transactions.filter((tx) => tx.type === 'credit').reduce((sum, tx) => sum + tx.amount, 0)), target: 100 },
+  { id: 'daily-1', title: 'Rival diario', icon: '📅', description: 'Gana un Desafío Diario y consigue su recompensa.', unlocked: (save) => save.wallet.transactions.some((tx) => tx.type === 'credit' && /^daily:/.test(tx.reference)) },
+  { id: 'daily-7', title: 'Constancia', icon: '🔥', description: 'Consigue la recompensa del Desafío Diario en siete días diferentes.', unlocked: (save) => new Set(save.wallet.transactions.filter((tx) => tx.type === 'credit' && /^daily:/.test(tx.reference)).map((tx) => tx.reference)).size >= 7, progress: (save) => Math.min(7, new Set(save.wallet.transactions.filter((tx) => tx.type === 'credit' && /^daily:/.test(tx.reference)).map((tx) => tx.reference)).size), target: 7 },
+];
+const profileAchievementState = (save) => PROFILE_ACHIEVEMENTS.map((item) => {
+  const value = item.progress ? item.progress(save) : null;
+  const rank = item.ranks ? rankProgress(value, item.ranks) : null;
+  return { ...item, earned: Boolean(item.unlocked(save)), current: value, ...(rank || {}), nextTarget: rank?.next?.target || item.target || null };
+});
+
 const VIEWS = {
   profile: () => {
-    const current = S.profile;
-    const selected = S.avatarSelection || current?.avatarId || TRAINERS[0]?.id;
-    return `<section class="profile-screen"><div class="profile-heading"><span class="regional-kicker">TU IDENTIDAD DE ENTRENADOR</span><h1>${current ? 'Tu perfil' : 'Comienza tu aventura'}</h1><p>${current ? 'Puedes cambiar tu nombre o tu avatar cuando quieras.' : 'Crea tu partida para empezar tu viaje por el mundo Pokémon.'}</p></div><div class="card profile-form"><label for="profile-name">Nombre de entrenador</label><input id="profile-name" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Tu nombre" value="${esc(S.profileName || current?.username || '')}"><small>Entre 2 y 20 caracteres.</small><h2>Elige tu avatar</h2><div class="avatar-picker">${TRAINERS.map((trainer) => `<button type="button" class="avatar-option ${selected === trainer.id ? 'selected' : ''}" data-act="avatar:${trainer.id}" aria-pressed="${selected === trainer.id}" aria-label="Elegir ${esc(trainer.nombre)}">${av(trainer, true)}<span>${esc(trainer.nombre)}</span></button>`).join('')}</div><p class="profile-error" role="alert" aria-live="polite">${esc(S.profileError || '')}</p><button class="btn profile-save" data-act="profileSave">${current ? 'Guardar cambios' : 'Crear partida'}</button></div>${current ? `<section class="card save-tools"><h2>Tu partida</h2><p>Guarda una copia o restaura tu progreso en otro navegador o dispositivo.</p><div class="save-actions"><button class="btn sec" data-act="exportSave">⬇ Exportar partida JSON</button><label class="btn sec import-label" for="save-import">⬆ Importar partida JSON</label><input id="save-import" type="file" accept=".json,application/json" hidden></div>${S.pendingImport ? `<div class="import-preview"><b>Partida encontrada</b><p>Entrenador: ${esc(S.pendingImport.summary.username)} · ${S.pendingImport.summary.balance} PB · ${S.pendingImport.summary.pokemon} Pokémon · ${S.pendingImport.summary.battles} combates.</p><p>Al confirmar, sustituirá tu partida actual. Se conservará una copia de seguridad.</p><button class="btn" data-act="confirmImport">Confirmar importación</button> <button class="btn sec" data-act="cancelImport">Cancelar</button></div>` : ''}<p class="profile-error" role="alert">${esc(S.importError || '')}</p></section>` : ''}</section>`;
+    const current=S.profile, save=loadSave(), selected=S.avatarSelection||current?.avatarId||TRAINERS[0]?.id;
+    const tab=['general','collection','achievements'].includes(S.profileTab)?S.profileTab:'general';
+    const achievements=profileAchievementState(save), earned=achievements.filter(x=>x.earned).length;
+    const dexOrder=new Map(allPokemonDex().map((p,i)=>[toID(p.name),i]));
+    const catalog=new Map(getShopCatalog().map(item=>[toID(item.id),item]));
+    const owned=save.collection.pokemon.map(entry=>{const item=catalog.get(toID(entry.id));return item?{...item}: {id:entry.id,name:entry.id,types:[],generation:0};})
+      .sort((a,b)=>(dexOrder.get(toID(a.name))??Number.MAX_SAFE_INTEGER)-(dexOrder.get(toID(b.name))??Number.MAX_SAFE_INTEGER)||a.name.localeCompare(b.name,'es'));
+    const selectedAchievement=achievements.find(x=>x.id===S.selectedAchievement);
+    const tabs=current?'<div class="profile-tabs" role="tablist" aria-label="Apartados del perfil"><button class="profile-tab '+(tab==='general'?'active':'')+'" role="tab" aria-selected="'+(tab==='general')+'" data-act="profileTab:general">👤 General</button><button class="profile-tab '+(tab==='collection'?'active':'')+'" role="tab" aria-selected="'+(tab==='collection')+'" data-act="profileTab:collection">📦 Colección <small>'+save.collection.pokemon.length+'</small></button><button class="profile-tab '+(tab==='achievements'?'active':'')+'" role="tab" aria-selected="'+(tab==='achievements')+'" data-act="profileTab:achievements">🏆 Logros <small>'+earned+'/'+achievements.length+'</small></button></div>':'';
+    let content='';
+    if(!current||tab==='general'){
+      content='<div class="card profile-form"><label for="profile-name">Nombre de entrenador</label><input id="profile-name" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Tu nombre" value="'+esc(S.profileName||current?.username||'')+'"><small>Entre 2 y 20 caracteres.</small><h2>Elige tu avatar</h2><div class="avatar-picker">'+TRAINERS.map(trainer=>'<button type="button" class="avatar-option '+(selected===trainer.id?'selected':'')+'" data-act="avatar:'+trainer.id+'" aria-pressed="'+(selected===trainer.id)+'" aria-label="Elegir '+esc(trainer.nombre)+'">'+av(trainer,true)+'<span>'+esc(trainer.nombre)+'</span></button>').join('')+'</div><p class="profile-error" role="alert" aria-live="polite">'+esc(S.profileError||'')+'</p><button class="btn profile-save" data-act="profileSave">'+(current?'Guardar cambios':'Crear partida')+'</button></div>'+
+      (current?'<section class="card save-tools"><h2>Tu partida</h2><p>Guarda una copia o restaura tu progreso en otro navegador o dispositivo.</p><div class="save-actions"><button class="btn sec" data-act="exportSave">⬇ Exportar partida JSON</button><label class="btn sec import-label" for="save-import">⬆ Importar partida JSON</label><input id="save-import" type="file" accept=".json,application/json" hidden></div>'+(S.pendingImport?'<div class="import-preview"><b>Partida encontrada</b><p>Entrenador: '+esc(S.pendingImport.summary.username)+' · '+S.pendingImport.summary.balance+' PB · '+S.pendingImport.summary.pokemon+' Pokémon · '+S.pendingImport.summary.battles+' combates.</p><p>Al confirmar, sustituirá tu partida actual. Se conservará una copia de seguridad.</p><button class="btn" data-act="confirmImport">Confirmar importación</button> <button class="btn sec" data-act="cancelImport">Cancelar</button></div>':'')+'<p class="profile-error" role="alert">'+esc(S.importError||'')+'</p></section>':'');
+    }else if(tab==='collection'){
+      content='<section class="profile-collection"><div class="profile-section-intro"><div><h2>Tu colección Pokémon</h2><p>Ordenada según el número de la Pokédex.</p></div><b>'+owned.length+' Pokémon</b></div><input id="profile-collection-filter" class="dex-filter" type="search" placeholder="Buscar Pokémon…" value="'+esc(S.collectionSearch)+'" autocomplete="off">'+
+      (owned.length?'<div class="shop-grid collection-grid">'+owned.map(item=>'<article class="shop-card is-owned" data-profile-pokemon data-search="'+esc(toID(item.name+' '+(nm('species',item.name)||item.name)))+'"><div class="shop-card-top"><span>'+(item.generation?'GEN '+item.generation:'POKÉMON')+'</span><b class="collection-owned">✓ ADQUIRIDO</b></div><div class="shop-mon">'+pk(item.name,item.types,'minis')+'</div><h3>'+esc(nm('species',item.name)||item.name)+'</h3><small class="shop-species-name">'+esc(item.name)+'</small><div class="shop-types">'+tags(item.types)+'</div></article>').join('')+'</div>':'<div class="collection-empty card"><span>📦</span><h2>Tu colección está vacía</h2><p>Cuando consigas Pokémon, aparecerán aquí.</p><button class="btn" data-act="go:shop">Explorar la tienda</button></div>')+'</section>';
+    }else{
+      content='<section class="profile-achievements"><div class="profile-section-intro"><div><h2>Logros</h2><p>Completa retos para llenar tu vitrina de medallas.</p></div><b>'+earned+' / '+achievements.length+'</b></div><div class="achievement-grid">'+achievements.map(item=>'<button class="achievement-card '+(item.earned?'is-earned':'is-locked')+(item.ranks?' tier-'+item.tier:'')+'" data-act="achievement:'+item.id+'" aria-label="'+esc(item.title)+'. '+(item.earned?esc(item.tierName):'Bloqueado')+'. Ver cómo conseguirlo"><span class="achievement-icon">'+item.icon+'</span><b>'+esc(item.title)+'</b>'+(item.ranks?'<strong class="achievement-rank">'+(item.earned?esc(item.tierName):'Sin rango')+'</strong>':'<small>'+(item.earned?'¡Conseguido!':'Por conseguir')+'</small>')+(item.nextTarget?'<span class="achievement-progress">'+item.current+'/'+item.nextTarget+'</span>':'')+'</button>').join('')+'</div>'+
+      (selectedAchievement?'<div class="achievement-detail card" role="status"><button class="lnk achievement-close" data-act="achievementClose" aria-label="Cerrar">✕</button><span class="achievement-icon">'+selectedAchievement.icon+'</span><div><b>'+esc(selectedAchievement.title)+' · '+(selectedAchievement.ranks?esc(selectedAchievement.tierName):(selectedAchievement.earned?'Completado':'Bloqueado'))+'</b><p>'+esc(selectedAchievement.description)+'</p>'+(selectedAchievement.ranks?'<small>Progreso: '+selectedAchievement.current+' / '+(selectedAchievement.nextTarget||selectedAchievement.current)+' · '+(selectedAchievement.next?'Siguiente rango: '+esc(selectedAchievement.next.name):'Rango máximo alcanzado')+'</small>':selectedAchievement.target?'<small>Progreso: '+selectedAchievement.current+' / '+selectedAchievement.target+'</small>':'')+'</div></div>':'')+'</section>';
+    }
+    return '<section class="profile-screen"><div class="profile-heading"><span class="regional-kicker">TU IDENTIDAD DE ENTRENADOR</span><h1>'+(current?'Mi perfil':'Comienza tu aventura')+'</h1><p>'+(current?'Gestiona tu identidad, tus Pokémon y tus logros.':'Crea tu partida para empezar tu viaje por el mundo Pokémon.')+'</p></div>'+tabs+content+'</section>';
   },
   home: () => {
     const rs = loadResults();
@@ -350,7 +405,7 @@ function render() {
   });
   const account = loadSave();
   const nav = account.profile ? [['home', 'Inicio', 'home'], ['trainers', 'Combates', 'trainers'], ['shop', 'Tienda', 'shop']] : [];
-  root.innerHTML = `<header class="app-header"><div class="header-main"><button class="logo" data-act="go:home">${logo}<span>Pokémon World Challenge<small>GEN 9</small></span></button><div class="header-account">${account.profile ? `<span class="header-player">${esc(account.profile.username)}</span><b class="header-pb">${account.wallet.balance} PB</b>` : ''}<button class="settings-button" data-act="go:settings" aria-label="Abrir ajustes" title="Ajustes">⚙</button></div></div><nav class="main-nav">${nav.map(([r, k, route]) => `<button class="${S.route === route || (route === 'trainers' && ['trainers','setup','battle','result'].includes(S.route)) ? 'on' : ''}" data-act="go:${r}">${k}</button>`).join('')}</nav></header><main>${VIEWS[S.route]()}</main><footer><small>Proyecto de fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. · <button class="lnk" data-act="go:sprites">Comprobar sprites</button></small></footer>`;
+  root.innerHTML = `<header class="app-header"><div class="header-main"><button class="logo" data-act="go:home">${logo}<span>Pokémon World Challenge<small>GEN 9</small></span></button><div class="header-account">${account.profile ? `<button class="header-player" data-act="go:profile" title="Mi perfil" aria-label="Abrir mi perfil">${esc(account.profile.username)}</button><b class="header-pb">${account.wallet.balance} PB</b>` : ''}<button class="settings-button" data-act="go:settings" aria-label="Abrir ajustes" title="Ajustes">⚙</button></div></div><nav class="main-nav">${nav.map(([r, k, route]) => `<button class="${S.route === route || (route === 'trainers' && ['trainers','setup','battle','result'].includes(S.route)) ? 'on' : ''}" data-act="go:${r}">${k}</button>`).join('')}</nav></header><main>${VIEWS[S.route]()}</main><footer><small>Proyecto de fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. · <button class="lnk" data-act="go:sprites">Comprobar sprites</button></small></footer>`;
   root.querySelectorAll('.av img').forEach((fresh) => {
     const src = fresh.getAttribute('src');
     const queue = reusableSprites.get(src);
@@ -484,7 +539,7 @@ function act(c) {
 }
 const cfgPanel = () => `<div class="card cfg"><b>Velocidad</b> ${[[1, 'Normal'], [2, 'Rápida (x2)'], [100, 'Sin animación']].map(([n, l]) => `<button class="btn sec${S.cfg.speed === n ? ' sel' : ''}" data-act="speed:${n}">${l}</button>`).join('')}<br><b>Tema</b> ${[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Oscuro']].map(([k, l]) => `<button class="btn sec${S.cfg.theme === k ? ' sel' : ''}" data-act="theme:${k}">${l}</button>`).join('')}<section class="audio-settings"><b>Sonido de batalla</b><label>Gritos Pokémon <span><output data-volume-label="cryVolume">${S.cfg.cryVolume}%</output><input type="range" min="0" max="100" step="5" value="${S.cfg.cryVolume}" data-audio-setting="cryVolume" aria-label="Volumen de gritos Pokémon"></span></label><label>Música de batalla <span><output data-volume-label="musicVolume">${S.cfg.musicVolume}%</output><input type="range" min="0" max="100" step="5" value="${S.cfg.musicVolume}" data-audio-setting="musicVolume" aria-label="Volumen de música de batalla"></span></label><label>Efectos de movimientos <span><output data-volume-label="effectsVolume">${S.cfg.effectsVolume}%</output><input type="range" min="0" max="100" step="5" value="${S.cfg.effectsVolume}" data-audio-setting="effectsVolume" aria-label="Volumen de efectos de movimientos"></span></label><small>0 % desactiva ese sonido.</small></section></div>`;
 const ACTIONS = {
-  go, avatar: (id) => { if (TRAINERS.some((x) => x.id === id)) { S.avatarSelection = id; root.querySelectorAll('.avatar-option').forEach((button) => { const selected = button.dataset.act === 'avatar:' + id; button.classList.toggle('selected', selected); button.setAttribute('aria-pressed', String(selected)); }); } },
+  go, profileTab: (tab) => { if (['general', 'collection', 'achievements'].includes(tab)) { S.profileTab = tab; S.selectedAchievement = null; S.collectionSearch = ''; render(); } }, achievement: (id) => { S.selectedAchievement = id; render(); }, achievementClose: () => { S.selectedAchievement = null; render(); }, avatar: (id) => { if (TRAINERS.some((x) => x.id === id)) { S.avatarSelection = id; root.querySelectorAll('.avatar-option').forEach((button) => { const selected = button.dataset.act === 'avatar:' + id; button.classList.toggle('selected', selected); button.setAttribute('aria-pressed', String(selected)); }); } },
   profileSave: () => { try { persistProfile({ username: root.querySelector('#profile-name')?.value || S.profileName, avatarId: S.avatarSelection || S.profile?.avatarId || TRAINERS[0]?.id }); S.profile = loadSave().profile; S.profileName = S.profile.username; S.profileError = ''; S.pendingImport = null; go('home'); } catch (error) { S.profileError = error.message; render(); } },
   exportSave: () => { try { const blob = new Blob([exportPlayerSave()], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'pokemon-world-challenge-save.json'; a.click(); URL.revokeObjectURL(url); } catch (error) { S.importError = error.message; render(); } },
   confirmImport: () => { try { importPlayerSave(S.pendingImport.json); S.profile = loadSave().profile; S.profileName = S.profile.username; S.avatarSelection = S.profile.avatarId; S.pendingImport = null; S.importError = ''; go('home'); } catch (error) { S.importError = error.message; render(); } },
@@ -541,6 +596,7 @@ function finish(win) {
   const s = S.battle.state();
   S.result = { win, level: S.level, trainer: S.trainer.nombre, turns: s.turn, kos: s.foe.filter((p) => p.fainted).length, left: s.me.filter((p) => !p.fainted).length, team: win ? s.me.map((p) => ({ species: p.species, types: p.types || [], fainted: p.fainted })) : [] };
   if (S.dailyMode && win) { try { const alreadyPaid = loadSave().wallet.transactions.some((tx) => tx.reference === `daily:${S.dailyDate}`); if (!alreadyPaid) { creditPB(35, 'Primera victoria del Desafío Diario', `daily:${S.dailyDate}`); S.result.dailyReward = true; } } catch (error) { S.result.dailyRewardError = error.message; } }
+  if (!S.practice) { try { recordBattleResult({ win, trainer: S.trainer.nombre, level: S.level, daily: S.dailyMode, turns: s.turn }); } catch { /* el resultado del combate sigue disponible aunque falle el guardado */ } }
   saveResult(S.result); go('result');
 }
 function updateDailyCountdown() {
@@ -590,6 +646,7 @@ export function mountApp(el) {
       const field = root.querySelector('#shop-filter');
       field?.focus();
       field?.setSelectionRange(cursor, cursor);
+    } else if (e.target.id === 'profile-collection-filter') { S.collectionSearch = e.target.value; const query = toID(S.collectionSearch); root.querySelectorAll('[data-profile-pokemon]').forEach((card) => { card.hidden = !card.dataset.search.includes(query); });
     } else if (e.target.id === 'collection-filter') {
       S.collectionSearch = e.target.value;
       const cursor = e.target.selectionStart;
