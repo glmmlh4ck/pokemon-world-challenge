@@ -747,3 +747,41 @@ body:has(.top) .strip .sl-info{right:0;top:-5px}
 .strip .sl-wrap>.sl:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .inspect-actions{display:flex;justify-content:center;margin-top:.85rem}
 .inspect-actions .btn{width:100%;max-width:320px}
+
+
+/* Ficha de equipo compacta: toda la información y el cambio caben en pantalla */
+.inspect-panel{overflow:hidden;max-height:calc(100dvh - 24px);display:flex;flex-direction:column;gap:.45rem}
+.inspect-panel>.row{flex:0 0 auto;align-items:center;gap:.55rem}
+.inspect-panel>.row .av{width:64px;height:64px}
+.inspect-panel>.row .av .emb{width:60px;height:60px}
+.inspect-panel>.row h3{margin:0 0 .15rem;font-size:1rem}
+.inspect-panel>p{margin:.1rem 0;font-size:.72rem;line-height:1.25}
+.inspect-layout{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;min-height:0}
+.inspect-section{min-width:0}
+.inspect-section h4{margin:.2rem 0 .25rem;font-size:.76rem}
+.inspect-section+.inspect-section{margin-top:.1rem}
+.inspect-main{display:grid;grid-template-columns:1fr;gap:.3rem;min-width:0}
+.inspect-stats{gap:.2rem}
+.inspect-stats span{padding:.2rem .28rem;font-size:.66rem;min-width:0}
+.inspect-stats b{font-size:.68rem}
+.inspect-nature{margin:.25rem 0;font-size:.68rem}
+.inspect-moves{min-width:0}
+.inspect-panel .mvl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.22rem;margin:.2rem 0;overflow:visible;white-space:normal}
+.inspect-panel .mvl span{min-width:0;white-space:normal;text-align:center;font-size:.65rem;line-height:1.15;padding:.22rem .25rem}
+.inspect-actions{flex:0 0 auto;margin-top:auto;padding-top:.15rem}
+.inspect-actions .btn{width:100%;padding:.55rem}
+@media(max-width:640px){
+ .inspect-backdrop{padding:.4rem}
+ .inspect-panel{width:100%;max-width:440px;max-height:calc(100dvh - 12px);padding:.55rem;gap:.3rem}
+ .inspect-panel>.row .av{width:54px;height:54px}
+ .inspect-panel>.row .av .emb{width:50px;height:50px}
+ .inspect-panel>p{font-size:.66rem}
+ .inspect-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.35rem}
+ .inspect-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem}
+ .inspect-stats span{font-size:.61rem;padding:.17rem .2rem}
+ .inspect-stats b{font-size:.62rem}
+ .inspect-section h4{font-size:.7rem;margin:.12rem 0 .2rem}
+ .inspect-panel .mvl{gap:.15rem}
+ .inspect-panel .mvl span{font-size:.6rem;padding:.18rem .2rem}
+ .inspect-actions .btn{padding:.45rem;font-size:.8rem}
+}
