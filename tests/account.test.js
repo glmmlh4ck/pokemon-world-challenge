@@ -77,3 +77,12 @@ describe('monedero y colección', () => {
     expect(() => validateSave({ ...loadSave(), collection: { ...loadSave().collection, pokemon: [{ id: 'pikachu' }, { id: 'pikachu' }] } })).toThrow(/duplicados/);
   });
 });
+
+it('registra victorias y derrotas en el guardado permanente', async () => {
+  const { recordBattleResult, loadSave } = await import('../src/game/account.js');
+  saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+  recordBattleResult({ win: true, trainer: 'Lance', level: 3, daily: true, turns: 22 });
+  recordBattleResult({ win: false, trainer: 'Cintia', level: 3, turns: 17 });
+  expect(loadSave().history.battles).toHaveLength(2);
+  expect(loadSave().history.battles.filter((battle) => battle.win)).toHaveLength(1);
+});
