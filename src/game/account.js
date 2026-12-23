@@ -1,0 +1,172 @@
+const SAVE_KEY = 'pwc.save';
+const BACKUP_KEY = 'pwc.save.backup';
+export const SAVE_VERSION = 1;
+
+const now = () => new Date().toISOString();
+const clone = (value) => JSON.parse(JSON.stringify(value));
+const emptySave = () => ({
+  schemaVersion: SAVE_VERSION,
+  profile: null,
+  wallet: { balance: 0, transactions: [] },
+  collection: { pokemon: [], avatars: [], music: [] },
+  progression: { regions: {} },
+  history: { battles: [] },
+  createdAt: now(),
+  updatedAt: now(),
+});
+
+const storage = () => {
+  try { return globalThis.localStorage; } catch { return null; }
+};
+const readRaw = (key = SAVE_KEY) => {
+  const store = storage();
+  if (!store) return null;
+  try { return store.getItem(key); } catch { return null; }
+};
+const writeRaw = (value, key = SAVE_KEY) => {
+  const store = storage();
+  if (!store) throw new Error('El almacenamiento local no está disponible.');
+  store.setItem(key, JSON.stringify(value));
+};
+
+export function validateSave(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('El archivo no contiene una partida válida.');
+  if (value.schemaVersion !== SAVE_VERSION) throw new Error('Versión de partida no compatible.');
+  if (!value.profile || typeof value.profile.username !== 'string' || !value.profile.username.trim() || typeof value.profile.avatarId !== 'string') throw new Error('El perfil está incompleto.');
+  if (!value.wallet || !Number.isSafeInteger(value.wallet.balance) || value.wallet.balance < 0 || !Array.isArray(value.wallet.transactions)) throw new Error('El monedero no es válido.');
+  if (!value.collection || !Array.isArray(value.collection.pokemon) || !Array.isArray(value.collection.avatars) || !Array.isArray(value.collection.music)) throw new Error('La colección no es válida.');
+  if (!value.progression || typeof value.progression.regions !== 'object' || !value.history || !Array.isArray(value.history.battles)) throw new Error('El progreso de la partida no es válido.');
+  const ids = new Set();
+  for (const item of value.collection.pokemon) {
+    if (!item || typeof item.id !== 'string' || !item.id.trim() || ids.has(item.id)) throw new Error('La colección contiene Pokémon duplicados o inválidos.');
+    ids.add(item.id);
+  }
+  const txIds = new Set();
+  let total = 0;
+  for (const tx of value.wallet.transactions) {
+    if (!tx || typeof tx.id !== 'string' || !tx.id || txIds.has(tx.id) || !Number.isSafeInteger(tx.amount) || tx.amount === 0 || !['credit', 'debit'].includes(tx.type)) throw new Error('El historial de PB no es válido.');
+    txIds.add(tx.id);
+    total += tx.type === 'credit' ? tx.amount : -tx.amount;
+  }
+  if (total !== value.wallet.balance) throw new Error('El saldo no coincide con el historial de transacciones.');
+  return true;
+}
+
+export function loadSave() {
+  const raw = readRaw();
+  if (!raw) return emptySave();
+  try {
+    const value = JSON.parse(raw);
+    validateSave(value);
+    return clone(value);
+  } catch {
+    // No se sobrescribe una partida dañada: se conserva para permitir recuperación.
+    return emptySave();
+  }
+}
+
+export function hasSavedProfile() {
+  return Boolean(loadSave().profile);
+}
+
+export function saveProfile({ username, avatarId }) {
+  const name = String(username || '').trim();
+  const avatar = String(avatarId || '').trim();
+  if (name.length < 2 || name.length > 20) throw new Error('El nombre debe tener entre 2 y 20 caracteres.');
+  if (!/^[\p{L}\p{N} _.-]+$/u.test(name)) throw new Error('El nombre contiene caracteres no permitidos.');
+  if (!avatar || avatar.length > 80) throw new Error('Selecciona un avatar.');
+  const save = loadSave();
+  save.profile = { username: name, avatarId: avatar, createdAt: save.profile?.createdAt || now() };
+  save.updatedAt = now();
+  writeRaw(save);
+  return clone(save);
+}
+
+export function getSaveSummary(save = loadSave()) {
+  return {
+    username: save.profile?.username || '',
+    balance: save.wallet.balance,
+    pokemon: save.collection.pokemon.length,
+    battles: save.history.battles.length,
+  };
+}
+
+export function creditPB(amount, reason, reference) {
+  if (!Number.isSafeInteger(amount) || amount <= 0) throw new Error('La recompensa debe ser un número entero positivo.');
+  if (!reason || !reference) throw new Error('La recompensa necesita un motivo y una referencia.');
+  const save = loadSave();
+  if (save.wallet.transactions.some((tx) => tx.reference === reference)) return clone(save);
+  const tx = { id: `credit:${reference}`, type: 'credit', amount, reason: String(reason), reference: String(reference), createdAt: now() };
+  save.wallet.transactions.push(tx);
+  save.wallet.balance += amount;
+  save.updatedAt = now();
+  writeRaw(save);
+  return clone(save);
+}
+
+export function spendPB(amount, reason, reference) {
+  if (!Number.isSafeInteger(amount) || amount <= 0) throw new Error('El gasto debe ser un número entero positivo.');
+  if (!reason || !reference) throw new Error('El gasto necesita un motivo y una referencia.');
+  const save = loadSave();
+  if (save.wallet.transactions.some((tx) => tx.reference === reference)) throw new Error('Esta operación ya se ha procesado.');
+  if (save.wallet.balance < amount) throw new Error('No tienes suficientes PB.');
+  save.wallet.transactions.push({ id: `debit:${reference}`, type: 'debit', amount, reason: String(reason), reference: String(reference), createdAt: now() });
+  save.wallet.balance -= amount;
+  save.updatedAt = now();
+  writeRaw(save);
+  return clone(save);
+}
+
+export function addPokemonToCollection(id, source = 'reward') {
+  const pokemonId = String(id || '').trim();
+  if (!pokemonId) throw new Error('Pokémon no válido.');
+  const save = loadSave();
+  if (save.collection.pokemon.some((item) => item.id === pokemonId)) return { added: false, save: clone(save) };
+  save.collection.pokemon.push({ id: pokemonId, source, acquiredAt: now() });
+  save.updatedAt = now();
+  writeRaw(save);
+  return { added: true, save: clone(save) };
+}
+
+export function purchasePokemon(id, price, reference = `pokemon:${id}`) {
+  const pokemonId = String(id || '').trim();
+  if (!pokemonId || !Number.isSafeInteger(price) || price <= 0) throw new Error('Artículo o precio no válido.');
+  const save = loadSave();
+  if (save.collection.pokemon.some((item) => item.id === pokemonId)) throw new Error('Este Pokémon ya forma parte de tu colección.');
+  if (save.wallet.balance < price) throw new Error('No tienes suficientes PB.');
+  if (save.wallet.transactions.some((tx) => tx.reference === reference)) throw new Error('Esta compra ya se ha procesado.');
+  // Un único guardado: el débito y la incorporación a colección son atómicos.
+  save.wallet.transactions.push({ id: `debit:${reference}`, type: 'debit', amount: price, reason: `Compra de ${pokemonId}`, reference, createdAt: now() });
+  save.wallet.balance -= price;
+  save.collection.pokemon.push({ id: pokemonId, source: 'shop', acquiredAt: now() });
+  save.updatedAt = now();
+  writeRaw(save);
+  return clone(save);
+}
+
+export function exportSave() {
+  const save = loadSave();
+  if (!save.profile) throw new Error('No hay ninguna partida que exportar.');
+  validateSave(save);
+  return JSON.stringify(save, null, 2);
+}
+
+export function importSave(json) {
+  let parsed;
+  try { parsed = JSON.parse(String(json)); } catch { throw new Error('El archivo no es un JSON válido.'); }
+  validateSave(parsed);
+  const current = readRaw();
+  if (current) {
+    const store = storage();
+    if (store) store.setItem(BACKUP_KEY, current);
+  }
+  parsed.updatedAt = now();
+  writeRaw(parsed);
+  return clone(parsed);
+}
+
+export function readBackup() {
+  const raw = readRaw(BACKUP_KEY);
+  if (!raw) return null;
+  try { const value = JSON.parse(raw); validateSave(value); return clone(value); } catch { return null; }
+}
