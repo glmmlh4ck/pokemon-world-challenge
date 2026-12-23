@@ -6,7 +6,7 @@
 |---|---|
 | **Proyecto** | Pokémon World Challenge |
 | **Estado actual** | **v0.4: diseño aprobado de progresión y modos de juego (perfil local, PB, campaña regional, PWT clasificatorio, modo infinito y tienda); pendiente de implementación. La base de combate existente continúa siendo Gen 9.** |
-| **Última actualización** | 20/12/2026 |
+| **Última actualización** | 23/12/2026 |
 | **Informe base** | [`AUDITORIA.md`](./AUDITORIA.md) |
 
 ---
@@ -423,19 +423,20 @@ La única curación permitida durante la expedición ocurre después de derrotar
 
 La recompensa en PB de los minibosses debe registrarse de forma idempotente y persistir incluso si se cierra la página inmediatamente después de cobrarla.
 
-### 14.7 Recomendación de diseño para el catálogo de Pokémon de la tienda
+### 14.7 Catálogo de Pokémon de la tienda
 
-**Propuesta recomendada, pendiente de aprobación explícita:** mostrar el catálogo completo de Pokémon para que el jugador pueda descubrir y consultar todas las especies, pero permitir comprar por defecto solo Pokémon en su fase evolutiva final. Añadir excepciones seleccionadas para Pokémon de una sola fase evolutiva y casos especiales aprobados manualmente. Las formas y variantes deben tener identificadores propios cuando corresponda.
+**Decisión aprobada:** todos los Pokémon y formas incluidos en el catálogo podrán comprarse desde el principio. No se aplican restricciones por fase evolutiva: también se pueden comprar Pokémon que evolucionan y Pokémon en fases previas. Cada Pokémon tendrá su propio precio, que podrá variar según la especie/forma y el criterio de balance que se defina.
 
-Esta política evita que el jugador compre una fase básica que luego tenga que evolucionar para competir, mantiene una tienda útil y no oculta el catálogo global. La excepción debe ser una lista de datos revisable, no condiciones dispersas por el código. Los Pokémon comprados se añaden a la colección permanente, pero siguen sujetos a las restricciones de generación de la campaña regional; podrán usarse en PWT/infinito solo según las reglas de esos modos.
+La selección actual es provisional y no constituye una lista definitiva. El propietario revisará más adelante el catálogo para indicar qué Pokémon se mantienen y cuáles se retiran. El catálogo y sus precios deben estar definidos como datos editables, sin reglas de precio incrustadas en componentes de UI.
+
+Los Pokémon comprados se añaden a la colección permanente, pero siguen sujetos a las restricciones de generación de la campaña regional; podrán usarse en PWT/infinito solo según las reglas de esos modos.
 
 ### 14.8 Preguntas que siguen pendientes
 
-1. ¿Se aprueba la política recomendada de tienda: catálogo completo visible, compras limitadas por defecto a fases finales, con excepciones para especies de una sola fase y casos especiales?
-2. ¿Cuál será el importe exacto de PB por ganar cada torneo regional y por derrotar minibosses?
-3. ¿Qué lista concreta de entrenadores designa el propietario para el PWT y cuáles entran en la fase clasificatoria?
-4. ¿Cuántos combates y qué criterio de clasificación tendrá la fase clasificatoria?
-5. ¿Se confirma el formato de 16 participantes, cuatro grupos de cuatro, para el cuadro principal?
+1. ¿Cuál será el importe exacto de PB por ganar cada torneo regional y por derrotar minibosses?
+2. ¿Qué lista concreta de entrenadores designa el propietario para el PWT y cuáles entran en la fase clasificatoria?
+3. ¿Cuántos combates y qué criterio de clasificación tendrá la fase clasificatoria?
+4. ¿Se confirma el formato de 16 participantes, cuatro grupos de cuatro, para el cuadro principal?
 
 ### 14.9 Registro de cambios
 
