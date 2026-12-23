@@ -13,6 +13,7 @@ export const REGION_BY_GENERATION = {
 };
 
 // Familias legendarias y singulares: se compara por especie base para cubrir todas sus formas.
+const normalizeSpecies = (value) => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const LEGENDARY_FAMILIES = new Set(`
 Articuno Zapdos Moltres Mewtwo Mew Raikou Entei Suicune Lugia Ho-Oh Celebi
 Regirock Regice Registeel Latias Latios Kyogre Groudon Rayquaza Jirachi Deoxys
@@ -23,9 +24,9 @@ Type-Null Silvally Tapu-Koko Tapu-Lele Tapu-Bulu Tapu-Fini Cosmog Cosmoem Solgal
 Zacian Zamazenta Eternatus Kubfu Urshifu Zarude Regieleki Regidrago Glastrier Spectrier Calyrex
 Enamorus Wo-Chien Chien-Pao Ting-Lu Chi-Yu Koraidon Miraidon Walking-Wake Iron-Leaves
 Wo-Chien Chien-Pao Ting-Lu Chi-Yu
-`.trim().split(/\\s+/));
+`.trim().split(/\\s+/).map(normalizeSpecies));
 
-export const isLegendaryFamily = (pokemon) => LEGENDARY_FAMILIES.has(pokemon.baseSpecies || pokemon.name);
+export const isLegendaryFamily = (pokemon) => LEGENDARY_FAMILIES.has(normalizeSpecies(pokemon.baseSpecies || pokemon.name));
 
 export function priceForPokemon(pokemon) {
   const stats = pokemon.baseStats || {};
