@@ -6,6 +6,7 @@ import { describeTeam, createBattle, spriteKey, allSpriteKeys, allPokemonDex, mo
 import { BASE, idOf } from '../services/sprites.js';
 import { translate } from '../engine/log.js';
 import { saveResult, loadResults } from '../game/storage.js';
+import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave, importSave as importPlayerSave, validateSave, getSaveSummary } from '../game/account.js';
 import { snap, applyFx } from '../game/playback.js';
 import { loadSettings, saveSettings, applyTheme } from '../services/settings.js';
 import { createBattleAudio } from '../services/battle-audio.js';
@@ -17,7 +18,7 @@ const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', dexSearch: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, trainer: null, level: 3, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
+const S = { route: 'home', profile: null, profileName: '', avatarSelection: null, pendingImport: null, dexSearch: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, trainer: null, level: 3, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const POKEMON_CRY_NUMBERS = new Map(allPokemonDex().map((p) => [toID(p.name), p.num]));
 const cryNumber = (species) => POKEMON_CRY_NUMBERS.get(toID(species)) || POKEMON_CRY_NUMBERS.get(toID(String(species).split('-')[0])) || 0;
@@ -109,9 +110,15 @@ const REGIONAL_TOURNAMENTS = [
 ];
 
 const VIEWS = {
+  profile: () => {
+    const current = S.profile;
+    const selected = S.avatarSelection || current?.avatarId || TRAINERS[0]?.id;
+    return `<section class="profile-screen"><div class="profile-heading"><span class="regional-kicker">TU IDENTIDAD DE ENTRENADOR</span><h1>${current ? 'Tu perfil' : 'Comienza tu aventura'}</h1><p>${current ? 'Puedes cambiar tu nombre o tu avatar cuando quieras.' : 'Crea tu partida para empezar tu viaje por el mundo Pokémon.'}</p></div><div class="card profile-form"><label for="profile-name">Nombre de entrenador</label><input id="profile-name" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Tu nombre" value="${esc(S.profileName || current?.username || '')}"><small>Entre 2 y 20 caracteres.</small><h2>Elige tu avatar</h2><div class="avatar-picker">${TRAINERS.map((trainer) => `<button type="button" class="avatar-option ${selected === trainer.id ? 'selected' : ''}" data-act="avatar:${trainer.id}" aria-pressed="${selected === trainer.id}" aria-label="Elegir ${esc(trainer.nombre)}">${av(trainer, true)}<span>${esc(trainer.nombre)}</span></button>`).join('')}</div><p class="profile-error" role="alert" aria-live="polite">${esc(S.profileError || '')}</p><button class="btn profile-save" data-act="profileSave">${current ? 'Guardar cambios' : 'Crear partida'}</button></div>${current ? `<section class="card save-tools"><h2>Tu partida</h2><p>Guarda una copia o restaura tu progreso en otro navegador o dispositivo.</p><div class="save-actions"><button class="btn sec" data-act="exportSave">⬇ Exportar partida JSON</button><label class="btn sec import-label" for="save-import">⬆ Importar partida JSON</label><input id="save-import" type="file" accept=".json,application/json" hidden></div>${S.pendingImport ? `<div class="import-preview"><b>Partida encontrada</b><p>Entrenador: ${esc(S.pendingImport.summary.username)} · ${S.pendingImport.summary.balance} PB · ${S.pendingImport.summary.pokemon} Pokémon · ${S.pendingImport.summary.battles} combates.</p><p>Al confirmar, sustituirá tu partida actual. Se conservará una copia de seguridad.</p><button class="btn" data-act="confirmImport">Confirmar importación</button> <button class="btn sec" data-act="cancelImport">Cancelar</button></div>` : ''}<p class="profile-error" role="alert">${esc(S.importError || '')}</p></section>` : ''}</section>`;
+  },
   home: () => {
     const rs = loadResults();
-    return `<section class="hero">${logo.replace('<svg', '<svg style="width:84px;height:84px"')}<h1>Pokémon World Challenge</h1><p>${t('home.tag')}</p></section>
+    const save = loadSave();
+    return `<section class="hero">${logo.replace('<svg', '<svg style="width:84px;height:84px"')}<h1>Pokémon World Challenge</h1><p>${t('home.tag')}</p></section><section class="card home-player-card"><div>${av(TRAINERS.find((x) => x.id === save.profile?.avatarId) || TRAINERS[0], true)}<div><b>${esc(save.profile?.username || 'Entrenador')}</b><small>Tu aventura · ${save.wallet.balance} PB</small></div></div><button class="btn sec" data-act="go:profile">Mi perfil</button></section>
     <section class="regional-entry card" aria-labelledby="regional-entry-title">
       <div class="regional-entry-copy"><span class="regional-kicker">TU AVENTURA COMIENZA AQUÍ</span><h2 id="regional-entry-title">🏆 Torneo Regional</h2><p>Recorre las nueve regiones Pokémon, conquista sus Ligas y escribe tu propia historia.</p><button class="btn regional-entry-button" data-act="go:regional">Explorar torneos <span aria-hidden="true">→</span></button></div>
       <div class="regional-entry-mark" aria-hidden="true"><span>🏆</span><small>9 REGIONES</small></div>
@@ -273,8 +280,9 @@ function render() {
     if (!reusableSprites.has(src)) reusableSprites.set(src, []);
     reusableSprites.get(src).push({ img, loaded: img.complete && img.naturalWidth > 0, failed: img.parentNode?.classList.contains('img-error') });
   });
-  const nav = [['home', 'nav.home'], ['trainers', 'nav.trainers'], ['practice', 'Saco de boxeo'], ['dex', 'Pokédex']];
-  root.innerHTML = `<header><button class="logo" data-act="go:home">${logo}<span>Pokémon World Challenge<small>GEN 9</small></span></button><nav>${nav.map(([r, k]) => `<button class="${S.route === r ? 'on' : ''}" data-act="go:${r}">${t(k)}</button>`).join('')}</nav></header><main>${VIEWS[S.route]()}</main><footer><small>Proyecto de fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. · <button class="lnk" data-act="go:sprites">Comprobar sprites</button></small></footer>`;
+  const account = loadSave();
+  const nav = account.profile ? [['home', 'nav.home'], ['profile', 'Perfil'], ['trainers', 'nav.trainers'], ['practice', 'Saco de boxeo'], ['dex', 'Pokédex']] : [];
+  root.innerHTML = `<header><button class="logo" data-act="go:home">${logo}<span>Pokémon World Challenge<small>GEN 9</small></span></button><div class="header-account">${account.profile ? `<span class="header-player">${esc(account.profile.username)}</span><b class="header-pb">${account.wallet.balance} PB</b>` : ''}</div><nav>${nav.map(([r, k]) => `<button class="${S.route === r ? 'on' : ''}" data-act="go:${r}">${t(k)}</button>`).join('')}</nav></header><main>${VIEWS[S.route]()}</main><footer><small>Proyecto de fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. · <button class="lnk" data-act="go:sprites">Comprobar sprites</button></small></footer>`;
   root.querySelectorAll('.av img').forEach((fresh) => {
     const src = fresh.getAttribute('src');
     const queue = reusableSprites.get(src);
@@ -305,7 +313,7 @@ function render() {
     }
   }
 }
-function go(r) { if (r !== 'battle') S.battleAudio.stopMusic(); if (r !== 'battle' && r !== 'practice') S.practice = false; clearTimeout(timer); S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null; S.play = null; S.anim = null; S.activeMoveAnimation = null; S.fainting = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
+function go(r) { if (!loadSave().profile && r !== 'profile') r = 'profile'; if (r !== 'battle') S.battleAudio.stopMusic(); if (r !== 'battle' && r !== 'practice') S.practice = false; clearTimeout(timer); S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null; S.play = null; S.anim = null; S.activeMoveAnimation = null; S.fainting = null; S.inspect = null; S.route = r; S.peek = null; try { location.hash = '#/' + r; } catch { /* */ } render(); window.scrollTo?.(0, 0); }
 function applyPlaybackStep(P, st) {
   S.stopAnimationAudio?.(); S.stopAnimationAudio = null; S.stopAnimationVisual?.(); S.stopAnimationVisual = null; S.renderedAnimationKey = null;
   S.anim = null;
@@ -408,7 +416,12 @@ function act(c) {
 }
 const cfgPanel = () => `<div class="card cfg"><b>Velocidad</b> ${[[1, 'Normal'], [2, 'Rápida (x2)'], [100, 'Sin animación']].map(([n, l]) => `<button class="btn sec${S.cfg.speed === n ? ' sel' : ''}" data-act="speed:${n}">${l}</button>`).join('')}<br><b>Tema</b> ${[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Oscuro']].map(([k, l]) => `<button class="btn sec${S.cfg.theme === k ? ' sel' : ''}" data-act="theme:${k}">${l}</button>`).join('')}<section class="audio-settings"><b>Sonido de batalla</b><label>Gritos Pokémon <span><output data-volume-label="cryVolume">${S.cfg.cryVolume}%</output><input type="range" min="0" max="100" step="5" value="${S.cfg.cryVolume}" data-audio-setting="cryVolume" aria-label="Volumen de gritos Pokémon"></span></label><label>Música de batalla <span><output data-volume-label="musicVolume">${S.cfg.musicVolume}%</output><input type="range" min="0" max="100" step="5" value="${S.cfg.musicVolume}" data-audio-setting="musicVolume" aria-label="Volumen de música de batalla"></span></label><label>Efectos de movimientos <span><output data-volume-label="effectsVolume">${S.cfg.effectsVolume}%</output><input type="range" min="0" max="100" step="5" value="${S.cfg.effectsVolume}" data-audio-setting="effectsVolume" aria-label="Volumen de efectos de movimientos"></span></label><small>0 % desactiva ese sonido.</small></section></div>`;
 const ACTIONS = {
-  go, practice: () => { S.practice = false; S.practiceSearch = ''; go('practice'); },
+  go, avatar: (id) => { if (TRAINERS.some((x) => x.id === id)) { S.avatarSelection = id; root.querySelectorAll('.avatar-option').forEach((button) => { const selected = button.dataset.act === 'avatar:' + id; button.classList.toggle('selected', selected); button.setAttribute('aria-pressed', String(selected)); }); } },
+  profileSave: () => { try { persistProfile({ username: root.querySelector('#profile-name')?.value || S.profileName, avatarId: S.avatarSelection || S.profile?.avatarId || TRAINERS[0]?.id }); S.profile = loadSave().profile; S.profileName = S.profile.username; S.profileError = ''; S.pendingImport = null; go('home'); } catch (error) { S.profileError = error.message; render(); } },
+  exportSave: () => { try { const blob = new Blob([exportPlayerSave()], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'pokemon-world-challenge-save.json'; a.click(); URL.revokeObjectURL(url); } catch (error) { S.importError = error.message; render(); } },
+  confirmImport: () => { try { importPlayerSave(S.pendingImport.json); S.profile = loadSave().profile; S.profileName = S.profile.username; S.avatarSelection = S.profile.avatarId; S.pendingImport = null; S.importError = ''; go('home'); } catch (error) { S.importError = error.message; render(); } },
+  cancelImport: () => { S.pendingImport = null; S.importError = ''; render(); },
+  practice: () => { S.practice = false; S.practiceSearch = ''; go('practice'); },
   practiceMove: (id) => {
     const move = moveVisual(id);
     if (!move.exists) return;
@@ -448,6 +461,8 @@ function finish(win) {
 }
 export function mountApp(el) {
   root = el; applyTheme(S.cfg.theme);
+  const saved = loadSave(); S.profile = saved.profile; S.profileName = saved.profile?.username || ''; S.avatarSelection = saved.profile?.avatarId || TRAINERS[0]?.id;
+  if (!S.profile) S.route = 'profile';
   loadAnimationCatalog(`${import.meta.env.BASE_URL}animations/animations.json`).then((catalog) => { S.animationCatalog = catalog; }).catch(() => { S.animationCatalog = []; });
   root.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') e.target.parentNode.classList.add('ok'); }, true);
   root.addEventListener('error', (e) => {
@@ -461,8 +476,17 @@ export function mountApp(el) {
     }
     img.parentNode.classList.add('img-error');
   }, true);
+  root.addEventListener('change', async (e) => {
+    if (e.target.id === 'save-import' && e.target.files?.[0]) {
+      try { const json = await e.target.files[0].text(); const parsed = JSON.parse(json); validateSave(parsed); S.pendingImport = { json, summary: getSaveSummary(parsed) }; S.importError = ''; }
+      catch (error) { S.pendingImport = null; S.importError = error.message || 'No se pudo leer la partida.'; }
+      render();
+    }
+  });
   root.addEventListener('input', (e) => {
-    if (e.target.id === 'dex-filter') {
+    if (e.target.id === 'profile-name') {
+      S.profileName = e.target.value;
+    } else if (e.target.id === 'dex-filter') {
       S.dexSearch = e.target.value;
       const query = toID(S.dexSearch);
       root.querySelectorAll('.dex-row').forEach((row) => { row.hidden = !row.dataset.search.includes(query); });

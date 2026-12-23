@@ -3,6 +3,7 @@ import { it, expect, vi } from 'vitest';
 
 it('muestra los nueve torneos regionales y mantiene bloqueadas visualmente las regiones posteriores a Kanto', async () => {
   document.body.innerHTML = '<div id="app"></div>';
+  localStorage.setItem('pwc.save', JSON.stringify({ schemaVersion: 1, profile: { username: 'Test', avatarId: 'azul', createdAt: '2026-01-01T00:00:00.000Z' }, wallet: { balance: 0, transactions: [] }, collection: { pokemon: [], avatars: [], music: [] }, progression: { regions: {} }, history: { battles: [] }, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' }));
   window.scrollTo = () => {};
   await import('../src/main.js');
 

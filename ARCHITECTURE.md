@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Proyecto** | Pokémon World Challenge |
-| **Estado actual** | **v0.4: diseño aprobado de progresión y modos de juego (perfil local, PB, campaña regional, PWT clasificatorio, modo infinito y tienda); pendiente de implementación. La base de combate existente continúa siendo Gen 9.** |
+| **Estado actual** | **v0.5: primera entrega de la Fase 1 en revisión: perfil local, guardado versionado, importación/exportación, y servicios base de PB y colección. La campaña regional, la tienda visual y la conexión de recompensas siguen pendientes. La base de combate existente continúa siendo Gen 9.** |
 | **Última actualización** | 23/12/2026 |
 | **Informe base** | [`AUDITORIA.md`](./AUDITORIA.md) |
 
@@ -463,3 +463,34 @@ La selección de dificultad y sus resultados forman parte de CampaignProgress y 
 |---|---|
 | 23/12/2026 | Se define equipo inicial aleatorio permanente por región, motor Gen 9 universal, recompensa intermedia de 1 PB + curación, premio regional moderado, lista PWT curada por el propietario, guardado local con importación/exportación JSON, reglas de equipo temporal/curación en infinito, catálogo Pokémon comprable desde el principio y cuatro dificultades regionales con desbloqueo independiente de Master Ball. |
 
+
+---
+
+## 15 · Estado de implementación: perfil y persistencia (23/12/2026)
+
+**PR de implementación:** [#23 — Implement player profile and local save foundation](https://github.com/glmmlh4ck/pokemon-world-challenge/pull/23). Esta sección describe el contenido de la primera entrega y se actualizará al fusionarla.
+
+### 15.1 Implementado en esta entrega
+
+- Primera visita: creación obligatoria de partida mediante nombre de entrenador (2–20 caracteres) y selección de avatar entre los entrenadores que ya tienen sprite/datos en el proyecto.
+- Perfil editable desde la navegación y resumen visible en inicio/cabecera.
+- Documento de guardado local `pwc.save`, con `schemaVersion: 1`, perfil, monedero, libro de transacciones, colección, progreso regional e historial.
+- Exportación de la partida completa como JSON.
+- Importación con validación previa, resumen para el jugador y confirmación explícita. Antes de sustituir la partida se conserva una copia anterior en `pwc.save.backup`; archivos corruptos, integridad incorrecta y versiones desconocidas se rechazan.
+- Servicios de dominio para acreditar PB de forma idempotente, gastar sin saldo negativo, añadir Pokémon sin duplicados y comprar Pokémon con débito + incorporación a colección en una única escritura lógica.
+- Pruebas de dominio para validación, backup, import/export, recompensas repetidas, compras y colección; pruebas UI para alta y edición del perfil.
+
+### 15.2 Límites explícitos
+
+- La primera implementación utiliza `localStorage` como adaptador local síncrono. No hay backend, cuenta online ni sincronización entre dispositivos. Se podrá migrar a IndexedDB si el volumen del historial/colección lo requiere, manteniendo el contrato de guardado y exportación.
+- El saldo inicial es **0 PB**. No se inventan recompensas ni precios: los importes deben aprobarse/balancearse antes de conectar compras y victorias reales.
+- El libro PB y la colección ya tienen operaciones de dominio, pero todavía no están conectados a los resultados de combate/campaña.
+- La tienda visual, la gestión visual de la colección, el catálogo definitivo/precios y la progresión regional todavía no forman parte de esta entrega.
+- El historial actual de combates existente sigue separado; su integración con el nuevo documento de partida se realizará en una fase posterior, con migración para no perder registros.
+
+### 15.3 Siguientes pasos de la Fase 1
+
+1. Fusionar y desplegar el perfil/guardado cuando CI esté verde.
+2. Diseñar y aprobar la tabla de recompensas PB y precios antes de activar ingresos/gastos reales.
+3. Implementar la pantalla de colección y la tienda sobre los servicios de dominio existentes.
+4. Integrar la partida versionada con el progreso regional y el historial de combates sin duplicar ni borrar datos anteriores.
