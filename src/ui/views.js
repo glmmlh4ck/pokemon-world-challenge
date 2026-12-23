@@ -119,12 +119,15 @@ const VIEWS = {
   home: () => {
     const rs = loadResults();
     const save = loadSave();
-    return `<section class="hero">${logo.replace('<svg', '<svg style="width:84px;height:84px"')}<h1>Pokémon World Challenge</h1><p>${t('home.tag')}</p></section><section class="card home-player-card"><div>${av(TRAINERS.find((x) => x.id === save.profile?.avatarId) || TRAINERS[0], true)}<div><b>${esc(save.profile?.username || 'Entrenador')}</b><small>Tu aventura · ${save.wallet.balance} PB</small></div></div><button class="btn sec" data-act="go:profile">Mi perfil</button></section>
+    return `<section class="card home-player-card"><div>${av(TRAINERS.find((x) => x.id === save.profile?.avatarId) || TRAINERS[0], true)}<div><b>${esc(save.profile?.username || 'Entrenador')}</b><small>Tu aventura · ${save.wallet.balance} PB</small></div></div><button class="btn sec" data-act="go:profile">Mi perfil</button></section>
+    <section class="daily-entry card" aria-labelledby="daily-entry-title">
+      <div class="daily-entry-copy"><span class="regional-kicker">TU DESAFÍO DIARIO</span><h2 id="daily-entry-title">🏆 Desafío Diario</h2><p>Completa el desafío diario, acumula puntos de batalla y demuestra que eres el mejor entrenador hoy.</p><button class="btn daily-entry-button" data-act="go:trainers">Realizar desafío <span aria-hidden="true">→</span></button></div>
+      <div class="daily-entry-mark" aria-hidden="true"><span>🏆</span><small>DIARIO</small></div>
+    </section>
     <section class="regional-entry card" aria-labelledby="regional-entry-title">
       <div class="regional-entry-copy"><span class="regional-kicker">TU AVENTURA COMIENZA AQUÍ</span><h2 id="regional-entry-title">🏆 Torneo Regional</h2><p>Recorre las nueve regiones Pokémon, conquista sus Ligas y escribe tu propia historia.</p><button class="btn regional-entry-button" data-act="go:regional">Explorar torneos <span aria-hidden="true">→</span></button></div>
       <div class="regional-entry-mark" aria-hidden="true"><span>🏆</span><small>9 REGIONES</small></div>
     </section>
-    <div class="home-secondary-actions"><button class="btn sec" data-act="go:shop">🛒 Tienda Pokémon</button><button class="btn sec" data-act="go:collection">📦 Mi colección</button><button class="btn sec" data-act="go:trainers">Desafiar entrenadores</button><button class="btn sec" data-act="practice">🥊 Saco de boxeo · Probar animaciones</button></div>
     ${rs.length ? `<h2 style="margin-top:1.4rem">${t('home.recent')}</h2><div class="grid">${rs.slice(0, 6).map((r) => `<div class="card"><b class="${r.win ? 'win' : 'lose'}">${r.win ? t('res.win') : t('res.lose')}</b> vs ${esc(r.trainer)}<br><small>${t('lvl.' + r.level)} · ${r.turns} turnos</small></div>`).join('')}</div>` : ''}`;
   },
   regional: () => `
