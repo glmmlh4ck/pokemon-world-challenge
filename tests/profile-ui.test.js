@@ -13,6 +13,9 @@ it('obliga a crear el perfil al iniciar y guarda nombre y avatar', async () => {
   const $ = (s) => document.querySelector(s);
   expect($('.profile-heading h1').textContent).toContain('Comienza tu aventura');
   expect($('#profile-name')).toBeTruthy();
+  expect(document.querySelectorAll('header nav button')).toHaveLength(0);
+  $('[data-act="go:home"]').click();
+  expect($('.profile-heading h1').textContent).toContain('Comienza tu aventura');
   $('#profile-name').value = 'Entrenador';
   $('[data-act="avatar:lance"]').click();
   expect($('[data-act="avatar:lance"]').classList.contains('selected')).toBe(true);
