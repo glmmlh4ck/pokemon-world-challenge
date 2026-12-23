@@ -242,7 +242,33 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
   };
   const hazardList = (s) => Object.entries(s.sideConditions || {}).filter(([id]) => ['stealthrock', 'spikes', 'toxicspikes', 'stickyweb'].includes(id)).map(([id, v]) => ({ id, layers: v.layers || 1 }));
   const sideConditionList = (s) => Object.entries(s.sideConditions || {}).filter(([id]) => ['reflect', 'lightscreen', 'auroraveil', 'safeguard', 'mist', 'tailwind', 'wideguard', 'quickguard', 'craftyshield', 'matblock'].includes(id)).map(([id, v]) => ({ id, turns: v.duration || 0 }));
-  const side = (i) => b.sides[i].pokemon.map((p) => ({ name: p.name, species: p.species.name, gender: p.gender || 'N', nature: p.set?.nature || '', evs: { ...(p.set?.evs || {}) }, ivs: { ...(p.set?.ivs || {}) }, level: p.level, hp: p.hp, max: p.maxhp, status: p.status, fainted: p.fainted, active: p.isActive, types: p.getTypes(), stats: { hp: p.maxhp, ...p.storedStats }, itemStats: { atk: p.getStat('atk', true), def: p.getStat('def', true), spa: p.getStat('spa', true), spd: p.getStat('spd', true), spe: p.getStat('spe', true), hp: p.maxhp }, boosts: { ...p.boosts }, volatiles: Object.fromEntries(Object.keys(p.volatiles || {}).map((id) => [id, true])), ability: p.getAbility().name, item: p.item ? dex.items.get(p.item).name : '', moves: p.moveSlots.map((s) => { const m = dex.moves.get(s.id); return { name: m.name, type: m.type, pp: s.pp, maxpp: s.maxpp }; }) }));
+  const itemStatMultiplier = (p, stat) => {
+    const item = toID(p.item), species = toID(p.species.name);
+    if (item === 'choicescarf' && stat === 'spe') return 1.5;
+    if (item === 'choiceband' && stat === 'atk') return 1.5;
+    if (item === 'choicespecs' && stat === 'spa') return 1.5;
+    if (item === 'assaultvest' && stat === 'spd') return 1.5;
+    if (item === 'eviolite' && p.species.nfe && (stat === 'def' || stat === 'spd')) return 1.5;
+    if (item === 'lightball' && species === 'pikachu' && (stat === 'atk' || stat === 'spa')) return 2;
+    if (item === 'thickclub' && ['cubone', 'marowak'].includes(species) && stat === 'atk') return 2;
+    if (item === 'deepseatooth' && species === 'clamperl' && stat === 'spa') return 2;
+    if (item === 'deepseascale' && species === 'clamperl' && stat === 'spd') return 2;
+    if (item === 'quickpowder' && species === 'ditto' && stat === 'spe') return 2;
+    if (item === 'metalpowder' && species === 'ditto' && (stat === 'def' || stat === 'spd')) return 1.5;
+    if (item === 'souldew' && ['latias', 'latios'].includes(species) && (stat === 'spa' || stat === 'spd')) return 1.2;
+    if (['ironball', 'machobrace', 'powerweight', 'powerbracer', 'powerbelt', 'powerlens', 'powerband', 'poweranklet'].includes(item) && stat === 'spe') return 0.5;
+    return 1;
+  };
+  const side = (i) => b.sides[i].pokemon.map((p) => ({
+    name: p.name, species: p.species.name, gender: p.gender || 'N', nature: p.set?.nature || '',
+    evs: { ...(p.set?.evs || {}) }, ivs: { ...(p.set?.ivs || {}) }, level: p.level,
+    hp: p.hp, max: p.maxhp, status: p.status, fainted: p.fainted, active: p.isActive,
+    types: p.getTypes(), stats: { hp: p.maxhp, ...p.storedStats },
+    itemStats: Object.fromEntries(['atk', 'def', 'spa', 'spd', 'spe'].map((stat) => [stat, Math.floor(p.storedStats[stat] * itemStatMultiplier(p, stat))]).concat([['hp', p.maxhp]])),
+    boosts: { ...p.boosts }, volatiles: Object.fromEntries(Object.keys(p.volatiles || {}).map((id) => [id, true])),
+    ability: p.getAbility().name, item: p.item ? dex.items.get(p.item).name : '',
+    moves: p.moveSlots.map((s) => { const m = dex.moves.get(s.id); return { name: m.name, type: m.type, pp: s.pp, maxpp: s.maxpp }; })
+  }));
   return {
     act(choice) { if (!needs(0) || !b.choose('p1', choice)) return false; aiAct(); restorePracticeBag(); return true; },
     events() { const l = b.log.slice(cursor); cursor = b.log.length; return l; },
