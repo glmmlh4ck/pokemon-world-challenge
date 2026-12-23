@@ -10,6 +10,11 @@ describe('partida local y perfil', () => {
     expect(loadSave().profile.username).toBe('Adri');
     expect(loadSave().profile.avatarId).toBe('cintia');
   });
+  it('no sobrescribe una partida local dañada al intentar crear un perfil', () => {
+    localStorage.setItem('pwc.save', '{corrupto');
+    expect(() => saveProfile({ username: 'Jugador', avatarId: 'azul' })).toThrow(/no se sobrescribirá/i);
+    expect(localStorage.getItem('pwc.save')).toBe('{corrupto');
+  });
   it('valida nombre y avatar', () => {
     expect(() => saveProfile({ username: 'A', avatarId: 'cintia' })).toThrow(/2 y 20/);
     expect(() => saveProfile({ username: 'Jugador', avatarId: '' })).toThrow(/avatar/i);
