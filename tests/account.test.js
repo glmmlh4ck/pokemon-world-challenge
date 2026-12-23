@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
 import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, readBackup, saveProfile, spendPB, validateSave } from '../src/game/account.js';
+import { getShopCatalog } from '../src/game/shop.js';
 
 beforeEach(() => localStorage.clear());
 
@@ -50,15 +51,29 @@ describe('monedero y colección', () => {
     expect(loadSave().wallet.balance).toBe(6);
     expect(() => spendPB(4, 'Compra repetida', 'shop:1')).toThrow(/procesado/);
   });
+
+  it('aplica el requisito de cinco torneos completos a los legendarios en el dominio', () => {
+    saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+    creditPB(5000, 'Prueba', 'reward:legendary');
+    const mewtwo = getShopCatalog().find((item) => item.id === 'Mewtwo');
+    expect(() => purchasePokemon('Mewtwo', mewtwo.price)).toThrow(/5 veces/);
+    const save = loadSave();
+    save.progression.regions.kanto = { fullTournamentWins: 5 };
+    localStorage.setItem('pwc.save', JSON.stringify(save));
+    purchasePokemon('Mewtwo', mewtwo.price);
+    expect(loadSave().collection.pokemon.map((item) => item.id)).toContain('Mewtwo');
+  });
+
   it('no duplica Pokémon y compra con débito atómico', () => {
     saveProfile({ username: 'Entrenador', avatarId: 'azul' });
-    creditPB(100, 'Prueba', 'reward:1');
+    creditPB(2000, 'Prueba', 'reward:1');
     expect(addPokemonToCollection('pikachu').added).toBe(true);
-    expect(addPokemonToCollection('pikachu').added).toBe(false);
+    expect(addPokemonToCollection('Pikachu').added).toBe(false);
     expect(() => purchasePokemon('pikachu', 10)).toThrow(/ya forma parte/);
-    purchasePokemon('bulbasaur', 35);
-    expect(loadSave().wallet.balance).toBe(65);
-    expect(loadSave().collection.pokemon.map((p) => p.id)).toEqual(['pikachu', 'bulbasaur']);
+    const bulbasaur = getShopCatalog().find((item) => item.id === 'Bulbasaur');
+    purchasePokemon('bulbasaur', bulbasaur.price);
+    expect(loadSave().wallet.balance).toBe(2000 - bulbasaur.price);
+    expect(loadSave().collection.pokemon.map((p) => p.id)).toEqual(['Pikachu', 'Bulbasaur']);
     expect(() => validateSave({ ...loadSave(), collection: { ...loadSave().collection, pokemon: [{ id: 'pikachu' }, { id: 'pikachu' }] } })).toThrow(/duplicados/);
   });
 });
