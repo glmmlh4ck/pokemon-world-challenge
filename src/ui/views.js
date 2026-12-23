@@ -96,12 +96,45 @@ const substituteSprite = (side) => {
 const ico = (item) => im('items', idOf(item), '', 'ico');
 const logo = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M2 20a18 18 0 0 1 36 0z" fill="#e0312d"/><path d="M2 20h36" stroke="#1a1d29" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="#fff" stroke="#1a1d29" stroke-width="3"/></svg>`;
 
+const REGIONAL_TOURNAMENTS = [
+  { id: 'kanto', name: 'Kanto', generation: 'Primera generación', number: '01', emblem: '🏙️', tagline: 'Donde comienza tu aventura', available: true },
+  { id: 'johto', name: 'Johto', generation: 'Segunda generación', number: '02', emblem: '🛕', tagline: 'Una nueva región te espera', available: false },
+  { id: 'hoenn', name: 'Hoenn', generation: 'Tercera generación', number: '03', emblem: '🌊', tagline: 'Tierra, mar y grandes desafíos', available: false },
+  { id: 'sinnoh', name: 'Sinnoh', generation: 'Cuarta generación', number: '04', emblem: '🏔️', tagline: 'Misterios en la cima del mundo', available: false },
+  { id: 'teselia', name: 'Teselia', generation: 'Quinta generación', number: '05', emblem: '🌆', tagline: 'Una región llena de contrastes', available: false },
+  { id: 'kalos', name: 'Kalos', generation: 'Sexta generación', number: '06', emblem: '🗼', tagline: 'Elegancia y nuevos vínculos', available: false },
+  { id: 'alola', name: 'Alola', generation: 'Séptima generación', number: '07', emblem: '🌺', tagline: 'Un viaje entre islas', available: false },
+  { id: 'galar', name: 'Galar', generation: 'Octava generación', number: '08', emblem: '🏟️', tagline: 'El espectáculo de los grandes estadios', available: false },
+  { id: 'paldea', name: 'Paldea', generation: 'Novena generación', number: '09', emblem: '🏫', tagline: 'Tu propia aventura por descubrir', available: false },
+];
+
 const VIEWS = {
   home: () => {
     const rs = loadResults();
-    return `<section class="hero">${logo.replace('<svg', '<svg style="width:84px;height:84px"')}<h1>Pokémon World Challenge</h1><p>${t('home.tag')}</p><button class="btn" data-act="go:trainers">${t('home.start')}</button> <button class="btn sec" data-act="practice">🥊 Saco de boxeo · Probar animaciones</button></section>
+    return `<section class="hero">${logo.replace('<svg', '<svg style="width:84px;height:84px"')}<h1>Pokémon World Challenge</h1><p>${t('home.tag')}</p></section>
+    <section class="regional-entry card" aria-labelledby="regional-entry-title">
+      <div class="regional-entry-copy"><span class="regional-kicker">TU AVENTURA COMIENZA AQUÍ</span><h2 id="regional-entry-title">🏆 Torneo Regional</h2><p>Recorre las nueve regiones Pokémon, conquista sus Ligas y escribe tu propia historia.</p><button class="btn regional-entry-button" data-act="go:regional">Explorar torneos <span aria-hidden="true">→</span></button></div>
+      <div class="regional-entry-mark" aria-hidden="true"><span>🏆</span><small>9 REGIONES</small></div>
+    </section>
+    <div class="home-secondary-actions"><button class="btn sec" data-act="go:trainers">Desafiar entrenadores</button><button class="btn sec" data-act="practice">🥊 Saco de boxeo · Probar animaciones</button></div>
     ${rs.length ? `<h2 style="margin-top:1.4rem">${t('home.recent')}</h2><div class="grid">${rs.slice(0, 6).map((r) => `<div class="card"><b class="${r.win ? 'win' : 'lose'}">${r.win ? t('res.win') : t('res.lose')}</b> vs ${esc(r.trainer)}<br><small>${t('lvl.' + r.level)} · ${r.turns} turnos</small></div>`).join('')}</div>` : ''}`;
   },
+  regional: () => `
+    <section class="regional-heading">
+      <button class="regional-back" data-act="go:home" aria-label="Volver al inicio">← <span>Inicio</span></button>
+      <div class="regional-heading-title"><span class="regional-kicker">CAMPAÑA PRINCIPAL</span><h1>🏆 Torneos Regionales</h1><p>Elige una región y conviértete en Campeón.</p></div>
+      <div class="regional-progress"><b>0 <small>/ 9</small></b><span>REGIONES COMPLETADAS</span></div>
+    </section>
+    <div class="regional-grid" aria-label="Torneos regionales">
+      ${REGIONAL_TOURNAMENTS.map((region) => `<article class="regional-card ${region.available ? 'is-available' : 'is-locked'}" data-region="${region.id}" ${region.available ? '' : 'aria-disabled="true"'}>
+        <div class="regional-card-top"><span class="regional-number">${region.number}</span>${region.available ? '<span class="regional-status">PRIMER TORNEO</span>' : '<span class="regional-lock" aria-label="Bloqueado">🔒</span>'}</div>
+        <div class="regional-emblem" aria-hidden="true">${region.emblem}</div>
+        <div class="regional-card-copy"><span class="regional-generation">${region.generation}</span><h2>${region.name}</h2><p>${region.tagline}</p></div>
+        <div class="regional-card-bottom"><span>${region.available ? 'DISPONIBLE' : 'COMPLETA KANTO PARA DESBLOQUEAR'}</span><span aria-hidden="true">${region.available ? '✦' : '🔒'}</span></div>
+      </article>`).join('')}
+    </div>
+    <p class="regional-footnote">Cada región se desbloqueará al completar el torneo de la anterior.</p>`,
+
   trainers: () => `<h1>${t('tr.title')}</h1><div class="trainer-grid">${TRAINERS.map((x) => `<button class="trainer-card" data-act="pick:${x.id}" aria-label="Desafiar a ${esc(x.nombre)}" title="${esc(x.nombre)}">${av(x, true)}</button>`).join('')}</div>`,
   practice: () => {
     const moves = SHOWDOWN_ANIMATED_MOVE_IDS.map((id) => ({ id, ...moveVisual(id) })).filter((m) => m.exists).sort((a, b) => a.name.localeCompare(b.name, 'es'));
