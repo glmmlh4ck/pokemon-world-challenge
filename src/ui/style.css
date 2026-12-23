@@ -988,15 +988,3 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
 .achievement-card.tier-diamond{border-color:#35c5d8;background:linear-gradient(145deg,color-mix(in srgb,#35c5d8 30%,var(--card)),var(--card))}
 .achievement-card.tier-master{border-color:#a78bfa;background:linear-gradient(145deg,color-mix(in srgb,#a78bfa 34%,var(--card)),var(--card))}
 .achievement-rank{font-size:.76rem;letter-spacing:.04em;text-transform:uppercase}
-
-
-/* Cabecera: el nombre del entrenador siempre se muestra completo. */
-header.app-header .header-main{flex-wrap:wrap}
-header.app-header .header-main>.logo{flex:1 1 100%}
-header.app-header .header-account{flex:1 1 100%;width:100%;max-width:none;min-width:0;flex-wrap:wrap;justify-content:flex-end}
-header.app-header .header-player{order:-1;flex:1 0 100%;width:100%;max-width:none;min-width:0;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;text-align:left;font-size:.9rem}
-header.app-header .header-pb{margin-left:auto}
-@media(max-width:640px){
-  header.app-header .header-account{max-width:none}
-  header.app-header .header-player{max-width:none;font-size:.88rem}
-}
