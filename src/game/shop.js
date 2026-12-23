@@ -27,6 +27,16 @@ Enamorus Wo-Chien Chien-Pao Ting-Lu Chi-Yu Koraidon Miraidon Ogerpon Terapagos O
 
 export const isLegendaryFamily = (pokemon) => LEGENDARY_FAMILIES.has(normalizeSpecies(pokemon.baseSpecies || pokemon.name));
 
+/** La tienda solo vende formas base: nada de Mega, Gigamax ni disfraces/formas alternativas de Pikachu. */
+export function isShopEligiblePokemon(pokemon) {
+  const name = String(pokemon?.name || '');
+  const forme = String(pokemon?.forme || '');
+  if (/(?:^|[- ])Mega(?:[- ]|$)/i.test(name) || /mega|gmax|gigantamax/i.test(forme)) return false;
+  const base = normalizeSpecies(pokemon?.baseSpecies || name);
+  if (base === 'pikachu' && normalizeSpecies(name) !== 'pikachu') return false;
+  return true;
+}
+
 export function priceForPokemon(pokemon) {
   const stats = pokemon.baseStats || {};
   const bst = Object.values(stats).reduce((sum, value) => sum + Number(value || 0), 0);
@@ -41,7 +51,7 @@ export function priceForPokemon(pokemon) {
 export function getShopCatalog() {
   const dex = allPokemonDex();
   const baseGeneration = new Map(dex.filter((pokemon) => pokemon.name === pokemon.baseSpecies).map((pokemon) => [pokemon.name, Number(pokemon.gen) || 9]));
-  return dex.map((pokemon) => {
+  return dex.filter(isShopEligiblePokemon).map((pokemon) => {
     const generation = Number(pokemon.gen) || 9;
     const regionGeneration = baseGeneration.get(pokemon.baseSpecies) || generation;
     const region = REGION_BY_GENERATION[regionGeneration] || REGION_BY_GENERATION[9];
