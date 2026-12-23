@@ -39,9 +39,12 @@ export function priceForPokemon(pokemon) {
 }
 
 export function getShopCatalog() {
-  return allPokemonDex().map((pokemon) => {
+  const dex = allPokemonDex();
+  const baseGeneration = new Map(dex.filter((pokemon) => pokemon.name === pokemon.baseSpecies).map((pokemon) => [pokemon.name, Number(pokemon.gen) || 9]));
+  return dex.map((pokemon) => {
     const generation = Number(pokemon.gen) || 9;
-    const region = REGION_BY_GENERATION[generation] || REGION_BY_GENERATION[9];
+    const regionGeneration = baseGeneration.get(pokemon.baseSpecies) || generation;
+    const region = REGION_BY_GENERATION[regionGeneration] || REGION_BY_GENERATION[9];
     const legendary = isLegendaryFamily(pokemon);
     return {
       id: pokemon.name,
@@ -49,6 +52,7 @@ export function getShopCatalog() {
       sprite: pokemon.sprite,
       types: pokemon.types,
       generation,
+      regionGeneration,
       regionId: region.id,
       regionName: region.name,
       baseStats: pokemon.baseStats || {},
