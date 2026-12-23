@@ -980,3 +980,11 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
 .achievement-detail .achievement-icon{font-size:2.4rem}.achievement-detail p{margin:.35rem 0;color:var(--muted)}.achievement-close{position:absolute;right:.7rem;top:.6rem}
 .header-account{min-width:0;max-width:55%}.header-player{display:block;min-width:0;max-width:clamp(68px,18vw,180px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;padding:0;background:transparent;color:var(--fg);font:inherit;font-weight:800;font-size:.85rem;cursor:pointer;text-align:right}
 @media(max-width:640px){.profile-tabs{gap:.2rem}.profile-tab{font-size:.78rem;padding:.7rem .15rem}.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.achievement-card{min-height:132px}.header-account{max-width:58%}.header-player{max-width:68px;font-size:.78rem}}
+
+.achievement-card.tier-bronze{border-color:#cd7f32;background:linear-gradient(145deg,color-mix(in srgb,#cd7f32 24%,var(--card)),var(--card))}
+.achievement-card.tier-silver{border-color:#bfc7d1;background:linear-gradient(145deg,color-mix(in srgb,#bfc7d1 28%,var(--card)),var(--card))}
+.achievement-card.tier-gold{border-color:#e2b93b;background:linear-gradient(145deg,color-mix(in srgb,#e2b93b 30%,var(--card)),var(--card))}
+.achievement-card.tier-platinum{border-color:#8fabb9;background:linear-gradient(145deg,color-mix(in srgb,#8fabb9 32%,var(--card)),var(--card))}
+.achievement-card.tier-diamond{border-color:#35c5d8;background:linear-gradient(145deg,color-mix(in srgb,#35c5d8 30%,var(--card)),var(--card))}
+.achievement-card.tier-master{border-color:#a78bfa;background:linear-gradient(145deg,color-mix(in srgb,#a78bfa 34%,var(--card)),var(--card))}
+.achievement-rank{font-size:.76rem;letter-spacing:.04em;text-transform:uppercase}
