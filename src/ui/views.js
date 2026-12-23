@@ -646,7 +646,8 @@ export function mountApp(el) {
       const field = root.querySelector('#shop-filter');
       field?.focus();
       field?.setSelectionRange(cursor, cursor);
-    } else if (e.target.id === 'profile-collection-filter') { S.collectionSearch = e.target.value; const query = toID(S.collectionSearch); root.querySelectorAll('[data-profile-pokemon]').forEach((card) => { card.hidden = !card.dataset.search.includes(query); });\n    } else if (e.target.id === 'collection-filter') {
+    } else if (e.target.id === 'profile-collection-filter') { S.collectionSearch = e.target.value; const query = toID(S.collectionSearch); root.querySelectorAll('[data-profile-pokemon]').forEach((card) => { card.hidden = !card.dataset.search.includes(query); });
+    } else if (e.target.id === 'collection-filter') {
       S.collectionSearch = e.target.value;
       const cursor = e.target.selectionStart;
       render();
