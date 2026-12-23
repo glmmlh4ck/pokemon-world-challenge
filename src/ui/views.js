@@ -6,7 +6,8 @@ import { describeTeam, createBattle, spriteKey, allSpriteKeys, allPokemonDex, mo
 import { BASE, idOf } from '../services/sprites.js';
 import { translate } from '../engine/log.js';
 import { saveResult, loadResults } from '../game/storage.js';
-import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave, importSave as importPlayerSave, validateSave, getSaveSummary } from '../game/account.js';
+import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave, importSave as importPlayerSave, validateSave, getSaveSummary, purchasePokemon } from '../game/account.js';
+import { getShopCatalog, getShopItemState } from '../game/shop.js';
 import { snap, applyFx } from '../game/playback.js';
 import { loadSettings, saveSettings, applyTheme } from '../services/settings.js';
 import { createBattleAudio } from '../services/battle-audio.js';
@@ -18,7 +19,7 @@ const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', profile: null, profileName: '', avatarSelection: null, pendingImport: null, dexSearch: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, trainer: null, level: 3, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
+const S = { route: 'home', profile: null, profileName: '', avatarSelection: null, pendingImport: null, dexSearch: '', shopSearch: '', collectionSearch: '', shopGeneration: 'all', shopFilter: 'all', shopPage: 0, shopMessage: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, trainer: null, level: 3, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const POKEMON_CRY_NUMBERS = new Map(allPokemonDex().map((p) => [toID(p.name), p.num]));
 const cryNumber = (species) => POKEMON_CRY_NUMBERS.get(toID(species)) || POKEMON_CRY_NUMBERS.get(toID(String(species).split('-')[0])) || 0;
@@ -123,7 +124,7 @@ const VIEWS = {
       <div class="regional-entry-copy"><span class="regional-kicker">TU AVENTURA COMIENZA AQUÍ</span><h2 id="regional-entry-title">🏆 Torneo Regional</h2><p>Recorre las nueve regiones Pokémon, conquista sus Ligas y escribe tu propia historia.</p><button class="btn regional-entry-button" data-act="go:regional">Explorar torneos <span aria-hidden="true">→</span></button></div>
       <div class="regional-entry-mark" aria-hidden="true"><span>🏆</span><small>9 REGIONES</small></div>
     </section>
-    <div class="home-secondary-actions"><button class="btn sec" data-act="go:trainers">Desafiar entrenadores</button><button class="btn sec" data-act="practice">🥊 Saco de boxeo · Probar animaciones</button></div>
+    <div class="home-secondary-actions"><button class="btn sec" data-act="go:shop">🛒 Tienda Pokémon</button><button class="btn sec" data-act="go:collection">📦 Mi colección</button><button class="btn sec" data-act="go:trainers">Desafiar entrenadores</button><button class="btn sec" data-act="practice">🥊 Saco de boxeo · Probar animaciones</button></div>
     ${rs.length ? `<h2 style="margin-top:1.4rem">${t('home.recent')}</h2><div class="grid">${rs.slice(0, 6).map((r) => `<div class="card"><b class="${r.win ? 'win' : 'lose'}">${r.win ? t('res.win') : t('res.lose')}</b> vs ${esc(r.trainer)}<br><small>${t('lvl.' + r.level)} · ${r.turns} turnos</small></div>`).join('')}</div>` : ''}`;
   },
   regional: () => `
@@ -148,6 +149,59 @@ const VIEWS = {
     const query = toID(S.practiceSearch);
     const filtered = query ? moves.filter((m) => toID(m.name + ' ' + m.id).includes(query)) : moves;
     return `<section class="practice-heading"><div><h1>🥊 Saco de boxeo</h1><p>Elige cualquier movimiento con coreografía de Showdown. Pikachu lo ejecutará contra un rival inmortal que solo usa Salpicadura.</p></div><b>${moves.length} movimientos animados</b></section><input id="practice-filter" class="dex-filter" type="search" placeholder="Buscar movimiento…" value="${esc(S.practiceSearch)}" autocomplete="off"><div class="practice-moves">${filtered.map((m) => `<button class="practice-move" data-act="practiceMove:${m.id}" style="--move-color:${TC[m.type] || '#777'}"><b>${esc(nm('moves', m.name))}</b><small>${TES[m.type] || m.type} · ${m.category === 'Status' ? 'Estado' : m.category === 'Physical' ? 'Físico' : 'Especial'}</small></button>`).join('') || '<p class="mut">No se han encontrado movimientos.</p>'}</div>`;
+  },
+  shop: () => {
+    const save = loadSave();
+    const catalog = getShopCatalog();
+    const ownedIds = new Set(save.collection.pokemon.map((entry) => entry.id.toLowerCase().replace(/[^a-z0-9]/g, '')));
+    const query = toID(S.shopSearch);
+    const filtered = catalog.filter((item) => {
+      const owned = ownedIds.has(toID(item.id));
+      if (S.shopFilter === 'owned' && !owned) return false;
+      if (S.shopFilter === 'available' && owned) return false;
+      if (S.shopFilter === 'legendary' && !item.legendary) return false;
+      if (S.shopGeneration !== 'all' && String(item.generation) !== S.shopGeneration) return false;
+      return !query || toID(item.name + ' ' + item.regionName + ' ' + item.types.join(' ')).includes(query);
+    });
+    const pageSize = 48;
+    const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    const page = Math.min(S.shopPage, pages - 1);
+    const shown = filtered.slice(page * pageSize, (page + 1) * pageSize);
+    return `<section class="shop-heading"><div><span class="regional-kicker">TU SIGUIENTE COMPAÑERO</span><h1>🛒 Tienda Pokémon</h1><p>Explora especies y formas de todas las generaciones. Cada una solo se puede adquirir una vez.</p></div><div class="shop-balance"><small>TU SALDO</small><b>${save.wallet.balance} PB</b></div></section>
+    <div class="shop-notice">Los precios mostrados son provisionales y están centralizados para poder ajustar el balance. Los Pokémon legendarios requieren 5 victorias del torneo regional completo de su generación.</div>
+    <div class="shop-toolbar"><input id="shop-filter" class="dex-filter" type="search" placeholder="Buscar Pokémon o forma…" value="${esc(S.shopSearch)}" autocomplete="off"><select id="shop-generation-filter" aria-label="Filtrar por generación"><option value="all" ${S.shopGeneration === 'all' ? 'selected' : ''}>Todas las generaciones</option>${Array.from({ length: 9 }, (_, i) => i + 1).map((gen) => `<option value="${gen}" ${S.shopGeneration === String(gen) ? 'selected' : ''}>Generación ${gen}</option>`).join('')}</select></div>
+    <div class="shop-filters"><button class="btn sec ${S.shopFilter === 'all' ? 'on' : ''}" data-act="shopFilter:all">Todos</button><button class="btn sec ${S.shopFilter === 'available' ? 'on' : ''}" data-act="shopFilter:available">No adquiridos</button><button class="btn sec ${S.shopFilter === 'owned' ? 'on' : ''}" data-act="shopFilter:owned">Adquiridos</button><button class="btn sec ${S.shopFilter === 'legendary' ? 'on' : ''}" data-act="shopFilter:legendary">Legendarios</button></div>
+    <p class="shop-count">Mostrando ${filtered.length ? page * pageSize + 1 : 0}–${Math.min((page + 1) * pageSize, filtered.length)} de ${filtered.length} Pokémon y formas · Página ${page + 1}/${pages}</p>
+    <p class="profile-error shop-message" role="status">${esc(S.shopMessage)}</p>
+    <div class="shop-grid">${shown.map((item) => {
+      const state = getShopItemState(item, save);
+      const label = nm('species', item.name) || item.name;
+      const button = state.owned ? 'Adquirido' : state.locked ? `Bloqueado · ${state.wins}/5` : !state.affordable ? `Faltan ${state.missingPB} PB` : `Comprar · ${item.price} PB`;
+      const disabled = !state.canPurchase ? 'disabled' : '';
+      return `<article class="shop-card ${state.owned ? 'is-owned' : ''} ${state.locked ? 'is-locked' : ''}" data-shop-card data-search="${esc(toID(item.name + ' ' + label + ' ' + item.regionName + ' ' + item.types.join(' ')))}">
+        <div class="shop-card-top"><span>GEN ${item.generation}</span>${item.legendary ? '<b class="shop-legendary">★ LEGENDARIO</b>' : ''}</div>
+        <div class="shop-mon">${pk(item.name, item.types, 'minis')}</div>
+        <h3>${esc(label)}</h3><small class="shop-species-name">${esc(item.name)}</small>
+        <div class="shop-types">${tags(item.types)}</div>
+        <div class="shop-region">${esc(item.regionName)}</div>
+        <div class="shop-card-bottom"><b>${item.price} PB</b><button class="btn ${state.owned ? 'sec' : ''}" data-act="shopBuy:${encodeURIComponent(item.id)}" ${disabled}>${button}</button></div>
+      </article>`;
+    }).join('') || '<p class="mut shop-empty">No se han encontrado Pokémon con esos filtros.</p>'}</div>
+    <div class="shop-pagination"><button class="btn sec" data-act="shopPage:prev" ${page <= 0 ? 'disabled' : ''}>← Anterior</button><button class="btn sec" data-act="shopPage:next" ${page >= pages - 1 ? 'disabled' : ''}>Siguiente →</button></div>
+    <p class="shop-footnote"><button class="lnk" data-act="go:collection">Ver mi colección →</button></p>`;
+  },
+  collection: () => {
+    const save = loadSave();
+    const catalog = new Map(getShopCatalog().map((item) => [toID(item.id), item]));
+    const query = toID(S.collectionSearch);
+    const owned = save.collection.pokemon.map((entry) => {
+      const item = catalog.get(toID(entry.id));
+      return item ? { ...item, acquiredAt: entry.acquiredAt, source: entry.source } : { id: entry.id, name: entry.id, types: [], generation: 0, regionName: 'Colección', acquiredAt: entry.acquiredAt, source: entry.source };
+    }).filter((item) => !query || toID(item.name + ' ' + item.regionName + ' ' + item.types.join(' ')).includes(query));
+    return `<section class="shop-heading"><div><span class="regional-kicker">TUS COMPAÑEROS</span><h1>📦 Mi colección</h1><p>Todos los Pokémon que has conseguido quedan guardados en tu partida.</p></div><div class="shop-balance"><small>POKÉMON</small><b>${save.collection.pokemon.length}</b></div></section>
+    <div class="collection-toolbar"><input id="collection-filter" class="dex-filter" type="search" placeholder="Buscar en tu colección…" value="${esc(S.collectionSearch)}" autocomplete="off"><button class="btn sec" data-act="go:shop">Ir a la tienda</button></div>
+    ${owned.length ? `<div class="shop-grid collection-grid">${owned.map((item) => `<article class="shop-card is-owned"><div class="shop-card-top"><span>${item.generation ? `GEN ${item.generation}` : 'POKÉMON'}</span><b class="collection-owned">✓ ADQUIRIDO</b></div><div class="shop-mon">${pk(item.name, item.types, 'minis')}</div><h3>${esc(nm('species', item.name) || item.name)}</h3><small class="shop-species-name">${esc(item.name)}</small><div class="shop-types">${tags(item.types)}</div><div class="shop-region">${esc(item.regionName)}</div></article>`).join('')}</div>` : `<div class="collection-empty card"><span>📦</span><h2>Tu colección está vacía</h2><p>Cuando compres Pokémon en la tienda, aparecerán aquí y permanecerán guardados en tu partida.</p><button class="btn" data-act="go:shop">Explorar la tienda</button></div>`}
+    <p class="shop-count">Mostrando ${owned.length} Pokémon de ${save.collection.pokemon.length} en tu colección.</p>`;
   },
   dex: () => {
     const list = allPokemonDex();
@@ -281,7 +335,7 @@ function render() {
     reusableSprites.get(src).push({ img, loaded: img.complete && img.naturalWidth > 0, failed: img.parentNode?.classList.contains('img-error') });
   });
   const account = loadSave();
-  const nav = account.profile ? [['home', 'nav.home'], ['profile', 'Perfil'], ['trainers', 'nav.trainers'], ['practice', 'Saco de boxeo'], ['dex', 'Pokédex']] : [];
+  const nav = account.profile ? [['home', 'nav.home'], ['profile', 'Perfil'], ['shop', 'Tienda'], ['collection', 'Colección'], ['trainers', 'nav.trainers'], ['practice', 'Saco de boxeo'], ['dex', 'Pokédex']] : [];
   root.innerHTML = `<header><button class="logo" data-act="go:home">${logo}<span>Pokémon World Challenge<small>GEN 9</small></span></button><div class="header-account">${account.profile ? `<span class="header-player">${esc(account.profile.username)}</span><b class="header-pb">${account.wallet.balance} PB</b>` : ''}</div><nav>${nav.map(([r, k]) => `<button class="${S.route === r ? 'on' : ''}" data-act="go:${r}">${t(k)}</button>`).join('')}</nav></header><main>${VIEWS[S.route]()}</main><footer><small>Proyecto de fans, sin relación con Nintendo, Game Freak ni The Pokémon Company. · <button class="lnk" data-act="go:sprites">Comprobar sprites</button></small></footer>`;
   root.querySelectorAll('.av img').forEach((fresh) => {
     const src = fresh.getAttribute('src');
@@ -421,6 +475,20 @@ const ACTIONS = {
   exportSave: () => { try { const blob = new Blob([exportPlayerSave()], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'pokemon-world-challenge-save.json'; a.click(); URL.revokeObjectURL(url); } catch (error) { S.importError = error.message; render(); } },
   confirmImport: () => { try { importPlayerSave(S.pendingImport.json); S.profile = loadSave().profile; S.profileName = S.profile.username; S.avatarSelection = S.profile.avatarId; S.pendingImport = null; S.importError = ''; go('home'); } catch (error) { S.importError = error.message; render(); } },
   cancelImport: () => { S.pendingImport = null; S.importError = ''; render(); },
+  shopFilter: (filter) => { S.shopFilter = ['all', 'available', 'owned', 'legendary'].includes(filter) ? filter : 'all'; S.shopPage = 0; S.shopMessage = ''; render(); },
+  shopPage: (direction) => { S.shopPage = Math.max(0, S.shopPage + (direction === 'next' ? 1 : -1)); render(); },
+  shopBuy: (encodedId) => {
+    try {
+      const id = decodeURIComponent(encodedId);
+      const item = getShopCatalog().find((entry) => entry.id === id);
+      if (!item) throw new Error('No se ha encontrado este Pokémon en el catálogo.');
+      const state = getShopItemState(item, loadSave());
+      if (!state.canPurchase) throw new Error(state.owned ? 'Este Pokémon ya está adquirido.' : state.locked ? `Necesitas 5 victorias completas de ${item.regionName}.` : `Te faltan ${state.missingPB} PB.`);
+      purchasePokemon(item.id, item.price, `shop:pokemon:${item.id}`);
+      S.shopMessage = `¡${nm('species', item.name) || item.name} se ha añadido a tu colección!`;
+    } catch (error) { S.shopMessage = error.message || 'No se pudo completar la compra.'; }
+    render();
+  },
   practice: () => { S.practice = false; S.practiceSearch = ''; go('practice'); },
   practiceMove: (id) => {
     const move = moveVisual(id);
@@ -477,6 +545,7 @@ export function mountApp(el) {
     img.parentNode.classList.add('img-error');
   }, true);
   root.addEventListener('change', async (e) => {
+    if (e.target.id === 'shop-generation-filter') { S.shopGeneration = e.target.value; S.shopPage = 0; render(); return; }
     if (e.target.id === 'save-import' && e.target.files?.[0]) {
       try { const json = await e.target.files[0].text(); const parsed = JSON.parse(json); validateSave(parsed); S.pendingImport = { json, summary: getSaveSummary(parsed) }; S.importError = ''; }
       catch (error) { S.pendingImport = null; S.importError = error.message || 'No se pudo leer la partida.'; }
@@ -486,6 +555,14 @@ export function mountApp(el) {
   root.addEventListener('input', (e) => {
     if (e.target.id === 'profile-name') {
       S.profileName = e.target.value;
+    } else if (e.target.id === 'shop-filter') {
+      S.shopSearch = e.target.value;
+      const query = toID(S.shopSearch);
+      root.querySelectorAll('[data-shop-card]').forEach((card) => { card.hidden = !card.dataset.search.includes(query); });
+    } else if (e.target.id === 'collection-filter') {
+      S.collectionSearch = e.target.value;
+      const query = toID(S.collectionSearch);
+      root.querySelectorAll('.collection-grid .shop-card').forEach((card) => { card.hidden = !toID(card.textContent).includes(query); });
     } else if (e.target.id === 'dex-filter') {
       S.dexSearch = e.target.value;
       const query = toID(S.dexSearch);
