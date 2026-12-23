@@ -497,6 +497,9 @@ La selección de dificultad y sus resultados forman parte de CampaignProgress y 
 - La colección muestra todos los Pokémon persistentes, con búsqueda y datos recuperados del catálogo.
 - Cada especie/forma se compra una sola vez. La compra valida el precio del catálogo en el dominio, registra el débito y añade el Pokémon en una única escritura. No se puede comprar un Pokémon ya poseído ni eludir el requisito de legendarios.
 - Los precios actuales son provisionales y se calculan desde el BST y rareza en `src/game/shop.js`; ese módulo es la fuente editable. No se incrustan precios en componentes visuales.
+- La tienda excluye las formas Mega y Gigamax/Gigantamax; solo ofrece la forma base de cada especie. Pikachu aparece una única vez, en su forma normal. Las formas base de Pokémon con Mega/Gigamax sí siguen a la venta.
+- La navegación principal se limita a Inicio, Combates y Tienda. Perfil/guardado, Pokédex y saco de boxeo se encuentran desde Ajustes; la colección se abre desde la tienda.
+- La tarjeta «Desafío Diario» es únicamente una entrada visual a la selección de combates. No existe aún una misión diaria ni una recompensa asociada.
 
 ### 15.4 Pendiente
 
