@@ -121,21 +121,21 @@ const VIEWS = {
     const rs = loadResults();
     const save = loadSave();
     const daily = getDailyChallenge();
-    const completed = save.wallet.transactions.some((tx) => tx.reference === \`daily:\${daily.dateKey}\` && tx.type === 'credit');
-    return \`<section class="card home-player-card"><div>\${av(TRAINERS.find((x) => x.id === save.profile?.avatarId) || TRAINERS[0], true)}<div><b>\${esc(save.profile?.username || 'Entrenador')}</b><small>Tu aventura · \${save.wallet.balance} PB</small></div></div><button class="btn sec" data-act="go:profile">Mi perfil</button></section>
-    <section class="daily-entry card" aria-labelledby="daily-entry-title" data-daily-date="\${daily.dateKey}">
+    const completed = save.wallet.transactions.some((tx) => tx.reference === `daily:${daily.dateKey}` && tx.type === 'credit');
+    return `<section class="card home-player-card"><div>${av(TRAINERS.find((x) => x.id === save.profile?.avatarId) || TRAINERS[0], true)}<div><b>${esc(save.profile?.username || 'Entrenador')}</b><small>Tu aventura · ${save.wallet.balance} PB</small></div></div><button class="btn sec" data-act="go:profile">Mi perfil</button></section>
+    <section class="daily-entry card" aria-labelledby="daily-entry-title" data-daily-date="${daily.dateKey}">
       <div class="daily-entry-copy"><span class="regional-kicker">DESAFÍO GLOBAL · HOY</span><h2 id="daily-entry-title">🏆 Desafío Diario</h2>
-      <div class="daily-opponent">\${av(daily.trainer, true)}<div><b>\${esc(daily.trainer.nombre)}</b><small>\${esc(daily.trainer.clase || daily.trainer.region || 'Entrenador Pokémon')}</small></div></div>
+      <div class="daily-opponent">${av(daily.trainer, true)}<div><b>${esc(daily.trainer.nombre)}</b><small>${esc(daily.trainer.clase || daily.trainer.region || 'Entrenador Pokémon')}</small></div></div>
       <p>El mismo equipo aleatorio de seis Pokémon para todos. Dificultad difícil · Recompensa: <b>35 PB</b>.</p>
-      <div class="daily-countdown-line"><span>\${completed ? '✓ Recompensa conseguida hoy' : 'Tiempo para el siguiente desafío'}</span><b id="daily-countdown">--:--:--</b></div>
-      <button class="btn daily-entry-button" data-act="daily">\${completed ? 'Volver a combatir' : 'Aceptar desafío'} <span aria-hidden="true">→</span></button></div>
+      <div class="daily-countdown-line"><span>${completed ? '✓ Recompensa conseguida hoy' : 'Tiempo para el siguiente desafío'}</span><b id="daily-countdown">--:--:--</b></div>
+      <button class="btn daily-entry-button" data-act="daily">${completed ? 'Volver a combatir' : 'Aceptar desafío'} <span aria-hidden="true">→</span></button></div>
       <div class="daily-entry-mark" aria-hidden="true"><span>🏆</span><small>DIARIO</small></div>
     </section>
     <section class="regional-entry card" aria-labelledby="regional-entry-title">
       <div class="regional-entry-copy"><span class="regional-kicker">TU AVENTURA COMIENZA AQUÍ</span><h2 id="regional-entry-title">🏆 Torneo Regional</h2><p>Recorre las nueve regiones Pokémon, conquista sus Ligas y escribe tu propia historia.</p><button class="btn regional-entry-button" data-act="go:regional">Explorar torneos <span aria-hidden="true">→</span></button></div>
       <div class="regional-entry-mark" aria-hidden="true"><span>🏆</span><small>9 REGIONES</small></div>
     </section>
-    \${rs.length ? \`<h2 style="margin-top:1.4rem">\${t('home.recent')}</h2><div class="grid">\${rs.slice(0, 6).map((r) => \`<div class="card"><b class="\${r.win ? 'win' : 'lose'}">\${r.win ? t('res.win') : t('res.lose')}</b> vs \${esc(r.trainer)}<br><small>\${t('lvl.' + r.level)} · \${r.turns} turnos</small></div>\`).join('')}</div>\` : ''}\`;
+    ${rs.length ? `<h2 style="margin-top:1.4rem">${t('home.recent')}</h2><div class="grid">${rs.slice(0, 6).map((r) => `<div class="card"><b class="${r.win ? 'win' : 'lose'}">${r.win ? t('res.win') : t('res.lose')}</b> vs ${esc(r.trainer)}<br><small>${t('lvl.' + r.level)} · ${r.turns} turnos</small></div>`).join('')}</div>` : ''}`;
   },
   regional: () => `
     <section class="regional-heading">
@@ -228,10 +228,10 @@ const VIEWS = {
   setup: () => {
     const x = S.trainer;
     const dailyIntro = S.dailyMode ? '<div class="shop-notice daily-rules"><b>Desafío global de hoy</b><br>Equipo temporal idéntico para todos · Dificultad difícil · 35 PB por la primera victoria.</div>' : '';
-    const difficulty = S.dailyMode ? '<div class="card difficulty-card"><b>Dificultad: Difícil</b><p>La dificultad y los equipos son iguales para todos.</p></div>' : \`<div class="card difficulty-card"><h3>\${t('set.diff')}</h3><div class="difficulty-description"><b>\${t('lvl.' + S.level)}</b><span>\${t('lvl.d' + S.level)}</span></div><div class="lvls">\${LEVELS.map((l) => \`<button class="difficulty-choice \${l.id === 6 ? 'inf' : ''} \${l.id === S.level ? 'on' : ''}" data-act="lvl:\${l.id}" aria-label="\${t('lvl.' + l.id)}" aria-pressed="\${l.id === S.level}"><b>\${l.id}</b><small>\${t('lvl.' + l.id)}</small></button>\`).join('')}</div><small class="difficulty-note">Todos los Pokémon combatirán al nivel 50. La dificultad modifica la IA y los IVs/EVs de ambos equipos.</small></div>\`;
-    return \`<h1>\${S.dailyMode ? '🏆 Desafío Diario' : t('set.title')}</h1>\${dailyIntro}\${difficulty}
-    <div class="teams" style="margin-top:1rem"><div class="card"><div class="row"><h3 style="flex:1">\${S.dailyMode ? 'Tu equipo diario (temporal)' : t('set.mine')}</h3>\${S.dailyMode ? '' : \`<button class="btn sec" data-act="reroll">\${t('set.reroll')}</button>\`}</div>\${S.dailyMode ? teamList(S.team) : editableTeamList(S.team)}</div><div class="card"><h3>\${t('set.foe')}: \${esc(x.nombre)}</h3>\${teamList(S.foeTeam || trainerTeam(x, S.level))}</div></div>
-    <p style="text-align:center"><button class="btn" data-act="start">\${t('set.go')}</button> \${S.dailyMode ? '<button class="btn sec" data-act="go:home">Volver</button>' : ''}</p>\`;
+    const difficulty = S.dailyMode ? '<div class="card difficulty-card"><b>Dificultad: Difícil</b><p>La dificultad y los equipos son iguales para todos.</p></div>' : `<div class="card difficulty-card"><h3>${t('set.diff')}</h3><div class="difficulty-description"><b>${t('lvl.' + S.level)}</b><span>${t('lvl.d' + S.level)}</span></div><div class="lvls">${LEVELS.map((l) => `<button class="difficulty-choice ${l.id === 6 ? 'inf' : ''} ${l.id === S.level ? 'on' : ''}" data-act="lvl:${l.id}" aria-label="${t('lvl.' + l.id)}" aria-pressed="${l.id === S.level}"><b>${l.id}</b><small>${t('lvl.' + l.id)}</small></button>`).join('')}</div><small class="difficulty-note">Todos los Pokémon combatirán al nivel 50. La dificultad modifica la IA y los IVs/EVs de ambos equipos.</small></div>`;
+    return `<h1>${S.dailyMode ? '🏆 Desafío Diario' : t('set.title')}</h1>${dailyIntro}${difficulty}
+    <div class="teams" style="margin-top:1rem"><div class="card"><div class="row"><h3 style="flex:1">${S.dailyMode ? 'Tu equipo diario (temporal)' : t('set.mine')}</h3>${S.dailyMode ? '' : `<button class="btn sec" data-act="reroll">${t('set.reroll')}</button>`}</div>${S.dailyMode ? teamList(S.team) : editableTeamList(S.team)}</div><div class="card"><h3>${t('set.foe')}: ${esc(x.nombre)}</h3>${teamList(S.foeTeam || trainerTeam(x, S.level))}</div></div>
+    <p style="text-align:center"><button class="btn" data-act="start">${t('set.go')}</button> ${S.dailyMode ? '<button class="btn sec" data-act="go:home">Volver</button>' : ''}</p>`;
   },
   battle: () => {
     const s = S.battle.state(), P = S.play, ac = (a) => a.find((p) => p.active) || a[0];
@@ -321,7 +321,7 @@ const VIEWS = {
   },
   settings: () => `<section class="settings-screen"><div class="profile-heading"><span class="regional-kicker">TU PARTIDA</span><h1>⚙️ Ajustes</h1><p>Personaliza la experiencia y gestiona tus datos.</p></div><div class="card settings-links"><button class="btn sec" data-act="go:profile">👤 Mi perfil y guardado</button><button class="btn sec" data-act="go:dex">📖 Pokédex de sprites</button><button class="btn sec" data-act="practice">🥊 Saco de boxeo</button></div><h2>Preferencias</h2>${cfgPanel()}</section>`,
   sprites: () => { setTimeout(runAudit, 0); return `<h1>Comprobación de sprites</h1><div class="card" id="audit">Comprobando…</div><p><small>Carpeta: ${BASE}</small></p>`; },
-  result: () => { const r = S.result; const victors = r.win ? (r.team || []) : []; return \`<div class="card res"><h1 class="\${r.win ? 'win' : 'lose'}">\${r.win ? t('res.win') : t('res.lose')}</h1>\${r.win ? \`<div class="victory-trainer">\${av(S.trainer, true)}<div><h2>\${esc(S.trainer.nombre)}</h2><b class="victory-difficulty">\${S.dailyMode ? 'Desafío diario · Difícil' : t('lvl.' + r.level)}</b><small>Entrenador derrotado</small></div></div><h3 class="victory-title">¡Equipo ganador!</h3><div class="victory-team">\${victors.length ? victors.map((p) => \`<div class="victory-mon">\${pk(p.species, p.types || [], 'minis')}<b>\${esc(nm('species', p.species))}</b></div>\`).join('') : '<small>¡Victoria!</small>'}</div>\` : \`<p>\${esc(S.trainer.nombre)} · \${S.dailyMode ? 'Desafío diario · Difícil' : t('lvl.' + r.level)}</p>\`}\${S.dailyMode ? \`<p class="daily-result-reward">\${r.dailyReward ? '🎉 ¡Has conseguido los 35 PB de hoy!' : r.win ? 'Ya habías conseguido la recompensa diaria. ¡Puedes volver a intentarlo!' : 'Vuelve a intentarlo cuando quieras. La recompensa es de 35 PB por la primera victoria.'}</p>\` : ''}<div class="stats"><div><b>\${r.turns}</b><small>Turnos</small></div><div><b>\${r.kos}/6</b><small>Rivales vencidos</small></div><div><b>\${r.left}/6</b><small>Tus Pokémon en pie</small></div></div><button class="btn" data-act="again">\${S.dailyMode ? 'Repetir desafío' : t('res.again')}</button> <button class="btn sec" data-act="go:home">\${t('res.home')}</button></div>\`; },
+  result: () => { const r = S.result; const victors = r.win ? (r.team || []) : []; return `<div class="card res"><h1 class="${r.win ? 'win' : 'lose'}">${r.win ? t('res.win') : t('res.lose')}</h1>${r.win ? `<div class="victory-trainer">${av(S.trainer, true)}<div><h2>${esc(S.trainer.nombre)}</h2><b class="victory-difficulty">${S.dailyMode ? 'Desafío diario · Difícil' : t('lvl.' + r.level)}</b><small>Entrenador derrotado</small></div></div><h3 class="victory-title">¡Equipo ganador!</h3><div class="victory-team">${victors.length ? victors.map((p) => `<div class="victory-mon">${pk(p.species, p.types || [], 'minis')}<b>${esc(nm('species', p.species))}</b></div>`).join('') : '<small>¡Victoria!</small>'}</div>` : `<p>${esc(S.trainer.nombre)} · ${S.dailyMode ? 'Desafío diario · Difícil' : t('lvl.' + r.level)}</p>`}${S.dailyMode ? `<p class="daily-result-reward">${r.dailyReward ? '🎉 ¡Has conseguido los 35 PB de hoy!' : r.win ? 'Ya habías conseguido la recompensa diaria. ¡Puedes volver a intentarlo!' : 'Vuelve a intentarlo cuando quieras. La recompensa es de 35 PB por la primera victoria.'}</p>` : ''}<div class="stats"><div><b>${r.turns}</b><small>Turnos</small></div><div><b>${r.kos}/6</b><small>Rivales vencidos</small></div><div><b>${r.left}/6</b><small>Tus Pokémon en pie</small></div></div><button class="btn" data-act="again">${S.dailyMode ? 'Repetir desafío' : t('res.again')}</button> <button class="btn sec" data-act="go:home">${t('res.home')}</button></div>`; },
 
 };
 
@@ -551,7 +551,7 @@ function updateDailyCountdown() {
   if (card.dataset.dailyDate !== challenge.dateKey) { render(); return; }
   const total = Math.floor(millisecondsUntilMadridReset() / 1000);
   const label = root.querySelector('#daily-countdown');
-  if (label) label.textContent = \`\${String(Math.floor(total / 3600)).padStart(2, '0')}:\${String(Math.floor((total % 3600) / 60)).padStart(2, '0')}:\${String(total % 60).padStart(2, '0')}\`;
+  if (label) label.textContent = `${String(Math.floor(total / 3600)).padStart(2, '0')}:${String(Math.floor((total % 3600) / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
 }
 export function mountApp(el) {
   root = el; applyTheme(S.cfg.theme);
