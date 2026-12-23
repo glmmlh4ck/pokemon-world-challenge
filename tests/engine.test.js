@@ -123,3 +123,23 @@ describe('cambios de Pokémon', () => {
     expect(after.me.find((p) => p.species === 'Bulbasaur')?.active).toBe(true);
   });
 });
+
+
+describe('estadísticas modificadas por objetos', () => {
+  it('refleja el multiplicador de la Choice Scarf en la Velocidad mostrada', () => {
+    const b = createBattle({
+      playerTeam: [
+        { species: 'Pikachu', level: 50, item: 'Choice Scarf', nature: 'Timid', ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 }, evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 252 }, moves: ['Thunderbolt'] },
+        { species: 'Bulbasaur', level: 50, moves: ['Tackle'] },
+      ],
+      foeTeam: [{ species: 'Snorlax', level: 50, moves: ['Splash'] }],
+      decide: () => 'move 1',
+      level: { priv: false },
+      names: ['Jugador', 'Rival'],
+    });
+    const pikachu = b.state().me.find((p) => p.species === 'Pikachu');
+    expect(pikachu.item).toBe('Choice Scarf');
+    expect(pikachu.itemStats.spe).toBeGreaterThan(pikachu.stats.spe);
+    expect(pikachu.itemStats.spe).toBe(Math.floor(pikachu.stats.spe * 1.5));
+  });
+});

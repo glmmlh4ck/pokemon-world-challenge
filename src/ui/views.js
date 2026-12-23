@@ -171,7 +171,7 @@ const VIEWS = {
     const card = (p, n) => {
       const selectable = s.switches.includes(n) && !p.fainted && p.hp > 0;
       const inner = `${pk(p.species, p.types, 'minis', 'md', p.gender)}<div><b>${esc(nm('species', p.species))} ${genderBadge(p.gender)}</b><small>${p.fainted || p.hp <= 0 ? 'Debilitado' : `PS ${p.hp}/${p.max}`}</small><small>${esc(nm('abilities', p.ability) || p.ability || '—')} · ${p.item ? esc(nm('items', p.item) || p.item) : 'Sin objeto'}</small></div>`;
-      return selectable ? `<button class="pc" data-act="sw:${n}">${inner}</button>` : `<div class="pc ko" aria-disabled="true">${inner}</div>`;
+      return `<button class="pc ${selectable ? '' : 'ko'}" data-act="inspect:me-${n - 1}" aria-label="Consultar ${esc(nm('species', p.species))} antes de cambiar">${inner}</button>`;
     };
     const slot = (p, n) => {
       const inner = pk(p.species, p.types, 'minis') + hp(p, 'me', 'team-' + n);
@@ -190,10 +190,12 @@ const VIEWS = {
       return Math.floor((Number(value) || 0) * (n >= 0 ? (2 + n) / 2 : 2 / (2 - n)));
     };
     const statRows = (p) => (p.ash ? ashStats : statNames.map(([k,n]) => [k,n,p.stats?.[k]])).map(([k,n,base]) => {
+      const itemBase = p.itemStats?.[k] ?? base;
+      const itemChanged = k !== 'hp' && Number.isFinite(Number(itemBase)) && Number.isFinite(Number(base)) && Number(itemBase) !== Number(base);
       const stage = k === 'hp' ? 0 : Number(p.boosts?.[k] || 0);
-      const value = effectiveStat(base, stage);
-      const color = stage > 0 ? '#22a447' : stage < 0 ? '#e04444' : 'inherit';
-      return `<span>${n}<b style="color:${color}">${value ?? '—'}${stage ? ` <small>${stage > 0 ? '▲' : '▼'}${Math.abs(stage)}</small>` : ''}</b></span>`;
+      const value = effectiveStat(itemBase, stage);
+      const color = stage > 0 ? '#22a447' : stage < 0 ? '#e04444' : itemChanged ? '#16834a' : 'inherit';
+      return `<span>${n}<b style="color:${color}" title="${itemChanged ? 'Estadística modificada por el objeto equipado' : ''}">${value ?? '—'}${itemChanged ? ' <small>OBJ</small>' : ''}${stage ? ` <small>${stage > 0 ? '▲' : '▼'}${Math.abs(stage)}</small>` : ''}</b></span>`;
     }).join('');
     const spreadRows = (values) => statNames.map(([key,label]) => `<span>${label}<b>${Number(values?.[key] ?? 0)}</b></span>`).join('');
     const inspectPanel = inspected ? `<div class="inspect-backdrop" data-act="closeinspect"><section class="card inspect-panel" data-act="noop"><button class="lnk inspect-close" data-act="closeinspect">✕</button><div class="row">${pk(inspected.ash ? 'Greninja-Ash' : inspected.species, inspected.types, 'pokemon', 'md', inspected.gender)}<div><h3>${esc(inspected.ash ? 'Greninja Ash' : nm('species', inspected.species))} ${genderBadge(inspected.gender)}</h3>${genderName(inspected.gender) ? `<small>${genderName(inspected.gender)}</small>` : ''}${tags(inspected.types)}<small>Nv. ${inspected.level} · ${inspected.hp}/${inspected.max} PS</small></div></div>${inspectingMe ? `<p><b>Habilidad:</b> ${esc(inspected.ability || '—')}<br><b>Objeto:</b> ${inspected.item ? `${ico(inspected.item)}${esc(nm('items', inspected.item) || inspected.item)}` : 'Ninguno'}${inspected.removedItem ? `<br><b>Objeto perdido:</b> ${esc(nm('items', inspected.removedItem) || inspected.removedItem)}` : ''}</p>` : ''}<h4>Estadísticas de combate</h4><div class="inspect-stats">${statRows(inspected)}</div><h4>IVs</h4><div class="inspect-stats">${spreadRows(inspected.ivs)}</div><h4>EVs</h4><div class="inspect-stats">${spreadRows(inspected.evs)}</div><p class="inspect-nature"><b>Naturaleza:</b> ${esc(inspected.nature || '—')}</p>${inspectingMe ? `<h4>Movimientos</h4><div class="mvl">${(inspected.moves || []).map((m) => `<span style="background:${TC[m.type]}">${esc(nm('moves',m.name))}${m.pp !== undefined ? ` · ${m.pp}/${m.maxpp} PP` : ''}</span>`).join('')}</div>` : `<h4>Movimientos que ha utilizado</h4><div class="mvl">${(S.foeMovesUsed[toID(inspected.species)] || []).length ? S.foeMovesUsed[toID(inspected.species)].map((m) => `<span style="background:${TC[m.type] || '#555'}">${esc(nm('moves',m.name))}</span>`).join('') : '<small>Aún no ha mostrado ningún movimiento.</small>'}</div>`} ${inspectedCanSwitch ? `<div class="inspect-actions"><button class="btn" data-act="sw:${inspectedSlot + 1}">Cambiar Pokémon</button></div>` : ''}</section></div>` : '';
