@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Proyecto** | Pokémon World Challenge |
-| **Estado actual** | **v0.5: primera entrega de la Fase 1 en revisión: perfil local, guardado versionado, importación/exportación, y servicios base de PB y colección. La campaña regional, la tienda visual y la conexión de recompensas siguen pendientes. La base de combate existente continúa siendo Gen 9.** |
+| **Estado actual** | **v0.6: perfil local, guardado versionado, importación/exportación, catálogo de tienda, compras protegidas y colección visual. Pendiente conectar recompensas PB reales y progresión de campaña. La base de combate continúa siendo Gen 9.** |
 | **Última actualización** | 23/12/2026 |
 | **Informe base** | [`AUDITORIA.md`](./AUDITORIA.md) |
 
@@ -466,7 +466,7 @@ La selección de dificultad y sus resultados forman parte de CampaignProgress y 
 
 ---
 
-## 15 · Estado de implementación: perfil y persistencia (23/12/2026)
+## 15 · Estado de implementación: perfil, persistencia, tienda y colección (23/12/2026)
 
 **PR de implementación:** [#23 — Implement player profile and local save foundation](https://github.com/glmmlh4ck/pokemon-world-challenge/pull/23). Esta sección describe el contenido de la primera entrega y se actualizará al fusionarla.
 
@@ -479,18 +479,29 @@ La selección de dificultad y sus resultados forman parte de CampaignProgress y 
 - Importación con validación previa, resumen para el jugador y confirmación explícita. Antes de sustituir la partida se conserva una copia anterior en `pwc.save.backup`; archivos corruptos, integridad incorrecta y versiones desconocidas se rechazan.
 - Servicios de dominio para acreditar PB de forma idempotente, gastar sin saldo negativo, añadir Pokémon sin duplicados y comprar Pokémon con débito + incorporación a colección en una única escritura lógica.
 - Pruebas de dominio para validación, backup, import/export, recompensas repetidas, compras y colección; pruebas UI para alta y edición del perfil.
+- Tienda y colección visuales, con búsqueda, filtros por generación, paginación, sprites y estado de propiedad. El catálogo parte de todas las especies y formas expuestas por la Pokédex Gen 9 del motor.
 
 ### 15.2 Límites explícitos
 
 - La primera implementación utiliza `localStorage` como adaptador local síncrono. No hay backend, cuenta online ni sincronización entre dispositivos. Se podrá migrar a IndexedDB si el volumen del historial/colección lo requiere, manteniendo el contrato de guardado y exportación.
-- El saldo inicial es **0 PB**. No se inventan recompensas ni precios: los importes deben aprobarse/balancearse antes de conectar compras y victorias reales.
-- El libro PB y la colección ya tienen operaciones de dominio, pero todavía no están conectados a los resultados de combate/campaña.
-- La tienda visual, la gestión visual de la colección, el catálogo definitivo/precios y la progresión regional todavía no forman parte de esta entrega.
+- El saldo inicial sigue siendo **0 PB** y todavía no se han conectado recompensas por victorias. Por tanto, la tienda ya permite explorar y muestra los estados correctamente, pero para comprar se necesitan PB acreditados.
+- Los precios visibles son una **tabla provisional editable** derivada de estadísticas base y rareza; no se consideran balance definitivo y deberán revisarse antes de activar la economía completa.
+- El catálogo marca familias legendarias/singulares y bloquea sus compras hasta registrar cinco victorias completas de la región correspondiente. El contrato de progreso utilizado es `progression.regions[regionId].fullTournamentWins`.
+- El dominio valida catálogo, precio vigente, saldo, propiedad y requisito legendario; la UI no puede saltarse estas reglas. Los identificadores de colección se normalizan para impedir duplicados por diferencias de mayúsculas/formato.
 - El historial actual de combates existente sigue separado; su integración con el nuevo documento de partida se realizará en una fase posterior, con migración para no perder registros.
 
-### 15.3 Siguientes pasos de la Fase 1
+### 15.3 Tienda y colección
 
-1. Fusionar y desplegar el perfil/guardado cuando CI esté verde.
-2. Diseñar y aprobar la tabla de recompensas PB y precios antes de activar ingresos/gastos reales.
-3. Implementar la pantalla de colección y la tienda sobre los servicios de dominio existentes.
+- La tienda ofrece búsqueda global, filtro por generación (1–9), filtros de propiedad/legendarios y paginación para no renderizar todo el catálogo a la vez.
+- Cada tarjeta muestra sprite, forma, generación, tipos, región de origen, precio y estado: comprable, insuficientes PB, adquirido o bloqueado por requisito legendario.
+- La colección muestra todos los Pokémon persistentes, con búsqueda y datos recuperados del catálogo.
+- Cada especie/forma se compra una sola vez. La compra valida el precio del catálogo en el dominio, registra el débito y añade el Pokémon en una única escritura. No se puede comprar un Pokémon ya poseído ni eludir el requisito de legendarios.
+- Los precios actuales son provisionales y se calculan desde el BST y rareza en `src/game/shop.js`; ese módulo es la fuente editable. No se incrustan precios en componentes visuales.
+
+### 15.4 Pendiente
+
+1. Definir y conectar recompensas PB de combates normales, campaña regional y minibosses; no inventar cantidades sin balance aprobado.
+2. Revisar y aprobar precios provisionales antes de considerarlos definitivos.
+3. Conectar `fullTournamentWins` con el futuro sistema de resultados de campaña regional.
 4. Integrar la partida versionada con el progreso regional y el historial de combates sin duplicar ni borrar datos anteriores.
+5. Implementar la campaña regional Kanto vertical y la generación de equipo inicial permanente.
