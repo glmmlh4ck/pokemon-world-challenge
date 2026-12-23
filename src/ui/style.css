@@ -833,3 +833,63 @@ body:has(.top) .strip .sl-info{right:0;top:-5px}
 /* Perfil de jugador y gestión de partidas locales */
 .profile-screen{width:min(100%,900px);margin:0 auto}.profile-heading{text-align:center;margin:1.2rem auto 1.5rem}.profile-heading h1{margin:.25rem 0}.profile-heading p{color:var(--muted)}
 .profile-form,.save-tools{padding:clamp(1rem,3vw,1.5rem);margin:0 auto 1rem}.profile-form{max-width:760px}.profile-form>label{display:block;font-weight:800;margin-bottom:.35rem}.profile-form>input{width:100%;max-width:420px;padding:.8rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:inherit}.profile-form>small{display:block;color:var(--muted);margin:.35rem 0 1.2rem}.profile-form h2{font-size:1.05rem;margin:.5rem 0}.avatar-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:.55rem}.avatar-option{display:grid;justify-items:center;gap:.35rem;padding:.55rem .35rem;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer;min-width:0}.avatar-option .av{width:76px;height:76px}.avatar-option .av .emb{width:72px;height:72px}.avatar-option span:last-child{font-size:.78rem;font-weight:700}.avatar-option.selected{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card));box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 25%,transparent)}.profile-save{display:block;margin:1rem auto 0;min-width:190px}.profile-error{color:#d44747;font-weight:700;min-height:1.2em}.save-tools{max-width:760px}.save-tools h2{margin:.1rem 0}.save-tools p{color:var(--muted)}.save-actions{display:flex;flex-wrap:wrap;gap:.6rem}.import-label{display:inline-flex;align-items:center;cursor:pointer}.import-preview{margin-top:1rem;padding:1rem;border:1px solid var(--acc);border-radius:12px;background:var(--bg)}.home-player-card{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 auto 1rem;max-width:760px}.home-player-card>div{display:flex;align-items:center;gap:.8rem}.home-player-card .av{width:52px;height:52px}.home-player-card .av .emb{width:48px;height:48px}.home-player-card>div>div{display:grid;gap:.2rem}.home-player-card small{color:var(--muted)}.header-account{display:flex;align-items:center;gap:.5rem;margin-left:auto;margin-right:.5rem}.header-player{font-weight:800;font-size:.85rem}.header-pb{white-space:nowrap;padding:.3rem .55rem;border-radius:999px;background:#f4d35e;color:#342707;font-size:.78rem}@media(max-width:640px){.avatar-picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}.avatar-option{padding:.35rem .2rem}.avatar-option .av{width:60px;height:60px}.avatar-option .av .emb{width:56px;height:56px}.home-player-card{padding:.7rem}.header-account{margin-left:auto}.header-player{max-width:75px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.header-pb{font-size:.7rem;padding:.25rem .4rem}}
+
+
+/* Tienda Pokémon y colección permanente */
+.shop-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:1.2rem 0 1rem}
+.shop-heading h1{margin:.25rem 0;font-size:clamp(1.45rem,4vw,2rem)}
+.shop-heading p{margin:.25rem 0;color:var(--muted);max-width:680px}
+.shop-balance{flex:none;display:grid;gap:.2rem;min-width:100px;padding:.65rem .85rem;border:1px solid var(--line);border-radius:13px;background:var(--card);text-align:center}
+.shop-balance small{font-size:.58rem;font-weight:900;letter-spacing:.8px;color:var(--muted)}
+.shop-balance b{font-size:1.25rem;color:var(--fg);font-variant-numeric:tabular-nums}
+.shop-notice{margin:.75rem 0;padding:.75rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--muted);font-size:.78rem;line-height:1.45}
+.shop-toolbar,.collection-toolbar{display:flex;align-items:center;gap:.65rem;margin:.8rem 0}
+.shop-toolbar .dex-filter,.collection-toolbar .dex-filter{flex:1;min-width:0;margin:0}
+.shop-toolbar select{max-width:220px;padding:.72rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
+.shop-filters{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}
+.shop-filters .btn{font-size:.76rem;padding:.5rem .7rem}
+.shop-filters .btn.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.shop-count{margin:.7rem 0;color:var(--muted);font-size:.74rem;font-weight:700}
+.shop-message{min-height:0;margin:.3rem 0}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:.7rem}
+.shop-card{display:flex;flex-direction:column;min-width:0;padding:.7rem;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:center;overflow:hidden}
+.shop-card.is-owned{border-color:color-mix(in srgb,#36a76b 45%,var(--line))}
+.shop-card.is-locked{opacity:.82}
+.shop-card-top{display:flex;align-items:center;justify-content:space-between;gap:.3rem;min-height:1rem;color:var(--muted);font-size:.55rem;font-weight:900;letter-spacing:.55px}
+.shop-legendary{color:#bd8730;font-size:.52rem;white-space:nowrap}
+.shop-mon{display:grid;place-items:center;height:94px;margin:.25rem 0}
+.shop-mon .av{width:88px;height:88px}
+.shop-mon .av img{object-fit:contain}
+.shop-card h3{margin:.1rem 0;font-size:.9rem;line-height:1.2;overflow-wrap:anywhere}
+.shop-species-name{min-height:1.1em;color:var(--muted);font-size:.62rem;overflow-wrap:anywhere}
+.shop-types{display:flex;justify-content:center;flex-wrap:wrap;gap:.2rem;margin:.45rem 0}
+.shop-types i{padding:.12rem .32rem;border-radius:5px;color:#fff;font-size:.54rem;font-style:normal;font-weight:800}
+.shop-region{margin-top:auto;color:var(--muted);font-size:.6rem}
+.shop-card-bottom{display:grid;gap:.4rem;margin-top:.55rem;padding-top:.55rem;border-top:1px solid var(--line)}
+.shop-card-bottom>b{font-size:.8rem;font-variant-numeric:tabular-nums}
+.shop-card-bottom .btn{width:100%;min-height:34px;padding:.42rem .3rem;font-size:.66rem;line-height:1.2}
+.shop-card-bottom .btn:disabled{opacity:.68;cursor:not-allowed}
+.collection-owned{color:#27945b;font-size:.53rem;white-space:nowrap}
+.shop-pagination{display:flex;justify-content:center;gap:.6rem;margin:1rem 0}
+.shop-empty{grid-column:1/-1;text-align:center;padding:1.2rem}
+.collection-empty{display:grid;justify-items:center;gap:.5rem;padding:2rem 1rem;text-align:center}
+.collection-empty>span{font-size:2.5rem}
+.collection-empty h2,.collection-empty p{margin:.1rem}
+.collection-empty p{max-width:480px;color:var(--muted)}
+.shop-footnote{text-align:center;margin:1rem 0}
+.collection-toolbar{justify-content:space-between}
+.home-secondary-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:1rem auto;max-width:900px}
+@media(max-width:640px){
+  .shop-heading{align-items:flex-start}
+  .shop-heading h1{font-size:1.4rem}
+  .shop-balance{min-width:82px;padding:.5rem .55rem}
+  .shop-balance b{font-size:1.05rem}
+  .shop-toolbar{align-items:stretch;flex-direction:column}
+  .shop-toolbar select{max-width:none;width:100%}
+  .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .shop-card{padding:.55rem}
+  .shop-mon{height:82px}
+  .shop-mon .av{width:76px;height:76px}
+  .collection-toolbar{align-items:stretch;flex-direction:column}
+  .collection-toolbar .btn{width:100%}
+}

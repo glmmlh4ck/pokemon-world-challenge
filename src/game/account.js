@@ -1,3 +1,4 @@
+import { getShopCatalog, getShopItemState } from './shop.js';
 const SAVE_KEY = 'pwc.save';
 const BACKUP_KEY = 'pwc.save.backup';
 export const SAVE_VERSION = 1;
@@ -46,8 +47,9 @@ export function validateSave(value) {
   if (!value.progression || !value.progression.regions || typeof value.progression.regions !== 'object' || Array.isArray(value.progression.regions) || !value.history || !Array.isArray(value.history.battles)) throw new Error('El progreso de la partida no es válido.');
   const ids = new Set();
   for (const item of value.collection.pokemon) {
-    if (!item || typeof item.id !== 'string' || !item.id.trim() || ids.has(item.id)) throw new Error('La colección contiene Pokémon duplicados o inválidos.');
-    ids.add(item.id);
+    const key = String(item?.id || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!item || typeof item.id !== 'string' || !item.id.trim() || ids.has(key)) throw new Error('La colección contiene Pokémon duplicados o inválidos.');
+    ids.add(key);
   }
   const txIds = new Set();
   const references = new Set();
@@ -131,25 +133,31 @@ export function spendPB(amount, reason, reference) {
 export function addPokemonToCollection(id, source = 'reward') {
   const pokemonId = String(id || '').trim();
   if (!pokemonId) throw new Error('Pokémon no válido.');
+  const catalogItem = getShopCatalog().find((item) => item.id.toLowerCase().replace(/[^a-z0-9]/g, '') === pokemonId.toLowerCase().replace(/[^a-z0-9]/g, ''));
+  const canonicalId = catalogItem?.id || pokemonId;
   const save = loadSave();
-  if (save.collection.pokemon.some((item) => item.id === pokemonId)) return { added: false, save: clone(save) };
-  save.collection.pokemon.push({ id: pokemonId, source, acquiredAt: now() });
+  if (save.collection.pokemon.some((item) => item.id.toLowerCase().replace(/[^a-z0-9]/g, '') === canonicalId.toLowerCase().replace(/[^a-z0-9]/g, ''))) return { added: false, save: clone(save) };
+  save.collection.pokemon.push({ id: canonicalId, source, acquiredAt: now() });
   save.updatedAt = now();
   writeRaw(save);
   return { added: true, save: clone(save) };
 }
 
 export function purchasePokemon(id, price, reference = `pokemon:${id}`) {
-  const pokemonId = String(id || '').trim();
-  if (!pokemonId || !Number.isSafeInteger(price) || price <= 0 || typeof reference !== 'string' || !reference.trim()) throw new Error('Artículo o precio no válido.');
+  const requestedId = String(id || '').trim();
+  if (!requestedId || !Number.isSafeInteger(price) || price <= 0 || typeof reference !== 'string' || !reference.trim()) throw new Error('Artículo o precio no válido.');
+  const item = getShopCatalog().find((entry) => entry.id.toLowerCase().replace(/[^a-z0-9]/g, '') === requestedId.toLowerCase().replace(/[^a-z0-9]/g, ''));
+  if (!item) throw new Error('El artículo no existe en el catálogo.');
   const save = loadSave();
-  if (save.collection.pokemon.some((item) => item.id === pokemonId)) throw new Error('Este Pokémon ya forma parte de tu colección.');
+  const state = getShopItemState(item, save);
+  if (state.owned) throw new Error('Este Pokémon ya forma parte de tu colección.');
+  if (item.price !== price) throw new Error('El precio no coincide con el catálogo.');
+  if (state.locked) throw new Error(`Necesitas ganar 5 veces el torneo regional completo de ${item.regionName} para comprar este Pokémon.`);
   if (save.wallet.balance < price) throw new Error('No tienes suficientes PB.');
   if (save.wallet.transactions.some((tx) => tx.reference === reference)) throw new Error('Esta compra ya se ha procesado.');
-  // Un único guardado: el débito y la incorporación a colección son atómicos.
-  save.wallet.transactions.push({ id: `debit:${reference}`, type: 'debit', amount: price, reason: `Compra de ${pokemonId}`, reference, createdAt: now() });
+  save.wallet.transactions.push({ id: `debit:${reference}`, type: 'debit', amount: price, reason: `Compra de ${item.id}`, reference, createdAt: now() });
   save.wallet.balance -= price;
-  save.collection.pokemon.push({ id: pokemonId, source: 'shop', acquiredAt: now() });
+  save.collection.pokemon.push({ id: item.id, source: 'shop', acquiredAt: now() });
   save.updatedAt = now();
   writeRaw(save);
   return clone(save);
