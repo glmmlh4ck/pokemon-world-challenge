@@ -8,7 +8,8 @@ it('abre el saco de boxeo y permite lanzar un movimiento animado con Pikachu', a
   window.scrollTo = () => {};
   await import('../src/main.js');
   const $ = (s) => document.querySelector(s);
-  $('[data-act="go:practice"]').click();
+  $('[data-act="go:settings"]').click();
+  $('[data-act="practice"]').click();
   expect($('.practice-heading').textContent).toContain('Saco de boxeo');
   expect(document.querySelectorAll('.practice-move').length).toBeGreaterThan(400);
   $('[data-act="practiceMove:flamethrower"]').click();
