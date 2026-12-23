@@ -42,3 +42,27 @@ it('permite editar el perfil y muestra herramientas de exportación/importación
   $('[data-act="profileSave"]').click();
   expect(JSON.parse(localStorage.getItem('pwc.save')).profile).toMatchObject({ username: 'Nuevo nombre', avatarId: 'cintia' });
 });
+
+it('muestra las pestañas General, Colección y Logros, ordena la colección y explica cada logro', async () => {
+  localStorage.setItem('pwc.save', JSON.stringify({
+    schemaVersion: 1, profile: { username: 'Entrenador con nombre largo', avatarId: 'azul', createdAt: '2026-01-01T00:00:00.000Z' },
+    wallet: { balance: 35, transactions: [{ id: 'credit:daily:2026-12-23', type: 'credit', amount: 35, reason: 'Desafío diario', reference: 'daily:2026-12-23', createdAt: '2026-12-23T00:00:00.000Z' }] },
+    collection: { pokemon: [{ id: 'Pikachu', source: 'shop', acquiredAt: '2026-01-01' }, { id: 'Bulbasaur', source: 'shop', acquiredAt: '2026-01-01' }], avatars: [], music: [] },
+    progression: { regions: {} }, history: { battles: [] }, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z'
+  }));
+  await import('../src/main.js');
+  const $ = (s) => document.querySelector(s);
+  $('.header-player').click();
+  expect($('.profile-tabs').textContent).toContain('General');
+  expect($('.profile-tabs').textContent).toContain('Colección');
+  expect($('.profile-tabs').textContent).toContain('Logros');
+  $('[data-act="profileTab:collection"]').click();
+  expect([...document.querySelectorAll('[data-profile-pokemon] h3')].map(n => n.textContent)).toEqual(['Bulbasaur','Pikachu']);
+  $('[data-act="profileTab:achievements"]').click();
+  expect($('.achievement-card.is-earned').textContent).toContain('Nuevo entrenador');
+  $('[data-act="achievement:daily-1"]').click();
+  expect($('.achievement-detail').textContent).toContain('Gana un Desafío Diario');
+  $('[data-act="profileTab:general"]').click();
+  expect($('#profile-name').value).toBe('Entrenador con nombre largo');
+  expect($('[data-act="exportSave"]')).toBeTruthy();
+});
