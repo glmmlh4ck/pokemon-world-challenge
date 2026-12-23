@@ -438,9 +438,28 @@ Los Pokémon comprados se añaden a la colección permanente, pero siguen sujeto
 3. ¿Cuántos combates y qué criterio de clasificación tendrá la fase clasificatoria?
 4. ¿Se confirma el formato de 16 participantes, cuatro grupos de cuatro, para el cuadro principal?
 
+### 14.10 Dificultades de los torneos regionales
+
+Cada torneo regional ofrece cuatro niveles de dificultad, con identidad visual basada en las Poké Balls:
+
+| Dificultad | Nombre | Disponibilidad |
+|---|---|---|
+| Poké Ball | Fácil | Disponible desde el principio |
+| Super Ball | Normal | Disponible desde el principio |
+| Ultra Ball | Difícil | Disponible desde el principio |
+| Master Ball | Infernal | Oculta y bloqueada hasta cumplir el requisito de desbloqueo |
+
+**Desbloqueo de Master Ball:** el jugador debe ganar el torneo regional completo en las otras tres dificultades (Poké Ball, Super Ball y Ultra Ball). «Ganar el torneo completo» significa completar la campaña regional correspondiente, incluida la Liga y la victoria final; no cuentan victorias aisladas contra entrenadores.
+
+El progreso y el desbloqueo se registran de forma independiente para cada región. Por ejemplo, ganar las tres dificultades de Kanto desbloquea Master Ball en Kanto, pero no desbloquea Master Ball en Johto ni en ninguna otra región. Las tres dificultades iniciales se pueden completar en cualquier orden. Una vez conseguida una victoria válida en una dificultad, queda registrada permanentemente aunque el jugador repita posteriormente el torneo o pierda otro intento.
+
+La selección de dificultad y sus resultados forman parte de CampaignProgress y del guardado local/exportación JSON. La UI presenta Poké Ball, Super Ball y Ultra Ball desde el principio; Master Ball no aparece como opción seleccionable hasta desbloquearse en esa región.
+
+**La dificultad no cambia el motor de combate:** todos los niveles usan el mismo motor y reglas Gen 9. La diferencia se implementará mediante parámetros de dificultad configurables por datos, como la calidad/optimización de los equipos rivales y el nivel estratégico de la IA. La definición concreta de esos parámetros y su balance se realizará antes de implementar cada dificultad; no se deben alterar las reglas del motor para simular dificultad.
+
 ### 14.9 Registro de cambios
 
 | Fecha | Cambio |
 |---|---|
-| 23/12/2026 | Se define equipo inicial aleatorio permanente por región, motor Gen 9 universal, recompensa intermedia de 1 PB + curación, premio regional moderado, lista PWT curada por el propietario, guardado local con importación/exportación JSON y reglas estrictas de equipo temporal/curación en infinito. Se aprueba que todo el catálogo Pokémon sea comprable desde el principio, con precios variables y selección revisable posteriormente. |
+| 23/12/2026 | Se define equipo inicial aleatorio permanente por región, motor Gen 9 universal, recompensa intermedia de 1 PB + curación, premio regional moderado, lista PWT curada por el propietario, guardado local con importación/exportación JSON, reglas de equipo temporal/curación en infinito, catálogo Pokémon comprable desde el principio y cuatro dificultades regionales con desbloqueo independiente de Master Ball. |
 
