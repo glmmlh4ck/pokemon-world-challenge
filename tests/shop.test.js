@@ -13,11 +13,11 @@ describe('catálogo de la tienda Pokémon', () => {
     expect(catalog.find((item) => item.baseSpecies === 'Pikachu')?.id).toBe('Pikachu');
   });
 
-  it('marca como legendarias todas las formas de Mewtwo y asocia Kanto', () => {
+  it('mantiene Mewtwo normal como única entrada y lo asocia a Kanto', () => {
     const catalog = getShopCatalog();
     const mewtwo = catalog.filter((item) => item.name.startsWith('Mewtwo'));
-    expect(mewtwo.length).toBeGreaterThan(1);
-    expect(mewtwo.every((item) => item.legendary && item.regionId === 'kanto'), JSON.stringify(mewtwo.map((item) => ({ name: item.name, legendary: item.legendary, generation: item.generation, regionGeneration: item.regionGeneration, regionId: item.regionId })))).toBe(true);
+    expect(mewtwo.map((item) => item.id)).toEqual(['Mewtwo']);
+    expect(mewtwo.every((item) => item.legendary && item.regionId === 'kanto')).toBe(true);
   });
 
   it('bloquea la compra legendaria hasta cinco victorias completas de su región', () => {
