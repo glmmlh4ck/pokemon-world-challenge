@@ -56,6 +56,7 @@ it('recorrido completo de la interfaz: inicio → rival → configuración → c
 it('no muestra emblemas ni iniciales como sustituto de sprites ausentes', async () => {
   vi.resetModules();
   document.body.innerHTML = '<div id="app"></div>';
+  localStorage.setItem('pwc.save', JSON.stringify({ schemaVersion: 1, profile: { username: 'Test', avatarId: 'azul', createdAt: '2026-01-01T00:00:00.000Z' }, wallet: { balance: 0, transactions: [] }, collection: { pokemon: [], avatars: [], music: [] }, progression: { regions: {} }, history: { battles: [] }, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' }));
   window.scrollTo = () => {};
   await import('../src/main.js');
   document.querySelector('[data-act="go:dex"]').click();
