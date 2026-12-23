@@ -951,3 +951,16 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
  .daily-entry p,.regional-entry p{font-size:1rem;line-height:1.52}
  .daily-entry-button,.regional-entry-button{font-size:.9rem;padding:.68rem .78rem}
 }
+
+.daily-opponent{display:flex;align-items:center;gap:.75rem;margin:.7rem 0}
+.daily-opponent .av.big{width:62px;height:62px;flex:none}
+.daily-opponent>div{display:grid;gap:.18rem}
+.daily-opponent>div b{font-size:1.08rem}
+.daily-opponent>div small{color:var(--mut);font-size:.82rem}
+.daily-entry-copy{max-width:calc(100% - 112px)}
+.daily-countdown-line{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.65rem 0 .9rem;padding:.65rem .75rem;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--card) 72%,transparent);font-size:.82rem}
+.daily-countdown-line span{color:var(--mut)}
+.daily-countdown-line b{font-variant-numeric:tabular-nums;letter-spacing:.08em;font-size:1rem}
+.daily-rules{margin:.8rem 0}
+.daily-result-reward{padding:.75rem 1rem;border-radius:12px;background:color-mix(in srgb,#36a76b 12%,var(--card));border:1px solid color-mix(in srgb,#36a76b 30%,var(--line));font-weight:650}
+@media(max-width:640px){.daily-entry{align-items:flex-start;min-height:0}.daily-entry-copy{max-width:calc(100% - 74px)}.daily-entry-mark{width:68px;height:68px;border-radius:18px}.daily-entry-mark span{font-size:2rem}.daily-entry-mark small{font-size:.5rem}.daily-countdown-line{align-items:flex-start;flex-direction:column}.daily-entry-button{white-space:normal}}
