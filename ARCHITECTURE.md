@@ -468,7 +468,7 @@ La selección de dificultad y sus resultados forman parte de CampaignProgress y 
 
 ## 15 · Estado de implementación: perfil, persistencia, tienda y colección (23/12/2026)
 
-**PR de implementación:** [#23 — Implement player profile and local save foundation](https://github.com/glmmlh4ck/pokemon-world-challenge/pull/23). Esta sección describe el contenido de la primera entrega y se actualizará al fusionarla.
+**Perfil y persistencia:** [PR #23 — Implement player profile and local save foundation](https://github.com/glmmlh4ck/pokemon-world-challenge/pull/23). **Tienda y colección:** [PR #25 — Add Pokémon shop and permanent collection](https://github.com/glmmlh4ck/pokemon-world-challenge/pull/25). Esta sección recoge ambas entregas de la Fase 1.
 
 ### 15.1 Implementado en esta entrega
 
