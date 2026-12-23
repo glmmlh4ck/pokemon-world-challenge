@@ -27,7 +27,7 @@ it('muestra la cabecera compacta y las dos tarjetas principales del rediseño', 
   expect($('[data-act="go:settings"]')).toBeTruthy();
   expect($('.daily-entry h2').textContent).toContain('Desafío Diario');
   expect($('.regional-entry h2').textContent).toContain('Torneo Regional');
-  expect($('[data-act="go:trainers"]')).toBeTruthy();
+  expect($('[data-act="daily"]')).toBeTruthy();
   expect($('[data-act="go:regional"]')).toBeTruthy();
 });
 
