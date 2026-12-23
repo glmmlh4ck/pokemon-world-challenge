@@ -379,3 +379,67 @@ Cada fase requiere pruebas de dominio, integración y UI móvil. No se declara t
 |---|---|
 | 23/12/2026 | Añadido diseño de perfil, PB, campaña regional, progresión de colección, tienda, modo infinito, PWT clasificatorio y navegación secundaria. Decisiones D-19…D-30 aprobadas por el propietario; implementación pendiente. |
 
+
+
+---
+
+## 14 · Aclaraciones aprobadas por el propietario (23/12/2026)
+
+Esta sección resuelve y sustituye las preguntas abiertas de §13 cuando exista contradicción. No se modifica la base de combate.
+
+### 14.1 Equipo inicial de cada región
+
+La primera vez que el jugador inicia una campaña regional recibe automáticamente un equipo aleatorio de seis Pokémon de esa generación, todos en su fase evolutiva final. Ese equipo pasa a ser propiedad permanente del jugador y se conserva para siempre; no hay que comprarlo ni volver a conseguirlo. La aleatoriedad debe ser reproducible y guardarse en el estado de campaña para que recargar/importar no genere otro equipo.
+
+Cada región tiene su propio equipo inicial aleatorio. La selección se realiza desde un pool válido de esa generación y debe evitar especies/formas no permitidas. La campaña regional se juega con Pokémon de la generación correspondiente tanto para el jugador como para los rivales.
+
+La tienda de Pokémon es un sistema separado: comprar Pokémon no sustituye ni elimina los equipos regalados por iniciar una región.
+
+### 14.2 Motor de combate
+
+**Decisión cerrada:** todos los modos, incluidas las nueve campañas regionales, el PWT, el clasificatorio y el modo infinito, utilizan siempre el motor y las reglas de combate Gen 9 que usa actualmente el proyecto. Las restricciones regionales limitan qué Pokémon pueden formar parte de los equipos; no cambian la generación del motor ni cargan formatos históricos.
+
+### 14.3 Recompensas regionales
+
+Entre cada combate consecutivo de un torneo regional, al avanzar a la siguiente fase, el jugador recibe exactamente **1 PB** y el equipo se cura completamente. Esta es la recompensa base aprobada por ahora; no se añaden otros regalos entre combates hasta nueva decisión.
+
+Al ganar el torneo regional completo (incluida la Liga) se concede una recompensa única de PB de importe superior a las recompensas normales, descrita como **jugosa pero moderada**. El importe exacto queda para la fase de balance y debe ser configurable por datos. La recompensa de campeón se concede una sola vez por región y no se vuelve a pagar al recargar o repetir una pantalla de resultado.
+
+### 14.4 Participantes PWT
+
+El conjunto de participantes del PWT estará formado por los entrenadores que el propietario indique explícitamente. No se incluirán automáticamente todos los entrenadores del juego ni se asumirá que cada entrenador regional participa. La fase clasificatoria seleccionará quién entra al cuadro principal a partir de ese conjunto autorizado. Los equipos PWT son versiones reforzadas independientes de los equipos regionales, con Pokémon de cualquier generación y gimmicks Gen 9 soportados cuando se hayan definido para ese entrenador.
+
+### 14.5 Guardado local e intercambio de partidas
+
+La primera versión utilizará guardado local en el navegador, sin cuentas ni servidor. El jugador podrá **exportar e importar su partida completa en JSON** desde Ajustes.
+
+El JSON incluirá versión de esquema, perfil, saldo y transacciones PB, colección, equipos regionales, progreso, tienda/desbloqueos, historial necesario y estado de modos. La importación debe validar estructura, versión, tipos, rangos e integridad antes de sustituir el guardado actual; mostrar un resumen y pedir confirmación; conservar una copia de seguridad previa y rechazar archivos corruptos o incompatibles sin destruir la partida existente. La exportación/importación no debe permitir duplicar recompensas ni generar compras gratuitas: el archivo representa la partida completa, no una operación para fusionar saldos.
+
+### 14.6 Modo infinito: equipo temporal y curación
+
+El equipo entregado al iniciar una expedición es temporal y pertenece exclusivamente a esa expedición. **Nada de lo obtenido o utilizado durante el modo infinito pasa a la colección permanente**, excepto los PB ganados, que sí se añaden al monedero del jugador.
+
+La única curación permitida durante la expedición ocurre después de derrotar al miniboss del quinto combate y los minibosses sucesivos en cada múltiplo de cinco. No se permite curar al equipo después de los combates normales. El modo termina al perder un combate o al abandonar voluntariamente. Los PB ya confirmados se conservan; el equipo temporal, objetos y cualquier otro progreso de la expedición se descartan al finalizar.
+
+La recompensa en PB de los minibosses debe registrarse de forma idempotente y persistir incluso si se cierra la página inmediatamente después de cobrarla.
+
+### 14.7 Recomendación de diseño para el catálogo de Pokémon de la tienda
+
+**Propuesta recomendada, pendiente de aprobación explícita:** mostrar el catálogo completo de Pokémon para que el jugador pueda descubrir y consultar todas las especies, pero permitir comprar por defecto solo Pokémon en su fase evolutiva final. Añadir excepciones seleccionadas para Pokémon de una sola fase evolutiva y casos especiales aprobados manualmente. Las formas y variantes deben tener identificadores propios cuando corresponda.
+
+Esta política evita que el jugador compre una fase básica que luego tenga que evolucionar para competir, mantiene una tienda útil y no oculta el catálogo global. La excepción debe ser una lista de datos revisable, no condiciones dispersas por el código. Los Pokémon comprados se añaden a la colección permanente, pero siguen sujetos a las restricciones de generación de la campaña regional; podrán usarse en PWT/infinito solo según las reglas de esos modos.
+
+### 14.8 Preguntas que siguen pendientes
+
+1. ¿Se aprueba la política recomendada de tienda: catálogo completo visible, compras limitadas por defecto a fases finales, con excepciones para especies de una sola fase y casos especiales?
+2. ¿Cuál será el importe exacto de PB por ganar cada torneo regional y por derrotar minibosses?
+3. ¿Qué lista concreta de entrenadores designa el propietario para el PWT y cuáles entran en la fase clasificatoria?
+4. ¿Cuántos combates y qué criterio de clasificación tendrá la fase clasificatoria?
+5. ¿Se confirma el formato de 16 participantes, cuatro grupos de cuatro, para el cuadro principal?
+
+### 14.9 Registro de cambios
+
+| Fecha | Cambio |
+|---|---|
+| 23/12/2026 | Se define equipo inicial aleatorio permanente por región, motor Gen 9 universal, recompensa intermedia de 1 PB + curación, premio regional moderado, lista PWT curada por el propietario, guardado local con importación/exportación JSON y reglas estrictas de equipo temporal/curación en infinito. Se añade recomendación de catálogo de tienda pendiente de aprobación. |
+
