@@ -1,0 +1,41 @@
+// @vitest-environment jsdom
+import { beforeEach, expect, it, vi } from 'vitest';
+
+beforeEach(() => {
+  localStorage.clear();
+  vi.resetModules();
+  document.body.innerHTML = '<div id="app"></div>';
+  window.scrollTo = () => {};
+});
+
+it('obliga a crear el perfil al iniciar y guarda nombre y avatar', async () => {
+  await import('../src/main.js');
+  const $ = (s) => document.querySelector(s);
+  expect($('.profile-heading h1').textContent).toContain('Comienza tu aventura');
+  expect($('#profile-name')).toBeTruthy();
+  $('#profile-name').value = 'Entrenador';
+  $('[data-act="avatar:lance"]').click();
+  expect($('[data-act="avatar:lance"]').classList.contains('selected')).toBe(true);
+  $('[data-act="profileSave"]').click();
+  expect($('.home-player-card').textContent).toContain('Entrenador');
+  expect($('.header-account').textContent).toContain('0 PB');
+  expect(JSON.parse(localStorage.getItem('pwc.save')).profile).toMatchObject({ username: 'Entrenador', avatarId: 'lance' });
+});
+
+it('permite editar el perfil y muestra herramientas de exportación/importación', async () => {
+  localStorage.setItem('pwc.save', JSON.stringify({
+    schemaVersion: 1, profile: { username: 'Player', avatarId: 'azul', createdAt: '2026-01-01T00:00:00.000Z' },
+    wallet: { balance: 0, transactions: [] }, collection: { pokemon: [], avatars: [], music: [] },
+    progression: { regions: {} }, history: { battles: [] }, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z'
+  }));
+  await import('../src/main.js');
+  const $ = (s) => document.querySelector(s);
+  $('[data-act="go:profile"]').click();
+  expect($('#profile-name').value).toBe('Player');
+  expect($('[data-act="exportSave"]')).toBeTruthy();
+  expect($('#save-import')).toBeTruthy();
+  $('#profile-name').value = 'Nuevo nombre';
+  $('[data-act="avatar:cintia"]').click();
+  $('[data-act="profileSave"]').click();
+  expect(JSON.parse(localStorage.getItem('pwc.save')).profile).toMatchObject({ username: 'Nuevo nombre', avatarId: 'cintia' });
+});
