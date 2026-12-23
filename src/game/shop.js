@@ -59,6 +59,8 @@ export function getShopCatalog() {
     return {
       id: pokemon.name,
       name: pokemon.name,
+      forme: pokemon.forme || '',
+      baseSpecies: pokemon.baseSpecies,
       sprite: pokemon.sprite,
       types: pokemon.types,
       generation,
