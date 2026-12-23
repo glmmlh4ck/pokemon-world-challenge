@@ -65,7 +65,7 @@ export function getLegendaryWins(save, regionId) {
 }
 
 export function getShopItemState(item, save) {
-  const owned = save.collection.pokemon.some((entry) => entry.id === item.id);
+  const owned = save.collection.pokemon.some((entry) => normalizeSpecies(entry.id) === normalizeSpecies(item.id));
   const wins = item.legendary ? getLegendaryWins(save, item.regionId) : 0;
   const locked = item.legendary && wins < 5;
   const affordable = save.wallet.balance >= item.price;
