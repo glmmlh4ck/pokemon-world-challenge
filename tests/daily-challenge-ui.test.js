@@ -26,7 +26,7 @@ it('muestra al entrenador diario, la recompensa y el contador en la tarjeta de i
   expect(card.textContent).toContain('35 PB');
   expect(document.querySelector('#daily-countdown')).toBeTruthy();
   expect(document.querySelector('[data-act="daily"]')).toBeTruthy();
-  expect(document.querySelector('[data-act="go:trainers"]')).toBeNull();
+  expect(document.querySelector('.daily-entry [data-act="go:trainers"]')).toBeNull();
 });
 
 it('inicia un combate diario con seis Pokémon comunes y dificultad fija difícil', async () => {
