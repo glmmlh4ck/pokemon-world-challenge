@@ -6,7 +6,8 @@ import { describeTeam, createBattle, spriteKey, allSpriteKeys, allPokemonDex, mo
 import { BASE, idOf } from '../services/sprites.js';
 import { translate } from '../engine/log.js';
 import { saveResult, loadResults } from '../game/storage.js';
-import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave, importSave as importPlayerSave, validateSave, getSaveSummary, purchasePokemon } from '../game/account.js';
+import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave, importSave as importPlayerSave, validateSave, getSaveSummary, purchasePokemon, creditPB } from '../game/account.js';
+import { getDailyChallenge, millisecondsUntilMadridReset } from '../game/daily.js';
 import { getShopCatalog, getShopItemState } from '../game/shop.js';
 import { snap, applyFx } from '../game/playback.js';
 import { loadSettings, saveSettings, applyTheme } from '../services/settings.js';
@@ -19,7 +20,7 @@ const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', profile: null, profileName: '', avatarSelection: null, pendingImport: null, dexSearch: '', shopSearch: '', collectionSearch: '', shopGeneration: 'all', shopFilter: 'all', shopPage: 0, shopMessage: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, trainer: null, level: 3, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
+const S = { route: 'home', dailyMode: false, dailyDate: null, profile: null, profileName: '', avatarSelection: null, pendingImport: null, dexSearch: '', shopSearch: '', collectionSearch: '', shopGeneration: 'all', shopFilter: 'all', shopPage: 0, shopMessage: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, trainer: null, level: 3, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const POKEMON_CRY_NUMBERS = new Map(allPokemonDex().map((p) => [toID(p.name), p.num]));
 const cryNumber = (species) => POKEMON_CRY_NUMBERS.get(toID(species)) || POKEMON_CRY_NUMBERS.get(toID(String(species).split('-')[0])) || 0;
@@ -37,7 +38,7 @@ const randomBattleBackground = (previous) => {
   const options = BATTLE_BACKGROUNDS.filter((name) => name !== previous);
   return options[Math.floor(Math.random() * options.length)];
 };
-let root, timer = null;
+let root, timer = null, dailyClock = null;
 
 const emb = (types, txt, big) => `<span class="emb ${big ? 'big' : ''}" style="--a:${TC[types[0]] || '#667'};--b:${TC[types[1] || types[0]] || '#667'}">${esc(txt)}</span>`;
 const tags = (ty) => ty.map((x) => `<i style="background:${TC[x]}">${TES[x] || x}</i>`).join('');
@@ -119,16 +120,22 @@ const VIEWS = {
   home: () => {
     const rs = loadResults();
     const save = loadSave();
-    return `<section class="card home-player-card"><div>${av(TRAINERS.find((x) => x.id === save.profile?.avatarId) || TRAINERS[0], true)}<div><b>${esc(save.profile?.username || 'Entrenador')}</b><small>Tu aventura · ${save.wallet.balance} PB</small></div></div><button class="btn sec" data-act="go:profile">Mi perfil</button></section>
-    <section class="daily-entry card" aria-labelledby="daily-entry-title">
-      <div class="daily-entry-copy"><span class="regional-kicker">TU DESAFÍO DIARIO</span><h2 id="daily-entry-title">🏆 Desafío Diario</h2><p>Completa el desafío diario, acumula puntos de batalla y demuestra que eres el mejor entrenador hoy.</p><button class="btn daily-entry-button" data-act="go:trainers">Realizar desafío <span aria-hidden="true">→</span></button></div>
+    const daily = getDailyChallenge();
+    const completed = save.wallet.transactions.some((tx) => tx.reference === \`daily:\${daily.dateKey}\` && tx.type === 'credit');
+    return \`<section class="card home-player-card"><div>\${av(TRAINERS.find((x) => x.id === save.profile?.avatarId) || TRAINERS[0], true)}<div><b>\${esc(save.profile?.username || 'Entrenador')}</b><small>Tu aventura · \${save.wallet.balance} PB</small></div></div><button class="btn sec" data-act="go:profile">Mi perfil</button></section>
+    <section class="daily-entry card" aria-labelledby="daily-entry-title" data-daily-date="\${daily.dateKey}">
+      <div class="daily-entry-copy"><span class="regional-kicker">DESAFÍO GLOBAL · HOY</span><h2 id="daily-entry-title">🏆 Desafío Diario</h2>
+      <div class="daily-opponent">\${av(daily.trainer, true)}<div><b>\${esc(daily.trainer.nombre)}</b><small>\${esc(daily.trainer.clase || daily.trainer.region || 'Entrenador Pokémon')}</small></div></div>
+      <p>El mismo equipo aleatorio de seis Pokémon para todos. Dificultad difícil · Recompensa: <b>35 PB</b>.</p>
+      <div class="daily-countdown-line"><span>\${completed ? '✓ Recompensa conseguida hoy' : 'Tiempo para el siguiente desafío'}</span><b id="daily-countdown">--:--:--</b></div>
+      <button class="btn daily-entry-button" data-act="daily">\${completed ? 'Volver a combatir' : 'Aceptar desafío'} <span aria-hidden="true">→</span></button></div>
       <div class="daily-entry-mark" aria-hidden="true"><span>🏆</span><small>DIARIO</small></div>
     </section>
     <section class="regional-entry card" aria-labelledby="regional-entry-title">
       <div class="regional-entry-copy"><span class="regional-kicker">TU AVENTURA COMIENZA AQUÍ</span><h2 id="regional-entry-title">🏆 Torneo Regional</h2><p>Recorre las nueve regiones Pokémon, conquista sus Ligas y escribe tu propia historia.</p><button class="btn regional-entry-button" data-act="go:regional">Explorar torneos <span aria-hidden="true">→</span></button></div>
       <div class="regional-entry-mark" aria-hidden="true"><span>🏆</span><small>9 REGIONES</small></div>
     </section>
-    ${rs.length ? `<h2 style="margin-top:1.4rem">${t('home.recent')}</h2><div class="grid">${rs.slice(0, 6).map((r) => `<div class="card"><b class="${r.win ? 'win' : 'lose'}">${r.win ? t('res.win') : t('res.lose')}</b> vs ${esc(r.trainer)}<br><small>${t('lvl.' + r.level)} · ${r.turns} turnos</small></div>`).join('')}</div>` : ''}`;
+    \${rs.length ? \`<h2 style="margin-top:1.4rem">\${t('home.recent')}</h2><div class="grid">\${rs.slice(0, 6).map((r) => \`<div class="card"><b class="\${r.win ? 'win' : 'lose'}">\${r.win ? t('res.win') : t('res.lose')}</b> vs \${esc(r.trainer)}<br><small>\${t('lvl.' + r.level)} · \${r.turns} turnos</small></div>\`).join('')}</div>\` : ''}\`;
   },
   regional: () => `
     <section class="regional-heading">
@@ -220,9 +227,11 @@ const VIEWS = {
   },
   setup: () => {
     const x = S.trainer;
-    return `<h1>${t('set.title')}</h1><div class="card difficulty-card"><h3>${t('set.diff')}</h3><div class="difficulty-description"><b>${t('lvl.' + S.level)}</b><span>${t('lvl.d' + S.level)}</span></div><div class="lvls">${LEVELS.map((l) => `<button class="difficulty-choice ${l.id === 6 ? 'inf' : ''} ${l.id === S.level ? 'on' : ''}" data-act="lvl:${l.id}" aria-label="${t('lvl.' + l.id)}" aria-pressed="${l.id === S.level}"><b>${l.id}</b><small>${t('lvl.' + l.id)}</small></button>`).join('')}</div><small class="difficulty-note">Todos los Pokémon combatirán al nivel 50. La dificultad modifica la IA y los IVs/EVs de ambos equipos.</small></div>
-    <div class="teams" style="margin-top:1rem"><div class="card"><div class="row"><h3 style="flex:1">${t('set.mine')}</h3><button class="btn sec" data-act="reroll">${t('set.reroll')}</button></div>${editableTeamList(S.team)}</div><div class="card"><h3>${t('set.foe')}: ${esc(x.nombre)}</h3>${teamList(S.foeTeam || trainerTeam(x, S.level))}</div></div>
-    <p style="text-align:center"><button class="btn" data-act="start">${t('set.go')}</button></p>`;
+    const dailyIntro = S.dailyMode ? '<div class="shop-notice daily-rules"><b>Desafío global de hoy</b><br>Equipo temporal idéntico para todos · Dificultad difícil · 35 PB por la primera victoria.</div>' : '';
+    const difficulty = S.dailyMode ? '<div class="card difficulty-card"><b>Dificultad: Difícil</b><p>La dificultad y los equipos son iguales para todos.</p></div>' : \`<div class="card difficulty-card"><h3>\${t('set.diff')}</h3><div class="difficulty-description"><b>\${t('lvl.' + S.level)}</b><span>\${t('lvl.d' + S.level)}</span></div><div class="lvls">\${LEVELS.map((l) => \`<button class="difficulty-choice \${l.id === 6 ? 'inf' : ''} \${l.id === S.level ? 'on' : ''}" data-act="lvl:\${l.id}" aria-label="\${t('lvl.' + l.id)}" aria-pressed="\${l.id === S.level}"><b>\${l.id}</b><small>\${t('lvl.' + l.id)}</small></button>\`).join('')}</div><small class="difficulty-note">Todos los Pokémon combatirán al nivel 50. La dificultad modifica la IA y los IVs/EVs de ambos equipos.</small></div>\`;
+    return \`<h1>\${S.dailyMode ? '🏆 Desafío Diario' : t('set.title')}</h1>\${dailyIntro}\${difficulty}
+    <div class="teams" style="margin-top:1rem"><div class="card"><div class="row"><h3 style="flex:1">\${S.dailyMode ? 'Tu equipo diario (temporal)' : t('set.mine')}</h3>\${S.dailyMode ? '' : \`<button class="btn sec" data-act="reroll">\${t('set.reroll')}</button>\`}</div>\${S.dailyMode ? teamList(S.team) : editableTeamList(S.team)}</div><div class="card"><h3>\${t('set.foe')}: \${esc(x.nombre)}</h3>\${teamList(S.foeTeam || trainerTeam(x, S.level))}</div></div>
+    <p style="text-align:center"><button class="btn" data-act="start">\${t('set.go')}</button> \${S.dailyMode ? '<button class="btn sec" data-act="go:home">Volver</button>' : ''}</p>\`;
   },
   battle: () => {
     const s = S.battle.state(), P = S.play, ac = (a) => a.find((p) => p.active) || a[0];
@@ -312,7 +321,8 @@ const VIEWS = {
   },
   settings: () => `<section class="settings-screen"><div class="profile-heading"><span class="regional-kicker">TU PARTIDA</span><h1>⚙️ Ajustes</h1><p>Personaliza la experiencia y gestiona tus datos.</p></div><div class="card settings-links"><button class="btn sec" data-act="go:profile">👤 Mi perfil y guardado</button><button class="btn sec" data-act="go:dex">📖 Pokédex de sprites</button><button class="btn sec" data-act="practice">🥊 Saco de boxeo</button></div><h2>Preferencias</h2>${cfgPanel()}</section>`,
   sprites: () => { setTimeout(runAudit, 0); return `<h1>Comprobación de sprites</h1><div class="card" id="audit">Comprobando…</div><p><small>Carpeta: ${BASE}</small></p>`; },
-  result: () => { const r = S.result; const victors = r.win ? (r.team || []) : []; return `<div class="card res"><h1 class="${r.win ? 'win' : 'lose'}">${r.win ? t('res.win') : t('res.lose')}</h1>${r.win ? `<div class="victory-trainer">${av(S.trainer, true)}<div><h2>${esc(S.trainer.nombre)}</h2><b class="victory-difficulty">${t('lvl.' + r.level)}</b><small>Entrenador derrotado</small></div></div><h3 class="victory-title">¡Equipo ganador!</h3><div class="victory-team">${victors.length ? victors.map((p) => `<div class="victory-mon">${pk(p.species, p.types || [], 'minis')}<b>${esc(nm('species', p.species))}</b></div>`).join('') : '<small>¡Victoria!</small>'}</div>` : `<p>${esc(S.trainer.nombre)} · ${t('lvl.' + r.level)}</p>`}<div class="stats"><div><b>${r.turns}</b><small>Turnos</small></div><div><b>${r.kos}/6</b><small>Rivales vencidos</small></div><div><b>${r.left}/6</b><small>Tus Pokémon en pie</small></div></div><button class="btn" data-act="again">${t('res.again')}</button> <button class="btn sec" data-act="go:home">${t('res.home')}</button></div>`; },
+  result: () => { const r = S.result; const victors = r.win ? (r.team || []) : []; return \`<div class="card res"><h1 class="\${r.win ? 'win' : 'lose'}">\${r.win ? t('res.win') : t('res.lose')}</h1>\${r.win ? \`<div class="victory-trainer">\${av(S.trainer, true)}<div><h2>\${esc(S.trainer.nombre)}</h2><b class="victory-difficulty">\${S.dailyMode ? 'Desafío diario · Difícil' : t('lvl.' + r.level)}</b><small>Entrenador derrotado</small></div></div><h3 class="victory-title">¡Equipo ganador!</h3><div class="victory-team">\${victors.length ? victors.map((p) => \`<div class="victory-mon">\${pk(p.species, p.types || [], 'minis')}<b>\${esc(nm('species', p.species))}</b></div>\`).join('') : '<small>¡Victoria!</small>'}</div>\` : \`<p>\${esc(S.trainer.nombre)} · \${S.dailyMode ? 'Desafío diario · Difícil' : t('lvl.' + r.level)}</p>\`}\${S.dailyMode ? \`<p class="daily-result-reward">\${r.dailyReward ? '🎉 ¡Has conseguido los 35 PB de hoy!' : r.win ? 'Ya habías conseguido la recompensa diaria. ¡Puedes volver a intentarlo!' : 'Vuelve a intentarlo cuando quieras. La recompensa es de 35 PB por la primera victoria.'}</p>\` : ''}<div class="stats"><div><b>\${r.turns}</b><small>Turnos</small></div><div><b>\${r.kos}/6</b><small>Rivales vencidos</small></div><div><b>\${r.left}/6</b><small>Tus Pokémon en pie</small></div></div><button class="btn" data-act="again">\${S.dailyMode ? 'Repetir desafío' : t('res.again')}</button> <button class="btn sec" data-act="go:home">\${t('res.home')}</button></div>\`; },
+
 };
 
 async function runAudit() {
@@ -510,8 +520,9 @@ const ACTIONS = {
     act('move 1');
   },
   choosePractice: () => go('practice'),
-  pick: (id) => { S.trainer = TRAINERS.find((x) => x.id === id); S.team = newPlayerTeam(S.level); S.foeTeam = trainerTeam(S.trainer, S.level); S.teamSelection = null; go('setup'); },
-  lvl: (n) => { S.level = +n; S.team = prepareTeamStats(S.team, S.level, true); S.foeTeam = trainerTeam(S.trainer, S.level, S.foeTeam); S.teamSelection = null; render(); }, reroll: () => { S.team = newPlayerTeam(S.level); S.teamSelection = null; render(); },
+  pick: (id) => { S.dailyMode = false; S.dailyDate = null; S.trainer = TRAINERS.find((x) => x.id === id); S.team = newPlayerTeam(S.level); S.foeTeam = trainerTeam(S.trainer, S.level); S.teamSelection = null; go('setup'); },
+  daily: () => { const challenge = getDailyChallenge(); S.dailyMode = true; S.dailyDate = challenge.dateKey; S.level = 3; S.trainer = challenge.trainer; S.team = newPlayerTeam(3, challenge.teamSeed); S.foeTeam = trainerTeam(S.trainer, 3); S.teamSelection = null; go('setup'); },
+  lvl: (n) => { if (S.dailyMode) return; S.level = +n; S.team = prepareTeamStats(S.team, S.level, true); S.foeTeam = trainerTeam(S.trainer, S.level, S.foeTeam); S.teamSelection = null; render(); }, reroll: () => { if (S.dailyMode) return; S.team = newPlayerTeam(S.level); S.teamSelection = null; render(); },
   start: () => {
     S.background = randomBattleBackground(S.background);
     S.foeMovesUsed = {}; S.ashBond = { me: null, foe: null }; S.inspect = null;
@@ -524,15 +535,28 @@ const ACTIONS = {
   forfeit: () => finish(false), skip, cfg: () => { S.showCfg = !S.showCfg; render(); },
   speed: (n) => { S.cfg.speed = +n; saveSettings(S.cfg); render(); }, theme: (k) => { S.cfg.theme = k; saveSettings(S.cfg); applyTheme(k); render(); },
   result: () => { const s = S.battle.state(); finish(s.winner !== S.trainer.nombre); },
-  again: () => { S.team = newPlayerTeam(S.level); S.foeTeam = trainerTeam(S.trainer, S.level); S.teamSelection = null; go('setup'); },
+  again: () => { if (S.dailyMode) { const challenge = getDailyChallenge(); if (challenge.dateKey !== S.dailyDate) { ACTIONS.daily(); return; } S.team = newPlayerTeam(3, challenge.teamSeed); S.foeTeam = trainerTeam(challenge.trainer, 3); S.trainer = challenge.trainer; S.level = 3; S.teamSelection = null; go('setup'); return; } S.team = newPlayerTeam(S.level); S.foeTeam = trainerTeam(S.trainer, S.level); S.teamSelection = null; go('setup'); },
 };
 function finish(win) {
   const s = S.battle.state();
   S.result = { win, level: S.level, trainer: S.trainer.nombre, turns: s.turn, kos: s.foe.filter((p) => p.fainted).length, left: s.me.filter((p) => !p.fainted).length, team: win ? s.me.map((p) => ({ species: p.species, types: p.types || [], fainted: p.fainted })) : [] };
+  if (S.dailyMode && win) { try { const alreadyPaid = loadSave().wallet.transactions.some((tx) => tx.reference === `daily:${S.dailyDate}`); if (!alreadyPaid) { creditPB(35, 'Primera victoria del Desafío Diario', `daily:${S.dailyDate}`); S.result.dailyReward = true; } } catch (error) { S.result.dailyRewardError = error.message; } }
   saveResult(S.result); go('result');
+}
+function updateDailyCountdown() {
+  if (!root) return;
+  const card = root.querySelector('.daily-entry[data-daily-date]');
+  if (!card) return;
+  const challenge = getDailyChallenge();
+  if (card.dataset.dailyDate !== challenge.dateKey) { render(); return; }
+  const total = Math.floor(millisecondsUntilMadridReset() / 1000);
+  const label = root.querySelector('#daily-countdown');
+  if (label) label.textContent = \`\${String(Math.floor(total / 3600)).padStart(2, '0')}:\${String(Math.floor((total % 3600) / 60)).padStart(2, '0')}:\${String(total % 60).padStart(2, '0')}\`;
 }
 export function mountApp(el) {
   root = el; applyTheme(S.cfg.theme);
+  if (dailyClock) clearInterval(dailyClock);
+  dailyClock = setInterval(updateDailyCountdown, 1000);
   const saved = loadSave(); S.profile = saved.profile; S.profileName = saved.profile?.username || ''; S.avatarSelection = saved.profile?.avatarId || TRAINERS[0]?.id;
   if (!S.profile) S.route = 'profile';
   loadAnimationCatalog(`${import.meta.env.BASE_URL}animations/animations.json`).then((catalog) => { S.animationCatalog = catalog; }).catch(() => { S.animationCatalog = []; });
