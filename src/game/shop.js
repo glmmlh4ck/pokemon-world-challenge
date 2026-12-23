@@ -22,8 +22,7 @@ Victini Cobalion Terrakion Virizion Tornadus Thundurus Reshiram Zekrom Landorus 
 Xerneas Yveltal Zygarde Diancie Hoopa Volcanion
 Type-Null Silvally Tapu-Koko Tapu-Lele Tapu-Bulu Tapu-Fini Cosmog Cosmoem Solgaleo Lunala Necrozma Magearna Marshadow Zeraora Meltan Melmetal
 Zacian Zamazenta Eternatus Kubfu Urshifu Zarude Regieleki Regidrago Glastrier Spectrier Calyrex
-Enamorus Wo-Chien Chien-Pao Ting-Lu Chi-Yu Koraidon Miraidon Walking-Wake Iron-Leaves
-Wo-Chien Chien-Pao Ting-Lu Chi-Yu
+Enamorus Wo-Chien Chien-Pao Ting-Lu Chi-Yu Koraidon Miraidon Ogerpon Terapagos Okidogi Munkidori Fezandipiti Pecharunt
 `.trim().split(/\s+/).map(normalizeSpecies));
 
 export const isLegendaryFamily = (pokemon) => LEGENDARY_FAMILIES.has(normalizeSpecies(pokemon.baseSpecies || pokemon.name));
