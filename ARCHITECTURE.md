@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | **Proyecto** | Pokémon World Challenge |
-| **Estado actual** | **v0.3: combate por pasos con x2, Ajustes, fuente de píxel y texto de efectos (sobre la pantalla rediseñada de v0.2). Base v0.1: primera versión jugable (Cintia, 6 dificultades, equipo aleatorio, combate real 6v6 en Gen 9, sin mecánicas especiales).** |
-| **Última actualización** | 20/12/2026 |
+| **Estado actual** | **v0.4: diseño aprobado de progresión y modos de juego (perfil local, PB, campaña regional, PWT clasificatorio, modo infinito y tienda); pendiente de implementación. La base de combate existente continúa siendo Gen 9.** |
+| **Última actualización** | 23/12/2026 |
 | **Informe base** | [`AUDITORIA.md`](./AUDITORIA.md) |
 
 ---
@@ -194,3 +194,272 @@ Detalle en `AUDITORIA.md` §8.2 y Anexo A.
 | 20/12/2026 | Decisión del propietario: base única Gen 9. D-03 sustituida; añadidas D-16, D-17, D-18, R-08…R-10 y Q-09. Verificado Dinamax parcial en Gen 9 y equipo de Cintia en Gen 9 (AUDITORIA §12). |
 | 20/12/2026 | Autorizada la copia de código del original (D-15). Añadida tabla de código candidato en AUDITORIA §6.1. |
 | 20/12/2026 | Creación. Auditoría completada. Sin código de implementación. Pendiente de revisión y aprobación. |
+
+
+---
+
+## 13 · Actualización 23/12/2026: arquitectura de progresión y modos de juego
+
+**Estado:** diseño funcional aprobado por el propietario; todavía no implementado. Esta sección amplía la arquitectura técnica sin autorizar cambios en el motor de combate ni en la interfaz hasta que se planifique su implementación por fases.
+
+### 13.1 Decisiones de producto aprobadas
+
+| ID | Decisión | Estado |
+|---|---|---|
+| D-19 | Al iniciar una partida se elige un nombre de usuario. | **Aprobada** |
+| D-20 | El jugador elige un entrenador como avatar; podrá desbloquear más avatares/skins en la tienda. | **Aprobada** |
+| D-21 | Moneda persistente: PB (Puntos de Batalla), obtenidos por victorias y recompensas de modos. | **Aprobada** |
+| D-22 | Campaña regional secuencial: Kanto → Johto → Hoenn → Sinnoh → Teselia → Kalos → Alola → Galar → Paldea. Cada región se desbloquea al completar la anterior. | **Aprobada** |
+| D-23 | En una campaña regional, jugador y rivales solo pueden usar Pokémon cuya generación de debut corresponda a esa región. | **Aprobada** |
+| D-24 | La colección inicial y el acceso a Pokémon de campaña están limitados por progreso; no se entrega desde el inicio todo el catálogo regional. | **Aprobada** |
+| D-25 | Entre combates de campaña habrá una etapa de preparación con curación y uso/gestión de objetos y recompensas. | **Aprobada** |
+| D-26 | Tras completar todas las regiones se desbloquea el PWT. Antes de su cuadro principal habrá una fase clasificatoria. | **Aprobada** |
+| D-27 | En el PWT se simulan automáticamente los combates ajenos al jugador; victoria = 3 puntos y derrota = 0. En grupos se clasifican los dos primeros. | **Aprobada** |
+| D-28 | Modo infinito: equipo aleatorio, combates consecutivos, miniboss cada cinco victorias/combates según la regla final; perder o abandonar termina la expedición. | **Aprobada con detalle de regla pendiente** |
+| D-29 | Tienda con Pokémon, música de combate, avatares/skins de entrenador y otros artículos definidos por catálogo. | **Aprobada** |
+| D-30 | Pokédex y Boxeo se ocultan de la navegación principal y solo se accede a ellos desde Ajustes. | **Aprobada** |
+
+**Decisión anterior sustituida:** D-09 (equipo del jugador completamente aleatorio como regla general) queda sustituida para la campaña por D-23/D-24. El generador aleatorio sigue siendo útil para el modo infinito y para modos de prueba. No se elimina.
+
+### 13.2 Arquitectura lógica ampliada
+
+Se mantienen las capas existentes y se amplía `game/` con subdominios explícitos. Las pantallas no contienen reglas de economía, progreso ni clasificación.
+
+```
+src/
+  ui/
+    screens/       perfil, inicio, mapa regional, preparación, tienda,
+                   clasificatorio, grupos PWT, eliminatorias, infinito, ajustes
+    components/    cabecera de perfil, PB, tarjetas, tablas, diálogos
+  game/
+    profile/       creación de partida, nombre, avatar y desbloqueos
+    progression/   estado de campaña, regiones, hitos y recompensas
+    roster/        colección, elegibilidad regional y equipos activos
+    economy/       saldo PB, precios, compras y libro de transacciones
+    campaign/      secuencia de gimnasios, Liga y descanso entre combates
+    pwt/           clasificación, sorteo, grupos, simulación y eliminatorias
+    infinite/      expedición, semilla, contador, minibosses y salida
+    shop/          catálogo, disponibilidad, propiedad y compras
+    save/          esquema, migraciones, validación y recuperación
+  engine/          motor de combate existente; sin lógica de progresión
+  ai/              IA de combate existente
+  data/
+    regions/       orden, reglas y hitos de cada región
+    trainers/      personajes y equipos canónicos/adaptados
+    rewards/       recompensas por hito y dificultad
+    shop/          artículos, costes y requisitos
+    pwt/           reglas de clasificatorio y formato de torneo
+  services/
+    storage/       adaptador de persistencia local
+    audio/         catálogo/reproducción de música
+    assets/        sprites y recursos
+```
+
+Dependencias: `ui → game → engine/ai/data/services`. Los módulos de economía y progresión nunca importan la UI ni manipulan directamente el estado interno de Showdown. El motor solo recibe un combate ya configurado y devuelve el resultado/eventos; `game/` decide qué significa ese resultado para la partida.
+
+### 13.3 Modelo de partida y persistencia
+
+La partida se guarda como un documento versionado, independiente de la sesión de combate. Como primera entrega se propone persistencia local en el navegador (IndexedDB, con un adaptador para poder sustituirla). No se introduce backend ni cuenta online en esta fase. Consecuencia: el progreso queda asociado a ese navegador/dispositivo; sincronización entre dispositivos, recuperación en la nube y clasificación global requerirían backend y quedan fuera de alcance hasta aprobarse.
+
+Entidades conceptuales:
+
+- `PlayerProfile`: `username`, `avatarId`, fecha de creación y preferencias de perfil.
+- `Wallet`: saldo PB y libro inmutable de transacciones (ganancia/gasto, cantidad, motivo, referencia y fecha). El saldo se deriva o se verifica contra el libro para evitar compras duplicadas.
+- `Collection`: Pokémon desbloqueados/poseídos, objetos, pistas musicales y avatares. Distinguir propiedad permanente de disponibilidad temporal.
+- `CampaignProgress`: región actual, regiones completadas, hitos superados, combate actual y estado de preparación.
+- `RegionalRoster`: Pokémon disponibles para esa región y equipos preparados. La elegibilidad se valida al guardar y justo antes de iniciar cada combate.
+- `PWTProgress`: clasificatorio, participantes clasificados, edición del torneo, grupos, calendario, resultados, puntos y cuadro eliminatorio.
+- `InfiniteRun`: semilla, equipo asignado, victorias/combates, minibosses, recompensas y estado (activa, abandonada o perdida).
+- `BattleRecord`: entrenador rival, modo, región, equipos, resultado, PB concedidos, semilla y versión del motor.
+
+Reglas de integridad:
+
+1. Cada partida tiene `schemaVersion`; las migraciones son explícitas, encadenadas y probadas con fixtures de versiones anteriores.
+2. Una recompensa tiene un identificador de origen único. Reprocesar un resultado no puede conceder PB dos veces.
+3. Una compra y su débito PB se guardan en una única transacción lógica; si falla una parte, no se aplica ninguna.
+4. El saldo no puede ser negativo. No se permite comprar artículos bloqueados o ya poseídos si son únicos.
+5. Guardar después de cada hito importante: fin de combate, recompensa, compra, desbloqueo, cambio de región y fin de expedición.
+6. Si un guardado no supera la validación, conservar la copia anterior y ofrecer recuperación; nunca sobrescribir silenciosamente un guardado válido con uno corrupto.
+
+### 13.4 Campaña regional y límite de generación
+
+Cada región declara datos, no lógica duplicada: generación de debut permitida, orden de rivales, líderes, Liga, hitos, recompensas, pool de Pokémon que se van desbloqueando y requisitos de finalización.
+
+Kanto es la primera campaña vertical:
+
+1. Tutorial/creación de perfil y entrega del equipo inicial limitado.
+2. Ocho líderes de gimnasio en orden definido por el diseño de campaña.
+3. Liga Pokémon: Alto Mando y campeón.
+4. Pantalla de cierre, recompensas y desbloqueo de Johto.
+
+Entre dos combates hay una fase de preparación. Debe permitir curar el equipo y gestionar los objetos autorizados por el modo, ver al siguiente rival y reclamar recompensas. La preparación no debe permitir eludir restricciones regionales ni cambiar un combate ya iniciado.
+
+**Regla de elegibilidad:** se usa la generación en la que debutó la especie, no la generación de su evolución posterior ni la generación de la forma que se está mostrando. Las formas regionales se modelan como formas de una especie y se validan mediante una política explícita por región; por defecto, no se asume que una forma regional posterior pertenece a la generación original. Los Pokémon de generaciones futuras quedan bloqueados aunque puedan aparecer en la colección global.
+
+**Compatibilidad con el motor:** se mantiene la decisión D-16 de combatir sobre la base técnica Gen 9. La restricción regional es una regla de selección/validación del equipo, no un cambio automático a los formatos históricos de Showdown. Por tanto, Kanto usa solo Pokémon de Gen 1, pero sus combates siguen resolviéndose con las reglas Gen 9 hasta que el propietario decida cambiar esa base. Esta diferencia debe explicarse en la interfaz y cubrirse con tests.
+
+### 13.5 Desbloqueo progresivo de Pokémon
+
+No se debe abrir todo el pool de una región desde el primer combate. Cada región define hitos de desbloqueo (por ejemplo, inicio, insignias, Liga y recompensas opcionales). Cada hito añade especies o permisos a la colección elegible; no regala automáticamente equipos completos ni sobrescribe el equipo preparado.
+
+El sistema separa:
+
+- **Dex conocido:** información consultable/desbloqueada en la Pokédex.
+- **Colección:** Pokémon que el jugador ha obtenido y puede administrar.
+- **Elegibilidad de campaña:** Pokémon de la colección que además cumplen la regla de generación y los hitos alcanzados.
+- **Equipo activo:** selección concreta para el siguiente combate.
+
+Los Pokémon comprados en tienda se añaden a la colección, pero no pueden saltarse la restricción de generación de la campaña regional. En el PWT y modos que permitan todas las generaciones, se aplica la regla de elegibilidad de ese modo.
+
+### 13.6 PB, recompensas y tienda
+
+La economía usa un servicio único `economy`; ninguna pantalla ni modo modifica directamente el saldo. Toda variación crea una transacción con origen trazable.
+
+Recompensas configurables por datos: victoria, hito regional, insignia, Liga, clasificatorio, ronda PWT, campeonato y miniboss. Las derrotas no generan automáticamente PB salvo que una tabla de recompensas lo indique expresamente. Los importes concretos, límites y posibles recompensas únicas quedan pendientes de balance.
+
+Catálogo de tienda por identificadores estables y categorías:
+
+- Pokémon: añade una especie/forma elegible a la colección, sujeto a requisitos del artículo.
+- Música: desbloquea una pista; el reproductor solo ofrece pistas poseídas y las gratuitas.
+- Entrenadores: desbloquea un avatar/skin seleccionable en el perfil; no cambia el entrenador rival ni sus equipos.
+- Otros: artículos consumibles o cosméticos, cada uno con reglas de uso explícitas.
+
+La tienda valida precio, saldo, requisitos, propiedad y compatibilidad con el modo en el dominio, no en la UI. Los precios nunca se codifican dentro de componentes visuales.
+
+### 13.7 PWT: fase clasificatoria y torneo principal
+
+El PWT solo se desbloquea al completar las nueve campañas regionales. La fase clasificatoria precede al torneo principal y sirve para seleccionar participantes; su número de combates, rivales y umbral de clasificación son datos configurables, pendientes de balance.
+
+Propuesta inicial de torneo principal (no decisión cerrada): 16 participantes, cuatro grupos de cuatro; cada participante juega contra los otros tres de su grupo. Los combates sin el jugador se resuelven mediante simulación automática usando la misma versión del motor, reglas y equipos que los combates jugados. El jugador solo interviene en sus propios combates.
+
+Puntuación aprobada: victoria 3, derrota 0. Los dos primeros de cada grupo avanzan a cuartos, semifinales y final. Desempates propuestos: puntos, enfrentamiento directo cuando aplique, diferencia de victorias/combates y, si persiste, criterio determinista por seed; definir el detalle antes de implementar. El calendario y todos los resultados simulados se guardan para que recargar la página no regenere resultados.
+
+Los rivales PWT reutilizan las identidades de entrenadores regionales, pero cada uno tiene una variante PWT separada y auditada: equipo ampliado con Pokémon de cualquier generación y acceso a gimmicks cuando estén soportados y asignados al personaje. El equipo canónico regional no se sobrescribe. La fase clasificatoria debe tener su propio catálogo de participantes o reglas de selección y no se debe asumir que todos los entrenadores entran directamente al cuadro.
+
+### 13.8 Modo infinito
+
+Cada expedición genera una semilla y un equipo aleatorio guardados al iniciar. El generador debe usar un pool y reglas declarados para el modo, sin heredar accidentalmente las restricciones de la campaña regional.
+
+La sesión persiste tras recargar la página. Cada combate registra resultado y progreso. La expedición termina al perder o al elegir salir; al salir se conserva el progreso/recompensa ya confirmados. Un miniboss aparece en intervalos de cinco combates. **Pendiente de decisión exacta:** si el primer miniboss aparece después de cinco victorias o después de cada cinco combates disputados, incluso si hay derrotas (la expedición ya termina al perder, por lo que ambas reglas coinciden en la práctica salvo abandonos/estados especiales). También falta definir si curación/cambio de equipo entre combates está permitido.
+
+### 13.9 Modos secundarios y navegación
+
+Boxeo y Pokédex siguen existiendo, pero se retiran de la navegación principal. Se enlazan desde Ajustes mediante una sección de herramientas/modos adicionales. Ocultarlos no debe borrar sus datos ni impedir el acceso directo desde una ruta interna autorizada. Los Ajustes permanecen accesibles desde la navegación principal.
+
+### 13.10 Orden de implementación y criterios de aceptación
+
+| Fase | Entrega | Criterio de aceptación |
+|---|---|---|
+| A | Esquema de guardado, migraciones, perfil y elección de avatar/nombre | Crear, recargar y restaurar partida sin perder datos; validación y migración probadas |
+| B | PB, libro de transacciones y recompensas | No hay doble recompensa; saldo no negativo; transacciones idempotentes |
+| C | Colección, elegibilidad regional y tienda mínima | Compras persistentes; Pokémon futuros bloqueados en Kanto; artículos no duplicables |
+| D | Campaña Kanto vertical | Ocho gimnasios + Liga; curación/objetos entre combates; desbloqueo de Johto al completar Liga |
+| E | Plantillas de regiones restantes | Cada región carga su catálogo y progresión desde datos, sin duplicar la lógica de campaña |
+| F | Modo infinito | Equipo/seed persistentes, minibosses cada cinco combates, salida y derrota correctas |
+| G | PWT clasificatorio y grupos | Simulación determinista, tabla de 3/0 puntos, dos clasificados por grupo |
+| H | Cuadro PWT | Cuartos, semifinales, final y campeón; resultados sobreviven a recargas |
+| I | Navegación, ajustes, Boxeo y Pokédex | Solo accesibles desde Ajustes y no aparecen en menú principal |
+
+Cada fase requiere pruebas de dominio, integración y UI móvil. No se declara terminada por tener solo tests unitarios: comprobar el flujo visual real en navegador, especialmente perfil, gestión de equipo, tienda, preparación y tablas PWT.
+
+### 13.11 Preguntas de diseño que siguen abiertas
+
+1. ¿El jugador puede usar cualquier Pokémon desbloqueado de la generación regional desde el principio de esa región, o se desbloquean especies por hitos de historia? D-24 establece progresión limitada, pero falta definir la tabla concreta de Kanto.
+2. ¿Cómo se obtiene cada Pokémon: regalos/hitos, capturas simuladas, tienda, o una combinación? La arquitectura soporta las tres vías, pero el diseño de adquisición debe cerrarse.
+3. ¿Cuántos entrenadores y combates tendrá la fase clasificatoria del PWT y qué condición exacta permite entrar?
+4. ¿Se confirma el cuadro de 16 participantes y cuatro grupos de cuatro para el PWT principal?
+5. ¿El modo infinito permite curar o cambiar Pokémon entre combates? ¿Se conserva el equipo hasta perder/salir?
+6. ¿Cuándo aparece exactamente el miniboss: tras cinco victorias o tras cinco combates?
+7. ¿El perfil será exclusivamente local al principio o se prevé cuenta online/sincronización en el futuro? La propuesta inicial es local, sin backend.
+8. ¿La Pokédex oculta se refiere a consulta completa o solo a la pantalla actual? Se mantiene el contenido y se cambia únicamente su punto de acceso.
+
+### 13.12 Registro de cambios
+
+| Fecha | Cambio |
+|---|---|
+| 23/12/2026 | Añadido diseño de perfil, PB, campaña regional, progresión de colección, tienda, modo infinito, PWT clasificatorio y navegación secundaria. Decisiones D-19…D-30 aprobadas por el propietario; implementación pendiente. |
+
+
+
+---
+
+## 14 · Aclaraciones aprobadas por el propietario (23/12/2026)
+
+Esta sección resuelve y sustituye las preguntas abiertas de §13 cuando exista contradicción. No se modifica la base de combate.
+
+### 14.1 Equipo inicial de cada región
+
+La primera vez que el jugador inicia una campaña regional recibe automáticamente un equipo aleatorio de seis Pokémon de esa generación, todos en su fase evolutiva final. Ese equipo pasa a ser propiedad permanente del jugador y se conserva para siempre; no hay que comprarlo ni volver a conseguirlo. La aleatoriedad debe ser reproducible y guardarse en el estado de campaña para que recargar/importar no genere otro equipo.
+
+Cada región tiene su propio equipo inicial aleatorio. La selección se realiza desde un pool válido de esa generación y debe evitar especies/formas no permitidas. La campaña regional se juega con Pokémon de la generación correspondiente tanto para el jugador como para los rivales.
+
+La tienda de Pokémon es un sistema separado: comprar Pokémon no sustituye ni elimina los equipos regalados por iniciar una región.
+
+### 14.2 Motor de combate
+
+**Decisión cerrada:** todos los modos, incluidas las nueve campañas regionales, el PWT, el clasificatorio y el modo infinito, utilizan siempre el motor y las reglas de combate Gen 9 que usa actualmente el proyecto. Las restricciones regionales limitan qué Pokémon pueden formar parte de los equipos; no cambian la generación del motor ni cargan formatos históricos.
+
+### 14.3 Recompensas regionales
+
+Entre cada combate consecutivo de un torneo regional, al avanzar a la siguiente fase, el jugador recibe exactamente **1 PB** y el equipo se cura completamente. Esta es la recompensa base aprobada por ahora; no se añaden otros regalos entre combates hasta nueva decisión.
+
+Al ganar el torneo regional completo (incluida la Liga) se concede una recompensa única de PB de importe superior a las recompensas normales, descrita como **jugosa pero moderada**. El importe exacto queda para la fase de balance y debe ser configurable por datos. La recompensa de campeón se concede una sola vez por región y no se vuelve a pagar al recargar o repetir una pantalla de resultado.
+
+### 14.4 Participantes PWT
+
+El conjunto de participantes del PWT estará formado por los entrenadores que el propietario indique explícitamente. No se incluirán automáticamente todos los entrenadores del juego ni se asumirá que cada entrenador regional participa. La fase clasificatoria seleccionará quién entra al cuadro principal a partir de ese conjunto autorizado. Los equipos PWT son versiones reforzadas independientes de los equipos regionales, con Pokémon de cualquier generación y gimmicks Gen 9 soportados cuando se hayan definido para ese entrenador.
+
+### 14.5 Guardado local e intercambio de partidas
+
+La primera versión utilizará guardado local en el navegador, sin cuentas ni servidor. El jugador podrá **exportar e importar su partida completa en JSON** desde Ajustes.
+
+El JSON incluirá versión de esquema, perfil, saldo y transacciones PB, colección, equipos regionales, progreso, tienda/desbloqueos, historial necesario y estado de modos. La importación debe validar estructura, versión, tipos, rangos e integridad antes de sustituir el guardado actual; mostrar un resumen y pedir confirmación; conservar una copia de seguridad previa y rechazar archivos corruptos o incompatibles sin destruir la partida existente. La exportación/importación no debe permitir duplicar recompensas ni generar compras gratuitas: el archivo representa la partida completa, no una operación para fusionar saldos.
+
+### 14.6 Modo infinito: equipo temporal y curación
+
+El equipo entregado al iniciar una expedición es temporal y pertenece exclusivamente a esa expedición. **Nada de lo obtenido o utilizado durante el modo infinito pasa a la colección permanente**, excepto los PB ganados, que sí se añaden al monedero del jugador.
+
+La única curación permitida durante la expedición ocurre después de derrotar al miniboss del quinto combate y los minibosses sucesivos en cada múltiplo de cinco. No se permite curar al equipo después de los combates normales. El modo termina al perder un combate o al abandonar voluntariamente. Los PB ya confirmados se conservan; el equipo temporal, objetos y cualquier otro progreso de la expedición se descartan al finalizar.
+
+La recompensa en PB de los minibosses debe registrarse de forma idempotente y persistir incluso si se cierra la página inmediatamente después de cobrarla.
+
+### 14.7 Catálogo de Pokémon de la tienda
+
+**Decisión aprobada:** todos los Pokémon y formas incluidos en el catálogo podrán comprarse desde el principio. No se aplican restricciones por fase evolutiva: también se pueden comprar Pokémon que evolucionan y Pokémon en fases previas. Cada Pokémon tendrá su propio precio, que podrá variar según la especie/forma y el criterio de balance que se defina.
+
+La selección actual es provisional y no constituye una lista definitiva. El propietario revisará más adelante el catálogo para indicar qué Pokémon se mantienen y cuáles se retiran. El catálogo y sus precios deben estar definidos como datos editables, sin reglas de precio incrustadas en componentes de UI.
+
+Los Pokémon comprados se añaden a la colección permanente, pero siguen sujetos a las restricciones de generación de la campaña regional; podrán usarse en PWT/infinito solo según las reglas de esos modos.
+
+### 14.8 Preguntas que siguen pendientes
+
+1. ¿Cuál será el importe exacto de PB por ganar cada torneo regional y por derrotar minibosses?
+2. ¿Qué lista concreta de entrenadores designa el propietario para el PWT y cuáles entran en la fase clasificatoria?
+3. ¿Cuántos combates y qué criterio de clasificación tendrá la fase clasificatoria?
+4. ¿Se confirma el formato de 16 participantes, cuatro grupos de cuatro, para el cuadro principal?
+
+### 14.9 Registro de cambios
+
+### 14.10 Dificultades de los torneos regionales
+
+Cada torneo regional ofrece cuatro niveles de dificultad, con identidad visual basada en las Poké Balls:
+
+| Dificultad | Nombre | Disponibilidad |
+|---|---|---|
+| Poké Ball | Fácil | Disponible desde el principio |
+| Super Ball | Normal | Disponible desde el principio |
+| Ultra Ball | Difícil | Disponible desde el principio |
+| Master Ball | Infernal | Oculta y bloqueada hasta cumplir el requisito de desbloqueo |
+
+**Desbloqueo de Master Ball:** el jugador debe ganar el torneo regional completo en las otras tres dificultades (Poké Ball, Super Ball y Ultra Ball). «Ganar el torneo completo» significa completar la campaña regional correspondiente, incluida la Liga y la victoria final; no cuentan victorias aisladas contra entrenadores.
+
+El progreso y el desbloqueo se registran de forma independiente para cada región. Por ejemplo, ganar las tres dificultades de Kanto desbloquea Master Ball en Kanto, pero no desbloquea Master Ball en Johto ni en ninguna otra región. Las tres dificultades iniciales se pueden completar en cualquier orden. Una vez conseguida una victoria válida en una dificultad, queda registrada permanentemente aunque el jugador repita posteriormente el torneo o pierda otro intento.
+
+La selección de dificultad y sus resultados forman parte de CampaignProgress y del guardado local/exportación JSON. La UI presenta Poké Ball, Super Ball y Ultra Ball desde el principio; Master Ball no aparece como opción seleccionable hasta desbloquearse en esa región.
+
+**La dificultad no cambia el motor de combate:** todos los niveles usan el mismo motor y reglas Gen 9. La diferencia se implementará mediante parámetros de dificultad configurables por datos, como la calidad/optimización de los equipos rivales y el nivel estratégico de la IA. La definición concreta de esos parámetros y su balance se realizará antes de implementar cada dificultad; no se deben alterar las reglas del motor para simular dificultad.
+
+| Fecha | Cambio |
+|---|---|
+| 23/12/2026 | Se define equipo inicial aleatorio permanente por región, motor Gen 9 universal, recompensa intermedia de 1 PB + curación, premio regional moderado, lista PWT curada por el propietario, guardado local con importación/exportación JSON, reglas de equipo temporal/curación en infinito, catálogo Pokémon comprable desde el principio y cuatro dificultades regionales con desbloqueo independiente de Master Ball. |
+
