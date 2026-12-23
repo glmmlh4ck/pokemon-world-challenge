@@ -557,12 +557,18 @@ export function mountApp(el) {
       S.profileName = e.target.value;
     } else if (e.target.id === 'shop-filter') {
       S.shopSearch = e.target.value;
-      const query = toID(S.shopSearch);
-      root.querySelectorAll('[data-shop-card]').forEach((card) => { card.hidden = !card.dataset.search.includes(query); });
+      const cursor = e.target.selectionStart;
+      render();
+      const field = root.querySelector('#shop-filter');
+      field?.focus();
+      field?.setSelectionRange(cursor, cursor);
     } else if (e.target.id === 'collection-filter') {
       S.collectionSearch = e.target.value;
-      const query = toID(S.collectionSearch);
-      root.querySelectorAll('.collection-grid .shop-card').forEach((card) => { card.hidden = !toID(card.textContent).includes(query); });
+      const cursor = e.target.selectionStart;
+      render();
+      const field = root.querySelector('#collection-filter');
+      field?.focus();
+      field?.setSelectionRange(cursor, cursor);
     } else if (e.target.id === 'dex-filter') {
       S.dexSearch = e.target.value;
       const query = toID(S.dexSearch);
