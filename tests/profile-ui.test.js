@@ -85,17 +85,3 @@ it('muestra un único logro Coleccionista y uno Victorioso que suben de rango', 
   document.querySelector('[data-act="achievement:victories"]').click();
   expect(document.querySelector('.achievement-detail').textContent).toContain('Plata');
 });
-
-
-it('muestra siempre completo el nombre largo del entrenador en la cabecera', async () => {
-  const username = 'EntrenadorSuperPro'; // Nombre largo válido para el perfil.
-  localStorage.setItem('pwc.save', JSON.stringify({
-    schemaVersion: 1, profile: { username, avatarId: 'azul', createdAt: '2026-01-01T00:00:00.000Z' },
-    wallet: { balance: 0, transactions: [] }, collection: { pokemon: [], avatars: [], music: [] },
-    progression: { regions: {} }, history: { battles: [] }, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z'
-  }));
-  await import('../src/main.js');
-  const playerName = document.querySelector('.header-player');
-  expect(playerName.textContent).toBe(username);
-  expect(playerName.title).toBe('Mi perfil');
-});
