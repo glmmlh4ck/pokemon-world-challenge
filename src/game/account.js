@@ -216,7 +216,7 @@ export function purchaseHeldItem(id, price, reference = 'shop:item:' + id) {
 export function purchaseTrainerSkin(id, price, reference = 'shop:skin:' + id) {
   const skin = getTrainerSkinById(id);
   if (!skin || !Number.isSafeInteger(price) || price !== skin.price) throw new Error('La skin o su precio no son válidos.');
-  const save = loadSave();
+  const save = writableSave();
   const state = getTrainerSkinState(skin, save);
   if (state.owned) throw new Error('Ya tienes esta skin de entrenador.');
   if (!state.affordable) throw new Error('Te faltan ' + state.missingPB + ' PB.');
