@@ -1019,7 +1019,7 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
 .kanto-progress-track{height:9px;margin:.8rem 0 .45rem;border-radius:99px;background:var(--line);overflow:hidden}
 .kanto-progress-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d94b43,#f1b34d);transition:width .25s ease}
 .kanto-progress-caption{margin:0 0 .8rem;color:var(--mut);font-size:.76rem}
-.kanto-stage-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;list-style:none;padding:0;margin:0}
+.kanto-stage-list{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:.35rem;list-style:none;padding:0;margin:0}
 .kanto-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:.35rem;min-width:0;padding:.6rem .25rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-align:center}
 .kanto-stage.is-current{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card));box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 16%,transparent)}
 .kanto-stage.is-done{border-color:#3a9d72;background:color-mix(in srgb,#3a9d72 9%,var(--card))}
@@ -1049,7 +1049,7 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
 .regional-card-action:hover{background:#ffffff35}
 @media(max-width:620px){
  .kanto-timeline{padding:.75rem}
- .kanto-stage-list{grid-template-columns:repeat(5,minmax(0,1fr));gap:.25rem}
+ .kanto-stage-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem}
  .kanto-stage{padding:.45rem .12rem;border-radius:9px}
  .kanto-stage-sprite{width:45px;height:48px}
  .kanto-stage-copy small{font-size:.43rem}
