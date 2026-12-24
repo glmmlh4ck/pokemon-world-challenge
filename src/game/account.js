@@ -4,6 +4,7 @@ const SAVE_KEY = 'pwc.save';
 const BACKUP_KEY = 'pwc.save.backup';
 export const SAVE_VERSION = 1;
 
+
 const now = () => new Date().toISOString();
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const emptySave = () => ({
@@ -208,9 +209,10 @@ export function equipHeldItem(pokemonId, itemId = '') {
   return clone(save);
 }
 
-export function recordBattleResult({ win, trainer = '', level = 3, daily = false, turns = 0 }) {
+export function recordBattleResult({ id = '', win, trainer = '', level = 3, daily = false, turns = 0 }) {
   const save = loadSave();
-  save.history.battles.push({ win: Boolean(win), trainer: String(trainer), level: Number(level) || 3, daily: Boolean(daily), turns: Number(turns) || 0, playedAt: now() });
+  if (id && save.history.battles.some((battle) => battle.id === id)) return clone(save);
+  save.history.battles.push({ ...(id ? { id: String(id) } : {}), win: Boolean(win), trainer: String(trainer), level: Number(level) || 3, daily: Boolean(daily), turns: Number(turns) || 0, playedAt: now() });
   save.updatedAt = now();
   writeRaw(save);
   return clone(save);
