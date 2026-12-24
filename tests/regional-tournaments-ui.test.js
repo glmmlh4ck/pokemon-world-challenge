@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import { it, expect, vi } from 'vitest';
+import { getRegionalTournamentProgress, startRegionalTournament, recordRegionalTournamentWin } from '../src/game/account.js';
+import { KANTO_LEAGUE_STAGES, REGIONAL_LEAGUES } from '../src/game/regional-tournaments.js';
 
-it('muestra los nueve torneos regionales y mantiene bloqueadas visualmente las regiones posteriores a Kanto', async () => {
+it('muestra los nueve torneos regionales, desbloquea la campaña en orden y permite entrar en todas las regiones', async () => {
   document.body.innerHTML = '<div id="app"></div>';
   localStorage.setItem('pwc.save', JSON.stringify({ schemaVersion: 1, profile: { username: 'Test', avatarId: 'azul', createdAt: '2026-01-01T00:00:00.000Z' }, wallet: { balance: 0, transactions: [] }, collection: { pokemon: [], avatars: [], music: [] }, progression: { regions: {} }, history: { battles: [] }, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' }));
   window.scrollTo = () => {};
@@ -26,7 +28,7 @@ it('muestra los nueve torneos regionales y mantiene bloqueadas visualmente las r
   expect(document.querySelectorAll('.regional-card [data-act]')).toHaveLength(1);
   expect($('.regional-footnote').textContent).toContain('Cada liga completada desbloquea');
   expect($('.regional-card-action').textContent).toContain('EMPEZAR DESAFÍO');
-  $('.regional-card-action').click();
+  $('[data-act="regionalEnter:kanto"]').click();
   expect($('.regional-heading-title h1').textContent).toContain('Desafío de Kanto');
   expect(document.querySelectorAll('.kanto-stage')).toHaveLength(13);
   expect(document.querySelectorAll('.kanto-gym-stages .kanto-stage')).toHaveLength(8);
@@ -42,4 +44,24 @@ it('muestra los nueve torneos regionales y mantiene bloqueadas visualmente las r
   $('[data-act="start"]').click();
   expect($('.kanto-timeline')).toBeTruthy();
   expect($('.trainer-top').textContent).toContain('Brock');
+});
+
+it('mantiene desbloqueadas las regiones anteriores al repetir una liga', async () => {
+  const regions = { kanto: KANTO_LEAGUE_STAGES, ...REGIONAL_LEAGUES };
+  for (const [regionId, stages] of Object.entries(regions)) {
+    startRegionalTournament(regionId);
+    stages.forEach((stage, index) => recordRegionalTournamentWin(regionId, stage.id, index, stages.length));
+    expect(getRegionalTournamentProgress(regionId).fullTournamentWins).toBeGreaterThan(0);
+  }
+  document.querySelector('[data-act="go:home"]')?.click();
+  document.querySelector('[data-act="go:regional"]')?.click();
+  const cards = [...document.querySelectorAll('.regional-card')];
+  expect(cards).toHaveLength(9);
+  expect(cards.every((card) => card.classList.contains('is-available'))).toBe(true);
+  for (const regionId of Object.keys(regions)) {
+    document.querySelector('[data-act="regionalEnter:' + regionId + '"]')?.click();
+    expect(document.querySelector('.regional-heading-title h1').textContent).toContain('Desafío de');
+    expect(document.querySelectorAll('.kanto-stage')).toHaveLength(13);
+    document.querySelector('[data-act="go:regional"]')?.click();
+  }
 });
