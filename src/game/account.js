@@ -237,6 +237,80 @@ export function recordBattleResult({ id = '', win, trainer = '', level = 3, dail
   return clone(save);
 }
 
+export function getRegionalTournamentProgress(regionId = 'kanto') {
+  const save = loadSave();
+  const region = save.progression.regions[regionId] || {};
+  return {
+    currentStage: Math.max(0, Number(region.currentStage) || 0),
+    completed: Boolean(region.completed),
+    fullTournamentWins: Math.max(0, Number(region.fullTournamentWins) || 0),
+    completedStages: Array.isArray(region.completedStages) ? [...region.completedStages] : [],
+    lastPlayedAt: region.lastPlayedAt || null,
+  };
+}
+
+export function startRegionalTournament(regionId = 'kanto') {
+  const save = writableSave();
+  const previous = save.progression.regions[regionId] || {};
+  if (previous.completed) {
+    save.progression.regions[regionId] = {
+      ...previous,
+      currentStage: 0,
+      completed: false,
+      completedStages: [],
+      lastPlayedAt: now(),
+    };
+  } else {
+    save.progression.regions[regionId] = {
+      ...previous,
+      currentStage: Math.max(0, Number(previous.currentStage) || 0),
+      completed: false,
+      completedStages: Array.isArray(previous.completedStages) ? previous.completedStages : [],
+      lastPlayedAt: now(),
+    };
+  }
+  save.updatedAt = now();
+  writeRaw(save);
+  return getRegionalTournamentProgress(regionId);
+}
+
+export function recordRegionalTournamentWin(regionId, stageId, stageIndex, totalStages) {
+  if (!/^[a-z0-9-]+$/i.test(String(regionId)) || !/^[a-z0-9-]+$/i.test(String(stageId))
+    || !Number.isInteger(stageIndex) || stageIndex < 0 || !Number.isInteger(totalStages) || totalStages < 1 || stageIndex >= totalStages) {
+    throw new Error('Progreso del torneo no válido.');
+  }
+  const save = writableSave();
+  const previous = save.progression.regions[regionId] || {};
+  const completedStages = Array.isArray(previous.completedStages) ? [...previous.completedStages] : [];
+  if (completedStages.includes(stageId)) return getRegionalTournamentProgress(regionId);
+  const currentStage = Math.max(0, Number(previous.currentStage) || 0);
+  if (previous.completed || currentStage !== stageIndex) return getRegionalTournamentProgress(regionId);
+  completedStages.push(stageId);
+  const completed = completedStages.length >= totalStages;
+  const fullTournamentWins = Math.max(0, Number(previous.fullTournamentWins) || 0) + (completed ? 1 : 0);
+  const progress = {
+    ...previous,
+    currentStage: completed ? totalStages : stageIndex + 1,
+    completed,
+    fullTournamentWins,
+    completedStages,
+    lastPlayedAt: now(),
+  };
+  save.progression.regions[regionId] = progress;
+  let reward = 0;
+  if (completed) {
+    reward = 100;
+    const reference = `tournament:${regionId}:completion:${fullTournamentWins}`;
+    if (!save.wallet.transactions.some((tx) => tx.reference === reference)) {
+      save.wallet.transactions.push({ id: `credit:${reference}`, type: 'credit', amount: reward, reason: `Torneo regional de ${regionId} completado`, reference, createdAt: now() });
+      save.wallet.balance += reward;
+    } else reward = 0;
+  }
+  save.updatedAt = now();
+  writeRaw(save);
+  return { ...getRegionalTournamentProgress(regionId), reward, justCompleted: completed };
+}
+
 export function exportSave() {
   const save = loadSave();
   if (!save.profile) throw new Error('No hay ninguna partida que exportar.');
