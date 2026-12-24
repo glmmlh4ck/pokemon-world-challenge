@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, readBackup, saveProfile, spendPB, validateSave } from '../src/game/account.js';
+import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, spendPB, validateSave } from '../src/game/account.js';
 import { getShopCatalog } from '../src/game/shop.js';
 
 beforeEach(() => localStorage.clear());
@@ -117,5 +117,27 @@ describe('progreso de la Liga Pokémon regional', () => {
     const replay = startRegionalTournament('kanto');
     expect(replay).toMatchObject({ currentStage: 0, completed: false, fullTournamentWins: 1, completedStages: [] });
     expect(getRegionalTournamentProgress('kanto').fullTournamentWins).toBe(1);
+  });
+});
+
+
+describe('compra y equipamiento de skins de entrenador', () => {
+  it('desbloquea una skin una sola vez y permite equiparla en el perfil', () => {
+    saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+    creditPB(1000, 'Saldo de prueba', 'reward:skins');
+    purchaseTrainerSkin('skin-red', 600);
+    expect(loadSave().collection.avatars.map((skin) => skin.id)).toContain('skin-red');
+    expect(loadSave().wallet.balance).toBe(405);
+    saveProfile({ username: 'Entrenador', avatarId: 'skin-red' });
+    expect(loadSave().profile.avatarId).toBe('skin-red');
+    expect(() => purchaseTrainerSkin('skin-red', 600, 'shop:skin:red:again')).toThrow(/ya tienes/i);
+  });
+
+  it('rechaza equipar skins que no se han comprado y precios manipulados', () => {
+    saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+    expect(() => saveProfile({ username: 'Entrenador', avatarId: 'skin-red' })).toThrow(/no está desbloqueada/i);
+    creditPB(1000, 'Saldo de prueba', 'reward:skins-price');
+    expect(() => purchaseTrainerSkin('skin-red', 1)).toThrow(/precio/i);
+    expect(loadSave().collection.avatars).toHaveLength(0);
   });
 });
