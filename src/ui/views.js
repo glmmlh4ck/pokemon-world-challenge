@@ -1,7 +1,7 @@
 import { t, nm } from '../i18n/index.js';
 import { TRAINERS, trainerTeam } from '../data/trainers/index.js';
 import { LEVELS, decide } from '../ai/index.js';
-import { newPlayerTeam, generateRegionalGiftTeam, buildRegionalGiftTeam } from '../game/team.js';
+import { newPlayerTeam, generateRegionalGiftTeam, buildRegionalGiftTeam, REGIONAL_GENERATIONS } from '../game/team.js';
 import { describeTeam, createBattle, spriteKey, allSpriteKeys, allPokemonDex, moveVisual, prepareTeamStats } from '../engine/index.js';
 import { BASE, idOf } from '../services/sprites.js';
 import { translate } from '../engine/log.js';
