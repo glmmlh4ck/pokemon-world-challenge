@@ -8,6 +8,7 @@ import { translate } from '../engine/log.js';
 import { saveResult, loadResults } from '../game/storage.js';
 import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave, importSave as importPlayerSave, validateSave, getSaveSummary, purchasePokemon, purchaseHeldItem, equipHeldItem, creditPB, recordBattleResult } from '../game/account.js';
 import { getDailyChallenge, millisecondsUntilMadridReset } from '../game/daily.js';
+import { STANDARD_BATTLE_WIN_PB, DAILY_CHALLENGE_WIN_PB } from '../game/rewards.js';
 import { getShopCatalog, getShopItemState } from '../game/shop.js';
 import { getHeldItemCatalog, getHeldItemState } from '../game/items.js';
 import { snap, applyFx } from '../game/playback.js';
@@ -418,7 +419,7 @@ const VIEWS = {
   },
   settings: () => `<section class="settings-screen"><div class="profile-heading"><span class="regional-kicker">TU PARTIDA</span><h1>⚙️ Ajustes</h1><p>Personaliza la experiencia y gestiona tus datos.</p></div><div class="card settings-links"><button class="btn sec" data-act="go:profile">👤 Mi perfil y guardado</button><button class="btn sec" data-act="go:dex">📖 Pokédex de sprites</button><button class="btn sec" data-act="practice">🥊 Saco de boxeo</button></div><h2>Preferencias</h2>${cfgPanel()}</section>`,
   sprites: () => { setTimeout(runAudit, 0); return `<h1>Comprobación de sprites</h1><div class="card" id="audit">Comprobando…</div><p><small>Carpeta: ${BASE}</small></p>`; },
-  result: () => { const r = S.result; const victors = r.win ? (r.team || []) : []; return `<div class="card res"><h1 class="${r.win ? 'win' : 'lose'}">${r.win ? t('res.win') : t('res.lose')}</h1>${r.win ? `<div class="victory-trainer">${av(S.trainer, true)}<div><h2>${esc(S.trainer.nombre)}</h2><b class="victory-difficulty">${S.dailyMode ? 'Desafío diario · Difícil' : t('lvl.' + r.level)}</b><small>Entrenador derrotado</small></div></div><h3 class="victory-title">¡Equipo ganador!</h3><div class="victory-team">${victors.length ? victors.map((p) => `<div class="victory-mon">${pk(p.species, p.types || [], 'minis')}<b>${esc(nm('species', p.species))}</b></div>`).join('') : '<small>¡Victoria!</small>'}</div>` : `<p>${esc(S.trainer.nombre)} · ${S.dailyMode ? 'Desafío diario · Difícil' : t('lvl.' + r.level)}</p>`}${S.dailyMode ? `<p class="daily-result-reward">${r.dailyReward ? '🎉 ¡Has conseguido los 35 PB de hoy!' : r.win ? 'Ya habías conseguido la recompensa diaria. ¡Puedes volver a intentarlo!' : 'Vuelve a intentarlo cuando quieras. La recompensa es de 35 PB por la primera victoria.'}</p>` : ''}<div class="stats"><div><b>${r.turns}</b><small>Turnos</small></div><div><b>${r.kos}/6</b><small>Rivales vencidos</small></div><div><b>${r.left}/6</b><small>Tus Pokémon en pie</small></div></div><button class="btn" data-act="again">${S.dailyMode ? 'Repetir desafío' : t('res.again')}</button> <button class="btn sec" data-act="go:home">${t('res.home')}</button></div>`; },
+  result: () => { const r = S.result; const victors = r.win ? (r.team || []) : []; return `<div class="card res"><h1 class="${r.win ? 'win' : 'lose'}">${r.win ? t('res.win') : t('res.lose')}</h1>${r.win ? `<div class="victory-trainer">${av(S.trainer, true)}<div><h2>${esc(S.trainer.nombre)}</h2><b class="victory-difficulty">${S.dailyMode ? 'Desafío diario · Difícil' : t('lvl.' + r.level)}</b><small>Entrenador derrotado</small></div></div><h3 class="victory-title">¡Equipo ganador!</h3><div class="victory-team">${victors.length ? victors.map((p) => `<div class="victory-mon">${pk(p.species, p.types || [], 'minis')}<b>${esc(nm('species', p.species))}</b></div>`).join('') : '<small>¡Victoria!</small>'}</div>` : `<p>${esc(S.trainer.nombre)} · ${S.dailyMode ? 'Desafío diario · Difícil' : t('lvl.' + r.level)}</p>`}${S.dailyMode ? `<p class="daily-result-reward">${r.dailyReward ? `🎉 ¡Has conseguido los ${DAILY_CHALLENGE_WIN_PB} PB de hoy!` : r.win ? 'Ya habías conseguido la recompensa diaria. ¡Puedes volver a intentarlo!' : `Vuelve a intentarlo cuando quieras. La recompensa es de ${DAILY_CHALLENGE_WIN_PB} PB por la primera victoria.`}</p>` : (!S.practice && r.win ? `<p class="daily-result-reward">🪙 ¡Has conseguido ${r.pbReward || STANDARD_BATTLE_WIN_PB} PB por la victoria!</p>` : '')}<div class="stats"><div><b>${r.turns}</b><small>Turnos</small></div><div><b>${r.kos}/6</b><small>Rivales vencidos</small></div><div><b>${r.left}/6</b><small>Tus Pokémon en pie</small></div></div><button class="btn" data-act="again">${S.dailyMode ? 'Repetir desafío' : t('res.again')}</button> <button class="btn sec" data-act="go:home">${t('res.home')}</button></div>`; },
 
 };
 
@@ -653,9 +654,20 @@ const ACTIONS = {
 };
 function finish(win) {
   const s = S.battle.state();
+  const battleId = globalThis.crypto?.randomUUID?.() || `b${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;
   S.result = { win, level: S.level, trainer: S.trainer.nombre, turns: s.turn, kos: s.foe.filter((p) => p.fainted).length, left: s.me.filter((p) => !p.fainted).length, team: win ? s.me.map((p) => ({ species: p.species, types: p.types || [], fainted: p.fainted })) : [] };
-  if (S.dailyMode && win) { try { const alreadyPaid = loadSave().wallet.transactions.some((tx) => tx.reference === `daily:${S.dailyDate}`); if (!alreadyPaid) { creditPB(35, 'Primera victoria del Desafío Diario', `daily:${S.dailyDate}`); S.result.dailyReward = true; } } catch (error) { S.result.dailyRewardError = error.message; } }
-  if (!S.practice) { try { recordBattleResult({ win, trainer: S.trainer.nombre, level: S.level, daily: S.dailyMode, turns: s.turn }); } catch { /* el resultado del combate sigue disponible aunque falle el guardado */ } }
+  if (!S.practice && win) {
+    try {
+      if (S.dailyMode) {
+        const alreadyPaid = loadSave().wallet.transactions.some((tx) => tx.reference === `daily:${S.dailyDate}`);
+        if (!alreadyPaid) { creditPB(DAILY_CHALLENGE_WIN_PB, 'Primera victoria del Desafío Diario', `daily:${S.dailyDate}`); S.result.dailyReward = true; }
+      } else {
+        creditPB(STANDARD_BATTLE_WIN_PB, 'Victoria en combate', `battle:${battleId}`);
+        S.result.pbReward = STANDARD_BATTLE_WIN_PB;
+      }
+    } catch (error) { S.result.rewardError = error.message; }
+  }
+  if (!S.practice) { try { recordBattleResult({ id: battleId, win, trainer: S.trainer.nombre, level: S.level, daily: S.dailyMode, turns: s.turn }); } catch { /* el resultado del combate sigue disponible aunque falle el guardado */ } }
   saveResult(S.result); go('result');
 }
 function updateDailyCountdown() {
