@@ -696,7 +696,7 @@ const ACTIONS = {
     S.tournamentRegion = regionId; S.tournamentMode = true; S.dailyMode = false;
     S.tournamentLevel = progress.difficulty || S.tournamentLevel || 3;
     S.level = S.tournamentLevel;
-    S.showTournamentDifficulty = !progress.completed && progress.currentStage === 0;
+    S.showTournamentDifficulty = !progress.completed && progress.currentStage === 0 && !progress.difficulty;
     go('regionalTournament');
   },
   tournamentDifficulty: (level) => {
