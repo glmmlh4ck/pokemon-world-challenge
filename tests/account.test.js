@@ -102,11 +102,11 @@ describe('progreso de la Liga Pokémon regional', () => {
     const stages = ['misty', 'surge', 'erika', 'koga', 'sabrina', 'blaine', 'giovanni', 'lorelei', 'bruno', 'agatha', 'lance'];
     stages.forEach((id, offset) => recordRegionalTournamentWin('kanto', id, offset + 1, 13));
     const final = recordRegionalTournamentWin('kanto', 'azul', 12, 13);
-    expect(final).toMatchObject({ currentStage: 13, completed: true, fullTournamentWins: 1, reward: 100, justCompleted: true });
-    expect(loadSave().wallet.balance).toBe(100);
+    expect(final).toMatchObject({ currentStage: 13, completed: true, fullTournamentWins: 1, reward: 150, justCompleted: true });
+    expect(loadSave().wallet.balance).toBe(150);
     expect(loadSave().wallet.transactions.filter((tx) => tx.reference.startsWith('tournament:kanto:completion:'))).toHaveLength(1);
     recordRegionalTournamentWin('kanto', 'azul', 4, 5);
-    expect(loadSave().wallet.balance).toBe(100);
+    expect(loadSave().wallet.balance).toBe(150);
   });
 
   it('permite repetir una liga completada sin borrar el contador histórico de victorias', async () => {
