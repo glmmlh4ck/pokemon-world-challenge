@@ -15,7 +15,7 @@ const emptySave = () => ({
   profile: null,
   wallet: { balance: 0, transactions: [] },
   collection: { pokemon: [], items: [], avatars: [], music: [] },
-  progression: { regions: {} },
+  progression: { regions: {}, difficulties: { easy: false, normal: false, hard: false } },
   history: { battles: [] },
   createdAt: now(),
   updatedAt: now(),
@@ -47,6 +47,7 @@ const writableSave = () => {
   try { value = JSON.parse(raw); } catch { throw new Error('La partida guardada está dañada; no se sobrescribirá. Restaura una copia válida.'); }
   try { validateSave(value); } catch { throw new Error('La partida guardada no supera la validación; no se sobrescribirá.'); }
   value.collection.items ||= [];
+  value.progression.difficulties ||= { easy: false, normal: false, hard: false };
   return clone(value);
 };
 
@@ -90,6 +91,7 @@ export function loadSave() {
     const value = JSON.parse(raw);
     validateSave(value);
     value.collection.items ||= [];
+    value.progression.difficulties ||= { easy: false, normal: false, hard: false };
     return clone(value);
   } catch {
     // No se sobrescribe una partida dañada: se conserva para permitir recuperación.
@@ -121,6 +123,12 @@ export function saveProfile({ username, avatarId }) {
   save.updatedAt = now();
   writeRaw(save);
   return clone(save);
+}
+
+export function getDifficultyProgress(save = loadSave()) {
+  const progress = save.progression?.difficulties || {};
+  const wins = { easy: Boolean(progress.easy), normal: Boolean(progress.normal), hard: Boolean(progress.hard) };
+  return { wins, infernalUnlocked: wins.easy && wins.normal && wins.hard };
 }
 
 export function getSaveSummary(save = loadSave()) {
@@ -248,10 +256,16 @@ export function equipHeldItem(pokemonId, itemId = '') {
   return clone(save);
 }
 
-export function recordBattleResult({ id = '', win, trainer = '', level = 3, daily = false, turns = 0 }) {
+export function recordBattleResult({ id = '', win, trainer = '', level = 3, daily = false, tournament = false, turns = 0 }) {
   const save = loadSave();
   if (id && save.history.battles.some((battle) => battle.id === id)) return clone(save);
-  save.history.battles.push({ ...(id ? { id: String(id) } : {}), win: Boolean(win), trainer: String(trainer), level: Number(level) || 3, daily: Boolean(daily), turns: Number(turns) || 0, playedAt: now() });
+  const numericLevel = Number(level) || 3;
+  if (win && !daily && !tournament && numericLevel >= 1 && numericLevel <= 3) {
+    save.progression.difficulties ||= { easy: false, normal: false, hard: false };
+    const key = ['easy', 'normal', 'hard'][numericLevel - 1];
+    save.progression.difficulties[key] = true;
+  }
+  save.history.battles.push({ ...(id ? { id: String(id) } : {}), win: Boolean(win), trainer: String(trainer), level: numericLevel, daily: Boolean(daily), tournament: Boolean(tournament), turns: Number(turns) || 0, playedAt: now() });
   applyAchievementRewards(save);
   save.updatedAt = now();
   writeRaw(save);

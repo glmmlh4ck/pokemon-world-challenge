@@ -1,7 +1,9 @@
 // Capa de IA: NO importa @pkmn/sim. Recibe una vista ya preparada por el motor (ver engine/index.js).
 export const LEVELS = [
-  { id: 1, noise: 2 }, { id: 2, noise: 1 }, { id: 3, noise: 0.6, sw: true },
-  { id: 4, noise: 0.3, sw: true }, { id: 5, noise: 0.12, sw: true }, { id: 6, noise: 0.03, sw: true, priv: true },
+  { id: 1, noise: 2 },
+  { id: 2, noise: 0.6, sw: true },
+  { id: 3, noise: 0.12, sw: true },
+  { id: 4, noise: 0.03, sw: true, priv: true },
 ];
 const top = (xs, f) => xs.reduce((a, x) => (f(x) > f(a) ? x : a));
 export function decide(v, L) {

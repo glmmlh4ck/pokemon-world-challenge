@@ -63,8 +63,8 @@ function setGender(set, species) {
 }
 
 export function prepareTeamStats(sets, difficulty = 3, player = false) {
-  const hard = player ? Number(difficulty) !== 6 : Number(difficulty) >= 3;
-  const infernalPlayer = player && Number(difficulty) === 6;
+  const hard = player ? Number(difficulty) !== 4 : Number(difficulty) >= 3;
+  const infernalPlayer = player && Number(difficulty) === 4;
   return sets.map((original) => {
     const p = { ...original };
     let sp = dex.species.get(p.species);

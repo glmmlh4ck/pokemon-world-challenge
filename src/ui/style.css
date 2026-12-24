@@ -1097,3 +1097,11 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
 .shop-skin-rarity.rarity-epica{color:#a46ad4}
 .shop-card.is-owned .trainer-skin-preview{outline:2px solid var(--ok);outline-offset:-2px}
 @media(max-width:440px){.trainer-skin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trainer-skin-card{padding:.65rem}.trainer-skin-preview{height:118px}.trainer-skin-preview .av.big{width:104px;height:104px}.trainer-skin-card .shop-card-bottom{flex-direction:column;align-items:stretch}}
+
+/* Cuatro rangos de dificultad con las Poké Balls como emblemas */
+.lvls{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lvls button.difficulty-choice>img{width:clamp(22px,4vw,36px);height:clamp(22px,4vw,36px);object-fit:contain;image-rendering:pixelated}
+.lvls button.difficulty-choice .difficulty-check,.lvls button.difficulty-choice .difficulty-lock{font-size:.68rem;line-height:1;min-height:.7rem}
+.lvls button.difficulty-choice.locked{opacity:.48;filter:grayscale(1);cursor:not-allowed}
+.lvls button.difficulty-choice:disabled{pointer-events:none}
+@media(max-width:640px){.lvls{grid-template-columns:repeat(4,minmax(0,1fr))}.lvls button.difficulty-choice>img{width:25px;height:25px}.lvls button.difficulty-choice>small{font-size:clamp(.45rem,2.1vw,.62rem)}}
