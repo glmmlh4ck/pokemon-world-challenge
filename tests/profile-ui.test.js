@@ -62,6 +62,7 @@ it('muestra las pestañas General, Colección y Logros, ordena la colección y e
   expect($('.achievement-card.is-earned').textContent).toContain('Nuevo entrenador');
   $('[data-act="achievement:daily-1"]').click();
   expect($('.achievement-detail').textContent).toContain('Gana un Desafío Diario');
+  expect($('.achievement-detail').textContent).toContain('Recompensa entregada: +15 PB');
   $('[data-act="profileTab:general"]').click();
   expect($('#profile-name').value).toBe('EntrenadorSuperPro');
   expect($('[data-act="exportSave"]')).toBeTruthy();

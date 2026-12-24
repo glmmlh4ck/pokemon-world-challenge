@@ -22,8 +22,9 @@ describe('recompensas de PB por victorias', () => {
     saveProfile({ username: 'Entrenador', avatarId: 'azul' });
     creditPB(STANDARD_BATTLE_WIN_PB, 'Victoria en combate', 'battle:battle-unique-1');
     creditPB(STANDARD_BATTLE_WIN_PB, 'Victoria en combate', 'battle:battle-unique-1');
-    expect(loadSave().wallet.balance).toBe(STANDARD_BATTLE_WIN_PB);
-    expect(loadSave().wallet.transactions).toHaveLength(1);
+    expect(loadSave().wallet.balance).toBe(STANDARD_BATTLE_WIN_PB + 5);
+    expect(loadSave().wallet.transactions).toHaveLength(2);
+    expect(loadSave().wallet.transactions.some((tx) => tx.reference === 'achievement:first-pb:complete')).toBe(true);
   });
 
   it('mantiene separada la recompensa diaria de la recompensa estándar', () => {
