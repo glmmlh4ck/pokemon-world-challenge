@@ -743,7 +743,7 @@ const ACTIONS = {
     S.trainer = stage.trainer; S.level = S.tournamentLevel || 3;
     let giftedTeam = progress.giftedTeam;
     if (!giftedTeam || giftedTeam.length !== 6) { giftedTeam = generateRegionalGiftTeam(regionId); grantRegionalTournamentTeam(regionId, giftedTeam); }
-    S.team = attachCollectionItems(buildRegionalGiftTeam(giftedTeam, S.level)); S.foeTeam = trainerTeam(stage.trainer, S.level); S.teamSelection = null;
+    S.team = attachCollectionItems(buildRegionalGiftTeam(giftedTeam, S.level, regionId)); S.foeTeam = trainerTeam(stage.trainer, S.level); S.teamSelection = null;
     ACTIONS.start();
   },
   tournamentNext: () => ACTIONS.tournamentFight(),
