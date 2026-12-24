@@ -31,7 +31,12 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   $('[data-act="regionalEnter:kanto"]').click();
   expect($('.regional-heading-title h1').textContent).toContain('Desafío de Kanto');
   expect($('.tournament-difficulty-modal')).toBeTruthy();
-  $('[data-act="tournamentDifficulty:2"]').click();
+  expect(document.querySelectorAll('.tournament-difficulty-options .difficulty-choice')).toHaveLength(4);
+  expect($('.tournament-difficulty-confirm').disabled).toBe(true);
+  $('[data-act="tournamentDifficultyPick:2"]').click();
+  expect($('.tournament-difficulty-description').textContent).toContain('Normal');
+  expect($('.tournament-difficulty-confirm').disabled).toBe(false);
+  $('[data-act="tournamentDifficultyConfirm"]').click();
   expect($('.tournament-difficulty-modal')).toBeNull();
   expect($('.regional-selected-difficulty').textContent).toContain('Normal');
   expect(document.querySelectorAll('.kanto-stage')).toHaveLength(13);

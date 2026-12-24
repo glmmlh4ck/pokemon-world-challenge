@@ -1137,3 +1137,18 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
 .btn.danger{background:#a92530;color:#fff}
 .regional-abandon{margin:.5rem 0 1rem}
 .tournament-abandon-link{color:#ffb5b5!important;font-size:.75rem}
+
+/* Selector regional: cuatro opciones en una única fila y confirmación inferior. */
+.tournament-difficulty-modal{width:min(100%,520px)}
+.tournament-difficulty-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.tournament-difficulty-options .difficulty-choice{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.35rem;min-width:0;min-height:94px;padding:.5rem .2rem;text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--txt)}
+.tournament-difficulty-options .difficulty-choice img{width:clamp(28px,7vw,42px);height:clamp(28px,7vw,42px);object-fit:contain}
+.tournament-difficulty-options .difficulty-choice b{font-size:clamp(.65rem,2.4vw,.9rem);white-space:nowrap}
+.tournament-difficulty-options .difficulty-choice.selected{border:2px solid var(--gold,#f0c84b);background:color-mix(in srgb,var(--gold,#f0c84b) 12%,var(--bg));box-shadow:0 0 0 2px #f0c84b22}
+.tournament-difficulty-description{min-height:82px;margin:.8rem 0;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.tournament-difficulty-description b{display:block;margin-bottom:.3rem}
+.tournament-difficulty-description p{margin:0;color:var(--mut);font-size:.86rem;line-height:1.45}
+.tournament-difficulty-description.is-empty{display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:.82rem;text-align:center}
+.tournament-difficulty-confirm{width:100%;margin-bottom:.4rem}
+.tournament-difficulty-confirm:disabled{opacity:.42;cursor:not-allowed}
+.tournament-difficulty-options .difficulty-choice:disabled{opacity:.38;cursor:not-allowed}
