@@ -30,6 +30,9 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.regional-card-action').textContent).toContain('EMPEZAR DESAFÍO');
   $('[data-act="regionalEnter:kanto"]').click();
   expect($('.regional-heading-title h1').textContent).toContain('Desafío de Kanto');
+  expect($('.tournament-difficulty-modal')).toBeTruthy();
+  $('[data-act="tournamentDifficulty:2"]').click();
+  expect($('.tournament-difficulty-modal')).toBeNull();
   expect(document.querySelectorAll('.kanto-stage')).toHaveLength(13);
   expect(document.querySelectorAll('.kanto-gym-stages .kanto-stage')).toHaveLength(8);
   expect(document.querySelectorAll('.kanto-elite-stages .kanto-stage')).toHaveLength(5);
@@ -38,7 +41,7 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect(document.querySelector('.kanto-stage.is-current .kanto-stage-copy b').textContent).toBe('Brock');
   expect(document.querySelector('.kanto-stage.is-current img').getAttribute('src')).toContain('brock-gen1.png');
   $('[data-act="tournamentFight"]').click();
-  expect($('.kanto-timeline')).toBeTruthy();
+  expect($('.kanto-timeline')).toBeNull();
   expect($('.teams')).toBeNull();
   expect($('.trainer-top').textContent).toContain('Brock');
   expect($('.field')).toBeTruthy();
