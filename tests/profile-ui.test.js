@@ -88,7 +88,8 @@ it('muestra un único logro Coleccionista y uno Victorioso que suben de rango', 
 });
 
 it('muestra las skins compradas en el selector de perfil y permite equiparlas', async () => {
-  const { creditPB, purchaseTrainerSkin } = await import('../src/game/account.js');
+  const { creditPB, purchaseTrainerSkin, saveProfile } = await import('../src/game/account.js');
+  saveProfile({ username: 'Test', avatarId: 'azul' });
   creditPB(1000, 'Saldo de prueba', 'test:profile-skins');
   purchaseTrainerSkin('skin-red', 600);
   await import('../src/main.js');
