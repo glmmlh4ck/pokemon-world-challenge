@@ -1,6 +1,7 @@
 import { getShopCatalog, getShopItemState } from './shop.js';
 import { awardEarnedAchievementRewards } from './achievements.js';
 import { getHeldItemById, getHeldItemState } from './items.js';
+import { getTrainerSkinById, getTrainerSkinState, isTrainerAvatarUnlocked } from './trainer-skins.js';
 const SAVE_KEY = 'pwc.save';
 const BACKUP_KEY = 'pwc.save.backup';
 export const SAVE_VERSION = 1;
@@ -113,6 +114,7 @@ export function saveProfile({ username, avatarId }) {
   if (!/^[\p{L}\p{N} _.-]+$/u.test(name)) throw new Error('El nombre contiene caracteres no permitidos.');
   if (!avatar || avatar.length > 80) throw new Error('Selecciona un avatar.');
   const save = writableSave();
+  if (!isTrainerAvatarUnlocked(avatar, save)) throw new Error('Esta skin de entrenador no está desbloqueada.');
   save.profile = { username: name, avatarId: avatar, createdAt: save.profile?.createdAt || now() };
   applyAchievementRewards(save);
   save.updatedAt = now();
@@ -205,6 +207,24 @@ export function purchaseHeldItem(id, price, reference = 'shop:item:' + id) {
   save.wallet.balance -= price;
   save.collection.items ||= [];
   save.collection.items.push({ id: item.id, acquiredAt: now() });
+  save.updatedAt = now();
+  writeRaw(save);
+  return clone(save);
+}
+
+
+export function purchaseTrainerSkin(id, price, reference = 'shop:skin:' + id) {
+  const skin = getTrainerSkinById(id);
+  if (!skin || !Number.isSafeInteger(price) || price !== skin.price) throw new Error('La skin o su precio no son válidos.');
+  const save = loadSave();
+  const state = getTrainerSkinState(skin, save);
+  if (state.owned) throw new Error('Ya tienes esta skin de entrenador.');
+  if (!state.affordable) throw new Error('Te faltan ' + state.missingPB + ' PB.');
+  if (save.wallet.transactions.some((tx) => tx.reference === reference)) throw new Error('Esta compra ya se ha procesado.');
+  save.wallet.transactions.push({ id: 'debit:' + reference, type: 'debit', amount: price, reason: 'Skin de entrenador: ' + skin.nombre, reference, createdAt: now() });
+  save.wallet.balance -= price;
+  save.collection.avatars ||= [];
+  save.collection.avatars.push({ id: skin.id, acquiredAt: now() });
   save.updatedAt = now();
   writeRaw(save);
   return clone(save);
