@@ -58,3 +58,19 @@ it('muestra los legendarios bloqueados hasta completar cinco torneos de su regiÃ
   expect(card.textContent).toContain('Bloqueado Â· 0/5');
   expect($('[data-act="shopBuy:Mewtwo"]').disabled).toBe(true);
 });
+
+it('permite comprar y equipar skins desde la tienda', async () => {
+  creditPB(1000, 'Saldo de prueba', 'test:shop-skins');
+  await import('../src/main.js');
+  const $ = (selector) => document.querySelector(selector);
+  $('[data-act="go:shop"]').click();
+  $('[data-act="shopTab:skins"]').click();
+  expect($('.shop-heading h1').textContent).toContain('Skins de entrenador');
+  expect(document.querySelectorAll('.trainer-skin-card')).toHaveLength(30);
+  $('[data-act="shopSkinBuy:skin-red"]').click();
+  expect(JSON.parse(localStorage.getItem('pwc.save')).collection.avatars.map((skin) => skin.id)).toContain('skin-red');
+  expect($('.shop-message').textContent).toContain('Red');
+  $('[data-act="shopSkinEquip:skin-red"]').click();
+  expect(JSON.parse(localStorage.getItem('pwc.save')).profile.avatarId).toBe('skin-red');
+  expect($('[data-act="shopSkinEquip:skin-red"]').textContent).toContain('En uso');
+});
