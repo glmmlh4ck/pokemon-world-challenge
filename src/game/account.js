@@ -280,8 +280,19 @@ export function getRegionalTournamentProgress(regionId = 'kanto') {
     completed: Boolean(region.completed),
     fullTournamentWins: Math.max(0, Number(region.fullTournamentWins) || 0),
     completedStages: Array.isArray(region.completedStages) ? [...region.completedStages] : [],
+    difficulty: Number.isInteger(region.difficulty) && region.difficulty >= 1 && region.difficulty <= 4 ? region.difficulty : null,
     lastPlayedAt: region.lastPlayedAt || null,
   };
+}
+
+export function setRegionalTournamentDifficulty(regionId = 'kanto', difficulty) {
+  if (!/^[a-z0-9-]+$/i.test(String(regionId)) || !Number.isInteger(difficulty) || difficulty < 1 || difficulty > 4) throw new Error('La dificultad del torneo regional no es válida.');
+  const save = writableSave();
+  const previous = save.progression.regions[regionId] || {};
+  save.progression.regions[regionId] = { ...previous, difficulty, lastPlayedAt: now() };
+  save.updatedAt = now();
+  writeRaw(save);
+  return getRegionalTournamentProgress(regionId);
 }
 
 export function startRegionalTournament(regionId = 'kanto') {

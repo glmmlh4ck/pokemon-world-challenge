@@ -10,7 +10,7 @@ import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave
 import { getDailyChallenge, millisecondsUntilMadridReset } from '../game/daily.js';
 import { STANDARD_BATTLE_WIN_PB, DAILY_CHALLENGE_WIN_PB } from '../game/rewards.js';
 import { getAchievementStates } from '../game/achievements.js';
-import { getRegionalTournamentProgress, startRegionalTournament, recordRegionalTournamentWin } from '../game/account.js';
+import { getRegionalTournamentProgress, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin } from '../game/account.js';
 import { getRegionalLeague, REGIONAL_TOURNAMENT_REWARD } from '../game/regional-tournaments.js';
 import { getShopCatalog, getShopItemState } from '../game/shop.js';
 import { getHeldItemCatalog, getHeldItemState } from '../game/items.js';
@@ -240,6 +240,7 @@ const VIEWS = {
       <div class="regional-progress"><b>${progress.fullTournamentWins}<small>×</small></b><span>LIGAS GANADAS</span></div>
     </section>
     ${S.showTournamentDifficulty ? (() => { const difficultyProgress = getDifficultyProgress(); return `<div class="tournament-difficulty-backdrop"><section class="card tournament-difficulty-modal" role="dialog" aria-modal="true" aria-labelledby="tournament-difficulty-title"><span class="regional-kicker">ANTES DE EMPEZAR</span><h2 id="tournament-difficulty-title">Elige la dificultad</h2><p>Esta dificultad se mantendrá durante todos los combates de tu desafío regional.</p><div class="tournament-difficulty-options">${LEVELS.map((level) => { const ball = ['POKEBALL.png','GREATBALL.png','ULTRABALL.png','MASTERBALL.png'][level.id - 1]; const locked = level.id === 4 && !difficultyProgress.infernalUnlocked; return `<button class="difficulty-choice ${level.id === 4 ? 'inf' : ''} ${locked ? 'locked' : ''}" data-act="tournamentDifficulty:${level.id}" ${locked ? 'disabled title="Gana en Fácil, Normal y Difícil para desbloquear Infernal"' : ''}><img src="${BASE}sprites/items/${ball}" alt=""><b>${t('lvl.' + level.id)}</b><small>${t('lvl.d' + level.id)}</small>${locked ? '<span class="difficulty-lock">🔒</span>' : ''}</button>`; }).join('')}</div><small class="difficulty-note">${difficultyProgress.infernalUnlocked ? '¡Dificultad Infernal desbloqueada!' : `Infernal se desbloquea al ganar una vez en Fácil, Normal y Difícil.`}</small><button class="btn sec tournament-difficulty-cancel" data-act="tournamentDifficultyCancel">Ahora no</button></section></div>`; })() : ''}
+    <div class="regional-selected-difficulty"><span>DIFICULTAD ELEGIDA</span><b>${t('lvl.' + (progress.difficulty || S.tournamentLevel || 3))}</b></div>
     ${regionalTimeline(regionId, progress)}
     ${progress.completed ? `<section class="kanto-champion-card card"><div class="kanto-champion-copy"><span class="regional-kicker">CAMPEÓN DE ${region.name.toUpperCase()}</span><h2>¡${region.name} es tuya!</h2><p>Has conquistado el desafío regional y has ganado <b>${REGIONAL_TOURNAMENT_REWARD} PB</b> extra.</p><button class="btn" data-act="tournamentReplay">Volver a disputar el desafío</button> <button class="btn sec" data-act="go:regional">Ver regiones</button></div>${av(finalTrainer, true)}</section>` : `<section class="kanto-next-opponent card">
       <div class="kanto-next-art">${av(stageTrainer, true)}</div>
@@ -454,7 +455,7 @@ const VIEWS = {
     else if (s.forced) ctl = `<div class="pgrid forced-pick">${s.me.map((p, i) => ({ p, n: i + 1 })).map(({ p, n }) => card(p, n)).join('')}</div>`;
     else ctl = `<div class="acts">${s.moves.map((m) => `<button class="mv" style="background:${TC[m.type]}" data-act="mv:${m.slot}" ${m.disabled || P ? 'disabled' : ''}><b>${esc(nm('moves', m.name))}</b><br><i>${TES[m.type] || m.type}</i><small>PP ${m.pp}/${m.max}${m.power ? ` · potencia ${m.power}` : ''}${m.acc ? ` · acierta ${m.acc} %` : ''}</small><small>${esc(m.fx || '')}</small></button>`).join('')}</div><div class="strip">${s.me.map((p, i) => slot(p, i + 1)).join('')}</div>`;
     if (S.practice) ctl += `<div class="practice-controls"><button class="btn sec" data-act="choosePractice">Elegir otro movimiento</button></div>`;
-    return `<div class="top"><button class="lnk" data-act="go:home">${t('b.exit')}</button><div class="row trainer-top">${av(S.trainer, false)}<b>${esc(S.trainer.nombre)}</b></div><span class="cnt">${S.practice ? '∞' : `${kos}/6`}</span><span><b>${S.practice ? 'PS infinitos' : 'tumbados'}</b><br><small>${S.practice ? 'Modo de pruebas' : `${t('b.record')}: ${rec}`}</small></span><button class="lnk${S.cfg.speed === 2 ? ' on' : ''}" data-act="speed:${S.cfg.speed === 2 ? 1 : 2}">x2</button><button class="lnk" data-act="cfg">Ajustes</button></div>${S.showCfg ? cfgPanel() : ''}
+    return `<div class="top"><button class="lnk" data-act="go:home">${t('b.exit')}</button><div class="row trainer-top">${av(S.trainer, false)}<b>${esc(S.trainer.nombre)}</b></div>${S.tournamentMode ? `<span class="battle-difficulty">${t('lvl.' + (getRegionalTournamentProgress(S.tournamentRegion || 'kanto').difficulty || S.tournamentLevel || S.level))}</span>` : ''}<span class="cnt">${S.practice ? '∞' : `${kos}/6`}</span><span><b>${S.practice ? 'PS infinitos' : 'tumbados'}</b><br><small>${S.practice ? 'Modo de pruebas' : `${t('b.record')}: ${rec}`}</small></span><button class="lnk${S.cfg.speed === 2 ? ' on' : ''}" data-act="speed:${S.cfg.speed === 2 ? 1 : 2}">x2</button><button class="lnk" data-act="cfg">Ajustes</button></div>${S.showCfg ? cfgPanel() : ''}
     <div class="field" style="background-image:linear-gradient(#251c3340,#8f84a340 45%,#e6e1ee40),url('${BASE}backgrounds/${S.background}');background-size:cover;background-position:center">${atmosphere}<div class="plat f"></div><div class="plat m"></div>${fieldHazards('foe')}${fieldHazards('me')}${foe ? `<div class="spr f inspect-mon ${S.fainting === 'foe' ? 'fainting' : ''} ${st(foe) ? `state-${st(foe)}` : ''}" data-act="inspect:foe" title="Ver movimientos revelados del rival">${foe.volatiles?.substitute ? substituteSprite('foe') : pk(foe.ash ? 'Greninja-Ash' : foe.species, foe.types, 'pokemon', 'xl', foe.gender)}</div>` : ''}${me ? `<div class="spr m inspect-mon ${S.fainting === 'me' ? 'fainting' : ''} ${st(me) ? `state-${st(me)}` : ''}" data-act="inspect:me" title="Ver estadísticas de tu Pokémon">${me.volatiles?.substitute ? substituteSprite('me') : pk(me.ash ? 'Greninja-Ash' : me.species, me.types, 'pokemon-back', 'xl', me.gender)}</div>` : ''}${screenBarrier('foe', !!foe)}${screenBarrier('me', !!me)}${S.anim ? `<div class="battle-fx type-${S.anim.type.toLowerCase()} mode-${S.anim.mode} move-${S.anim.move || ''} ability-${S.anim.ability || ''} side-${S.anim.side}" data-animation-id="${S.anim.animationId}" style="--fx-color:${S.anim.color}" key="${S.anim.key}"><span class="fx-projectile"></span><span class="fx-impact"></span><span class="fx-spark"></span></div>` : ''}
     ${foe ? `<div class="box f">${balls}<b>${esc(nm('species', foe.species))} ${genderBadge(foe.gender)}</b>${S.practice ? '<small class="practice-infinite">PS ∞ · No puede debilitarse</small>' : hp(foe, 'foe', 'active-' + (s.foe.indexOf(foe) + 1))}<div>${tags(foe.types)}</div>${sb(foe)}${hazardChips('foe')}</div>` : ''}
     ${me ? `<div class="box m"><b>${esc(nm('species', me.species))} ${genderBadge(me.gender)}</b>${hp(me, 'me', 'active-' + (s.me.indexOf(activeMe || me) + 1))}<div class="hpn">${me.hp}/${me.max}</div>${sb(me)}${hazardChips('me')}</div>` : ''}</div>
@@ -691,7 +692,11 @@ const ACTIONS = {
     const regionIndex = REGIONAL_TOURNAMENTS.findIndex((region) => region.id === regionId);
     if (regionIndex < 0) return;
     if (regionIndex > 0 && getRegionalTournamentProgress(REGIONAL_TOURNAMENTS[regionIndex - 1].id).fullTournamentWins < 1) return;
-    S.tournamentRegion = regionId; S.tournamentMode = true; S.dailyMode = false; S.showTournamentDifficulty = true;
+    const progress = getRegionalTournamentProgress(regionId);
+    S.tournamentRegion = regionId; S.tournamentMode = true; S.dailyMode = false;
+    S.tournamentLevel = progress.difficulty || S.tournamentLevel || 3;
+    S.level = S.tournamentLevel;
+    S.showTournamentDifficulty = !progress.completed && progress.currentStage === 0 && !progress.difficulty;
     go('regionalTournament');
   },
   tournamentDifficulty: (level) => {
@@ -699,6 +704,7 @@ const ACTIONS = {
     if (!LEVELS.some((entry) => entry.id === selected) || (selected === 4 && !progress.infernalUnlocked)) return;
     S.level = selected; S.tournamentLevel = selected; S.showTournamentDifficulty = false;
     startRegionalTournament(S.tournamentRegion || 'kanto');
+    setRegionalTournamentDifficulty(S.tournamentRegion || 'kanto', selected);
     render();
   },
   tournamentDifficultyCancel: () => { S.showTournamentDifficulty = false; go('regional'); },
@@ -715,7 +721,7 @@ const ACTIONS = {
   },
   tournamentNext: () => ACTIONS.tournamentFight(),
   tournamentRetry: () => ACTIONS.tournamentFight(),
-  tournamentReplay: () => { startRegionalTournament(S.tournamentRegion || 'kanto'); S.tournamentMode = true; ACTIONS.tournamentFight(); },
+  tournamentReplay: () => { S.showTournamentDifficulty = true; go('regionalTournament'); },
   practice: () => { S.practice = false; S.practiceSearch = ''; go('practice'); },
   practiceMove: (id) => {
     const move = moveVisual(id);
