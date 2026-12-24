@@ -23,6 +23,19 @@ it('muestra los nueve torneos regionales y mantiene bloqueadas visualmente las r
     expect(card.getAttribute('aria-disabled')).toBe('true');
     expect(card.querySelector('.regional-lock')).toBeTruthy();
   }
-  expect(document.querySelectorAll('.regional-card [data-act]')).toHaveLength(0);
-  expect($('.regional-footnote').textContent).toContain('completar el torneo de la anterior');
+  expect(document.querySelectorAll('.regional-card [data-act]')).toHaveLength(1);
+  expect($('.regional-footnote').textContent).toContain('Cada liga completada desbloquea');
+  expect($('.regional-card-action').textContent).toContain('ENTRAR EN LA LIGA');
+  $('.regional-card-action').click();
+  expect($('.regional-heading-title h1').textContent).toContain('Alto Mando');
+  expect(document.querySelectorAll('.kanto-stage')).toHaveLength(5);
+  expect(document.querySelector('.kanto-stage.is-current .kanto-stage-copy b').textContent).toBe('Lorelei');
+  expect(document.querySelector('.kanto-stage.is-current img').getAttribute('src')).toContain('lorelei-gen1.png');
+  $('[data-act="tournamentFight"]').click();
+  expect($('.kanto-timeline')).toBeTruthy();
+  expect($('.teams .card h3').textContent).toContain('Tu equipo');
+  expect($('.teams .card:nth-child(2) h3').textContent).toContain('Lorelei');
+  $('[data-act="start"]').click();
+  expect($('.kanto-timeline')).toBeTruthy();
+  expect($('.trainer-top').textContent).toContain('Lorelei');
 });
