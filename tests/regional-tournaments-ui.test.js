@@ -48,6 +48,7 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.battle-difficulty').textContent).toContain('Normal');
   expect($('.field')).toBeTruthy();
   recordRegionalTournamentWin('kanto', 'brock', 0, 13);
+  $('[data-act="go:home"]').click();
   $('[data-act="go:regional"]').click();
   $('[data-act="regionalEnter:kanto"]').click();
   expect($('.tournament-difficulty-modal')).toBeNull();
