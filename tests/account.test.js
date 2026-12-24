@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, abandonRegionalTournament, getRegionalTournamentProgress } from '../src/game/account.js';
+import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, abandonRegionalTournament, getRegionalTournamentProgress, grantRegionalTournamentTeam } from '../src/game/account.js';
 import { getShopCatalog } from '../src/game/shop.js';
 
 beforeEach(() => localStorage.clear());
@@ -22,6 +22,17 @@ describe('partida local y perfil', () => {
     expect(() => abandonRegionalTournament('../kanto')).toThrow(/torneo regional/i);
   });
 
+  it('regala una sola vez seis Pokémon de la región, los añade a la colección y conserva el mismo equipo', () => {
+    saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+    const team = ['Venusaur', 'Charizard', 'Blastoise', 'Nidoking', 'Gengar', 'Dragonite'];
+    const first = grantRegionalTournamentTeam('kanto', team);
+    expect(first.gifted).toBe(true);
+    expect(first.team).toEqual(team);
+    expect(loadSave().collection.pokemon.filter((pokemon) => pokemon.source === 'regional-tournament:kanto')).toHaveLength(6);
+    expect(grantRegionalTournamentTeam('kanto', ['Rattata','Pidgey','Spearow','Ekans','Sandshrew','Nidoran-F']).team).toEqual(team);
+    expect(loadSave().collection.pokemon.filter((pokemon) => pokemon.source === 'regional-tournament:kanto')).toHaveLength(6);
+    expect(() => grantRegionalTournamentTeam('johto', team)).toThrow(/no pertenece/i);
+  });
   it('crea y conserva el perfil tras recargar el módulo', async () => {
     saveProfile({ username: 'Adri', avatarId: 'cintia' });
     expect(loadSave().profile.username).toBe('Adri');
