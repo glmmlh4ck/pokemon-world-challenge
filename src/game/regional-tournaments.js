@@ -158,7 +158,9 @@ const makeRegionalStages = (regionId, rows) => rows.map((row, index) => {
   const trainer = makeRegionalTrainer(regionId, row, index);
   const kind = index < 8 ? 'gym' : index < 12 ? 'elite' : 'champion';
   const roman = ['I','II','III','IV','V','VI','VII','VIII'];
-  return { id: row[0], label: kind === 'gym' ? 'Gimnasio ' + roman[index] : kind === 'elite' ? 'Alto Mando ' + roman[index - 8] : 'Campeón',
+  const firstGroup = regionId === 'alola' ? 'Gran Prueba ' : regionId === 'galar' ? 'Estadio ' : 'Gimnasio ';
+  const eliteGroup = regionId === 'galar' ? 'Copa ' : 'Alto Mando ';
+  return { id: row[0], label: kind === 'gym' ? firstGroup + roman[index] : kind === 'elite' ? eliteGroup + roman[index - 8] : 'Campeón',
     title: row[1], subtitle: row[2], trainer, kind };
 });
 
