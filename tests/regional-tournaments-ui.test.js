@@ -29,6 +29,8 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.regional-footnote').textContent).toContain('Cada liga completada desbloquea');
   expect($('.regional-card-action').textContent).toContain('EMPEZAR DESAFÍO');
   $('[data-act="regionalEnter:kanto"]').click();
+  expect(document.querySelectorAll('.regional-gift-roster .regional-gift-pokemon')).toHaveLength(6);
+  expect($('.regional-gift-team').textContent).toContain('Seis Pokémon gratuitos');
   expect($('.regional-heading-title h1').textContent).toContain('Desafío de Kanto');
   expect($('.tournament-difficulty-modal')).toBeTruthy();
   expect(document.querySelectorAll('.tournament-difficulty-options .difficulty-choice')).toHaveLength(4);
