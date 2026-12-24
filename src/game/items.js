@@ -21,10 +21,10 @@ function categoryOf(item) {
 }
 
 function priceOf(category) {
-  if (category === 'mega') return 1200;
-  if (category === 'berries') return 180;
-  if (category === 'competitive') return 550;
-  return 350;
+  if (category === 'mega') return 600;
+  if (category === 'berries') return 80;
+  if (category === 'competitive') return 250;
+  return 150;
 }
 
 // El catálogo se obtiene del mismo Pokédex de objetos que utiliza el simulador.
