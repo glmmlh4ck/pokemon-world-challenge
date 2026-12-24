@@ -15,7 +15,7 @@ const emptySave = () => ({
   profile: null,
   wallet: { balance: 0, transactions: [] },
   collection: { pokemon: [], items: [], avatars: [], music: [] },
-  progression: { regions: {} },
+  progression: { regions: {}, difficulties: { easy: false, normal: false, hard: false } },
   history: { battles: [] },
   createdAt: now(),
   updatedAt: now(),
