@@ -24,6 +24,7 @@ it('muestra los nueve torneos regionales y mantiene bloqueadas visualmente las r
     expect(card.querySelector('.regional-lock')).toBeTruthy();
   }
   expect(document.querySelectorAll('.regional-card [data-act]')).toHaveLength(1);
+  expect($('.regional-footnote').textContent).toContain('completar el torneo de la anterior');
   expect($('.regional-card-action').textContent).toContain('ENTRAR EN LA LIGA');
   $('.regional-card-action').click();
   expect($('.regional-heading-title h1').textContent).toContain('Alto Mando');
@@ -34,5 +35,7 @@ it('muestra los nueve torneos regionales y mantiene bloqueadas visualmente las r
   expect($('.kanto-timeline')).toBeTruthy();
   expect($('.teams .card h3').textContent).toContain('Tu equipo');
   expect($('.teams .card:nth-child(2) h3').textContent).toContain('Lorelei');
-  expect($('.regional-footnote').textContent).toContain('completar el torneo de la anterior');
+  $('[data-act="start"]').click();
+  expect($('.kanto-timeline')).toBeTruthy();
+  expect($('.trainer-top').textContent).toContain('Lorelei');
 });
