@@ -10,13 +10,14 @@ const makeBattle = ({ player, foe, playerTeam }) => createBattle({
 });
 
 describe('activación real de familias de objetos equipables', () => {
-  it('Sitrus Berry se consume al bajar al 50% de PS y recupera salud', () => {
+  it('Sitrus Berry se consume al bajar al 25% de PS y recupera salud', () => {
     const battle = makeBattle({
       player: { species: 'Snorlax', item: 'Sitrus Berry', ability: 'Immunity', moves: ['Splash'] },
       foe: { species: 'Raticate', ability: 'Guts', moves: ['Super Fang'] },
     });
     const before = battle.state().me[0];
     expect(before.item).toBe('Sitrus Berry');
+    expect(battle.act('move 1')).toBe(true);
     expect(battle.act('move 1')).toBe(true);
     const after = battle.state().me[0];
     expect(after.item).toBe('');
@@ -57,7 +58,7 @@ describe('activación real de familias de objetos equipables', () => {
     expect(battle.events().some((line) => /Flame Orb/i.test(line))).toBe(true);
   });
 
-  it('Air Balloon evita un ataque de tipo Tierra y se rompe al recibir otro golpe', () => {
+  it('Air Balloon evita un ataque de tipo Tierra sin consumirse por inmunidad', () => {
     const battle = makeBattle({
       player: { species: 'Pikachu', item: 'Air Balloon', moves: ['Splash'] },
       foe: { species: 'Garchomp', moves: ['Earthquake'] },
@@ -66,13 +67,13 @@ describe('activación real de familias de objetos equipables', () => {
     expect(battle.act('move 1')).toBe(true);
     const after = battle.state().me[0];
     expect(after.hp).toBe(hpBefore);
-    expect(after.item).toBe('');
+    expect(after.item).toBe('Air Balloon');
     expect(battle.events().some((line) => /Air Balloon/i.test(line))).toBe(true);
   });
 
   it('Weakness Policy aumenta Ataque y Ataque Especial tras un golpe supereficaz', () => {
     const battle = makeBattle({
-      player: { species: 'Pikachu', item: 'Weakness Policy', ability: 'Static', moves: ['Splash'] },
+      player: { species: 'Magnezone', item: 'Weakness Policy', ability: 'Sturdy', moves: ['Splash'] },
       foe: { species: 'Garchomp', moves: ['Earthquake'] },
     });
     expect(battle.act('move 1')).toBe(true);
