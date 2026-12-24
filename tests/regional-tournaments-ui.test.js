@@ -24,7 +24,7 @@ it('muestra los nueve torneos regionales y mantiene bloqueadas visualmente las r
     expect(card.querySelector('.regional-lock')).toBeTruthy();
   }
   expect(document.querySelectorAll('.regional-card [data-act]')).toHaveLength(1);
-  expect($('.regional-footnote').textContent).toContain('completar el torneo de la anterior');
+  expect($('.regional-footnote').textContent).toContain('Cada liga completada desbloquea');
   expect($('.regional-card-action').textContent).toContain('ENTRAR EN LA LIGA');
   $('.regional-card-action').click();
   expect($('.regional-heading-title h1').textContent).toContain('Alto Mando');
