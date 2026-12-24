@@ -702,7 +702,7 @@ const ACTIONS = {
     const index = progress.currentStage, stage = stages[index];
     S.tournamentMode = true; S.tournamentStage = index; S.dailyMode = false; S.dailyDate = null; S.practice = false;
     S.trainer = stage.trainer; S.level = 3; S.team = attachCollectionItems(newPlayerTeam(3)); S.foeTeam = trainerTeam(stage.trainer, 3); S.teamSelection = null;
-    go('setup');
+    ACTIONS.start();
   },
   tournamentNext: () => ACTIONS.tournamentFight(),
   tournamentRetry: () => ACTIONS.tournamentFight(),
