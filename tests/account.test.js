@@ -1,11 +1,27 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave } from '../src/game/account.js';
+import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, abandonRegionalTournament, getRegionalTournamentProgress } from '../src/game/account.js';
 import { getShopCatalog } from '../src/game/shop.js';
 
 beforeEach(() => localStorage.clear());
 
 describe('partida local y perfil', () => {
+  it('abandona una liga reiniciando el avance sin perder dificultad ni victorias anteriores', () => {
+    saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+    startRegionalTournament('kanto');
+    setRegionalTournamentDifficulty('kanto', 2);
+    recordRegionalTournamentWin('kanto', 'brock', 0, 13);
+    recordRegionalTournamentWin('kanto', 'misty', 1, 13);
+    const before = getRegionalTournamentProgress('kanto');
+    const after = abandonRegionalTournament('kanto');
+    expect(after.currentStage).toBe(0);
+    expect(after.completedStages).toEqual([]);
+    expect(after.completed).toBe(false);
+    expect(after.difficulty).toBe(2);
+    expect(after.fullTournamentWins).toBe(before.fullTournamentWins);
+    expect(() => abandonRegionalTournament('../kanto')).toThrow(/torneo regional/i);
+  });
+
   it('crea y conserva el perfil tras recargar el módulo', async () => {
     saveProfile({ username: 'Adri', avatarId: 'cintia' });
     expect(loadSave().profile.username).toBe('Adri');
