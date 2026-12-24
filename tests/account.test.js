@@ -46,7 +46,7 @@ describe('monedero y colección', () => {
     creditPB(10, 'Victoria', 'battle:1');
     creditPB(10, 'Victoria', 'battle:1');
     expect(loadSave().wallet.balance).toBe(15);
-    expect(() => spendPB(11, 'Compra', 'shop:1')).toThrow(/suficientes/);
+    expect(() => spendPB(16, 'Compra', 'shop:1')).toThrow(/suficientes/);
     spendPB(4, 'Compra', 'shop:1');
     expect(loadSave().wallet.balance).toBe(11);
     expect(() => spendPB(4, 'Compra repetida', 'shop:1')).toThrow(/procesado/);
