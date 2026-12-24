@@ -295,6 +295,22 @@ export function setRegionalTournamentDifficulty(regionId = 'kanto', difficulty) 
   return getRegionalTournamentProgress(regionId);
 }
 
+export function abandonRegionalTournament(regionId = 'kanto') {
+  if (!/^[a-z0-9-]+$/i.test(String(regionId))) throw new Error('Torneo regional no válido.');
+  const save = writableSave();
+  const previous = save.progression.regions[regionId] || {};
+  save.progression.regions[regionId] = {
+    ...previous,
+    currentStage: 0,
+    completed: false,
+    completedStages: [],
+    lastPlayedAt: now(),
+  };
+  save.updatedAt = now();
+  writeRaw(save);
+  return getRegionalTournamentProgress(regionId);
+}
+
 export function startRegionalTournament(regionId = 'kanto') {
   const save = writableSave();
   const previous = save.progression.regions[regionId] || {};
