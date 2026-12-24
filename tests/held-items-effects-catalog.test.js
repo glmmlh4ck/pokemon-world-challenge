@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { createBattle } from '../src/engine/index.js';
 
-const makeBattle = ({ player, foe, playerTeam }) => createBattle({
+const makeBattle = ({ player, foe, playerTeam, decide = () => 'move 1' }) => createBattle({
   playerTeam: playerTeam || [{ level: 50, ...player }],
   foeTeam: [{ level: 50, ...foe }],
-  decide: () => 'move 1',
+  decide,
   level: { priv: false },
   names: ['Jugador', 'Rival'],
 });
@@ -58,16 +58,21 @@ describe('activación real de familias de objetos equipables', () => {
     expect(battle.events().some((line) => /Flame Orb/i.test(line))).toBe(true);
   });
 
-  it('Air Balloon evita un ataque de tipo Tierra sin consumirse por inmunidad', () => {
+  it('Air Balloon evita Tierra y se rompe al recibir un ataque dañino', () => {
+    let rivalTurn = 0;
     const battle = makeBattle({
       player: { species: 'Pikachu', item: 'Air Balloon', moves: ['Splash'] },
-      foe: { species: 'Garchomp', moves: ['Earthquake'] },
+      foe: { species: 'Garchomp', moves: ['Earthquake', 'Tackle'] },
+      decide: () => (++rivalTurn === 1 ? 'move 1' : 'move 2'),
     });
     const hpBefore = battle.state().me[0].hp;
     expect(battle.act('move 1')).toBe(true);
+    expect(battle.state().me[0].hp).toBe(hpBefore);
+    expect(battle.state().me[0].item).toBe('Air Balloon');
+    expect(battle.act('move 1')).toBe(true);
     const after = battle.state().me[0];
-    expect(after.hp).toBe(hpBefore);
-    expect(after.item).toBe('Air Balloon');
+    expect(after.hp).toBeLessThan(hpBefore);
+    expect(after.item).toBe('');
     expect(battle.events().some((line) => /Air Balloon/i.test(line))).toBe(true);
   });
 
