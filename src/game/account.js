@@ -1,4 +1,5 @@
 import { getShopCatalog, getShopItemState } from './shop.js';
+import { getHeldItemById, getHeldItemState } from './items.js';
 const SAVE_KEY = 'pwc.save';
 const BACKUP_KEY = 'pwc.save.backup';
 export const SAVE_VERSION = 1;
@@ -9,7 +10,7 @@ const emptySave = () => ({
   schemaVersion: SAVE_VERSION,
   profile: null,
   wallet: { balance: 0, transactions: [] },
-  collection: { pokemon: [], avatars: [], music: [] },
+  collection: { pokemon: [], items: [], avatars: [], music: [] },
   progression: { regions: {} },
   history: { battles: [] },
   createdAt: now(),
@@ -35,6 +36,7 @@ const writableSave = () => {
   let value;
   try { value = JSON.parse(raw); } catch { throw new Error('La partida guardada está dañada; no se sobrescribirá. Restaura una copia válida.'); }
   try { validateSave(value); } catch { throw new Error('La partida guardada no supera la validación; no se sobrescribirá.'); }
+  value.collection.items ||= [];
   return clone(value);
 };
 
@@ -43,13 +45,20 @@ export function validateSave(value) {
   if (value.schemaVersion !== SAVE_VERSION) throw new Error('Versión de partida no compatible.');
   if (!value.profile || typeof value.profile.username !== 'string' || value.profile.username.trim().length < 2 || value.profile.username.trim().length > 20 || typeof value.profile.avatarId !== 'string' || !value.profile.avatarId.trim()) throw new Error('El perfil está incompleto.');
   if (!value.wallet || !Number.isSafeInteger(value.wallet.balance) || value.wallet.balance < 0 || !Array.isArray(value.wallet.transactions)) throw new Error('El monedero no es válido.');
-  if (!value.collection || !Array.isArray(value.collection.pokemon) || !Array.isArray(value.collection.avatars) || !Array.isArray(value.collection.music)) throw new Error('La colección no es válida.');
+  if (!value.collection || !Array.isArray(value.collection.pokemon) || !Array.isArray(value.collection.avatars) || !Array.isArray(value.collection.music) || (value.collection.items !== undefined && !Array.isArray(value.collection.items))) throw new Error('La colección no es válida.');
   if (!value.progression || !value.progression.regions || typeof value.progression.regions !== 'object' || Array.isArray(value.progression.regions) || !value.history || !Array.isArray(value.history.battles)) throw new Error('El progreso de la partida no es válido.');
+  const itemIds = new Set();
+  for (const item of value.collection.items || []) {
+    const id = String(item?.id || item || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!id || itemIds.has(id)) throw new Error('El inventario contiene objetos duplicados o inválidos.');
+    itemIds.add(id);
+  }
   const ids = new Set();
   for (const item of value.collection.pokemon) {
     const key = String(item?.id || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     if (!item || typeof item.id !== 'string' || !item.id.trim() || ids.has(key)) throw new Error('La colección contiene Pokémon duplicados o inválidos.');
     ids.add(key);
+    if (item.heldItem !== undefined && typeof item.heldItem !== 'string') throw new Error('El objeto equipado no es válido.');
   }
   const txIds = new Set();
   const references = new Set();
@@ -70,6 +79,7 @@ export function loadSave() {
   try {
     const value = JSON.parse(raw);
     validateSave(value);
+    value.collection.items ||= [];
     return clone(value);
   } catch {
     // No se sobrescribe una partida dañada: se conserva para permitir recuperación.
@@ -158,6 +168,41 @@ export function purchasePokemon(id, price, reference = `pokemon:${id}`) {
   save.wallet.transactions.push({ id: `debit:${reference}`, type: 'debit', amount: price, reason: `Compra de ${item.id}`, reference, createdAt: now() });
   save.wallet.balance -= price;
   save.collection.pokemon.push({ id: item.id, source: 'shop', acquiredAt: now() });
+  save.updatedAt = now();
+  writeRaw(save);
+  return clone(save);
+}
+
+
+export function purchaseHeldItem(id, price, reference = 'shop:item:' + id) {
+  const item = getHeldItemById(id);
+  if (!item || !Number.isSafeInteger(price) || price !== item.price) throw new Error('El objeto o su precio no son válidos.');
+  const save = loadSave();
+  const state = getHeldItemState(item, save);
+  if (state.owned) throw new Error('Este objeto ya está desbloqueado.');
+  if (!state.affordable) throw new Error('Te faltan ' + state.missingPB + ' PB.');
+  if (save.wallet.transactions.some((tx) => tx.reference === reference)) throw new Error('Esta compra ya se ha procesado.');
+  save.wallet.transactions.push({ id: 'debit:' + reference, type: 'debit', amount: price, reason: 'Compra de ' + item.name, reference, createdAt: now() });
+  save.wallet.balance -= price;
+  save.collection.items ||= [];
+  save.collection.items.push({ id: item.id, acquiredAt: now() });
+  save.updatedAt = now();
+  writeRaw(save);
+  return clone(save);
+}
+
+export function equipHeldItem(pokemonId, itemId = '') {
+  const save = writableSave();
+  const pokemon = save.collection.pokemon.find((entry) => String(entry.id).toLowerCase().replace(/[^a-z0-9]/g, '') === String(pokemonId).toLowerCase().replace(/[^a-z0-9]/g, ''));
+  if (!pokemon) throw new Error('Ese Pokémon no está en tu colección.');
+  if (itemId) {
+    const item = getHeldItemById(itemId);
+    const unlocked = (save.collection.items || []).some((entry) => String(entry.id || entry).toLowerCase().replace(/[^a-z0-9]/g, '') === String(item?.id || '').toLowerCase().replace(/[^a-z0-9]/g, ''));
+    if (!item || !unlocked) throw new Error('Primero debes desbloquear ese objeto en la tienda.');
+    pokemon.heldItem = item.id;
+  } else {
+    delete pokemon.heldItem;
+  }
   save.updatedAt = now();
   writeRaw(save);
   return clone(save);

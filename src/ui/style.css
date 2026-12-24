@@ -988,3 +988,23 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
 .achievement-card.tier-diamond{border-color:#35c5d8;background:linear-gradient(145deg,color-mix(in srgb,#35c5d8 30%,var(--card)),var(--card))}
 .achievement-card.tier-master{border-color:#a78bfa;background:linear-gradient(145deg,color-mix(in srgb,#a78bfa 34%,var(--card)),var(--card))}
 .achievement-rank{font-size:.76rem;letter-spacing:.04em;text-transform:uppercase}
+
+
+/* Tienda de objetos y equipamiento reutilizable */
+.shop-tabs{display:flex;gap:10px;margin:0 0 18px;flex-wrap:wrap}
+.shop-tabs .btn.on,.held-item-filters .btn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
+.held-item-grid{align-items:stretch}
+.held-item-card{display:flex;flex-direction:column;min-height:250px}
+.held-item-icon{height:76px;display:grid;place-items:center;margin:10px 0}
+.held-item-icon .ico{width:64px;height:64px;object-fit:contain}
+.held-item-description{font-size:.84rem;line-height:1.45;color:var(--muted);margin:8px 0 12px;flex:1}
+.held-item-card .shop-card-bottom{margin-top:auto}
+.held-item-filters{flex-wrap:wrap}
+.held-equipment{margin:22px 0;padding:20px}
+.held-equipment-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.held-equipment-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.held-equipment-row span{display:flex;flex-direction:column;min-width:0}
+.held-equipment-row small{color:var(--muted);font-size:.78rem}
+.held-equipment-row select{max-width:48%;min-width:120px}
+.held-empty{margin-top:14px;color:var(--muted)}
+@media(max-width:560px){.held-equipment-row{align-items:stretch;flex-direction:column}.held-equipment-row select{max-width:none;width:100%}}
