@@ -6,7 +6,7 @@ import { describeTeam, createBattle, spriteKey, allSpriteKeys, allPokemonDex, mo
 import { BASE, idOf } from '../services/sprites.js';
 import { translate } from '../engine/log.js';
 import { saveResult, loadResults } from '../game/storage.js';
-import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave, importSave as importPlayerSave, validateSave, getSaveSummary, purchasePokemon, purchaseHeldItem, equipHeldItem, creditPB, recordBattleResult, syncAchievementRewards } from '../game/account.js';
+import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave, importSave as importPlayerSave, validateSave, getSaveSummary, purchasePokemon, purchaseHeldItem, purchaseTrainerSkin, equipHeldItem, creditPB, recordBattleResult, syncAchievementRewards } from '../game/account.js';
 import { getDailyChallenge, millisecondsUntilMadridReset } from '../game/daily.js';
 import { STANDARD_BATTLE_WIN_PB, DAILY_CHALLENGE_WIN_PB } from '../game/rewards.js';
 import { getAchievementStates } from '../game/achievements.js';
@@ -14,6 +14,7 @@ import { getRegionalTournamentProgress, startRegionalTournament, recordRegionalT
 import { getRegionalLeague, REGIONAL_TOURNAMENT_REWARD } from '../game/regional-tournaments.js';
 import { getShopCatalog, getShopItemState } from '../game/shop.js';
 import { getHeldItemCatalog, getHeldItemState } from '../game/items.js';
+import { getTrainerSkinCatalog, getTrainerSkinState, getTrainerAvatarById, isTrainerAvatarUnlocked } from '../game/trainer-skins.js';
 import { snap, applyFx } from '../game/playback.js';
 import { loadSettings, saveSettings, applyTheme } from '../services/settings.js';
 import { createBattleAudio } from '../services/battle-audio.js';
@@ -25,7 +26,7 @@ const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', profileTab: 'general', selectedAchievement: null, tournamentMode: false, tournamentStage: 0, tournamentRegion: 'kanto', dailyMode: false, dailyDate: null, profile: null, profileName: '', avatarSelection: null, pendingImport: null, dexSearch: '', shopSearch: '', collectionSearch: '', shopGeneration: 'all', shopFilter: 'all', shopPage: 0, shopTab: 'pokemon', shopItemSearch: '', shopItemCategory: 'all', shopItemPage: 0, shopMessage: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, trainer: null, level: 3, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
+const S = { route: 'home', profileTab: 'general', selectedAchievement: null, tournamentMode: false, tournamentStage: 0, tournamentRegion: 'kanto', dailyMode: false, dailyDate: null, profile: null, profileName: '', avatarSelection: null, pendingImport: null, dexSearch: '', shopSearch: '', collectionSearch: '', shopGeneration: 'all', shopFilter: 'all', shopPage: 0, shopTab: 'pokemon', shopSkinSearch: '', shopItemSearch: '', shopItemCategory: 'all', shopItemPage: 0, shopMessage: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, trainer: null, level: 3, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const POKEMON_CRY_NUMBERS = new Map(allPokemonDex().map((p) => [toID(p.name), p.num]));
 const cryNumber = (species) => POKEMON_CRY_NUMBERS.get(toID(species)) || POKEMON_CRY_NUMBERS.get(toID(String(species).split('-')[0])) || 0;
@@ -165,10 +166,11 @@ const VIEWS = {
     const owned=save.collection.pokemon.map(entry=>{const item=catalog.get(toID(entry.id));return item?{...item}: {id:entry.id,name:entry.id,types:[],generation:0};})
       .sort((a,b)=>(dexOrder.get(toID(a.name))??Number.MAX_SAFE_INTEGER)-(dexOrder.get(toID(b.name))??Number.MAX_SAFE_INTEGER)||a.name.localeCompare(b.name,'es'));
     const selectedAchievement=achievements.find(x=>x.id===S.selectedAchievement);
+    const avatarOptions=[...TRAINERS,...getTrainerSkinCatalog().filter((skin)=>getTrainerSkinState(skin,save).owned)];
     const tabs=current?'<div class="profile-tabs" role="tablist" aria-label="Apartados del perfil"><button class="profile-tab '+(tab==='general'?'active':'')+'" role="tab" aria-selected="'+(tab==='general')+'" data-act="profileTab:general">👤 General</button><button class="profile-tab '+(tab==='collection'?'active':'')+'" role="tab" aria-selected="'+(tab==='collection')+'" data-act="profileTab:collection">📦 Colección <small>'+save.collection.pokemon.length+'</small></button><button class="profile-tab '+(tab==='achievements'?'active':'')+'" role="tab" aria-selected="'+(tab==='achievements')+'" data-act="profileTab:achievements">🏆 Logros <small>'+earned+'/'+achievements.length+'</small></button></div>':'';
     let content='';
     if(!current||tab==='general'){
-      content='<div class="card profile-form"><label for="profile-name">Nombre de entrenador</label><input id="profile-name" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Tu nombre" value="'+esc(S.profileName||current?.username||'')+'"><small>Entre 2 y 20 caracteres.</small><h2>Elige tu avatar</h2><div class="avatar-picker">'+TRAINERS.map(trainer=>'<button type="button" class="avatar-option '+(selected===trainer.id?'selected':'')+'" data-act="avatar:'+trainer.id+'" aria-pressed="'+(selected===trainer.id)+'" aria-label="Elegir '+esc(trainer.nombre)+'">'+av(trainer,true)+'<span>'+esc(trainer.nombre)+'</span></button>').join('')+'</div><p class="profile-error" role="alert" aria-live="polite">'+esc(S.profileError||'')+'</p><button class="btn profile-save" data-act="profileSave">'+(current?'Guardar cambios':'Crear partida')+'</button></div>'+
+      content='<div class="card profile-form"><label for="profile-name">Nombre de entrenador</label><input id="profile-name" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Tu nombre" value="'+esc(S.profileName||current?.username||'')+'"><small>Entre 2 y 20 caracteres.</small><h2>Elige tu avatar</h2><div class="avatar-picker">'+avatarOptions.map(trainer=>'<button type="button" class="avatar-option '+(selected===trainer.id?'selected':'')+'" data-act="avatar:'+trainer.id+'" aria-pressed="'+(selected===trainer.id)+'" aria-label="Elegir '+esc(trainer.nombre)+'">'+av(trainer,true)+'<span>'+esc(trainer.nombre)+'</span>'+(trainer.price?'<small>Skin desbloqueada</small>':'')+'</button>').join('')+'</div><p class="profile-error" role="alert" aria-live="polite">'+esc(S.profileError||'')+'</p><button class="btn profile-save" data-act="profileSave">'+(current?'Guardar cambios':'Crear partida')+'</button></div>'+
       (current?'<section class="card save-tools"><h2>Tu partida</h2><p>Guarda una copia o restaura tu progreso en otro navegador o dispositivo.</p><div class="save-actions"><button class="btn sec" data-act="exportSave">⬇ Exportar partida JSON</button><label class="btn sec import-label" for="save-import">⬆ Importar partida JSON</label><input id="save-import" type="file" accept=".json,application/json" hidden></div>'+(S.pendingImport?'<div class="import-preview"><b>Partida encontrada</b><p>Entrenador: '+esc(S.pendingImport.summary.username)+' · '+S.pendingImport.summary.balance+' PB · '+S.pendingImport.summary.pokemon+' Pokémon · '+S.pendingImport.summary.battles+' combates.</p><p>Al confirmar, sustituirá tu partida actual. Se conservará una copia de seguridad.</p><button class="btn" data-act="confirmImport">Confirmar importación</button> <button class="btn sec" data-act="cancelImport">Cancelar</button></div>':'')+'<p class="profile-error" role="alert">'+esc(S.importError||'')+'</p></section>':'');
     }else if(tab==='collection'){
       content='<section class="profile-collection"><div class="profile-section-intro"><div><h2>Tu colección Pokémon</h2><p>Ordenada según el número de la Pokédex.</p></div><b>'+owned.length+' Pokémon</b></div><input id="profile-collection-filter" class="dex-filter" type="search" placeholder="Buscar Pokémon…" value="'+esc(S.collectionSearch)+'" autocomplete="off">'+
@@ -184,7 +186,7 @@ const VIEWS = {
     const save = loadSave();
     const daily = getDailyChallenge();
     const completed = save.wallet.transactions.some((tx) => tx.reference === `daily:${daily.dateKey}` && tx.type === 'credit');
-    return `<section class="card home-player-card"><div>${av(TRAINERS.find((x) => x.id === save.profile?.avatarId) || TRAINERS[0], true)}<div><b>${esc(save.profile?.username || 'Entrenador')}</b><small>Tu aventura · ${save.wallet.balance} PB</small></div></div><button class="btn sec" data-act="go:profile">Mi perfil</button></section>
+    return `<section class="card home-player-card"><div>${av(getTrainerAvatarById(save.profile?.avatarId) || TRAINERS[0], true)}<div><b>${esc(save.profile?.username || 'Entrenador')}</b><small>Tu aventura · ${save.wallet.balance} PB</small></div></div><button class="btn sec" data-act="go:profile">Mi perfil</button></section>
     <section class="daily-entry card" aria-labelledby="daily-entry-title" data-daily-date="${daily.dateKey}">
       <div class="daily-entry-copy"><span class="regional-kicker">DESAFÍO GLOBAL · HOY</span><h2 id="daily-entry-title">🏆 Desafío Diario</h2>
       <div class="daily-opponent">${av(daily.trainer, true)}<div><b>${esc(daily.trainer.nombre)}</b><small>${esc(daily.trainer.clase || daily.trainer.region || 'Entrenador Pokémon')}</small></div></div>
@@ -253,7 +255,24 @@ const VIEWS = {
   },
   shop: () => {
     const save = loadSave();
-    const shopTabs = '<div class="shop-tabs"><button class="btn sec ' + (S.shopTab === 'pokemon' ? 'on' : '') + '" data-act="shopTab:pokemon">🐾 Pokémon</button><button class="btn sec ' + (S.shopTab === 'items' ? 'on' : '') + '" data-act="shopTab:items">🎒 Objetos</button></div>';
+    const shopTabs = '<div class="shop-tabs"><button class="btn sec ' + (S.shopTab === 'pokemon' ? 'on' : '') + '" data-act="shopTab:pokemon">🐾 Pokémon</button><button class="btn sec ' + (S.shopTab === 'items' ? 'on' : '') + '" data-act="shopTab:items">🎒 Objetos</button><button class="btn sec ' + (S.shopTab === 'skins' ? 'on' : '') + '" data-act="shopTab:skins">🎭 Skins de entrenador</button></div>';
+    if (S.shopTab === 'skins') {
+      const skins = getTrainerSkinCatalog();
+      const query = toID(S.shopSkinSearch);
+      const filtered = skins.filter((skin) => !query || toID(skin.nombre + ' ' + skin.region + ' ' + skin.rarity).includes(query));
+      return shopTabs + '<section class="shop-heading"><div><span class="regional-kicker">PERSONALIZA TU IDENTIDAD</span><h1>🎭 Skins de entrenador</h1><p>Desbloquea personajes y trajes alternativos para representar tu perfil. Cada skin se compra una sola vez.</p></div><div class="shop-balance"><small>TU SALDO</small><b>' + save.wallet.balance + ' PB</b></div></section>' +
+        '<div class="shop-notice">Las skins son cosméticas y permanentes. Una vez compradas, podrás equiparlas desde aquí o desde Mi perfil; no afectan a los combates.</div>' +
+        '<div class="shop-toolbar"><input id="shop-skin-filter" class="dex-filter" type="search" placeholder="Buscar entrenador o región…" value="' + esc(S.shopSkinSearch) + '" autocomplete="off"></div>' +
+        '<p class="shop-count">Mostrando ' + filtered.length + ' de ' + skins.length + ' skins · ' + skins.filter((skin) => getTrainerSkinState(skin, save).owned).length + ' desbloqueadas</p>' +
+        '<p class="profile-error shop-message" role="status">' + esc(S.shopMessage) + '</p><div class="shop-grid trainer-skin-grid">' +
+        (filtered.map((skin) => {
+          const state = getTrainerSkinState(skin, save);
+          const equipped = save.profile?.avatarId === skin.id;
+          const button = state.owned ? (equipped ? 'En uso' : 'Equipar') : !state.affordable ? 'Faltan ' + state.missingPB + ' PB' : 'Comprar · ' + skin.price + ' PB';
+          const action = state.owned ? 'shopSkinEquip:' + skin.id : 'shopSkinBuy:' + skin.id;
+          return '<article class="shop-card trainer-skin-card ' + (state.owned ? 'is-owned' : '') + '" data-shop-card><div class="shop-card-top"><span>' + esc(skin.region) + '</span><b class="shop-skin-rarity rarity-' + toID(skin.rarity) + '">' + esc(skin.rarity) + '</b></div><div class="trainer-skin-preview">' + av(skin, true) + '</div><h3>' + esc(skin.nombre) + '</h3><div class="shop-card-bottom"><b>' + skin.price + ' PB</b><button class="btn ' + (state.owned ? 'sec' : '') + '" data-act="' + action + '"' + (!state.canPurchase && !state.owned ? ' disabled' : '') + '>' + button + '</button></div></article>';
+        }).join('') || '<p class="mut shop-empty">No se han encontrado skins con esa búsqueda.</p>') + '</div>';
+    }
     if (S.shopTab === 'items') {
       const itemCatalog = getHeldItemCatalog();
       const query = toID(S.shopItemSearch);
@@ -610,15 +629,36 @@ function act(c) {
 }
 const cfgPanel = () => `<div class="card cfg"><b>Velocidad</b> ${[[1, 'Normal'], [2, 'Rápida (x2)'], [100, 'Sin animación']].map(([n, l]) => `<button class="btn sec${S.cfg.speed === n ? ' sel' : ''}" data-act="speed:${n}">${l}</button>`).join('')}<br><b>Tema</b> ${[['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Oscuro']].map(([k, l]) => `<button class="btn sec${S.cfg.theme === k ? ' sel' : ''}" data-act="theme:${k}">${l}</button>`).join('')}<section class="audio-settings"><b>Sonido de batalla</b><label>Gritos Pokémon <span><output data-volume-label="cryVolume">${S.cfg.cryVolume}%</output><input type="range" min="0" max="100" step="5" value="${S.cfg.cryVolume}" data-audio-setting="cryVolume" aria-label="Volumen de gritos Pokémon"></span></label><label>Música de batalla <span><output data-volume-label="musicVolume">${S.cfg.musicVolume}%</output><input type="range" min="0" max="100" step="5" value="${S.cfg.musicVolume}" data-audio-setting="musicVolume" aria-label="Volumen de música de batalla"></span></label><label>Efectos de movimientos <span><output data-volume-label="effectsVolume">${S.cfg.effectsVolume}%</output><input type="range" min="0" max="100" step="5" value="${S.cfg.effectsVolume}" data-audio-setting="effectsVolume" aria-label="Volumen de efectos de movimientos"></span></label><small>0 % desactiva ese sonido.</small></section></div>`;
 const ACTIONS = {
-  go, profileTab: (tab) => { if (['general', 'collection', 'achievements'].includes(tab)) { S.profileTab = tab; S.selectedAchievement = null; S.collectionSearch = ''; render(); } }, achievement: (id) => { S.selectedAchievement = id; render(); }, achievementClose: () => { S.selectedAchievement = null; render(); }, avatar: (id) => { if (TRAINERS.some((x) => x.id === id)) { S.avatarSelection = id; root.querySelectorAll('.avatar-option').forEach((button) => { const selected = button.dataset.act === 'avatar:' + id; button.classList.toggle('selected', selected); button.setAttribute('aria-pressed', String(selected)); }); } },
+  go, profileTab: (tab) => { if (['general', 'collection', 'achievements'].includes(tab)) { S.profileTab = tab; S.selectedAchievement = null; S.collectionSearch = ''; render(); } }, achievement: (id) => { S.selectedAchievement = id; render(); }, achievementClose: () => { S.selectedAchievement = null; render(); }, avatar: (id) => { if (isTrainerAvatarUnlocked(id, loadSave())) { S.avatarSelection = id; root.querySelectorAll('.avatar-option').forEach((button) => { const selected = button.dataset.act === 'avatar:' + id; button.classList.toggle('selected', selected); button.setAttribute('aria-pressed', String(selected)); }); } },
   profileSave: () => { try { persistProfile({ username: root.querySelector('#profile-name')?.value || S.profileName, avatarId: S.avatarSelection || S.profile?.avatarId || TRAINERS[0]?.id }); S.profile = loadSave().profile; S.profileName = S.profile.username; S.profileError = ''; S.pendingImport = null; go('home'); } catch (error) { S.profileError = error.message; render(); } },
   exportSave: () => { try { const blob = new Blob([exportPlayerSave()], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'pokemon-world-challenge-save.json'; a.click(); URL.revokeObjectURL(url); } catch (error) { S.importError = error.message; render(); } },
   confirmImport: () => { try { importPlayerSave(S.pendingImport.json); S.profile = loadSave().profile; S.profileName = S.profile.username; S.avatarSelection = S.profile.avatarId; S.pendingImport = null; S.importError = ''; go('home'); } catch (error) { S.importError = error.message; render(); } },
   cancelImport: () => { S.pendingImport = null; S.importError = ''; render(); },
   itemsShop: () => { S.shopTab = 'items'; go('shop'); },
-  shopTab: (tab) => { S.shopTab = tab === 'items' ? 'items' : 'pokemon'; S.shopMessage = ''; render(); },
+  shopTab: (tab) => { S.shopTab = ['items','skins'].includes(tab) ? tab : 'pokemon'; S.shopMessage = ''; render(); },
   shopItemCategory: (category) => { S.shopItemCategory = ['all','mega','berries','competitive','other'].includes(category) ? category : 'all'; S.shopItemPage = 0; render(); },
   shopItemPage: (direction) => { S.shopItemPage = Math.max(0, S.shopItemPage + (direction === 'next' ? 1 : -1)); render(); },
+  shopSkinBuy: (id) => {
+    try {
+      const skin = getTrainerSkinCatalog().find((entry) => entry.id === id);
+      if (!skin) throw new Error('No se ha encontrado esta skin.');
+      const state = getTrainerSkinState(skin, loadSave());
+      if (!state.canPurchase) throw new Error(state.owned ? 'Ya tienes esta skin.' : 'Te faltan ' + state.missingPB + ' PB.');
+      purchaseTrainerSkin(skin.id, skin.price, 'shop:skin:' + skin.id);
+      S.shopMessage = skin.nombre + ' se ha añadido a tus skins desbloqueadas.';
+    } catch (error) { S.shopMessage = error.message || 'No se pudo completar la compra.'; }
+    render();
+  },
+  shopSkinEquip: (id) => {
+    try {
+      const skin = getTrainerSkinCatalog().find((entry) => entry.id === id);
+      if (!skin || !getTrainerSkinState(skin, loadSave()).owned) throw new Error('Primero debes desbloquear esta skin.');
+      persistProfile({ username: loadSave().profile.username, avatarId: skin.id });
+      S.profile = loadSave().profile; S.avatarSelection = skin.id;
+      S.shopMessage = skin.nombre + ' equipada en tu perfil.';
+    } catch (error) { S.shopMessage = error.message || 'No se pudo equipar la skin.'; }
+    render();
+  },
   shopItemBuy: (encodedId) => {
     try {
       const id = decodeURIComponent(encodedId);
@@ -779,6 +819,13 @@ export function mountApp(el) {
       const cursor = e.target.selectionStart;
       render();
       const field = root.querySelector('#shop-filter');
+      field?.focus();
+      field?.setSelectionRange(cursor, cursor);
+    } else if (e.target.id === 'shop-skin-filter') {
+      S.shopSkinSearch = e.target.value;
+      const cursor = e.target.selectionStart;
+      render();
+      const field = root.querySelector('#shop-skin-filter');
       field?.focus();
       field?.setSelectionRange(cursor, cursor);
     } else if (e.target.id === 'shop-item-filter') {
