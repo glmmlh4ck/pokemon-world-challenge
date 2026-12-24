@@ -65,12 +65,13 @@ describe('Equipos de regalo regionales', () => {
         expect(dex.get(name)?.gen, regionId + ' · ' + name).toBe(generation);
         expect(dex.get(name)?.nfe, regionId + ' · ' + name).toBe(false);
       }
-      expect(buildRegionalGiftTeam(names, 2)).toHaveLength(6);
+      expect(buildRegionalGiftTeam(names, 2, regionId)).toHaveLength(6);
     }
   });
 
   it('rechaza equipos incompletos o con Pokémon repetidos', () => {
     expect(() => buildRegionalGiftTeam(['Pikachu'], 2)).toThrow(/seis Pokémon/i);
     expect(() => buildRegionalGiftTeam(['Pikachu','Pikachu','Charizard','Blastoise','Venusaur','Gengar'], 2)).toThrow(/seis Pokémon/i);
+    expect(() => buildRegionalGiftTeam(['Bulbasaur','Charizard','Blastoise','Nidoking','Gengar','Dragonite'], 2, 'johto')).toThrow(/no válido/i);
   });
 });
