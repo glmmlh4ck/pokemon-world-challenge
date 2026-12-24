@@ -190,7 +190,7 @@ const VIEWS = {
     <section class="daily-entry card" aria-labelledby="daily-entry-title" data-daily-date="${daily.dateKey}">
       <div class="daily-entry-copy"><span class="regional-kicker">DESAFÍO GLOBAL · HOY</span><h2 id="daily-entry-title">🏆 Desafío Diario</h2>
       <div class="daily-opponent">${av(daily.trainer, true)}<div><b>${esc(daily.trainer.nombre)}</b><small>${esc(daily.trainer.clase || daily.trainer.region || 'Entrenador Pokémon')}</small></div></div>
-      <p>El mismo equipo aleatorio de seis Pokémon para todos. Dificultad difícil · Recompensa: <b>35 PB</b>.</p>
+      <p>El mismo equipo aleatorio de seis Pokémon para todos. Dificultad difícil · Recompensa: <b>50 PB</b>.</p>
       <div class="daily-countdown-line"><span>${completed ? '✓ Recompensa conseguida hoy' : 'Tiempo para el siguiente desafío'}</span><b id="daily-countdown">--:--:--</b></div>
       <button class="btn daily-entry-button" data-act="daily">${completed ? 'Volver a combatir' : 'Aceptar desafío'} <span aria-hidden="true">→</span></button></div>
       <div class="daily-entry-mark" aria-hidden="true"><span>🏆</span><small>DIARIO</small></div>
@@ -365,7 +365,7 @@ const VIEWS = {
   },
   setup: () => {
     const x = S.trainer;
-    const dailyIntro = S.dailyMode ? '<div class="shop-notice daily-rules"><b>Desafío global de hoy</b><br>Equipo temporal idéntico para todos · Dificultad difícil · 35 PB por la primera victoria.</div>' : '';
+    const dailyIntro = S.dailyMode ? '<div class="shop-notice daily-rules"><b>Desafío global de hoy</b><br>Equipo temporal idéntico para todos · Dificultad difícil · 50 PB por la primera victoria.</div>' : '';
     const tournamentIntro = S.tournamentMode ? regionalTimeline(S.tournamentRegion, getRegionalTournamentProgress(S.tournamentRegion), S.tournamentStage) : '';
     const difficulty = S.tournamentMode ? '<div class="card difficulty-card"><b>Desafío regional · Nivel 50</b><p>La dificultad está fijada para que todos los combates del torneo mantengan las mismas condiciones.</p></div>' : S.dailyMode ? '<div class="card difficulty-card"><b>Dificultad: Difícil</b><p>La dificultad y los equipos son iguales para todos.</p></div>' : `<div class="card difficulty-card"><h3>${t('set.diff')}</h3><div class="difficulty-description"><b>${t('lvl.' + S.level)}</b><span>${t('lvl.d' + S.level)}</span></div><div class="lvls">${LEVELS.map((l) => `<button class="difficulty-choice ${l.id === 6 ? 'inf' : ''} ${l.id === S.level ? 'on' : ''}" data-act="lvl:${l.id}" aria-label="${t('lvl.' + l.id)}" aria-pressed="${l.id === S.level}"><b>${l.id}</b><small>${t('lvl.' + l.id)}</small></button>`).join('')}</div><small class="difficulty-note">Todos los Pokémon combatirán al nivel 50. La dificultad modifica la IA y los IVs/EVs de ambos equipos.</small></div>`;
     return `<h1>${S.tournamentMode ? '🏆 Desafío regional de ' + (REGIONAL_TOURNAMENTS.find((region) => region.id === S.tournamentRegion)?.name || 'Kanto') : S.dailyMode ? '🏆 Desafío Diario' : t('set.title')}</h1>${tournamentIntro}${dailyIntro}${difficulty}
