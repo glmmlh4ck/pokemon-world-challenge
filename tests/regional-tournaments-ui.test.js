@@ -41,7 +41,7 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.kanto-timeline')).toBeTruthy();
   expect($('.teams')).toBeNull();
   expect($('.trainer-top').textContent).toContain('Brock');
-  expect($('.battle-field')).toBeTruthy();
+  expect($('.field')).toBeTruthy();
 });
 
 it('mantiene desbloqueadas las regiones anteriores al repetir una liga', async () => {
