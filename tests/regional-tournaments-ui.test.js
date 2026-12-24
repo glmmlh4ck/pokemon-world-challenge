@@ -39,11 +39,9 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect(document.querySelector('.kanto-stage.is-current img').getAttribute('src')).toContain('brock-gen1.png');
   $('[data-act="tournamentFight"]').click();
   expect($('.kanto-timeline')).toBeTruthy();
-  expect($('.teams .card h3').textContent).toContain('Tu equipo');
-  expect($('.teams .card:nth-child(2) h3').textContent).toContain('Brock');
-  $('[data-act="start"]').click();
-  expect($('.kanto-timeline')).toBeTruthy();
+  expect($('.teams')).toBeNull();
   expect($('.trainer-top').textContent).toContain('Brock');
+  expect($('.field')).toBeTruthy();
 });
 
 it('mantiene desbloqueadas las regiones anteriores al repetir una liga', async () => {
