@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { it, expect, vi } from 'vitest';
-import { getRegionalTournamentProgress, startRegionalTournament, recordRegionalTournamentWin } from '../src/game/account.js';
+import { getRegionalTournamentProgress, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin } from '../src/game/account.js';
 import { KANTO_LEAGUE_STAGES, REGIONAL_LEAGUES } from '../src/game/regional-tournaments.js';
 
 it('muestra los nueve torneos regionales, desbloquea la campaña en orden y permite entrar en todas las regiones', async () => {
@@ -33,6 +33,7 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.tournament-difficulty-modal')).toBeTruthy();
   $('[data-act="tournamentDifficulty:2"]').click();
   expect($('.tournament-difficulty-modal')).toBeNull();
+  expect($('.regional-selected-difficulty').textContent).toContain('Normal');
   expect(document.querySelectorAll('.kanto-stage')).toHaveLength(13);
   expect(document.querySelectorAll('.kanto-gym-stages .kanto-stage')).toHaveLength(8);
   expect(document.querySelectorAll('.kanto-elite-stages .kanto-stage')).toHaveLength(5);
@@ -44,7 +45,13 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.kanto-timeline')).toBeNull();
   expect($('.teams')).toBeNull();
   expect($('.trainer-top').textContent).toContain('Brock');
+  expect($('.battle-difficulty').textContent).toContain('Normal');
   expect($('.field')).toBeTruthy();
+  recordRegionalTournamentWin('kanto', 'brock', 0, 13);
+  $('[data-act="go:regional"]').click();
+  $('[data-act="regionalEnter:kanto"]').click();
+  expect($('.tournament-difficulty-modal')).toBeNull();
+  expect($('.regional-selected-difficulty').textContent).toContain('Normal');
 });
 
 it('mantiene desbloqueadas las regiones anteriores al repetir una liga', async () => {
