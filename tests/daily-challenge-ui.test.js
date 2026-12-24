@@ -23,7 +23,7 @@ it('muestra al entrenador diario, la recompensa y el contador en la tarjeta de i
   const card = document.querySelector('.daily-entry');
   expect(card).toBeTruthy();
   expect(card.textContent).toContain(challenge.trainer.nombre);
-  expect(card.textContent).toContain('35 PB');
+  expect(card.textContent).toContain('50 PB');
   expect(document.querySelector('#daily-countdown')).toBeTruthy();
   expect(document.querySelector('[data-act="daily"]')).toBeTruthy();
   expect(document.querySelector('.daily-entry [data-act="go:trainers"]')).toBeNull();
@@ -33,7 +33,7 @@ it('inicia un combate diario con seis Pokémon comunes y dificultad fija difíci
   await import('../src/main.js');
   document.querySelector('[data-act="daily"]').click();
   expect(document.querySelector('main h1').textContent).toContain('Desafío Diario');
-  expect(document.querySelector('.daily-rules').textContent).toContain('35 PB');
+  expect(document.querySelector('.daily-rules').textContent).toContain('50 PB');
   expect(document.querySelectorAll('.teams .team-preview li')).toHaveLength(12);
   expect(document.querySelector('.teams .card').textContent).toContain('Tu equipo diario (temporal)');
   expect(document.querySelector('[data-act="reroll"]')).toBeNull();
