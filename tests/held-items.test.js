@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+// @vitest-environment jsdom
+import { beforeEach, describe, expect, it } from 'vitest';
 import { creditPB, equipHeldItem, loadSave, purchaseHeldItem } from '../src/game/account.js';
 import { getHeldItemById, getHeldItemCatalog } from '../src/game/items.js';
 
@@ -18,7 +19,6 @@ const freshSave = () => ({
 
 beforeEach(() => {
   localStorage.clear();
-  vi.resetModules();
   localStorage.setItem('pwc.save', JSON.stringify(freshSave()));
 });
 
