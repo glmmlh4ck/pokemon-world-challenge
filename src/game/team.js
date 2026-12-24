@@ -33,14 +33,15 @@ export function generateRegionalGiftTeam(regionId, random = Math.random) {
 }
 
 /** Construye el equipo fijo del torneo; no depende del equipo habitual ni permite mezclar regiones. */
-export function buildRegionalGiftTeam(speciesNames, difficulty = 3) {
+export function buildRegionalGiftTeam(speciesNames, difficulty = 3, regionId = null) {
   if (!Array.isArray(speciesNames) || speciesNames.length !== 6 || new Set(speciesNames).size !== 6) {
     throw new Error('El equipo regional debe contener seis Pokémon distintos.');
   }
   const catalog = new Map(allPokemonDex().map((pokemon) => [pokemon.name, pokemon]));
   const sets = speciesNames.map((name) => {
     const pokemon = catalog.get(name);
-    if (!pokemon || pokemon.nfe || pokemon.name !== pokemon.baseSpecies) {
+    if (!pokemon || pokemon.nfe || pokemon.name !== pokemon.baseSpecies
+      || (regionId && pokemon.gen !== REGIONAL_GENERATIONS[regionId])) {
       throw new Error('El equipo regional contiene un Pokémon no válido o no evolucionado.');
     }
     return {
