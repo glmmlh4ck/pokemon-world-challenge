@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, abandonRegionalTournament, getRegionalTournamentProgress, grantRegionalTournamentTeam } from '../src/game/account.js';
+import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, abandonRegionalTournament, getRegionalTournamentProgress, grantRegionalTournamentTeam, setRegionalTournamentTeam } from '../src/game/account.js';
 import { getShopCatalog } from '../src/game/shop.js';
 
 beforeEach(() => localStorage.clear());
@@ -32,6 +32,18 @@ describe('partida local y perfil', () => {
     expect(grantRegionalTournamentTeam('kanto', ['Rattata','Pidgey','Spearow','Ekans','Sandshrew','Nidoran-F']).team).toEqual(team);
     expect(loadSave().collection.pokemon.filter((pokemon) => pokemon.source === 'regional-tournament:kanto')).toHaveLength(6);
     expect(() => grantRegionalTournamentTeam('johto', team)).toThrow(/no pertenece/i);
+  });
+  it('permite mezclar los Pokémon regalados con Pokémon propios de la región y bloquea otras regiones', () => {
+    saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+    const gifted = ['Venusaur', 'Charizard', 'Blastoise', 'Nidoking', 'Gengar', 'Dragonite'];
+    grantRegionalTournamentTeam('kanto', gifted);
+    addPokemonToCollection('Pikachu', 'shop');
+    addPokemonToCollection('Cyndaquil', 'shop');
+    const chosen = ['Pikachu', 'Charizard', 'Blastoise', 'Nidoking', 'Gengar', 'Dragonite'];
+    expect(setRegionalTournamentTeam('kanto', chosen).team).toEqual(chosen);
+    expect(getRegionalTournamentProgress('kanto').selectedTeam).toEqual(chosen);
+    expect(() => setRegionalTournamentTeam('kanto', ['Pikachu', 'Cyndaquil', 'Blastoise', 'Nidoking', 'Gengar', 'Dragonite'])).toThrow(/pertenecer a la región/i);
+    expect(() => setRegionalTournamentTeam('kanto', ['Pikachu', 'Charizard', 'Blastoise', 'Nidoking', 'Gengar', 'Mewtwo'])).toThrow(/colección/i);
   });
   it('crea y conserva el perfil tras recargar el módulo', async () => {
     saveProfile({ username: 'Adri', avatarId: 'cintia' });

@@ -1164,3 +1164,25 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
 .regional-gift-pokemon .av{flex:none}
 .regional-gift-pokemon b{font-size:.82rem;text-align:center;overflow-wrap:anywhere}
 @media(max-width:680px){.regional-gift-roster{grid-template-columns:repeat(3,minmax(0,1fr))}.regional-gift-pokemon{flex-direction:column;min-height:5rem}.regional-gift-heading h2{font-size:1.1rem}}
+
+/* Selector de equipo propio para torneos regionales */
+.regional-roster-picker{margin:1rem 0;padding:1.1rem}
+.regional-roster-title{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.regional-roster-title h2{margin:.2rem 0 .35rem}
+.regional-roster-title p{margin:0;color:var(--muted,#aab0c0);max-width:65ch}
+.regional-roster-title>b{border:1px solid var(--line,#444);border-radius:999px;padding:.4rem .7rem;white-space:nowrap}
+.regional-roster-slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.55rem;margin:1rem 0}
+.regional-roster-slot{min-width:0;min-height:6rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;border:1px dashed var(--line,#666);border-radius:.7rem;background:var(--panel-2,rgba(0,0,0,.12));color:inherit;padding:.45rem;cursor:pointer}
+.regional-roster-slot.filled{border-style:solid}
+.regional-roster-slot.selected{outline:2px solid var(--accent,#d5a62e);background:var(--panel,#222)}
+.regional-roster-slot b{font-size:.78rem;text-align:center;overflow-wrap:anywhere}
+.regional-roster-hint{margin:.25rem 0 .7rem;color:var(--muted,#aab0c0);font-size:.88rem}
+.regional-owned-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;max-height:19rem;overflow:auto}
+.regional-owned-pokemon{display:flex;align-items:center;gap:.55rem;text-align:left;min-width:0;padding:.5rem;border:1px solid var(--line,#444);border-radius:.65rem;background:var(--panel-2,rgba(0,0,0,.12));color:inherit;cursor:pointer}
+.regional-owned-pokemon>span:nth-child(2){display:flex;flex-direction:column;min-width:0}
+.regional-owned-pokemon b{font-size:.82rem;overflow-wrap:anywhere}
+.regional-owned-pokemon small{font-size:.7rem;color:var(--muted,#aab0c0)}
+.regional-owned-pokemon.in-team{opacity:.55}
+.regional-roster-actions{display:flex;justify-content:flex-end;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.regional-roster-message{color:var(--danger,#d66);margin:.65rem 0 0}
+@media(max-width:680px){.regional-roster-slots{grid-template-columns:repeat(3,minmax(0,1fr))}.regional-owned-list{grid-template-columns:repeat(2,minmax(0,1fr))}.regional-roster-slot{min-height:5rem}.regional-roster-title h2{font-size:1.1rem}}
