@@ -252,7 +252,11 @@ export function getRegionalTournamentProgress(regionId = 'kanto') {
 export function startRegionalTournament(regionId = 'kanto') {
   const save = writableSave();
   const previous = save.progression.regions[regionId] || {};
-  if (previous.completed) {
+  const legacyKantoStages = new Set(['lorelei', 'bruno', 'agatha', 'lance', 'azul']);
+  const hasLegacyKantoProgress = regionId === 'kanto'
+    && Array.isArray(previous.completedStages)
+    && previous.completedStages.some((id) => legacyKantoStages.has(id));
+  if (previous.completed || hasLegacyKantoProgress) {
     save.progression.regions[regionId] = {
       ...previous,
       currentStage: 0,
