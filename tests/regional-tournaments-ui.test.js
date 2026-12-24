@@ -29,6 +29,10 @@ it('muestra los nueve torneos regionales y mantiene bloqueadas visualmente las r
   $('.regional-card-action').click();
   expect($('.regional-heading-title h1').textContent).toContain('Desafío de Kanto');
   expect(document.querySelectorAll('.kanto-stage')).toHaveLength(13);
+  expect(document.querySelectorAll('.kanto-gym-stages .kanto-stage')).toHaveLength(8);
+  expect(document.querySelectorAll('.kanto-elite-stages .kanto-stage')).toHaveLength(5);
+  expect($('.kanto-gym-stages h3').textContent).toContain('Líderes de Gimnasio');
+  expect($('.kanto-elite-stages h3').textContent).toContain('Alto Mando y Campeón');
   expect(document.querySelector('.kanto-stage.is-current .kanto-stage-copy b').textContent).toBe('Brock');
   expect(document.querySelector('.kanto-stage.is-current img').getAttribute('src')).toContain('brock-gen1.png');
   $('[data-act="tournamentFight"]').click();

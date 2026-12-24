@@ -119,20 +119,22 @@ const REGIONAL_TOURNAMENTS = [
 const kantoTimeline = (progress = getRegionalTournamentProgress('kanto'), activeIndex = progress.currentStage) => {
   const doneCount = progress.completedStages.length;
   const percent = progress.completed ? 100 : Math.round((doneCount / KANTO_LEAGUE_STAGES.length) * 100);
+  const renderKantoStage = (stage, index) => {
+    const complete = progress.completedStages.includes(stage.id);
+    const current = !progress.completed && index === activeIndex;
+    return `<li class="kanto-stage ${complete ? 'is-done' : current ? 'is-current' : 'is-upcoming'}" ${current ? 'aria-current="step"' : ''}>
+      <span class="kanto-stage-marker">${complete ? '✓' : index + 1}</span>
+      ${im('trainers', stage.trainer.sprite || stage.trainer.id, '', 'kanto-stage-sprite')}
+      <span class="kanto-stage-copy"><small>${stage.label}</small><b>${esc(stage.title)}</b><em>${esc(stage.subtitle)}</em></span>
+      <span class="kanto-stage-status">${complete ? 'SUPERADO' : current ? 'AHORA' : 'PENDIENTE'}</span>
+    </li>`;
+  };
   return `<section class="kanto-timeline card" aria-label="Progreso del desafío regional de Kanto">
     <div class="kanto-timeline-head"><div><span class="regional-kicker">TU CAMINO A LA VICTORIA</span><h2>🏆 Desafío de Kanto</h2></div><b>${doneCount}/${KANTO_LEAGUE_STAGES.length}<small> combates</small></b></div>
     <div class="kanto-progress-track"><span style="width:${percent}%"></span></div>
     <p class="kanto-progress-caption">${progress.completed ? '¡Región completada! Has derrotado a los 8 líderes, al Alto Mando y al Campeón.' : `Has superado ${doneCount} de ${KANTO_LEAGUE_STAGES.length} combates · Te quedan ${KANTO_LEAGUE_STAGES.length - doneCount}.`}</p>
-    <ol class="kanto-stage-list">${KANTO_LEAGUE_STAGES.map((stage, index) => {
-      const complete = progress.completedStages.includes(stage.id);
-      const current = !progress.completed && index === activeIndex;
-      return `<li class="kanto-stage ${complete ? 'is-done' : current ? 'is-current' : 'is-upcoming'}" ${current ? 'aria-current="step"' : ''}>
-        <span class="kanto-stage-marker">${complete ? '✓' : index + 1}</span>
-        ${im('trainers', stage.trainer.sprite || stage.trainer.id, '', 'kanto-stage-sprite')}
-        <span class="kanto-stage-copy"><small>${stage.label}</small><b>${esc(stage.title)}</b><em>${esc(stage.subtitle)}</em></span>
-        <span class="kanto-stage-status">${complete ? 'SUPERADO' : current ? 'AHORA' : 'PENDIENTE'}</span>
-      </li>`;
-    }).join('')}</ol>
+    <section class="kanto-stage-group kanto-gym-stages"><h3>🏅 Líderes de Gimnasio</h3><ol class="kanto-stage-list">${KANTO_LEAGUE_STAGES.slice(0, 8).map(renderKantoStage).join('')}</ol></section>
+    <section class="kanto-stage-group kanto-elite-stages"><h3>👑 Alto Mando y Campeón</h3><ol class="kanto-stage-list">${KANTO_LEAGUE_STAGES.slice(8).map((stage, index) => renderKantoStage(stage, index + 8)).join('')}</ol></section>
   </section>`;
 };
 const heldEquipmentPanel = (save) => {
