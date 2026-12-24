@@ -1,2 +1,2 @@
-export const STANDARD_BATTLE_WIN_PB = 10;
-export const DAILY_CHALLENGE_WIN_PB = 35;
+export const STANDARD_BATTLE_WIN_PB = 20;
+export const DAILY_CHALLENGE_WIN_PB = 50;
