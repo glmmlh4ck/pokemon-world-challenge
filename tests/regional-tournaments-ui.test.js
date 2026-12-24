@@ -49,6 +49,9 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect(document.querySelector('.kanto-stage.is-current .kanto-stage-copy b').textContent).toBe('Brock');
   expect(document.querySelector('.kanto-stage.is-current img').getAttribute('src')).toContain('brock-gen1.png');
   $('[data-act="tournamentFight"]').click();
+  expect($('.regional-roster-picker')).toBeTruthy();
+  expect(document.querySelectorAll('.regional-roster-slot.filled')).toHaveLength(6);
+  $('[data-act="regionalTeamConfirm"]').click();
   expect($('.kanto-timeline')).toBeNull();
   expect($('.teams')).toBeNull();
   expect($('.trainer-top').textContent).toContain('Brock');
@@ -88,6 +91,8 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect(getRegionalTournamentProgress('kanto').currentStage).toBe(2);
   expect($('.regional-abandon')).toBeTruthy();
   $('[data-act="tournamentFight"]').click();
+  expect($('.regional-roster-picker')).toBeTruthy();
+  $('[data-act="regionalTeamConfirm"]').click();
   $('[data-act="exitBattlePrompt"]').click();
   expect($('.battle-exit-modal')).toBeTruthy();
   expect($('.battle-exit-modal').textContent).toContain('contará como una derrota');
