@@ -103,6 +103,16 @@ it('registra victorias y derrotas en el guardado permanente', async () => {
 
 
 describe('progreso de la Liga Pokémon regional', () => {
+  it('guarda la dificultad elegida para reanudar la misma campaña', async () => {
+    const { getRegionalTournamentProgress, startRegionalTournament, setRegionalTournamentDifficulty } = await import('../src/game/account.js');
+    saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+    startRegionalTournament('kanto');
+    setRegionalTournamentDifficulty('kanto', 2);
+    expect(getRegionalTournamentProgress('kanto').difficulty).toBe(2);
+    expect(loadSave().progression.regions.kanto.difficulty).toBe(2);
+    expect(() => setRegionalTournamentDifficulty('kanto', 5)).toThrow(/dificultad/i);
+  });
+
   it('guarda el avance combate a combate y entrega el premio final una sola vez', async () => {
     const { getRegionalTournamentProgress, recordRegionalTournamentWin, startRegionalTournament } = await import('../src/game/account.js');
     saveProfile({ username: 'Entrenador', avatarId: 'azul' });
