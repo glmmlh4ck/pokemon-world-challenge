@@ -1,7 +1,7 @@
 import { t, nm } from '../i18n/index.js';
 import { TRAINERS, trainerTeam } from '../data/trainers/index.js';
 import { LEVELS, decide } from '../ai/index.js';
-import { newPlayerTeam } from '../game/team.js';
+import { newPlayerTeam, generateRegionalGiftTeam, buildRegionalGiftTeam } from '../game/team.js';
 import { describeTeam, createBattle, spriteKey, allSpriteKeys, allPokemonDex, moveVisual, prepareTeamStats } from '../engine/index.js';
 import { BASE, idOf } from '../services/sprites.js';
 import { translate } from '../engine/log.js';
@@ -10,7 +10,7 @@ import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave
 import { getDailyChallenge, millisecondsUntilMadridReset } from '../game/daily.js';
 import { STANDARD_BATTLE_WIN_PB, DAILY_CHALLENGE_WIN_PB } from '../game/rewards.js';
 import { getAchievementStates } from '../game/achievements.js';
-import { getRegionalTournamentProgress, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin } from '../game/account.js';
+import { getRegionalTournamentProgress, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, grantRegionalTournamentTeam } from '../game/account.js';
 import { getRegionalLeague, REGIONAL_TOURNAMENT_REWARD } from '../game/regional-tournaments.js';
 import { getShopCatalog, getShopItemState } from '../game/shop.js';
 import { getHeldItemCatalog, getHeldItemState } from '../game/items.js';
@@ -234,10 +234,16 @@ const VIEWS = {
     const stage = stages[Math.min(progress.currentStage, stages.length - 1)];
     const stageTrainer = stage?.trainer;
     const finalTrainer = stages[stages.length - 1]?.trainer;
+    const giftedTeam = progress.giftedTeam || [];
+    const dexByName = new Map(allPokemonDex().map((pokemon) => [pokemon.name, pokemon]));
     return `<section class="regional-heading">
       <button class="regional-back" data-act="go:regional" aria-label="Volver a torneos regionales">← <span>Torneos</span></button>
       <div class="regional-heading-title"><span class="regional-kicker">REGIÓN DE ${region.name.toUpperCase()} · DESAFÍO REGIONAL</span><h1>🏆 Desafío de ${region.name}</h1><p>Supera todos los combates de la región y conquista su título de campeón.</p></div>
       <div class="regional-progress"><b>${progress.fullTournamentWins}<small>×</small></b><span>LIGAS GANADAS</span></div>
+    </section>
+    <section class="regional-gift-team card" aria-label="Equipo regional regalado">
+      <div class="regional-gift-heading"><div><span class="regional-kicker">TU EQUIPO DE LA REGIÓN</span><h2>🎁 Seis Pokémon gratuitos</h2><p>Solo puedes utilizar Pokémon de ${region.name}. Este equipo es tuyo, se guarda en tu colección y será obligatorio durante toda la liga.</p></div><b>6 / 6</b></div>
+      <div class="regional-gift-roster">${giftedTeam.map((name) => { const pokemon = dexByName.get(name); return pokemon ? '<div class="regional-gift-pokemon">' + pk(pokemon.name, pokemon.types, 'minis') + '<b>' + esc(nm('species', pokemon.name) || pokemon.name) + '</b></div>' : '<div class="regional-gift-pokemon"><b>' + esc(name) + '</b></div>'; }).join('')}</div>
     </section>
     ${S.showTournamentDifficulty ? (() => { const difficultyProgress = getDifficultyProgress(); const selected = LEVELS.find((level) => level.id === S.selectedTournamentDifficulty); return `<div class="tournament-difficulty-backdrop"><section class="card tournament-difficulty-modal" role="dialog" aria-modal="true" aria-labelledby="tournament-difficulty-title"><span class="regional-kicker">ANTES DE EMPEZAR</span><h2 id="tournament-difficulty-title">Elige la dificultad</h2><p>Selecciona el reto al que quieres enfrentarte. La dificultad se mantendrá durante toda la liga.</p>
       <div class="tournament-difficulty-options">${LEVELS.map((level) => { const ball = ['POKEBALL.png','GREATBALL.png','ULTRABALL.png','MASTERBALL.png'][level.id - 1]; const locked = level.id === 4 && !difficultyProgress.infernalUnlocked; return `<button type="button" class="difficulty-choice ${level.id === 4 ? 'inf' : ''} ${locked ? 'locked' : ''} ${S.selectedTournamentDifficulty === level.id ? 'selected' : ''}" data-act="tournamentDifficultyPick:${level.id}" aria-pressed="${S.selectedTournamentDifficulty === level.id}" ${locked ? 'disabled title="Gana en Fácil, Normal y Difícil para desbloquear Infernal"' : ''}><img src="${BASE}sprites/items/${ball}" alt=""><b>${t('lvl.' + level.id)}</b>${locked ? '<span class="difficulty-lock">🔒</span>' : ''}</button>`; }).join('')}</div>
@@ -696,7 +702,12 @@ const ACTIONS = {
     const regionIndex = REGIONAL_TOURNAMENTS.findIndex((region) => region.id === regionId);
     if (regionIndex < 0) return;
     if (regionIndex > 0 && getRegionalTournamentProgress(REGIONAL_TOURNAMENTS[regionIndex - 1].id).fullTournamentWins < 1) return;
-    const progress = getRegionalTournamentProgress(regionId);
+    let progress = getRegionalTournamentProgress(regionId);
+    if (!progress.giftedTeam || progress.giftedTeam.length !== 6) {
+      const team = generateRegionalGiftTeam(regionId);
+      grantRegionalTournamentTeam(regionId, team);
+      progress = getRegionalTournamentProgress(regionId);
+    }
     S.tournamentRegion = regionId; S.tournamentMode = true; S.dailyMode = false;
     S.tournamentLevel = progress.difficulty || S.tournamentLevel || 3;
     S.level = S.tournamentLevel;
@@ -729,7 +740,10 @@ const ACTIONS = {
     if (progress.completed || progress.currentStage >= stages.length) { go('regionalTournament'); return; }
     const index = progress.currentStage, stage = stages[index];
     S.tournamentMode = true; S.tournamentStage = index; S.dailyMode = false; S.dailyDate = null; S.practice = false;
-    S.trainer = stage.trainer; S.level = S.tournamentLevel || 3; S.team = attachCollectionItems(newPlayerTeam(S.level)); S.foeTeam = trainerTeam(stage.trainer, S.level); S.teamSelection = null;
+    S.trainer = stage.trainer; S.level = S.tournamentLevel || 3;
+    let giftedTeam = progress.giftedTeam;
+    if (!giftedTeam || giftedTeam.length !== 6) { giftedTeam = generateRegionalGiftTeam(regionId); grantRegionalTournamentTeam(regionId, giftedTeam); }
+    S.team = attachCollectionItems(buildRegionalGiftTeam(giftedTeam, S.level)); S.foeTeam = trainerTeam(stage.trainer, S.level); S.teamSelection = null;
     ACTIONS.start();
   },
   tournamentNext: () => ACTIONS.tournamentFight(),
@@ -754,7 +768,7 @@ const ACTIONS = {
   choosePractice: () => go('practice'),
   pick: (id) => { S.tournamentMode = false; S.dailyMode = false; S.dailyDate = null; S.trainer = TRAINERS.find((x) => x.id === id); S.team = attachCollectionItems(newPlayerTeam(S.level)); S.foeTeam = trainerTeam(S.trainer, S.level); S.teamSelection = null; go('setup'); },
   daily: () => { const challenge = getDailyChallenge(); S.tournamentMode = false; S.dailyMode = true; S.dailyDate = challenge.dateKey; S.level = 3; S.trainer = challenge.trainer; S.team = newPlayerTeam(3, challenge.teamSeed); S.foeTeam = trainerTeam(S.trainer, 3); S.teamSelection = null; go('setup'); },
-  lvl: (n) => { if (S.dailyMode) return; if (+n === 4 && !getDifficultyProgress().infernalUnlocked) return; S.level = +n; S.team = prepareTeamStats(S.team, S.level, true); S.foeTeam = trainerTeam(S.trainer, S.level, S.foeTeam); S.teamSelection = null; render(); }, reroll: () => { if (S.dailyMode) return; S.team = attachCollectionItems(newPlayerTeam(S.level)); S.teamSelection = null; render(); },
+  lvl: (n) => { if (S.dailyMode) return; if (+n === 4 && !getDifficultyProgress().infernalUnlocked) return; S.level = +n; S.team = prepareTeamStats(S.team, S.level, true); S.foeTeam = trainerTeam(S.trainer, S.level, S.foeTeam); S.teamSelection = null; render(); }, reroll: () => { if (S.dailyMode || S.tournamentMode) return; S.team = attachCollectionItems(newPlayerTeam(S.level)); S.teamSelection = null; render(); },
   start: () => {
     S.background = randomBattleBackground(S.background);
     S.foeMovesUsed = {}; S.ashBond = { me: null, foe: null }; S.inspect = null;
