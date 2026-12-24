@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, expect, it, beforeEach } from 'vitest';
 import { creditPB, loadSave, recordBattleResult, saveProfile } from '../src/game/account.js';
 import { DAILY_CHALLENGE_WIN_PB, STANDARD_BATTLE_WIN_PB } from '../src/game/rewards.js';
