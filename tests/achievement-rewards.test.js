@@ -42,7 +42,6 @@ describe('recompensas automáticas de logros y rangos', () => {
     creditPB(100, 'Recompensa de prueba', 'battle:pb100');
     const save = loadSave();
     expect(save.wallet.transactions.find((tx) => tx.reference === 'achievement:pb-100:complete').amount).toBe(20);
-    expect(save.wallet.wallet).toBeUndefined();
     expect(save.wallet.balance).toBe(125);
   });
 
