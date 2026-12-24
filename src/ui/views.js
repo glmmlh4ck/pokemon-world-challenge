@@ -218,7 +218,7 @@ const VIEWS = {
           <div class="regional-emblem" aria-hidden="true">${region.emblem}</div>
           <div class="regional-card-copy"><span class="regional-generation">${region.generation}</span><h2>${region.name}</h2><p>${region.tagline}</p></div>
           <div class="regional-card-bottom"><span>${status}</span><span aria-hidden="true">${unlocked ? '✦' : '🔒'}</span></div>
-          ${unlocked ? '<button class="regional-card-action" data-act="regionalEnter:' + region.id + '" aria-label="Entrar en el torneo de ' + region.name + '"> ' + (progress.currentStage ? 'CONTINUAR DESAFÍO →' : progress.completed ? 'REPETIR DESAFÍO →' : 'EMPEZAR DESAFÍO →') + '</button>' : ''}
+          ${unlocked ? '<button class="regional-card-action" data-act="regionalEnter:' + region.id + '" aria-label="Entrar en el torneo de ' + region.name + '"> ' + (progress.completed ? 'REPETIR DESAFÍO →' : progress.currentStage ? 'CONTINUAR DESAFÍO →' : 'EMPEZAR DESAFÍO →') + '</button>' : ''}
         </article>`;
       }).join('')}
     </div>
