@@ -43,9 +43,9 @@ export function priceForPokemon(pokemon) {
   const legendary = isLegendaryFamily(pokemon);
   // Tabla inicial provisional y editable: el precio depende del potencial base y de la rareza.
   const raw = legendary
-    ? 650 + Math.max(0, bst - 600) * 1.5
-    : 55 + Math.max(0, bst - 250) * 0.42 + (pokemon.forme ? 15 : 0);
-  return Math.max(50, Math.round(raw / 5) * 5);
+    ? 1000 + Math.max(0, bst - 600) * 2.5
+    : 100 + Math.max(0, bst - 250) * 0.7 + (pokemon.forme ? 20 : 0);
+  return Math.max(100, Math.round(raw / 10) * 10);
 }
 
 export function getShopCatalog() {
