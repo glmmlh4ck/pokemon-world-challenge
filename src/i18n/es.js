@@ -5,7 +5,9 @@ export default {
   'set.title': 'Prepara el combate', 'set.diff': 'Dificultad', 'set.mine': 'Tu equipo aleatorio', 'set.foe': 'Equipo rival', 'set.reroll': 'Otro equipo', 'set.go': '¡Combatir!',
   'b.exit': 'Salir', 'b.record': 'Tu récord', 'b.out': 'Sacar a', 'b.back': 'Volver', 'b.moves': 'Movimientos', 'b.switch': 'Cambiar', 'b.pick': '¿A quién sacas? Tócalo y te enseño lo que tiene.', 'b.forfeit': 'Rendirse', 'b.result': 'Ver resultado', 'b.over': 'Combate terminado',
   'res.win': '¡Victoria!', 'res.lose': 'Derrota', 'res.again': 'Volver a jugar', 'res.home': 'Inicio',
-  'lvl.1': 'Novato', 'lvl.2': 'Aprendiz', 'lvl.3': 'Entrenador', 'lvl.4': 'Experto', 'lvl.5': 'Maestro', 'lvl.6': 'Infernal',
-  'lvl.d1': 'IA sencilla. El rival no tiene EVs.', 'lvl.d2': 'IA básica. El rival tiene EVs moderados.', 'lvl.d3': 'IA competente. Ambos equipos tienen EVs competitivos.',
-  'lvl.d4': 'IA experta. Rival con IVs perfectos y EVs optimizados.', 'lvl.d5': 'IA maestra. Rival con IVs perfectos y EVs optimizados.', 'lvl.d6': 'IA casi perfecta. Tú tienes 0 IVs y 0 EVs; el rival, 31 IVs y EVs optimizados.',
+  'lvl.1': 'Fácil · Poké Ball', 'lvl.2': 'Normal · Super Ball', 'lvl.3': 'Difícil · Ultra Ball', 'lvl.4': 'Infernal · Master Ball',
+  'lvl.d1': 'IA sencilla. El rival no tiene EVs competitivos.',
+  'lvl.d2': 'IA táctica básica. El rival tiene EVs moderados y puede cambiar de Pokémon.',
+  'lvl.d3': 'IA avanzada. Rival con IVs perfectos, EVs optimizados y mejores decisiones tácticas.',
+  'lvl.d4': 'IA casi perfecta. Tú tienes 0 IVs y 0 EVs; el rival, 31 IVs y EVs optimizados.',
 };
