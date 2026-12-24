@@ -94,8 +94,7 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.battle-exit-modal')).toBeNull();
   $('[data-act="exitBattlePrompt"]').click();
   $('[data-act="exitBattleConfirm"]').click();
-  expect(document.querySelector('.result-screen')).toBeTruthy();
-  expect(document.querySelector('.result-screen').textContent).toContain('Derrota');
+  expect(document.querySelector('.res h1.lose')).toBeTruthy();
 });
 
 it('mantiene desbloqueadas las regiones anteriores al repetir una liga', async () => {
