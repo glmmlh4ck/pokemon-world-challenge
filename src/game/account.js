@@ -3,6 +3,7 @@ import { awardEarnedAchievementRewards } from './achievements.js';
 import { getHeldItemById, getHeldItemState } from './items.js';
 import { getTrainerSkinById, getTrainerSkinState, isTrainerAvatarUnlocked } from './trainer-skins.js';
 import { REGIONAL_TOURNAMENT_REWARD } from './regional-tournaments.js';
+import { REGIONAL_GENERATIONS } from './team.js';
 const SAVE_KEY = 'pwc.save';
 const BACKUP_KEY = 'pwc.save.backup';
 export const SAVE_VERSION = 1;
@@ -280,11 +281,42 @@ export function getRegionalTournamentProgress(regionId = 'kanto') {
     completed: Boolean(region.completed),
     fullTournamentWins: Math.max(0, Number(region.fullTournamentWins) || 0),
     completedStages: Array.isArray(region.completedStages) ? [...region.completedStages] : [],
+    giftedTeam: Array.isArray(region.giftedTeam) && region.giftedTeam.length === 6 ? [...region.giftedTeam] : [],
     difficulty: Number.isInteger(region.difficulty) && region.difficulty >= 1 && region.difficulty <= 4 ? region.difficulty : null,
     lastPlayedAt: region.lastPlayedAt || null,
   };
 }
 
+export function grantRegionalTournamentTeam(regionId, pokemonIds) {
+  const generation = REGIONAL_GENERATIONS[regionId];
+  if (!generation || !Array.isArray(pokemonIds) || pokemonIds.length !== 6
+    || pokemonIds.some((id) => typeof id !== 'string' || !id.trim()) || new Set(pokemonIds).size !== 6) {
+    throw new Error('El equipo de regalo del torneo regional no es válido.');
+  }
+  const save = writableSave();
+  const previous = save.progression.regions[regionId] || {};
+  if (Array.isArray(previous.giftedTeam) && previous.giftedTeam.length === 6) {
+    return { gifted: false, team: [...previous.giftedTeam], save: clone(save) };
+  }
+  const catalog = getShopCatalog();
+  for (const id of pokemonIds) {
+    const pokemon = catalog.find((entry) => entry.id === id && entry.regionGeneration === generation && entry.name === entry.baseSpecies && !entry.forme && !entry.nfe);
+    if (!pokemon) throw new Error('El equipo contiene un Pokémon que no pertenece a esta región.');
+  }
+  const owned = new Set(save.collection.pokemon.map((entry) => String(entry.id).toLowerCase().replace(/[^a-z0-9]/g, '')));
+  for (const id of pokemonIds) {
+    const key = id.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!owned.has(key)) {
+      save.collection.pokemon.push({ id, source: 'regional-tournament:' + regionId, acquiredAt: now() });
+      owned.add(key);
+    }
+  }
+  save.progression.regions[regionId] = { ...previous, giftedTeam: [...pokemonIds], lastPlayedAt: now() };
+  applyAchievementRewards(save);
+  save.updatedAt = now();
+  writeRaw(save);
+  return { gifted: true, team: [...pokemonIds], save: clone(save) };
+}
 export function setRegionalTournamentDifficulty(regionId = 'kanto', difficulty) {
   if (!/^[a-z0-9-]+$/i.test(String(regionId)) || !Number.isInteger(difficulty) || difficulty < 1 || difficulty > 4) throw new Error('La dificultad del torneo regional no es válida.');
   const save = writableSave();

@@ -68,6 +68,7 @@ export function getShopCatalog() {
       regionId: region.id,
       regionName: region.name,
       baseStats: pokemon.baseStats || {},
+      nfe: Boolean(pokemon.nfe),
       legendary,
       price: priceForPokemon(pokemon),
     };
