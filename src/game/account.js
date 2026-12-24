@@ -300,7 +300,7 @@ export function grantRegionalTournamentTeam(regionId, pokemonIds) {
   }
   const catalog = getShopCatalog();
   for (const id of pokemonIds) {
-    const pokemon = catalog.find((entry) => entry.id === id && entry.regionGeneration === generation && entry.name === entry.baseSpecies && !entry.forme);
+    const pokemon = catalog.find((entry) => entry.id === id && entry.regionGeneration === generation && entry.name === entry.baseSpecies && !entry.forme && !entry.nfe);
     if (!pokemon) throw new Error('El equipo contiene un Pokémon que no pertenece a esta región.');
   }
   const owned = new Set(save.collection.pokemon.map((entry) => String(entry.id).toLowerCase().replace(/[^a-z0-9]/g, '')));
