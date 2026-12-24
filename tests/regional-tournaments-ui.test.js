@@ -68,6 +68,20 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.regional-grid')).toBeTruthy();
   expect(getRegionalTournamentProgress('kanto').currentStage).toBe(0);
   expect(getRegionalTournamentProgress('kanto').completedStages).toEqual([]);
+
+  // Legacy/incomplete save: progress exists but the difficulty field is missing.
+  const legacySave = JSON.parse(localStorage.getItem('pwc.save'));
+  legacySave.progression.regions.kanto.currentStage = 2;
+  legacySave.progression.regions.kanto.completedStages = ['brock', 'misty'];
+  delete legacySave.progression.regions.kanto.difficulty;
+  localStorage.setItem('pwc.save', JSON.stringify(legacySave));
+  $('[data-act="regionalEnter:kanto"]').click();
+  expect($('.tournament-difficulty-modal')).toBeTruthy();
+  expect($('.regional-abandon')).toBeTruthy();
+  $('[data-act="tournamentDifficultyPick:1"]').click();
+  $('[data-act="tournamentDifficultyConfirm"]').click();
+  expect(getRegionalTournamentProgress('kanto').currentStage).toBe(2);
+  expect($('.regional-abandon')).toBeTruthy();
 });
 
 it('mantiene desbloqueadas las regiones anteriores al repetir una liga', async () => {

@@ -244,7 +244,7 @@ const VIEWS = {
       ${selected ? `<div class="tournament-difficulty-description"><b>${t('lvl.' + selected.id)}</b><p>${t('lvl.d' + selected.id)}</p></div>` : '<div class="tournament-difficulty-description is-empty">Selecciona una dificultad para ver sus características.</div>'}
       <button class="btn tournament-difficulty-confirm" data-act="tournamentDifficultyConfirm" ${selected ? '' : 'disabled'}>Seleccionar dificultad</button><small class="difficulty-note">${difficultyProgress.infernalUnlocked ? '¡Dificultad Infernal desbloqueada!' : 'Infernal se desbloquea al ganar una vez en Fácil, Normal y Difícil.'}</small><button class="btn sec tournament-difficulty-cancel" data-act="tournamentDifficultyCancel">Ahora no</button></section></div>`; })() : ''}
     <div class="regional-selected-difficulty"><span>DIFICULTAD ELEGIDA</span><b>${t('lvl.' + (progress.difficulty || S.tournamentLevel || 3))}</b></div>
-    ${progress.difficulty && !progress.completed ? '<button class="btn sec regional-abandon" data-act="abandonTournamentPrompt">Abandonar torneo</button>' : ''}
+    ${(progress.currentStage > 0 || progress.difficulty) && !progress.completed ? '<button class="btn sec regional-abandon" data-act="abandonTournamentPrompt">Abandonar torneo</button>' : ''}
     ${regionalTimeline(regionId, progress)}
     ${progress.completed ? `<section class="kanto-champion-card card"><div class="kanto-champion-copy"><span class="regional-kicker">CAMPEÓN DE ${region.name.toUpperCase()}</span><h2>¡${region.name} es tuya!</h2><p>Has conquistado el desafío regional y has ganado <b>${REGIONAL_TOURNAMENT_REWARD} PB</b> extra.</p><button class="btn" data-act="tournamentReplay">Volver a disputar el desafío</button> <button class="btn sec" data-act="go:regional">Ver regiones</button></div>${av(finalTrainer, true)}</section>` : `<section class="kanto-next-opponent card">
       <div class="kanto-next-art">${av(stageTrainer, true)}</div>
@@ -700,7 +700,7 @@ const ACTIONS = {
     S.tournamentRegion = regionId; S.tournamentMode = true; S.dailyMode = false;
     S.tournamentLevel = progress.difficulty || S.tournamentLevel || 3;
     S.level = S.tournamentLevel;
-    S.showTournamentDifficulty = !progress.completed && progress.currentStage === 0 && !progress.difficulty;
+    S.showTournamentDifficulty = !progress.completed && !progress.difficulty;
     S.selectedTournamentDifficulty = null;
     go('regionalTournament');
   },
