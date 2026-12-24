@@ -57,9 +57,8 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   $('[data-act="abandonTournamentCancel"]').click();
   expect($('.tournament-abandon-modal')).toBeNull();
   expect(getRegionalTournamentProgress('kanto').currentStage).toBe(0);
-  recordRegionalTournamentWin('kanto', 'brock', 0, 13);
-  $('[data-act="go:home"]').click();
-  $('[data-act="go:regional"]').click();
+  $('[data-act="abandonTournamentPrompt"]').click();
+  $('[data-act="abandonTournamentConfirm"]').click();
   $('[data-act="regionalEnter:kanto"]').click();
   // Cada nueva edición de la liga vuelve a pedir una elección explícita.
   expect($('.tournament-difficulty-modal')).toBeTruthy();
