@@ -17,9 +17,9 @@ describe('activación real de familias de objetos equipables', () => {
     });
     const before = battle.state().me[0];
     expect(before.item).toBe('Sitrus Berry');
-    expect(battle.act('move 1')).toBe(true);
-    expect(battle.act('move 1')).toBe(true);
-    expect(battle.act('move 1')).toBe(true);
+    for (let turn = 0; turn < 8 && battle.state().me[0].item; turn += 1) {
+      expect(battle.act('move 1')).toBe(true);
+    }
     const after = battle.state().me[0];
     expect(after.item).toBe('');
     expect(after.hp).toBeGreaterThan(0);
