@@ -86,3 +86,37 @@ it('registra victorias y derrotas en el guardado permanente', async () => {
   expect(loadSave().history.battles).toHaveLength(2);
   expect(loadSave().history.battles.filter((battle) => battle.win)).toHaveLength(1);
 });
+
+
+describe('progreso de la Liga Pokémon regional', () => {
+  it('guarda el avance combate a combate y entrega el premio final una sola vez', async () => {
+    const { getRegionalTournamentProgress, recordRegionalTournamentWin, startRegionalTournament } = await import('../src/game/account.js');
+    saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+    startRegionalTournament('kanto');
+    expect(getRegionalTournamentProgress('kanto')).toMatchObject({ currentStage: 0, completed: false, fullTournamentWins: 0 });
+    expect(recordRegionalTournamentWin('kanto', 'bruno', 1, 5).currentStage).toBe(0);
+    recordRegionalTournamentWin('kanto', 'lorelei', 0, 5);
+    expect(getRegionalTournamentProgress('kanto')).toMatchObject({ currentStage: 1, completedStages: ['lorelei'] });
+    recordRegionalTournamentWin('kanto', 'lorelei', 0, 5);
+    expect(getRegionalTournamentProgress('kanto').completedStages).toEqual(['lorelei']);
+    recordRegionalTournamentWin('kanto', 'bruno', 1, 5);
+    recordRegionalTournamentWin('kanto', 'agatha', 2, 5);
+    recordRegionalTournamentWin('kanto', 'lance', 3, 5);
+    const final = recordRegionalTournamentWin('kanto', 'azul', 4, 5);
+    expect(final).toMatchObject({ currentStage: 5, completed: true, fullTournamentWins: 1, reward: 100, justCompleted: true });
+    expect(loadSave().wallet.balance).toBe(100);
+    expect(loadSave().wallet.transactions.filter((tx) => tx.reference.startsWith('tournament:kanto:completion:'))).toHaveLength(1);
+    recordRegionalTournamentWin('kanto', 'azul', 4, 5);
+    expect(loadSave().wallet.balance).toBe(100);
+  });
+
+  it('permite repetir una liga completada sin borrar el contador histórico de victorias', async () => {
+    const { getRegionalTournamentProgress, recordRegionalTournamentWin, startRegionalTournament } = await import('../src/game/account.js');
+    saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+    startRegionalTournament('kanto');
+    ['lorelei','bruno','agatha','lance','azul'].forEach((id, index) => recordRegionalTournamentWin('kanto', id, index, 5));
+    const replay = startRegionalTournament('kanto');
+    expect(replay).toMatchObject({ currentStage: 0, completed: false, fullTournamentWins: 1, completedStages: [] });
+    expect(getRegionalTournamentProgress('kanto').fullTournamentWins).toBe(1);
+  });
+});
