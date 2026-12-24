@@ -1,4 +1,5 @@
 import { rawRandomTeam, describeTeam, prepareTeamStats, allPokemonDex } from '../engine/index.js';
+import { getShopCatalog } from './shop.js';
 // Evoluciones finales, salvo Pokémon que sacan partido a Mineral Evolutivo (lista ampliable).
 export const EVIOLITE_EXCEPTIONS = ['Chansey', 'Dusclops', 'Clefairy', 'Porygon2', 'Rhydon', 'Doublade'];
 export const isAllowed = (d) => !d.nfe || EVIOLITE_EXCEPTIONS.includes(d.species);
@@ -40,8 +41,8 @@ export function buildRegionalGiftTeam(speciesNames, difficulty = 3, regionId = n
   const catalog = new Map(allPokemonDex().map((pokemon) => [pokemon.name, pokemon]));
   const sets = speciesNames.map((name) => {
     const pokemon = catalog.get(name);
-    if (!pokemon || pokemon.nfe || pokemon.name !== pokemon.baseSpecies
-      || (regionId && pokemon.gen !== REGIONAL_GENERATIONS[regionId])) {
+    const shopEntry = getShopCatalog().find((entry) => entry.id === name);
+    if (!pokemon || !shopEntry || (regionId && shopEntry.regionGeneration !== REGIONAL_GENERATIONS[regionId])) {
       throw new Error('El equipo regional contiene un Pokémon no válido o no evolucionado.');
     }
     return {
