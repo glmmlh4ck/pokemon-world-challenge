@@ -1,4 +1,5 @@
 import { getShopCatalog, getShopItemState } from './shop.js';
+import { awardEarnedAchievementRewards } from './achievements.js';
 import { getHeldItemById, getHeldItemState } from './items.js';
 const SAVE_KEY = 'pwc.save';
 const BACKUP_KEY = 'pwc.save.backup';
@@ -31,6 +32,12 @@ const writeRaw = (value, key = SAVE_KEY) => {
   if (!store) throw new Error('El almacenamiento local no está disponible.');
   store.setItem(key, JSON.stringify(value));
 };
+const applyAchievementRewards = (save) => {
+  const awarded = awardEarnedAchievementRewards(save, now());
+  if (awarded.length) save.updatedAt = now();
+  return awarded;
+};
+
 const writableSave = () => {
   const raw = readRaw();
   if (!raw) return emptySave();
@@ -88,6 +95,13 @@ export function loadSave() {
   }
 }
 
+export function syncAchievementRewards() {
+  const save = loadSave();
+  const awarded = applyAchievementRewards(save);
+  if (awarded.length) writeRaw(save);
+  return clone(save);
+}
+
 export function hasSavedProfile() {
   return Boolean(loadSave().profile);
 }
@@ -100,6 +114,7 @@ export function saveProfile({ username, avatarId }) {
   if (!avatar || avatar.length > 80) throw new Error('Selecciona un avatar.');
   const save = writableSave();
   save.profile = { username: name, avatarId: avatar, createdAt: save.profile?.createdAt || now() };
+  applyAchievementRewards(save);
   save.updatedAt = now();
   writeRaw(save);
   return clone(save);
@@ -123,6 +138,7 @@ export function creditPB(amount, reason, reference) {
   const tx = { id: `credit:${reference}`, type: 'credit', amount, reason: String(reason), reference: String(reference), createdAt: now() };
   save.wallet.transactions.push(tx);
   save.wallet.balance += amount;
+  applyAchievementRewards(save);
   save.updatedAt = now();
   writeRaw(save);
   return clone(save);
@@ -149,6 +165,7 @@ export function addPokemonToCollection(id, source = 'reward') {
   const save = loadSave();
   if (save.collection.pokemon.some((item) => item.id.toLowerCase().replace(/[^a-z0-9]/g, '') === canonicalId.toLowerCase().replace(/[^a-z0-9]/g, ''))) return { added: false, save: clone(save) };
   save.collection.pokemon.push({ id: canonicalId, source, acquiredAt: now() });
+  applyAchievementRewards(save);
   save.updatedAt = now();
   writeRaw(save);
   return { added: true, save: clone(save) };
@@ -169,6 +186,7 @@ export function purchasePokemon(id, price, reference = `pokemon:${id}`) {
   save.wallet.transactions.push({ id: `debit:${reference}`, type: 'debit', amount: price, reason: `Compra de ${item.id}`, reference, createdAt: now() });
   save.wallet.balance -= price;
   save.collection.pokemon.push({ id: item.id, source: 'shop', acquiredAt: now() });
+  applyAchievementRewards(save);
   save.updatedAt = now();
   writeRaw(save);
   return clone(save);
@@ -213,6 +231,7 @@ export function recordBattleResult({ id = '', win, trainer = '', level = 3, dail
   const save = loadSave();
   if (id && save.history.battles.some((battle) => battle.id === id)) return clone(save);
   save.history.battles.push({ ...(id ? { id: String(id) } : {}), win: Boolean(win), trainer: String(trainer), level: Number(level) || 3, daily: Boolean(daily), turns: Number(turns) || 0, playedAt: now() });
+  applyAchievementRewards(save);
   save.updatedAt = now();
   writeRaw(save);
   return clone(save);
@@ -235,6 +254,7 @@ export function importSave(json) {
     if (store) store.setItem(BACKUP_KEY, current);
   }
   parsed.updatedAt = now();
+  applyAchievementRewards(parsed);
   writeRaw(parsed);
   return clone(parsed);
 }
