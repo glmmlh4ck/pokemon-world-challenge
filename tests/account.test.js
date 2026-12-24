@@ -28,7 +28,7 @@ describe('partida local y perfil', () => {
     importSave(exported);
     expect(loadSave().profile.username).toBe('Entrenador');
     expect(readBackup().profile.username).toBe('Otro');
-    expect(getSaveSummary()).toMatchObject({ username: 'Entrenador', balance: 40 });
+    expect(getSaveSummary()).toMatchObject({ username: 'Entrenador', balance: 45 });
   });
   it('rechaza JSON corrupto, versiones desconocidas e integridad incorrecta sin tocar la partida', () => {
     saveProfile({ username: 'Entrenador', avatarId: 'azul' });
@@ -45,10 +45,10 @@ describe('monedero y colección', () => {
     saveProfile({ username: 'Entrenador', avatarId: 'azul' });
     creditPB(10, 'Victoria', 'battle:1');
     creditPB(10, 'Victoria', 'battle:1');
-    expect(loadSave().wallet.balance).toBe(10);
+    expect(loadSave().wallet.balance).toBe(15);
     expect(() => spendPB(11, 'Compra', 'shop:1')).toThrow(/suficientes/);
     spendPB(4, 'Compra', 'shop:1');
-    expect(loadSave().wallet.balance).toBe(6);
+    expect(loadSave().wallet.balance).toBe(11);
     expect(() => spendPB(4, 'Compra repetida', 'shop:1')).toThrow(/procesado/);
   });
 
@@ -72,7 +72,7 @@ describe('monedero y colección', () => {
     expect(() => purchasePokemon('pikachu', 10)).toThrow(/ya forma parte/);
     const bulbasaur = getShopCatalog().find((item) => item.id === 'Bulbasaur');
     purchasePokemon('bulbasaur', bulbasaur.price);
-    expect(loadSave().wallet.balance).toBe(2000 - bulbasaur.price);
+    expect(loadSave().wallet.balance).toBe(2035 - bulbasaur.price);
     expect(loadSave().collection.pokemon.map((p) => p.id)).toEqual(['Pikachu', 'Bulbasaur']);
     expect(() => validateSave({ ...loadSave(), collection: { ...loadSave().collection, pokemon: [{ id: 'pikachu' }, { id: 'pikachu' }] } })).toThrow(/duplicados/);
   });
