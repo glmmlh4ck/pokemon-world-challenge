@@ -47,12 +47,22 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.trainer-top').textContent).toContain('Brock');
   expect($('.battle-difficulty').textContent).toContain('Normal');
   expect($('.field')).toBeTruthy();
+  $('[data-act="abandonTournamentPrompt"]').click();
+  expect($('.tournament-abandon-modal')).toBeTruthy();
+  $('[data-act="abandonTournamentCancel"]').click();
+  expect($('.tournament-abandon-modal')).toBeNull();
+  expect(getRegionalTournamentProgress('kanto').currentStage).toBe(0);
   recordRegionalTournamentWin('kanto', 'brock', 0, 13);
   $('[data-act="go:home"]').click();
   $('[data-act="go:regional"]').click();
   $('[data-act="regionalEnter:kanto"]').click();
   expect($('.tournament-difficulty-modal')).toBeNull();
   expect($('.regional-selected-difficulty').textContent).toContain('Normal');
+  $('[data-act="abandonTournamentPrompt"]').click();
+  $('[data-act="abandonTournamentConfirm"]').click();
+  expect($('.regional-grid')).toBeTruthy();
+  expect(getRegionalTournamentProgress('kanto').currentStage).toBe(0);
+  expect(getRegionalTournamentProgress('kanto').completedStages).toEqual([]);
 });
 
 it('mantiene desbloqueadas las regiones anteriores al repetir una liga', async () => {
