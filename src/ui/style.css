@@ -1082,3 +1082,18 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
  .kanto-next-art .av.big{width:72px;height:96px}
  .kanto-champion-card>.av.big{width:90px;height:100px}
 }
+
+
+.trainer-skin-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.trainer-skin-card{text-align:center}
+.trainer-skin-card .shop-card-top{align-items:center}
+.trainer-skin-preview{height:142px;display:grid;place-items:center;margin:.3rem 0;background:linear-gradient(145deg,#283b78,#6a4d8c);border-radius:12px;overflow:hidden}
+.trainer-skin-preview .av.big{width:120px;height:120px}
+.trainer-skin-preview .av.big img{object-fit:contain}
+.trainer-skin-card h3{min-height:2.6em;display:grid;place-items:center}
+.shop-skin-rarity{font-size:.64rem;letter-spacing:.04em;text-transform:uppercase}
+.shop-skin-rarity.rarity-basica{color:#4d9d6a}
+.shop-skin-rarity.rarity-especial{color:#438bd1}
+.shop-skin-rarity.rarity-epica{color:#a46ad4}
+.shop-card.is-owned .trainer-skin-preview{outline:2px solid var(--ok);outline-offset:-2px}
+@media(max-width:440px){.trainer-skin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trainer-skin-card{padding:.65rem}.trainer-skin-preview{height:118px}.trainer-skin-preview .av.big{width:104px;height:104px}.trainer-skin-card .shop-card-bottom{flex-direction:column;align-items:stretch}}

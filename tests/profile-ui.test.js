@@ -86,3 +86,19 @@ it('muestra un único logro Coleccionista y uno Victorioso que suben de rango', 
   document.querySelector('[data-act="achievement:victories"]').click();
   expect(document.querySelector('.achievement-detail').textContent).toContain('Plata');
 });
+
+it('muestra las skins compradas en el selector de perfil y permite equiparlas', async () => {
+  const { creditPB, purchaseTrainerSkin, saveProfile } = await import('../src/game/account.js');
+  saveProfile({ username: 'Test', avatarId: 'azul' });
+  creditPB(1000, 'Saldo de prueba', 'test:profile-skins');
+  purchaseTrainerSkin('skin-red', 600);
+  await import('../src/main.js');
+  const $ = (selector) => document.querySelector(selector);
+  $('[data-act="go:profile"]').click();
+  expect($('[data-act="avatar:skin-red"]')).toBeTruthy();
+  $('[data-act="avatar:skin-red"]').click();
+  $('#profile-name').value = 'Test';
+  $('[data-act="profileSave"]').click();
+  expect(JSON.parse(localStorage.getItem('pwc.save')).profile.avatarId).toBe('skin-red');
+  expect($('.home-player-card .av img').getAttribute('src')).toContain('red-gen1main.png');
+});

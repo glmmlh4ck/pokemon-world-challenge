@@ -30,7 +30,7 @@ describe('recompensas automáticas de logros y rangos', () => {
 
   it('premia primera victoria diaria, siete días distintos y primeros PB', () => {
     profile();
-    for (let day = 1; day <= 7; day++) creditPB(35, 'Desafío diario', `daily:2026-12-${String(day).padStart(2, '0')}`);
+    for (let day = 1; day <= 7; day++) creditPB(50, 'Desafío diario', `daily:2026-12-${String(day).padStart(2, '0')}`);
     const save = loadSave();
     expect(save.wallet.transactions.some((tx) => tx.reference === 'achievement:first-pb:complete')).toBe(true);
     expect(save.wallet.transactions.some((tx) => tx.reference === 'achievement:daily-1:complete')).toBe(true);

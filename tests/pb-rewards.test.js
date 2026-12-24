@@ -6,9 +6,9 @@ import { DAILY_CHALLENGE_WIN_PB, STANDARD_BATTLE_WIN_PB } from '../src/game/rewa
 beforeEach(() => localStorage.clear());
 
 describe('recompensas de PB por victorias', () => {
-  it('define una recompensa estándar de 10 PB y una diaria de 35 PB', () => {
-    expect(STANDARD_BATTLE_WIN_PB).toBe(10);
-    expect(DAILY_CHALLENGE_WIN_PB).toBe(35);
+  it('define una recompensa estándar de 20 PB y una diaria de 50 PB', () => {
+    expect(STANDARD_BATTLE_WIN_PB).toBe(20);
+    expect(DAILY_CHALLENGE_WIN_PB).toBe(50);
   });
 
   it('registra una victoria con identificador y evita duplicar el mismo resultado', () => {
@@ -28,7 +28,7 @@ describe('recompensas de PB por victorias', () => {
   });
 
   it('mantiene separada la recompensa diaria de la recompensa estándar', () => {
-    expect(DAILY_CHALLENGE_WIN_PB).toBe(35);
+    expect(DAILY_CHALLENGE_WIN_PB).toBe(50);
     expect(DAILY_CHALLENGE_WIN_PB).toBeGreaterThan(STANDARD_BATTLE_WIN_PB);
   });
 });

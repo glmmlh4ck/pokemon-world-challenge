@@ -35,3 +35,9 @@ describe('catálogo de la tienda Pokémon', () => {
     expect(getShopItemState(item, save)).toMatchObject({ owned: true, canPurchase: false });
   });
 });
+
+it('mantiene precios escalonados para Pokémon y bloquea legendarios hasta cinco ligas', async () => {
+  const { priceForPokemon } = await import('../src/game/shop.js');
+  expect(priceForPokemon({ baseStats: { hp: 50, atk: 40, def: 40, spa: 30, spd: 30, spe: 60 }, name: 'Rattata' })).toBe(100);
+  expect(priceForPokemon({ baseStats: { hp: 100, atk: 100, def: 100, spa: 100, spd: 100, spe: 100 }, name: 'Mewtwo', baseSpecies: 'Mewtwo' })).toBe(1000);
+});

@@ -108,7 +108,7 @@ export const KANTO_LEAGUE_STAGES = [
   { id: 'azul', label: 'Campeón', title: 'Azul', subtitle: 'El último desafío', trainer: azul },
 ];
 
-export const KANTO_TOURNAMENT_REWARD = 100;
+export const KANTO_TOURNAMENT_REWARD = 150;
 
 
 // Campañas regionales adicionales, en formato de combate 6 contra 6.
