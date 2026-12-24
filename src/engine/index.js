@@ -30,7 +30,7 @@ export const spriteKey = (name) => {
 };
 export const allSpriteKeys = () => [...new Set(dex.species.all().filter((s) => s.exists && s.num > 0 && !/-Totem$/i.test(s.name) && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => spriteKey(s.name)))];
 /** Catálogo completo de especies y formas presentes en la Pokédex de la generación 9. */
-export const allPokemonDex = () => dex.species.all().filter((s) => s.exists && s.num > 0 && !/-Totem$/i.test(s.name) && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => ({ name: s.name, num: s.num, types: [...s.types], sprite: spriteKey(s.name), baseSpecies: s.baseSpecies, forme: s.forme || '', gen: s.gen, baseStats: { ...s.baseStats } }));
+export const allPokemonDex = () => dex.species.all().filter((s) => s.exists && s.num > 0 && !/-Totem$/i.test(s.name) && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => ({ name: s.name, num: s.num, types: [...s.types], sprite: spriteKey(s.name), baseSpecies: s.baseSpecies, forme: s.forme || '', gen: s.gen, nfe: !!s.nfe, baseStats: { ...s.baseStats } }));
 export const rawRandomTeam = (seed = null) => Teams.generate('gen9randombattle', seed ? { seed } : undefined);
 
 /** Inmunidades a Tierra que dependen del objeto, habilidad o estado del objetivo. */
