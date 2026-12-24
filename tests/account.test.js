@@ -99,7 +99,7 @@ describe('progreso de la Liga Pokémon regional', () => {
     expect(getRegionalTournamentProgress('kanto')).toMatchObject({ currentStage: 1, completedStages: ['brock'] });
     recordRegionalTournamentWin('kanto', 'brock', 0, 13);
     expect(getRegionalTournamentProgress('kanto').completedStages).toEqual(['brock']);
-    const stages = ['misty', 'surge', 'erika', 'koga', 'sabrina', 'blaine', 'giovanni', 'lorelei', 'bruno', 'agatha', 'lance', 'azul'];
+    const stages = ['misty', 'surge', 'erika', 'koga', 'sabrina', 'blaine', 'giovanni', 'lorelei', 'bruno', 'agatha', 'lance'];
     stages.forEach((id, offset) => recordRegionalTournamentWin('kanto', id, offset + 1, 13));
     const final = recordRegionalTournamentWin('kanto', 'azul', 12, 13);
     expect(final).toMatchObject({ currentStage: 5, completed: true, fullTournamentWins: 1, reward: 100, justCompleted: true });
