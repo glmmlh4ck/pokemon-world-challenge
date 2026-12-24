@@ -2,6 +2,7 @@ import { getShopCatalog, getShopItemState } from './shop.js';
 import { awardEarnedAchievementRewards } from './achievements.js';
 import { getHeldItemById, getHeldItemState } from './items.js';
 import { getTrainerSkinById, getTrainerSkinState, isTrainerAvatarUnlocked } from './trainer-skins.js';
+import { REGIONAL_TOURNAMENT_REWARD } from './regional-tournaments.js';
 const SAVE_KEY = 'pwc.save';
 const BACKUP_KEY = 'pwc.save.backup';
 export const SAVE_VERSION = 1;
@@ -323,7 +324,7 @@ export function recordRegionalTournamentWin(regionId, stageId, stageIndex, total
   save.progression.regions[regionId] = progress;
   let reward = 0;
   if (completed) {
-    reward = 100;
+    reward = REGIONAL_TOURNAMENT_REWARD;
     const reference = `tournament:${regionId}:completion:${fullTournamentWins}`;
     if (!save.wallet.transactions.some((tx) => tx.reference === reference)) {
       save.wallet.transactions.push({ id: `credit:${reference}`, type: 'credit', amount: reward, reason: `Torneo regional de ${regionId} completado`, reference, createdAt: now() });
