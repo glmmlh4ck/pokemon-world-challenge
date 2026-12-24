@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { KANTO_LEAGUE_STAGES, REGIONAL_LEAGUES } from '../src/game/regional-tournaments.js';
 import { trainerTeam } from '../src/data/trainers/index.js';
-import { newPlayerTeam } from '../src/game/team.js';
-import { createBattle } from '../src/engine/index.js';
+import { newPlayerTeam, generateRegionalGiftTeam, buildRegionalGiftTeam, REGIONAL_GENERATIONS } from '../src/game/team.js';
+import { createBattle, allPokemonDex } from '../src/engine/index.js';
 
 describe('Desafío regional de Kanto', () => {
   it('incluye los ocho líderes, los cuatro miembros del Alto Mando y al campeón en el orden correcto', () => {
@@ -51,5 +51,26 @@ describe('Campaña de las nueve regiones', () => {
         expect(battle.state().foe.every((pokemon) => pokemon.species)).toBe(true);
       }
     }
+  });
+});
+
+describe('Equipos de regalo regionales', () => {
+  it('genera seis Pokémon distintos, de la generación correcta y en fase evolutiva final', () => {
+    const dex = new Map(allPokemonDex().map((pokemon) => [pokemon.name, pokemon]));
+    for (const [regionId, generation] of Object.entries(REGIONAL_GENERATIONS)) {
+      const names = generateRegionalGiftTeam(regionId, () => 0.37);
+      expect(names).toHaveLength(6);
+      expect(new Set(names).size).toBe(6);
+      for (const name of names) {
+        expect(dex.get(name)?.gen, regionId + ' · ' + name).toBe(generation);
+        expect(dex.get(name)?.nfe, regionId + ' · ' + name).toBe(false);
+      }
+      expect(buildRegionalGiftTeam(names, 2)).toHaveLength(6);
+    }
+  });
+
+  it('rechaza equipos incompletos o con Pokémon repetidos', () => {
+    expect(() => buildRegionalGiftTeam(['Pikachu'], 2)).toThrow(/seis Pokémon/i);
+    expect(() => buildRegionalGiftTeam(['Pikachu','Pikachu','Charizard','Blastoise','Venusaur','Gengar'], 2)).toThrow(/seis Pokémon/i);
   });
 });
