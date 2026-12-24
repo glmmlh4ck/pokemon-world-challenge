@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, spendPB, validateSave } from '../src/game/account.js';
+import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave } from '../src/game/account.js';
 import { getShopCatalog } from '../src/game/shop.js';
 
 beforeEach(() => localStorage.clear());
@@ -78,6 +78,20 @@ describe('monedero y colección', () => {
   });
 });
 
+it('desbloquea Infernal solo tras ganar en Fácil, Normal y Difícil', () => {
+  saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+  expect(getDifficultyProgress().infernalUnlocked).toBe(false);
+  recordBattleResult({ id: 'easy-win', win: true, trainer: 'Brock', level: 1 });
+  expect(getDifficultyProgress()).toMatchObject({ wins: { easy: true, normal: false, hard: false }, infernalUnlocked: false });
+  recordBattleResult({ id: 'normal-loss', win: false, trainer: 'Misty', level: 2 });
+  recordBattleResult({ id: 'daily-hard', win: true, trainer: 'Lance', level: 3, daily: true });
+  recordBattleResult({ id: 'tournament-hard', win: true, trainer: 'Brock', level: 3, tournament: true });
+  expect(getDifficultyProgress().infernalUnlocked).toBe(false);
+  recordBattleResult({ id: 'normal-win', win: true, trainer: 'Misty', level: 2 });
+  recordBattleResult({ id: 'hard-win', win: true, trainer: 'Cintia', level: 3 });
+  expect(getDifficultyProgress()).toMatchObject({ wins: { easy: true, normal: true, hard: true }, infernalUnlocked: true });
+ });
+ 
 it('registra victorias y derrotas en el guardado permanente', async () => {
   const { recordBattleResult, loadSave } = await import('../src/game/account.js');
   saveProfile({ username: 'Entrenador', avatarId: 'azul' });
