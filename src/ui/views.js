@@ -11,7 +11,7 @@ import { getDailyChallenge, millisecondsUntilMadridReset } from '../game/daily.j
 import { STANDARD_BATTLE_WIN_PB, DAILY_CHALLENGE_WIN_PB } from '../game/rewards.js';
 import { getAchievementStates } from '../game/achievements.js';
 import { getRegionalTournamentProgress, startRegionalTournament, recordRegionalTournamentWin } from '../game/account.js';
-import { KANTO_LEAGUE_STAGES, KANTO_TOURNAMENT_REWARD } from '../game/regional-tournaments.js';
+import { getRegionalLeague, REGIONAL_TOURNAMENT_REWARD } from '../game/regional-tournaments.js';
 import { getShopCatalog, getShopItemState } from '../game/shop.js';
 import { getHeldItemCatalog, getHeldItemState } from '../game/items.js';
 import { snap, applyFx } from '../game/playback.js';
@@ -25,7 +25,7 @@ const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', profileTab: 'general', selectedAchievement: null, tournamentMode: false, tournamentStage: 0, dailyMode: false, dailyDate: null, profile: null, profileName: '', avatarSelection: null, pendingImport: null, dexSearch: '', shopSearch: '', collectionSearch: '', shopGeneration: 'all', shopFilter: 'all', shopPage: 0, shopTab: 'pokemon', shopItemSearch: '', shopItemCategory: 'all', shopItemPage: 0, shopMessage: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, trainer: null, level: 3, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
+const S = { route: 'home', profileTab: 'general', selectedAchievement: null, tournamentMode: false, tournamentStage: 0, tournamentRegion: 'kanto', dailyMode: false, dailyDate: null, profile: null, profileName: '', avatarSelection: null, pendingImport: null, dexSearch: '', shopSearch: '', collectionSearch: '', shopGeneration: 'all', shopFilter: 'all', shopPage: 0, shopTab: 'pokemon', shopItemSearch: '', shopItemCategory: 'all', shopItemPage: 0, shopMessage: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, trainer: null, level: 3, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const POKEMON_CRY_NUMBERS = new Map(allPokemonDex().map((p) => [toID(p.name), p.num]));
 const cryNumber = (species) => POKEMON_CRY_NUMBERS.get(toID(species)) || POKEMON_CRY_NUMBERS.get(toID(String(species).split('-')[0])) || 0;
@@ -116,10 +116,13 @@ const REGIONAL_TOURNAMENTS = [
   { id: 'paldea', name: 'Paldea', generation: 'Novena generación', number: '09', emblem: '🏫', tagline: 'Tu propia aventura por descubrir', available: false },
 ];
 
-const kantoTimeline = (progress = getRegionalTournamentProgress('kanto'), activeIndex = progress.currentStage) => {
+const regionalTimeline = (regionId = S.tournamentRegion || 'kanto', progress = getRegionalTournamentProgress(regionId), activeIndex = progress.currentStage) => {
+  const stages = getRegionalLeague(regionId) || [];
+  const region = REGIONAL_TOURNAMENTS.find((entry) => entry.id === regionId);
+  const name = region?.name || regionId;
   const doneCount = progress.completedStages.length;
-  const percent = progress.completed ? 100 : Math.round((doneCount / KANTO_LEAGUE_STAGES.length) * 100);
-  const renderKantoStage = (stage, index) => {
+  const percent = progress.completed ? 100 : Math.round((doneCount / stages.length) * 100);
+  const renderStage = (stage, index) => {
     const complete = progress.completedStages.includes(stage.id);
     const current = !progress.completed && index === activeIndex;
     return `<li class="kanto-stage ${complete ? 'is-done' : current ? 'is-current' : 'is-upcoming'}" ${current ? 'aria-current="step"' : ''}>
@@ -129,12 +132,14 @@ const kantoTimeline = (progress = getRegionalTournamentProgress('kanto'), active
       <span class="kanto-stage-status">${complete ? 'SUPERADO' : current ? 'AHORA' : 'PENDIENTE'}</span>
     </li>`;
   };
-  return `<section class="kanto-timeline card" aria-label="Progreso del desafío regional de Kanto">
-    <div class="kanto-timeline-head"><div><span class="regional-kicker">TU CAMINO A LA VICTORIA</span><h2>🏆 Desafío de Kanto</h2></div><b>${doneCount}/${KANTO_LEAGUE_STAGES.length}<small> combates</small></b></div>
+  const groupTitle = regionId === 'galar' ? '🏟️ Copa de Campeones y final' : regionId === 'alola' ? '👑 Alto Mando y Campeón' : '👑 Alto Mando y Campeón';
+  const progressText = progress.completed ? '¡Región completada! Has conquistado el desafío regional.' : `Has superado ${doneCount} de ${stages.length} combates · Te quedan ${stages.length - doneCount}.`;
+  return `<section class="kanto-timeline card" aria-label="Progreso del desafío regional de ${esc(name)}">
+    <div class="kanto-timeline-head"><div><span class="regional-kicker">TU CAMINO A LA VICTORIA</span><h2>🏆 Desafío de ${esc(name)}</h2></div><b>${doneCount}/${stages.length}<small> combates</small></b></div>
     <div class="kanto-progress-track"><span style="width:${percent}%"></span></div>
-    <p class="kanto-progress-caption">${progress.completed ? '¡Región completada! Has derrotado a los 8 líderes, al Alto Mando y al Campeón.' : `Has superado ${doneCount} de ${KANTO_LEAGUE_STAGES.length} combates · Te quedan ${KANTO_LEAGUE_STAGES.length - doneCount}.`}</p>
-    <section class="kanto-stage-group kanto-gym-stages"><h3>🏅 Líderes de Gimnasio</h3><ol class="kanto-stage-list">${KANTO_LEAGUE_STAGES.slice(0, 8).map(renderKantoStage).join('')}</ol></section>
-    <section class="kanto-stage-group kanto-elite-stages"><h3>👑 Alto Mando y Campeón</h3><ol class="kanto-stage-list">${KANTO_LEAGUE_STAGES.slice(8).map((stage, index) => renderKantoStage(stage, index + 8)).join('')}</ol></section>
+    <p class="kanto-progress-caption">${progressText}</p>
+    <section class="kanto-stage-group kanto-gym-stages"><h3>${regionId === 'alola' ? '🌴 Grandes Pruebas' : regionId === 'galar' ? '🏟️ Estadios' : '🏅 Líderes de Gimnasio'}</h3><ol class="kanto-stage-list">${stages.slice(0, 8).map(renderStage).join('')}</ol></section>
+    <section class="kanto-stage-group kanto-elite-stages"><h3>${groupTitle}</h3><ol class="kanto-stage-list">${stages.slice(8).map((stage, index) => renderStage(stage, index + 8)).join('')}</ol></section>
   </section>`;
 };
 const heldEquipmentPanel = (save) => {
