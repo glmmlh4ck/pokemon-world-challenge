@@ -282,6 +282,7 @@ export function getRegionalTournamentProgress(regionId = 'kanto') {
     fullTournamentWins: Math.max(0, Number(region.fullTournamentWins) || 0),
     completedStages: Array.isArray(region.completedStages) ? [...region.completedStages] : [],
     giftedTeam: Array.isArray(region.giftedTeam) && region.giftedTeam.length === 6 ? [...region.giftedTeam] : [],
+    selectedTeam: Array.isArray(region.selectedTeam) && region.selectedTeam.length === 6 ? [...region.selectedTeam] : [],
     difficulty: Number.isInteger(region.difficulty) && region.difficulty >= 1 && region.difficulty <= 4 ? region.difficulty : null,
     lastPlayedAt: region.lastPlayedAt || null,
   };
@@ -317,6 +318,30 @@ export function grantRegionalTournamentTeam(regionId, pokemonIds) {
   writeRaw(save);
   return { gifted: true, team: [...pokemonIds], save: clone(save) };
 }
+export function setRegionalTournamentTeam(regionId, pokemonIds) {
+  const generation = REGIONAL_GENERATIONS[regionId];
+  if (!generation || !Array.isArray(pokemonIds) || pokemonIds.length !== 6
+    || pokemonIds.some((id) => typeof id !== 'string' || !id.trim()) || new Set(pokemonIds).size !== 6) {
+    throw new Error('El equipo debe contener seis Pokémon distintos.');
+  }
+  const save = writableSave();
+  const owned = new Set(save.collection.pokemon.map((entry) => String(entry.id).toLowerCase().replace(/[^a-z0-9]/g, '')));
+  const catalog = getShopCatalog();
+  for (const id of pokemonIds) {
+    const key = id.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const pokemon = catalog.find((entry) => entry.id.toLowerCase().replace(/[^a-z0-9]/g, '') === key);
+    if (!owned.has(key)) throw new Error('Solo puedes utilizar Pokémon que tengas en tu colección.');
+    if (!pokemon || pokemon.regionGeneration !== generation) {
+      throw new Error('Todos los Pokémon deben pertenecer a la región del torneo.');
+    }
+  }
+  const previous = save.progression.regions[regionId] || {};
+  save.progression.regions[regionId] = { ...previous, selectedTeam: [...pokemonIds], lastPlayedAt: now() };
+  save.updatedAt = now();
+  writeRaw(save);
+  return { team: [...pokemonIds], save: clone(save) };
+}
+
 export function setRegionalTournamentDifficulty(regionId = 'kanto', difficulty) {
   if (!/^[a-z0-9-]+$/i.test(String(regionId)) || !Number.isInteger(difficulty) || difficulty < 1 || difficulty > 4) throw new Error('La dificultad del torneo regional no es válida.');
   const save = writableSave();
