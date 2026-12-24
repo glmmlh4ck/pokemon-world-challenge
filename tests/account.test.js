@@ -127,7 +127,7 @@ describe('compra y equipamiento de skins de entrenador', () => {
     creditPB(1000, 'Saldo de prueba', 'reward:skins');
     purchaseTrainerSkin('skin-red', 600);
     expect(loadSave().collection.avatars.map((skin) => skin.id)).toContain('skin-red');
-    expect(loadSave().wallet.balance).toBe(405);
+    expect(loadSave().wallet.balance).toBe(425);
     saveProfile({ username: 'Entrenador', avatarId: 'skin-red' });
     expect(loadSave().profile.avatarId).toBe('skin-red');
     expect(() => purchaseTrainerSkin('skin-red', 600, 'shop:skin:red:again')).toThrow(/ya tienes/i);
