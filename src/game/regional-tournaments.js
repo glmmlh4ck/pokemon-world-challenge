@@ -48,7 +48,59 @@ const agatha = {
   ] },
 };
 
+const gym = (id, nombre, clase, descripcion, sprite, team) => ({
+  id: id + '-kanto', nombre, region: 'Kanto', clase, descripcion, sprite,
+  gen9: { normal: team.map(([species, moves, item]) => set(species, moves, item || 'Leftovers')) },
+});
+const brock = gym('brock','Brock','Líder de Gimnasio · Roca','Líder de Ciudad Plateada.','brock-gen1', [
+  ['Geodude',['Stealth Rock','Earthquake','Rock Slide','Explosion'],'Eviolite'], ['Onix',['Stealth Rock','Earthquake','Rock Slide','Body Press'],'Rocky Helmet'],
+  ['Omastar',['Shell Smash','Hydro Pump','Ice Beam','Earth Power'],'White Herb'], ['Kabutops',['Swords Dance','Stone Edge','Liquidation','Aqua Jet'],'Life Orb'],
+  ['Aerodactyl',['Dual Wingbeat','Stone Edge','Earthquake','Roost'],'Heavy-Duty Boots'], ['Rhyperior',['Earthquake','Stone Edge','Megahorn','Rock Polish']],
+]);
+const misty = gym('misty','Misty','Líder de Gimnasio · Agua','Líder de Ciudad Celeste.','misty-gen1', [
+  ['Golduck',['Hydro Pump','Psychic','Ice Beam','Encore'],'Life Orb'], ['Quagsire',['Liquidation','Earthquake','Recover','Toxic']],
+  ['Starmie',['Surf','Psychic','Ice Beam','Recover']], ['Gyarados',['Dragon Dance','Waterfall','Earthquake','Ice Fang']],
+  ['Lapras',['Freeze-Dry','Surf','Thunderbolt','Ice Shard']], ['Milotic',['Scald','Ice Beam','Recover','Haze']],
+]);
+const surge = gym('surge','Lt. Surge','Líder de Gimnasio · Eléctrico','Líder de Ciudad Carmín.','ltsurge-gen1', [
+  ['Raichu',['Thunderbolt','Volt Switch','Surf','Nasty Plot']], ['Electrode',['Thunderbolt','Volt Switch','Taunt','Explosion']],
+  ['Magneton',['Thunderbolt','Flash Cannon','Volt Switch','Thunder Wave']], ['Electabuzz',['Thunder Punch','Ice Punch','Earthquake','Cross Chop']],
+  ['Jolteon',['Thunderbolt','Volt Switch','Shadow Ball','Thunder Wave']], ['Electivire',['Wild Charge','Ice Punch','Earthquake','Cross Chop']],
+]);
+const erika = gym('erika','Erika','Líder de Gimnasio · Planta','Líder de Ciudad Azulona.','erika-gen1', [
+  ['Victreebel',['Leaf Blade','Power Whip','Sludge Bomb','Sleep Powder']], ['Tangela',['Giga Drain','Knock Off','Sleep Powder','Leech Seed']],
+  ['Vileplume',['Giga Drain','Sludge Bomb','Moonblast','Strength Sap']], ['Bellossom',['Quiver Dance','Giga Drain','Moonblast','Sleep Powder']],
+  ['Tangrowth',['Power Whip','Earthquake','Knock Off','Sleep Powder']], ['Venusaur',['Giga Drain','Sludge Bomb','Earth Power','Sleep Powder']],
+]);
+const koga = gym('koga','Koga','Líder de Gimnasio · Veneno','Líder de Ciudad Fucsia.','koga-gen1', [
+  ['Weezing',['Sludge Bomb','Will-O-Wisp','Pain Split','Toxic Spikes']], ['Muk',['Poison Jab','Knock Off','Shadow Sneak','Curse']],
+  ['Crobat',['Brave Bird','U-turn','Roost','Cross Poison']], ['Toxicroak',['Gunk Shot','Drain Punch','Sucker Punch','Swords Dance']],
+  ['Drapion',['Knock Off','Poison Jab','Earthquake','Toxic Spikes']], ['Scolipede',['Megahorn','Poison Jab','Earthquake','Swords Dance']],
+]);
+const sabrina = gym('sabrina','Sabrina','Líder de Gimnasio · Psíquico','Líder de Ciudad Azafrán.','sabrina-gen1', [
+  ['Alakazam',['Psychic','Focus Blast','Shadow Ball','Recover']], ['Mr. Mime',['Psychic','Dazzling Gleam','Encore','Thunder Wave']],
+  ['Espeon',['Psychic','Dazzling Gleam','Shadow Ball','Calm Mind']], ['Gardevoir',['Psychic','Moonblast','Mystical Fire','Calm Mind']],
+  ['Metagross',['Meteor Mash','Zen Headbutt','Earthquake','Bullet Punch']], ['Hatterene',['Psychic','Dazzling Gleam','Mystical Fire','Calm Mind']],
+]);
+const blaine = gym('blaine','Blaine','Líder de Gimnasio · Fuego','Líder de Isla Canela.','blaine-gen1', [
+  ['Arcanine',['Flare Blitz','Extreme Speed','Wild Charge','Close Combat']], ['Rapidash',['Flare Blitz','High Horsepower','Wild Charge','Morning Sun']],
+  ['Magmortar',['Fire Blast','Thunderbolt','Focus Blast','Psychic']], ['Ninetales',['Fire Blast','Energy Ball','Will-O-Wisp','Nasty Plot']],
+  ['Torkoal',['Lava Plume','Earth Power','Rapid Spin','Stealth Rock']], ['Charizard',['Flamethrower','Air Slash','Dragon Pulse','Roost']],
+]);
+const giovanni = gym('giovanni','Giovanni','Líder de Gimnasio · Tierra','Líder de Ciudad Verde y jefe del Team Rocket.','giovanni-gen1', [
+  ['Dugtrio',['Earthquake','Stone Edge','Sucker Punch','Memento']], ['Nidoking',['Earth Power','Sludge Wave','Ice Beam','Thunderbolt']],
+  ['Nidoqueen',['Earth Power','Sludge Bomb','Ice Beam','Flamethrower']], ['Golem',['Earthquake','Stone Edge','Explosion','Stealth Rock']],
+  ['Rhydon',['Earthquake','Stone Edge','Megahorn','Swords Dance']], ['Rhyperior',['Earthquake','Stone Edge','Megahorn','Ice Punch']],
+]);
 export const KANTO_LEAGUE_STAGES = [
+  { id: 'brock', label: 'Gimnasio I', title: 'Brock', subtitle: 'Especialista en Roca', trainer: brock },
+  { id: 'misty', label: 'Gimnasio II', title: 'Misty', subtitle: 'Especialista en Agua', trainer: misty },
+  { id: 'surge', label: 'Gimnasio III', title: 'Lt. Surge', subtitle: 'Especialista en Eléctrico', trainer: surge },
+  { id: 'erika', label: 'Gimnasio IV', title: 'Erika', subtitle: 'Especialista en Planta', trainer: erika },
+  { id: 'koga', label: 'Gimnasio V', title: 'Koga', subtitle: 'Especialista en Veneno', trainer: koga },
+  { id: 'sabrina', label: 'Gimnasio VI', title: 'Sabrina', subtitle: 'Especialista en Psíquico', trainer: sabrina },
+  { id: 'blaine', label: 'Gimnasio VII', title: 'Blaine', subtitle: 'Especialista en Fuego', trainer: blaine },
+  { id: 'giovanni', label: 'Gimnasio VIII', title: 'Giovanni', subtitle: 'Especialista en Tierra', trainer: giovanni },
   { id: 'lorelei', label: 'Alto Mando I', title: 'Lorelei', subtitle: 'Especialista en Hielo', trainer: lorelei },
   { id: 'bruno', label: 'Alto Mando II', title: 'Bruno', subtitle: 'Especialista en Lucha', trainer: bruno },
   { id: 'agatha', label: 'Alto Mando III', title: 'Agatha', subtitle: 'Especialista en Fantasma', trainer: agatha },
