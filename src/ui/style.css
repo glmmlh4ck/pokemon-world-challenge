@@ -1105,3 +1105,20 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
 .lvls button.difficulty-choice.locked{opacity:.48;filter:grayscale(1);cursor:not-allowed}
 .lvls button.difficulty-choice:disabled{pointer-events:none}
 @media(max-width:640px){.lvls{grid-template-columns:repeat(4,minmax(0,1fr))}.lvls button.difficulty-choice>img{width:25px;height:25px}.lvls button.difficulty-choice>small{font-size:clamp(.45rem,2.1vw,.62rem)}}
+
+
+/* Selector de dificultad al iniciar un desafío regional. */
+.tournament-difficulty-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:1rem;background:#080b14d9;backdrop-filter:blur(5px)}
+.tournament-difficulty-modal{width:min(100%,560px);max-height:min(90dvh,720px);overflow:auto;padding:1.25rem;border:1px solid var(--line);box-shadow:0 24px 80px #0008}
+.tournament-difficulty-modal h2{margin:.25rem 0;font-size:1.45rem}
+.tournament-difficulty-modal>p{margin:.35rem 0 1rem;color:var(--mut);font-size:.9rem}
+.tournament-difficulty-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.tournament-difficulty-options .difficulty-choice{position:relative;display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;align-items:center;gap:.1rem .65rem;min-height:76px;padding:.65rem;text-align:left;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--txt)}
+.tournament-difficulty-options .difficulty-choice img{grid-row:1/3;width:40px;height:40px;object-fit:contain}
+.tournament-difficulty-options .difficulty-choice b{font-size:.95rem}
+.tournament-difficulty-options .difficulty-choice small{font-size:.68rem;color:var(--mut);line-height:1.25}
+.tournament-difficulty-options .difficulty-choice:not(:disabled):active{transform:scale(.98)}
+.tournament-difficulty-options .difficulty-choice:disabled{opacity:.42;cursor:not-allowed}
+.tournament-difficulty-modal .difficulty-note{display:block;margin:.8rem 0;color:var(--mut);font-size:.72rem}
+.tournament-difficulty-cancel{width:100%;margin-top:.25rem}
+@media(max-width:420px){.tournament-difficulty-modal{padding:1rem}.tournament-difficulty-options{gap:.45rem}.tournament-difficulty-options .difficulty-choice{grid-template-columns:34px 1fr;gap:.1rem .4rem;padding:.5rem}.tournament-difficulty-options .difficulty-choice img{width:32px;height:32px}}
