@@ -61,8 +61,12 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   $('[data-act="go:home"]').click();
   $('[data-act="go:regional"]').click();
   $('[data-act="regionalEnter:kanto"]').click();
-  expect($('.tournament-difficulty-modal')).toBeNull();
+  // Cada nueva edición de la liga vuelve a pedir una elección explícita.
+  expect($('.tournament-difficulty-modal')).toBeTruthy();
   expect($('.regional-selected-difficulty').textContent).toContain('Normal');
+  $('[data-act="tournamentDifficultyPick:2"]').click();
+  $('[data-act="tournamentDifficultyConfirm"]').click();
+  expect($('.tournament-difficulty-modal')).toBeNull();
   $('[data-act="abandonTournamentPrompt"]').click();
   $('[data-act="abandonTournamentConfirm"]').click();
   expect($('.regional-grid')).toBeTruthy();
@@ -82,6 +86,16 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   $('[data-act="tournamentDifficultyConfirm"]').click();
   expect(getRegionalTournamentProgress('kanto').currentStage).toBe(2);
   expect($('.regional-abandon')).toBeTruthy();
+  $('[data-act="tournamentFight"]').click();
+  $('[data-act="exitBattlePrompt"]').click();
+  expect($('.battle-exit-modal')).toBeTruthy();
+  expect($('.battle-exit-modal').textContent).toContain('contará como una derrota');
+  $('[data-act="exitBattleCancel"]').click();
+  expect($('.battle-exit-modal')).toBeNull();
+  $('[data-act="exitBattlePrompt"]').click();
+  $('[data-act="exitBattleConfirm"]').click();
+  expect(document.querySelector('.result-screen')).toBeTruthy();
+  expect(document.querySelector('.result-screen').textContent).toContain('Derrota');
 });
 
 it('mantiene desbloqueadas las regiones anteriores al repetir una liga', async () => {
