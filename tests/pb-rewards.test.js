@@ -28,7 +28,7 @@ describe('recompensas de PB por victorias', () => {
   });
 
   it('mantiene separada la recompensa diaria de la recompensa estándar', () => {
-    expect(DAILY_CHALLENGE_WIN_PB).toBe(35);
+    expect(DAILY_CHALLENGE_WIN_PB).toBe(50);
     expect(DAILY_CHALLENGE_WIN_PB).toBeGreaterThan(STANDARD_BATTLE_WIN_PB);
   });
 });
