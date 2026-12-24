@@ -54,3 +54,10 @@ describe('tienda e inventario de objetos', () => {
     expect(loadSave().collection.items.some((entry) => entry.id === item.id)).toBe(true);
   });
 });
+
+it('mantiene precios equilibrados por categoría de objeto', () => {
+  expect(getHeldItemById('sitrusberry').price).toBe(80);
+  expect(getHeldItemById('lifeorb').price).toBe(250);
+  expect(getHeldItemById('charizarditex').price).toBe(600);
+  expect(getHeldItemCatalog().filter((item) => item.category === 'other').every((item) => item.price === 150)).toBe(true);
+});
