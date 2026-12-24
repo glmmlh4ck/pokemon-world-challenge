@@ -82,17 +82,17 @@ describe('texto de efectos en español', () => {
 
 
 describe('decisiones de la IA ante inmunidades', () => {
-  it('incluso en Novato evita el ataque inmune si tiene otro eficaz', () => {
+  it('incluso en Fácil evita el ataque inmune si tiene otro eficaz', () => {
     const view = { forced: false, moves: [{ slot: 1, disabled: false, score: 0 }, { slot: 2, disabled: false, score: 80 }], switches: [], canSwitch: true };
     for (let i = 0; i < 20; i++) expect(decide(view, LEVELS[0])).toBe('move 2');
   });
   it('prioriza una jugada que estima como KO inmediato', () => {
     const view = { forced: false, moves: [{ slot: 1, disabled: false, score: 110, ko: true }, { slot: 2, disabled: false, score: 90 }], switches: [{ slot: 2, score: 200, incoming: 0 }], canSwitch: true };
-    expect(decide(view, LEVELS[5])).toBe('move 1');
+    expect(decide(view, LEVELS[3])).toBe('move 1');
   });
   it('no abandona su último Pokémon para hacer un cambio voluntario', () => {
     const view = { forced: false, lastPokemon: true, moves: [{ slot: 1, disabled: false, score: 10 }], switches: [{ slot: 2, score: 200, incoming: 0 }], canSwitch: true };
-    expect(decide(view, LEVELS[5])).toBe('move 1');
+    expect(decide(view, LEVELS[3])).toBe('move 1');
   });
   it('cambia si todos sus ataques dañinos son inmunes y puede hacerlo', () => {
     const view = { forced: false, moves: [{ slot: 1, disabled: false, score: 0 }], switches: [{ slot: 3, score: 40, incoming: 0 }], canSwitch: true };
