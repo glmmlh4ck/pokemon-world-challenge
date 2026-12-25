@@ -54,7 +54,7 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   const candidateButton = document.querySelector('[data-act="regionalRosterToggle:' + encodeURIComponent(candidate.id) + '"]');
   expect(candidateButton.disabled).toBe(false);
   candidateButton.click();
-  expect(candidateButton.classList.contains('selected')).toBe(true);
+  expect(document.querySelector('[data-act="regionalRosterToggle:' + encodeURIComponent(candidate.id) + '"]').classList.contains('selected')).toBe(true);
   expect(document.querySelectorAll('.regional-roster-pokemon.selected')).toHaveLength(6);
   $('[data-act="regionalRosterSave"]').click();
   expect($('.regional-roster-picker')).toBeNull();
