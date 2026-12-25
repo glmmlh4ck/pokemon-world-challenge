@@ -98,7 +98,7 @@ export function prepareAdminRegionalTest(regionId, stageIndex = 0, difficulty = 
   const save = JSON.parse(local.getItem(SAVE_KEY));
   save.progression ||= { regions: {}, difficulties: {} };
   save.progression.regions ||= {};
-  save.progression.difficulties = { easy: true, normal: true, hard: true, ...(save.progression.difficulties || {}) };
+  save.progression.difficulties = { ...(save.progression.difficulties || {}), easy: true, normal: true, hard: true };
   const regions = ['kanto','johto','hoenn','sinnoh','teselia','kalos','alola','galar','paldea'];
   for (const id of regions) {
     const league = getRegionalLeague(id);
