@@ -229,7 +229,7 @@ const REGIONAL_CANONICAL_TEAMS = {
     lana: ['Araquanid','Wishiwashi','Bruxish','Lanturn','Primarina','Golisopod'],
     kiawe: ['Marowak-Alola','Salazzle','Turtonator','Talonflame','Incineroar','Ninetales-Alola'],
     mallow: ['Lurantis','Shiinotic','Tsareena','Dhelmise','Tropius','Decidueye'],
-    sophocles: ['Togedemaru','Vikavolt','Charjabug','Alolan-Raichu','Magnezone','Electivire'],
+    sophocles: ['Togedemaru','Vikavolt','Charjabug','Raichu-Alola','Magnezone','Electivire'],
     mina: ['Ribombee','Granbull','Comfey','Mimikyu','Primarina','Sylveon'],
     hala: ['Hariyama','Crabominable','Bewear','Passimian','Kommo-o','Incineroar'],
     olivia: ['Lycanroc','Carbink','Golem-Alola','Probopass','Tyranitar','Gigalith'],
