@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, abandonRegionalTournament, getRegionalTournamentProgress, grantRegionalTournamentTeam, setRegionalTournamentTeam } from '../src/game/account.js';
+import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, abandonRegionalTournament, getRegionalTournamentProgress, grantRegionalTournamentTeam, setRegionalTournamentTeam, deleteSave } from '../src/game/account.js';
 import { getShopCatalog } from '../src/game/shop.js';
 
 beforeEach(() => localStorage.clear());
@@ -211,7 +211,6 @@ describe('borrado de partida', () => {
     localStorage.setItem('pwc.save', JSON.stringify({ profile: { username: 'Test' } }));
     localStorage.setItem('pwc.save.backup', JSON.stringify({ profile: { username: 'Backup' } }));
     localStorage.setItem('pwc.results', JSON.stringify([{ win: true }]));
-    const { deleteSave, loadSave } = await import('../src/game/account.js');
     deleteSave();
     expect(localStorage.getItem('pwc.save')).toBeNull();
     expect(localStorage.getItem('pwc.save.backup')).toBeNull();
