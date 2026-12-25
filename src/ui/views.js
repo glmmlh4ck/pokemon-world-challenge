@@ -26,7 +26,7 @@ const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', profileTab: 'general', selectedAchievement: null, tournamentMode: false, tournamentStage: 0, tournamentRegion: 'kanto', dailyMode: false, dailyDate: null, profile: null, profileName: '', avatarSelection: null, pendingImport: null, showDeleteSave: false, dexSearch: '', shopSearch: '', collectionSearch: '', shopGeneration: 'all', shopFilter: 'all', shopPage: 0, shopTab: 'pokemon', shopSkinSearch: '', shopItemSearch: '', shopItemCategory: 'all', shopItemPage: 0, shopMessage: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, selectedRegionalTeam: null, selectedRegionalSlot: null, regionalTeamMessage: '', showTournamentDifficulty: false, selectedTournamentDifficulty: null, showAbandonTournament: false, showExitBattle: false, tournamentLevel: 3, trainer: null, level: 1, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
+const S = { route: 'home', profileTab: 'general', selectedAchievement: null, tournamentMode: false, tournamentStage: 0, tournamentRegion: 'kanto', dailyMode: false, dailyDate: null, profile: null, profileName: '', avatarSelection: null, pendingImport: null, showDeleteSave: false, dexSearch: '', shopSearch: '', collectionSearch: '', shopGeneration: 'all', shopFilter: 'all', shopPage: 0, shopTab: 'pokemon', shopSkinSearch: '', shopItemSearch: '', shopItemCategory: 'all', shopItemPage: 0, shopMessage: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, selectedRegionalTeam: null, selectedRegionalSlot: null, regionalTeamMessage: '', showTournamentDifficulty: false, selectedTournamentDifficulty: null, regionalRosterEditing: false, regionalRosterDraft: null, showAbandonTournament: false, showExitBattle: false, tournamentLevel: 3, trainer: null, level: 1, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const POKEMON_CRY_NUMBERS = new Map(allPokemonDex().map((p) => [toID(p.name), p.num]));
 const cryNumber = (species) => POKEMON_CRY_NUMBERS.get(toID(species)) || POKEMON_CRY_NUMBERS.get(toID(String(species).split('-')[0])) || 0;
@@ -246,7 +246,7 @@ const VIEWS = {
        <div class="tournament-difficulty-options">${LEVELS.map((level) => { const ball = ['POKEBALL.png','GREATBALL.png','ULTRABALL.png','MASTERBALL.png'][level.id - 1]; const locked = level.id === 4 && !difficultyProgress.infernalUnlocked; return `<button type="button" class="difficulty-choice ${level.id === 4 ? 'inf' : ''} ${locked ? 'locked' : ''} ${S.selectedTournamentDifficulty === level.id ? 'selected' : ''}" data-act="tournamentDifficultyPick:${level.id}" aria-pressed="${S.selectedTournamentDifficulty === level.id}" ${locked ? 'disabled title="Gana en Fácil, Normal y Difícil para desbloquear Infernal"' : ''}><img src="${BASE}sprites/items/${ball}" alt=""><b>${t('lvl.' + level.id)}</b>${locked ? '<span class="difficulty-lock">🔒</span>' : ''}</button>`; }).join('')}</div>
        ${selected ? `<div class="tournament-difficulty-description"><b>${t('lvl.' + selected.id)}</b><p>${t('lvl.d' + selected.id)}</p></div>` : '<div class="tournament-difficulty-description is-empty">Selecciona una dificultad para ver sus características.</div>'}
        <button class="btn tournament-difficulty-confirm" data-act="tournamentDifficultyConfirm" ${selected ? '' : 'disabled'}>Seleccionar dificultad</button><small class="difficulty-note">${difficultyProgress.infernalUnlocked ? '¡Dificultad Infernal desbloqueada!' : 'Infernal se desbloquea al ganar una vez en Fácil, Normal y Difícil.'}</small><button class="btn sec tournament-difficulty-cancel" data-act="tournamentDifficultyCancel">Ahora no</button></section></div>`; })() : ''}
-    <div class="regional-selected-difficulty"><span>DIFICULTAD ACTIVA</span><b>${t('lvl.' + (progress.difficulty || S.tournamentLevel || 3))}</b></div>
+    <div class="regional-selected-difficulty"><span>DIFICULTAD ACTIVA</span><b>${t('lvl.' + (progress.difficulty || S.tournamentLevel || 3))}</b><button class="btn sec" data-act="tournamentChangeTeam">Cambiar equipo</button></div>
     ${(progress.currentStage > 0 || progress.difficulty) && !progress.completed ? '<button class="btn sec regional-abandon" data-act="abandonTournamentPrompt">Abandonar torneo</button>' : ''}
     ${regionalTimeline(regionId, progress)}
     ${progress.completed ? `<section class="kanto-champion-card card"><div class="kanto-champion-copy"><span class="regional-kicker">CAMPEÓN DE ${region.name.toUpperCase()}</span><h2>¡${region.name} es tuya!</h2><p>Has conquistado el desafío regional y has ganado <b>${REGIONAL_TOURNAMENT_REWARD} PB</b> extra.</p><button class="btn" data-act="tournamentReplay">Volver a disputar el desafío</button> <button class="btn sec" data-act="go:regional">Ver regiones</button></div>${av(finalTrainer, true)}</section>` : `<section class="kanto-next-opponent card">
@@ -384,22 +384,43 @@ const VIEWS = {
     const regionalRoster = S.tournamentMode ? (() => {
       const regionId = S.tournamentRegion || 'kanto';
       const generation = REGIONAL_GENERATIONS[regionId];
-      const save = loadSave();
-      const catalog = getShopCatalog();
-      const owned = save.collection.pokemon.map((entry) => catalog.find((item) => toID(item.id) === toID(entry.id))).filter((item) => item && item.regionGeneration === generation);
-      const selected = S.selectedRegionalTeam || getRegionalTournamentProgress(regionId).selectedTeam || getRegionalTournamentProgress(regionId).giftedTeam || [];
-      return `<section class="regional-roster-picker card">
-        <div class="regional-roster-title"><div><span class="regional-kicker">EQUIPO DEL TORNEO</span><h2>Elige tus seis Pokémon</h2><p>Elige seis Pokémon de ${REGIONAL_TOURNAMENTS.find((entry) => entry.id === regionId)?.name || 'esta región'} que tengas en tu colección. Tu selección quedará guardada para las próximas visitas.</p></div><b>${selected.length}/6</b></div>
-        <div class="regional-roster-slots">${Array.from({ length: 6 }, (_, index) => { const name = selected[index]; const pokemon = name ? allPokemonDex().find((entry) => entry.name === name) : null; return `<button type="button" class="regional-roster-slot ${S.selectedRegionalSlot === index ? 'selected' : ''} ${pokemon ? 'filled' : ''}" data-act="regionalSlot:${index}" aria-pressed="${S.selectedRegionalSlot === index}">${pokemon ? pk(pokemon.name, pokemon.types, 'minis') + '<b>' + esc(nm('species', pokemon.name) || pokemon.name) + '</b>' : '<span>+' + (index + 1) + '</span><small>Vacío</small>'}</button>`; }).join('')}</div>
-        <p class="regional-roster-hint">${S.selectedRegionalSlot === null ? 'Selecciona una posición para sustituirla o elige un Pokémon para añadirlo.' : 'Ahora elige abajo el Pokémon que ocupará la posición ' + (S.selectedRegionalSlot + 1) + '.'}</p>
-        <div class="regional-owned-list">${owned.map((item) => { const active = selected.includes(item.name); return `<button type="button" class="regional-owned-pokemon ${active ? 'in-team' : ''}" data-act="regionalPickPokemon:${encodeURIComponent(item.id)}" ${active ? 'disabled' : ''}>${pk(item.name, item.types, 'minis')}<span><b>${esc(nm('species', item.name) || item.name)}</b><small>${item.regionName} · ${active ? 'En el equipo' : 'En tu colección'}</small></span>${active ? '<span>✓</span>' : '<span>＋</span>'}</button>`; }).join('') || '<p class="mut">Todavía no tienes más Pokémon de esta región. Puedes empezar con los seis regalados.</p>'}</div>
-        <div class="regional-roster-actions">${S.regionalGiftNotice ? '<button type="button" class="btn sec" data-act="regionalTeamReset">Restaurar equipo inicial</button>' : ''}<button type="button" class="btn" data-act="regionalTeamConfirm" ${selected.length !== 6 ? 'disabled' : ''}>${S.showTournamentDifficulty ? 'Comenzar torneo →' : 'Confirmar equipo y combatir →'}</button></div>
+      const progress = getRegionalTournamentProgress(regionId);
+      const catalog = getShopCatalog().filter((item) => item.regionGeneration === generation);
+      const owned = new Set(loadSave().collection.pokemon.map((entry) => toID(entry.id)));
+      const selected = S.selectedRegionalTeam || progress.selectedTeam || progress.giftedTeam || [];
+      const editing = S.regionalRosterEditing;
+      const draft = S.regionalRosterDraft || selected;
+      const regionName = REGIONAL_TOURNAMENTS.find((entry) => entry.id === regionId)?.name || 'esta región';
+      if (editing) return `<section class="regional-roster-picker card">
+        <div class="regional-roster-title"><div><span class="regional-kicker">CAMBIAR EQUIPO</span><h2>Elige tus seis Pokémon</h2><p>Toca los sprites para añadir o quitar Pokémon. Solo puedes seleccionar los que ya tienes en tu colección de ${regionName}. Los demás aparecen bloqueados.</p></div><b>${draft.length}/6</b></div>
+        <div class="regional-roster-grid">${catalog.map((item) => {
+          const isOwned = owned.has(toID(item.id));
+          const active = draft.includes(item.name);
+          const disabled = !isOwned || (!active && draft.length >= 6);
+          return `<button type="button" class="regional-roster-pokemon ${active ? 'selected' : ''} ${!isOwned ? 'locked' : ''}" data-act="regionalRosterToggle:${encodeURIComponent(item.id)}" aria-pressed="${active}" ${disabled ? 'disabled' : ''} title="${esc(nm('species', item.name) || item.name)}">
+            ${pk(item.name, item.types, 'minis')}
+            <b>${esc(nm('species', item.name) || item.name)}</b>
+            <small>${active ? '✓ En tu equipo' : isOwned ? 'Añadir' : '🔒 No adquirido'}</small>
+          </button>`;
+        }).join('')}</div>
+        <p class="regional-roster-hint">${draft.length === 6 ? '¡Equipo completo! Puedes guardar tu selección.' : 'Te faltan ' + (6 - draft.length) + ' Pokémon para completar el equipo.'}</p>
+        <div class="regional-roster-actions"><button type="button" class="btn sec" data-act="regionalRosterCancel">Volver</button><button type="button" class="btn" data-act="regionalRosterSave" ${draft.length !== 6 ? 'disabled' : ''}>Guardar equipo (6/6)</button></div>
+        ${S.regionalTeamMessage ? '<p class="regional-roster-message">' + esc(S.regionalTeamMessage) + '</p>' : ''}
+      </section>`;
+      const team = selected.map((name) => {
+        const item = catalog.find((entry) => entry.name === name);
+        return item ? `<div class="regional-gift-pokemon">${pk(item.name, item.types, 'minis')}<b>${esc(nm('species', item.name) || item.name)}</b></div>` : '';
+      }).join('');
+      return `<section class="regional-gift-team card">
+        <div class="regional-gift-heading"><div><span class="regional-kicker">${S.regionalGiftNotice ? 'REGALO DE BIENVENIDA' : 'TU EQUIPO ACTUAL'}</span><h2>${S.regionalGiftNotice ? 'Tus seis Pokémon de bienvenida' : 'Tu equipo para el torneo'}</h2><p>${S.regionalGiftNotice ? '¡Es tu primera vez en el desafío de ' + regionName + '! Te regalamos estos seis Pokémon para que puedas empezar sin tener que comprar un equipo. Ya son tuyos y forman parte de tu colección.' : 'Este es el equipo que tienes seleccionado para disputar el torneo. Puedes cambiarlo cuando quieras.'}</p></div><b>6/6</b></div>
+        <div class="regional-gift-roster">${team}</div>
+        <div class="regional-roster-actions"><button type="button" class="btn sec" data-act="regionalRosterOpen">Cambiar equipo</button><button type="button" class="btn" data-act="regionalTeamConfirm">${S.showTournamentDifficulty ? 'Confirmar dificultad y equipo →' : 'Confirmar equipo →'}</button></div>
         ${S.regionalTeamMessage ? '<p class="regional-roster-message">' + esc(S.regionalTeamMessage) + '</p>' : ''}
       </section>`;
     })() : '';
     const difficulty = S.tournamentMode && S.showTournamentDifficulty ? (() => { const selected = LEVELS.find((level) => level.id === S.selectedTournamentDifficulty); return `<section class="card regional-setup-difficulty"><span class="regional-kicker">ANTES DE EMPEZAR</span><h2>1. Selecciona la dificultad</h2><p>La dificultad elegida se mantendrá durante toda la liga.</p><div class="tournament-difficulty-options">${LEVELS.map((level) => { const ball = ['POKEBALL.png','GREATBALL.png','ULTRABALL.png','MASTERBALL.png'][level.id - 1]; const locked = level.id === 4 && !difficultyProgress.infernalUnlocked; return `<button type="button" class="difficulty-choice ${level.id === 4 ? 'inf' : ''} ${locked ? 'locked' : ''} ${S.selectedTournamentDifficulty === level.id ? 'selected' : ''}" data-act="tournamentDifficultyPick:${level.id}" aria-pressed="${S.selectedTournamentDifficulty === level.id}" ${locked ? 'disabled title="Gana en Fácil, Normal y Difícil para desbloquear Infernal"' : ''}><img src="${BASE}sprites/items/${ball}" alt=""><b>${t('lvl.' + level.id)}</b>${locked ? '<span class="difficulty-lock">🔒</span>' : ''}</button>`; }).join('')}</div>${selected ? `<div class="tournament-difficulty-description"><b>${t('lvl.' + selected.id)}</b><p>${t('lvl.d' + selected.id)}</p></div>` : '<div class="tournament-difficulty-description is-empty">Selecciona una dificultad para ver sus características.</div>'}<small class="difficulty-note">${difficultyProgress.infernalUnlocked ? '¡Dificultad Infernal desbloqueada!' : 'Infernal se desbloquea al ganar una vez en Fácil, Normal y Difícil.'}</small></section>`; })() : S.tournamentMode ? '<div class="card difficulty-card"><b>Desafío regional · Nivel 50</b><p>La dificultad está fijada para que todos los combates del torneo mantengan las mismas condiciones.</p></div>' : S.dailyMode ? '<div class="card difficulty-card"><b>Dificultad: Difícil</b><p>La dificultad y los equipos son iguales para todos.</p></div>' : `<div class="card difficulty-card"><h3>${t('set.diff')}</h3><div class="difficulty-description"><b>${t('lvl.' + S.level)}</b><span>${t('lvl.d' + S.level)}</span></div><div class="lvls">${LEVELS.map((l) => { const ball = ['POKEBALL.png', 'GREATBALL.png', 'ULTRABALL.png', 'MASTERBALL.png'][l.id - 1]; const locked = l.id === 4 && !difficultyProgress.infernalUnlocked; return `<button class="difficulty-choice ${l.id === 4 ? 'inf' : ''} ${l.id === S.level ? 'on' : ''} ${locked ? 'locked' : ''}" data-act="lvl:${l.id}" aria-label="${t('lvl.' + l.id)}" aria-pressed="${l.id === S.level}" ${locked ? 'disabled title="Gana en Fácil, Normal y Difícil para desbloquear Infernal"' : ''}><img src="${BASE}sprites/items/${ball}" alt=""><small>${t('lvl.' + l.id)}</small>${l.id < 4 ? `<span class="difficulty-check">${difficultyProgress.wins[['easy','normal','hard'][l.id - 1]] ? '✓' : ''}</span>` : locked ? '<span class="difficulty-lock">🔒</span>' : '<span class="difficulty-check">✓</span>'}</button>`; }).join('')}</div><small class="difficulty-note">${difficultyProgress.infernalUnlocked ? '¡Dificultad Infernal desbloqueada!' : `Victorias para desbloquear Infernal: ${Object.values(difficultyProgress.wins).filter(Boolean).length}/3 (una en cada dificultad).`} Todos los Pokémon combatirán al nivel 50.</small></div>`;
-    return `<h1>${S.tournamentMode ? '🏆 Desafío regional de ' + (REGIONAL_TOURNAMENTS.find((region) => region.id === S.tournamentRegion)?.name || 'Kanto') : S.dailyMode ? '🏆 Desafío Diario' : t('set.title')}</h1>${tournamentIntro}${dailyIntro}${S.regionalGiftNotice ? '<div class="shop-notice regional-gift-notice">🎁 ¡Te hemos regalado seis Pokémon de esta región! Ya están en tu colección y puedes usarlos cuando quieras.</div>' : ''}${difficulty}${S.tournamentMode && S.showTournamentDifficulty ? '<h2 class=\"regional-setup-team-heading\">2. Tu equipo</h2>' : ''}${regionalRoster}
-    <div class="${S.tournamentMode ? 'teams regional-tournament-setup-team' : 'teams'}" style="margin-top:1rem"><div class="card"><div class="row"><h3 style="flex:1">${S.dailyMode ? 'Tu equipo diario (temporal)' : t('set.mine')}</h3>${S.dailyMode || S.tournamentMode ? '' : `<button class="btn sec" data-act="reroll">${t('set.reroll')}</button>`}</div>${S.dailyMode ? teamList(S.team) : editableTeamList(S.team)}</div>${S.tournamentMode ? '' : `<div class="card"><h3>${t('set.foe')}: ${esc(x.nombre)}</h3>${teamList(S.foeTeam || trainerTeam(x, S.level))}</div>`}</div>
+    return `<h1>${S.tournamentMode ? '🏆 Desafío regional de ' + (REGIONAL_TOURNAMENTS.find((region) => region.id === S.tournamentRegion)?.name || 'Kanto') : S.dailyMode ? '🏆 Desafío Diario' : t('set.title')}</h1>${tournamentIntro}${dailyIntro}${difficulty}${S.tournamentMode && S.showTournamentDifficulty ? '<h2 class=\"regional-setup-team-heading\">2. Tu equipo</h2>' : ''}${regionalRoster}
+    ${S.tournamentMode ? '' : `<div class="teams" style="margin-top:1rem"><div class="card"><div class="row"><h3 style="flex:1">${S.dailyMode ? 'Tu equipo diario (temporal)' : t('set.mine')}</h3>${S.dailyMode ? '' : `<button class="btn sec" data-act="reroll">${t('set.reroll')}</button>`}</div>${S.dailyMode ? teamList(S.team) : editableTeamList(S.team)}</div><div class="card"><h3>${t('set.foe')}: ${esc(x.nombre)}</h3>${teamList(S.foeTeam || trainerTeam(x, S.level))}</div></div>`}
     <p style="text-align:center">${S.tournamentMode || S.dailyMode ? '' : `<button class="btn" data-act="start">${t('set.go')}</button>`} ${S.dailyMode ? '<button class="btn sec" data-act="go:home">Volver</button>' : ''}</p>`;
   },
   battle: () => {
@@ -730,6 +751,7 @@ const ACTIONS = {
       progress = getRegionalTournamentProgress(regionId);
     }
     S.regionalGiftNotice = giftedNow;
+    S.regionalRosterEditing = false; S.regionalRosterDraft = null;
     S.tournamentRegion = regionId; S.tournamentMode = true; S.dailyMode = false; S.dailyDate = null; S.practice = false;
     S.tournamentLevel = progress.difficulty || S.tournamentLevel || 3;
     S.level = S.tournamentLevel;
@@ -789,33 +811,55 @@ const ACTIONS = {
     S.foeTeam = trainerTeam(stage.trainer, S.level); S.teamSelection = null;
     ACTIONS.start();
   },
-  regionalSlot: (index) => { const slot = Number(index); if (Number.isInteger(slot) && slot >= 0 && slot < 6) { S.selectedRegionalSlot = slot; S.regionalTeamMessage = ''; render(); } },
-  regionalPickPokemon: (encodedId) => {
+  regionalRosterOpen: () => {
+    S.regionalRosterDraft = [...(S.selectedRegionalTeam || [])];
+    S.regionalRosterEditing = true; S.regionalTeamMessage = '';
+    render();
+  },
+  regionalRosterCancel: () => {
+    S.regionalRosterEditing = false; S.regionalRosterDraft = null; S.regionalTeamMessage = '';
+    render();
+  },
+  regionalRosterToggle: (encodedId) => {
     try {
       const id = decodeURIComponent(encodedId);
       const regionId = S.tournamentRegion || 'kanto';
       const item = getShopCatalog().find((entry) => entry.id === id);
       const owned = loadSave().collection.pokemon.some((entry) => toID(entry.id) === toID(id));
-      if (!item || item.regionGeneration !== REGIONAL_GENERATIONS[regionId] || !owned) throw new Error('Solo puedes elegir Pokémon de esta región que tengas en tu colección.');
-      const current = [...(S.selectedRegionalTeam || [])];
-      if (current.includes(item.name)) return;
-      if (S.selectedRegionalSlot === null) {
-        if (current.length >= 6) { S.regionalTeamMessage = 'Selecciona primero una posición de tu equipo que quieras sustituir.'; render(); return; }
-        current.push(item.name);
-      } else current[S.selectedRegionalSlot] = item.name;
-      if (current.length === 6) buildRegionalGiftTeam(current, S.level, regionId);
-      S.selectedRegionalTeam = current; S.selectedRegionalSlot = null; S.regionalTeamMessage = '';
-      S.team = attachCollectionItems(buildRegionalGiftTeam(current, S.level, regionId));
-    } catch (error) { S.regionalTeamMessage = error.message || 'No se pudo añadir este Pokémon.'; }
+      if (!item || item.regionGeneration !== REGIONAL_GENERATIONS[regionId] || !owned) throw new Error('Ese Pokémon todavía no forma parte de tu colección.');
+      const draft = [...(S.regionalRosterDraft || S.selectedRegionalTeam || [])];
+      const index = draft.indexOf(item.name);
+      if (index >= 0) draft.splice(index, 1);
+      else if (draft.length >= 6) throw new Error('Ya has elegido seis Pokémon. Quita uno antes de añadir otro.');
+      else draft.push(item.name);
+      S.regionalRosterDraft = draft; S.regionalTeamMessage = '';
+    } catch (error) { S.regionalTeamMessage = error.message || 'No se pudo actualizar el equipo.'; }
     render();
   },
-  regionalTeamReset: () => {
-    const progress = getRegionalTournamentProgress(S.tournamentRegion || 'kanto');
-    if (!S.regionalGiftNotice || progress.giftedTeam.length !== 6) return;
-    S.selectedRegionalTeam = [...progress.giftedTeam];
-    S.selectedRegionalSlot = null; S.regionalTeamMessage = '';
-    S.team = attachCollectionItems(buildRegionalGiftTeam(S.selectedRegionalTeam, S.level, S.tournamentRegion || 'kanto'));
+  regionalRosterSave: () => {
+    try {
+      const draft = [...(S.regionalRosterDraft || [])];
+      if (draft.length !== 6) throw new Error('Debes seleccionar exactamente seis Pokémon.');
+      buildRegionalGiftTeam(draft, S.level, S.tournamentRegion || 'kanto');
+      S.selectedRegionalTeam = draft;
+      S.team = attachCollectionItems(buildRegionalGiftTeam(draft, S.level, S.tournamentRegion || 'kanto'));
+      S.regionalGiftNotice = false;
+      S.regionalRosterEditing = false; S.regionalRosterDraft = null; S.regionalTeamMessage = '';
+    } catch (error) { S.regionalTeamMessage = error.message || 'No se pudo guardar el equipo.'; }
     render();
+  },
+  tournamentChangeTeam: () => {
+    const regionId = S.tournamentRegion || 'kanto';
+    const progress = getRegionalTournamentProgress(regionId);
+    const stages = getRegionalLeague(regionId) || [];
+    S.selectedRegionalTeam = [...(progress.selectedTeam?.length === 6 ? progress.selectedTeam : progress.giftedTeam)];
+    S.regionalRosterDraft = null; S.regionalRosterEditing = false; S.regionalTeamMessage = '';
+    S.showTournamentDifficulty = false; S.selectedTournamentDifficulty = null;
+    S.trainer = stages[progress.currentStage]?.trainer || stages[stages.length - 1]?.trainer;
+    S.team = attachCollectionItems(buildRegionalGiftTeam(S.selectedRegionalTeam, progress.difficulty || S.tournamentLevel || 3, regionId));
+    S.level = progress.difficulty || S.tournamentLevel || 3;
+    S.foeTeam = S.trainer ? trainerTeam(S.trainer, S.level) : [];
+    go('setup');
   },
   regionalTeamConfirm: () => {
     try {

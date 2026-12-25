@@ -2,6 +2,7 @@
 import { it, expect, vi } from 'vitest';
 import { getRegionalTournamentProgress, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, addPokemonToCollection } from '../src/game/account.js';
 import { KANTO_LEAGUE_STAGES, REGIONAL_LEAGUES } from '../src/game/regional-tournaments.js';
+import { getShopCatalog } from '../src/game/shop.js';
 
 it('muestra los nueve torneos regionales, desbloquea la campaña en orden y permite entrar en todas las regiones', async () => {
   document.body.innerHTML = '<div id="app"></div>';
@@ -31,21 +32,38 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   $('[data-act="regionalEnter:kanto"]').click();
   expect($('.regional-setup-difficulty')).toBeTruthy();
   expect(document.querySelectorAll('.regional-setup-difficulty .difficulty-choice')).toHaveLength(4);
-  expect($('.regional-roster-picker')).toBeTruthy();
-  expect($('.regional-gift-notice').textContent).toContain('regalado seis Pokémon');
-  expect($('.regional-roster-picker [data-act="regionalTeamReset"]')).toBeTruthy();
-  expect($('.regional-setup-team-heading').textContent).toContain('Tu equipo');
-  expect($('.regional-setup-difficulty').compareDocumentPosition($('.regional-roster-picker')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect($('.regional-gift-team')).toBeTruthy();
+  expect($('.regional-gift-team').textContent).toContain('primera vez');
+  expect($('.regional-gift-team').textContent).toContain('regalamos estos seis Pokémon');
+  expect($('.regional-roster-picker')).toBeNull();
+  expect(document.querySelectorAll('.regional-gift-team .regional-gift-pokemon')).toHaveLength(6);
+  expect($('.regional-gift-team [data-act="regionalRosterOpen"]').textContent).toContain('Cambiar equipo');
+  expect($('.regional-setup-difficulty').compareDocumentPosition($('.regional-gift-team')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   $('[data-act="tournamentDifficultyPick:2"]').click();
   expect($('.tournament-difficulty-description').textContent).toContain('Normal');
-  expect($('.regional-roster-picker [data-act="regionalTeamConfirm"]').textContent).toContain('Comenzar torneo');
+  const gift = getRegionalTournamentProgress('kanto').giftedTeam;
+  const candidate = getShopCatalog().find((item) => item.regionGeneration === 1 && !gift.includes(item.name));
+  addPokemonToCollection(candidate.id, 'shop');
+  $('[data-act="regionalRosterOpen"]').click();
+  expect($('.regional-roster-picker')).toBeTruthy();
+  expect(document.querySelectorAll('.regional-roster-grid .regional-roster-pokemon').length).toBeGreaterThan(6);
+  expect(document.querySelectorAll('.regional-roster-pokemon.selected')).toHaveLength(6);
+  const remove = document.querySelector('.regional-roster-pokemon.selected');
+  remove.click();
+  expect(document.querySelectorAll('.regional-roster-pokemon.selected')).toHaveLength(5);
+  const candidateButton = document.querySelector('[data-act="regionalRosterToggle:' + encodeURIComponent(candidate.id) + '"]');
+  expect(candidateButton.disabled).toBe(false);
+  candidateButton.click();
+  expect(document.querySelector('[data-act="regionalRosterToggle:' + encodeURIComponent(candidate.id) + '"]').classList.contains('selected')).toBe(true);
+  expect(document.querySelectorAll('.regional-roster-pokemon.selected')).toHaveLength(6);
+  $('[data-act="regionalRosterSave"]').click();
+  expect($('.regional-roster-picker')).toBeNull();
+  expect($('.regional-gift-team').textContent).toContain('Tu equipo para el torneo');
+  expect($('.regional-gift-team [data-act="regionalTeamConfirm"]').textContent).toContain('Confirmar dificultad y equipo');
   expect($('.kanto-timeline')).toBeNull();
-  expect(document.querySelectorAll('.regional-roster-slot.filled')).toHaveLength(6);
-  addPokemonToCollection('Pikachu', 'shop');
-  $('[data-act="regionalSlot:0"]').click();
-  $('[data-act="regionalPickPokemon:Pikachu"]').click();
   $('[data-act="regionalTeamConfirm"]').click();
-  expect(getRegionalTournamentProgress('kanto').selectedTeam[0]).toBe('Pikachu');
+  expect(getRegionalTournamentProgress('kanto').selectedTeam).toHaveLength(6);
+  expect(getRegionalTournamentProgress('kanto').selectedTeam).toContain(candidate.name);
   expect($('.kanto-timeline')).toBeTruthy();
   expect($('.regional-selected-difficulty').textContent).toContain('Normal');
   expect($('.regional-tournament-teams')).toBeTruthy();
@@ -75,12 +93,12 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   $('[data-act="abandonTournamentPrompt"]').click();
   $('[data-act="abandonTournamentConfirm"]').click();
   $('[data-act="regionalEnter:kanto"]').click();
-  // La segunda entrada conserva la selección del usuario y no repite el regalo.
+  // La segunda entrada conserva el equipo elegido y no vuelve a mostrar el regalo de bienvenida.
   expect($('.regional-setup-difficulty')).toBeTruthy();
-  expect($('.regional-gift-notice')).toBeNull();
-  expect($('.regional-roster-picker [data-act="regionalTeamReset"]')).toBeNull();
-  expect($('.regional-roster-slot b').textContent).toBe(getRegionalTournamentProgress('kanto').selectedTeam[0]);
-  expect(getRegionalTournamentProgress('kanto').selectedTeam[0]).not.toBe('Pikachu');
+  expect($('.regional-gift-team')).toBeTruthy();
+  expect($('.regional-gift-team').textContent).toContain('Tu equipo para el torneo');
+  expect($('.regional-roster-picker')).toBeNull();
+  expect($('.regional-gift-team [data-act="regionalRosterOpen"]')).toBeTruthy();
   $('[data-act="tournamentDifficultyPick:2"]').click();
   $('[data-act="regionalTeamConfirm"]').click();
   $('[data-act="abandonTournamentPrompt"]').click();
