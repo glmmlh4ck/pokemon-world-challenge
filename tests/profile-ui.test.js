@@ -102,3 +102,26 @@ it('muestra las skins compradas en el selector de perfil y permite equiparlas', 
   expect(JSON.parse(localStorage.getItem('pwc.save')).profile.avatarId).toBe('skin-red');
   expect($('.home-player-card .av img').getAttribute('src')).toContain('red-gen1main.png');
 });
+
+
+it('permite borrar la partida desde debajo de importar/exportar tras confirmar', async () => {
+  localStorage.setItem('pwc.save', JSON.stringify({
+    schemaVersion: 1, profile: { username: 'Player', avatarId: 'azul', createdAt: '2026-01-01T00:00:00.000Z' },
+    wallet: { balance: 0, transactions: [] }, collection: { pokemon: [], avatars: [], music: [] },
+    progression: { regions: {} }, history: { battles: [] }, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z'
+  }));
+  await import('../src/main.js');
+  const $ = (s) => document.querySelector(s);
+  $('[data-act="go:profile"]').click();
+  expect($('[data-act="deleteSaveRequest"]')).toBeTruthy();
+  $('[data-act="deleteSaveRequest"]').click();
+  expect($('.save-delete-modal')).toBeTruthy();
+  expect(localStorage.getItem('pwc.save')).not.toBeNull();
+  $('[data-act="deleteSaveCancel"]').click();
+  expect($('.save-delete-modal')).toBeNull();
+  expect(localStorage.getItem('pwc.save')).not.toBeNull();
+  $('[data-act="deleteSaveRequest"]').click();
+  $('[data-act="deleteSaveConfirm"]').click();
+  expect(localStorage.getItem('pwc.save')).toBeNull();
+  expect($('.profile-heading h1').textContent).toContain('Comienza tu aventura');
+});
