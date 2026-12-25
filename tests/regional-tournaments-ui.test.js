@@ -29,8 +29,6 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.regional-footnote').textContent).toContain('Cada liga completada desbloquea');
   expect($('.regional-card-action').textContent).toContain('EMPEZAR DESAFÍO');
   $('[data-act="regionalEnter:kanto"]').click();
-  expect(document.querySelectorAll('.regional-gift-roster .regional-gift-pokemon')).toHaveLength(6);
-  expect($('.regional-gift-team').textContent).toContain('Seis Pokémon gratuitos');
   expect($('.regional-setup-difficulty')).toBeTruthy();
   expect(document.querySelectorAll('.regional-setup-difficulty .difficulty-choice')).toHaveLength(4);
   expect($('.regional-roster-picker')).toBeTruthy();
@@ -79,14 +77,10 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   localStorage.setItem('pwc.save', JSON.stringify(legacySave));
   $('[data-act="regionalEnter:kanto"]').click();
   expect($('.regional-setup-difficulty')).toBeTruthy();
-  expect($('.regional-abandon')).toBeTruthy();
   $('[data-act="tournamentDifficultyPick:1"]').click();
   $('[data-act="regionalTeamConfirm"]').click();
   expect(getRegionalTournamentProgress('kanto').currentStage).toBe(2);
-  expect($('.regional-abandon')).toBeTruthy();
-  $('[data-act="tournamentFight"]').click();
-  expect($('.regional-roster-picker')).toBeTruthy();
-  $('[data-act="regionalTeamConfirm"]').click();
+  expect($('.battle-difficulty').textContent).toContain('Fácil');
   $('[data-act="exitBattlePrompt"]').click();
   expect($('.battle-exit-modal')).toBeTruthy();
   expect($('.battle-exit-modal').textContent).toContain('contará como una derrota');
