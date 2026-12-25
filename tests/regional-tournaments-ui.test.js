@@ -58,9 +58,9 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.regional-tournament-teams').textContent).toContain('Tu equipo');
   expect($('.regional-tournament-teams').textContent).toContain('Equipo rival');
   expect($('.trainer-top')).toBeNull();
-  const slots = document.querySelectorAll('.regional-tournament-teams [data-team-slot]');
-  expect(slots).toHaveLength(6);
-  slots[0].click(); slots[1].click();
+  expect(document.querySelectorAll('.regional-tournament-teams [data-team-slot]')).toHaveLength(6);
+  document.querySelectorAll('.regional-tournament-teams [data-team-slot]')[0].click();
+  document.querySelectorAll('.regional-tournament-teams [data-team-slot]')[1].click();
   expect(getRegionalTournamentProgress('kanto').selectedTeam[0]).not.toBe('Pikachu');
   $('[data-act="tournamentFight"]').click();
   expect($('.trainer-top').textContent).toContain('Brock');
