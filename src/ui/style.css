@@ -1186,3 +1186,18 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
 .regional-roster-actions{display:flex;justify-content:flex-end;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
 .regional-roster-message{color:var(--danger,#d66);margin:.65rem 0 0}
 @media(max-width:680px){.regional-roster-slots{grid-template-columns:repeat(3,minmax(0,1fr))}.regional-owned-list{grid-template-columns:repeat(2,minmax(0,1fr))}.regional-roster-slot{min-height:5rem}.regional-roster-title h2{font-size:1.1rem}}
+
+/* Selector conjunto de dificultad y equipo antes de iniciar una liga regional */
+.regional-setup-difficulty{margin:1rem 0;padding:1.1rem}
+.regional-setup-difficulty h2{margin:.25rem 0 .35rem}
+.regional-setup-difficulty>p{margin:.2rem 0 .8rem;color:var(--mut)}
+.regional-setup-difficulty .tournament-difficulty-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.regional-setup-difficulty .difficulty-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;min-height:100px;padding:.65rem;text-align:center;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--txt)}
+.regional-setup-difficulty .difficulty-choice img{width:42px;height:42px;object-fit:contain}
+.regional-setup-difficulty .difficulty-choice.selected{outline:2px solid var(--acc);border-color:var(--acc);background:var(--card)}
+.regional-setup-difficulty .difficulty-choice:disabled{opacity:.42;cursor:not-allowed}
+.regional-setup-difficulty .tournament-difficulty-description{margin:.75rem 0;padding:.75rem;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.regional-setup-difficulty .tournament-difficulty-description p{margin:.25rem 0 0;color:var(--mut)}
+.regional-setup-difficulty .difficulty-note{display:block;margin:.6rem 0;color:var(--mut);font-size:.75rem}
+.regional-setup-team-heading{margin:.75rem 0}
+@media(max-width:640px){.regional-setup-difficulty{padding:.9rem}.regional-setup-difficulty .tournament-difficulty-options{grid-template-columns:repeat(2,minmax(0,1fr))}.regional-setup-difficulty .difficulty-choice{min-height:86px}}
