@@ -14,7 +14,7 @@ it('declara el icono Poké Ball para instalar la web en la pantalla de inicio', 
   expect(manifest.name).toBe('Pokémon World Challenge');
   expect(manifest.display).toBe('standalone');
   expect(manifest.icons).toContainEqual(expect.objectContaining({
-    src: './pwc-icon-192.png',
+    src: '/pokemon-world-challenge/pwc-icon-192.png?v=3',
     sizes: '192x192',
     type: 'image/png',
   }));
