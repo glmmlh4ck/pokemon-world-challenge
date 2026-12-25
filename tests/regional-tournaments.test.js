@@ -41,6 +41,20 @@ describe('Campaña de las nueve regiones', () => {
     }
   });
 
+  it('usa seis especies válidas y distintas por entrenador en las ocho campañas regionales', () => {
+    const validSpecies = new Set(allPokemonDex().map((pokemon) => pokemon.name));
+    for (const [regionId, stages] of Object.entries(REGIONAL_LEAGUES)) {
+      for (const stage of stages) {
+        const species = stage.trainer.gen9.normal.map((pokemon) => pokemon.species);
+        expect(species, regionId + ' · ' + stage.title).toHaveLength(6);
+        expect(new Set(species).size, regionId + ' · ' + stage.title + ' no debe repetir especies').toBe(6);
+        for (const name of species) {
+          expect(validSpecies.has(name), regionId + ' · ' + stage.title + ' · ' + name).toBe(true);
+        }
+      }
+    }
+  });
+
   it('carga en el simulador los equipos completos de todos los entrenadores regionales', () => {
     for (const [regionId, stages] of Object.entries(REGIONAL_LEAGUES)) {
       for (const stage of stages) {
