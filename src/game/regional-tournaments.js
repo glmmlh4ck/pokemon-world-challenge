@@ -243,7 +243,7 @@ const REGIONAL_CANONICAL_TEAMS = {
     milo: ['Eldegoss','Flapple','Appletun','Ferrothorn','Rillaboom','Whimsicott'],
     nessa: ['Goldeen','Drednaw','Barraskewda','Golisopod','Seaking','Milotic'],
     kabu: ['Ninetales','Arcanine','Centiskorch','Torkoal','Coalossal','Cinderace'],
-    bea: ['Hitmontop','Pangoro','Sirfetch'd','Grapploct','Falinks','Machamp'],
+    bea: ['Hitmontop','Pangoro',"Sirfetch'd",'Grapploct','Falinks','Machamp'],
     allister: ['Yamask-Galar','Mimikyu','Cursola','Polteageist','Gengar','Runerigus'],
     opal: ['Weezing-Galar','Mawile','Togekiss','Alcremie','Hatterene','Grimmsnarl'],
     piers: ['Scrafty','Malamar','Skuntank','Obstagoon','Drapion','Grimmsnarl'],
