@@ -36,7 +36,7 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.regional-setup-difficulty').compareDocumentPosition($('.regional-roster-picker')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   $('[data-act="tournamentDifficultyPick:2"]').click();
   expect($('.tournament-difficulty-description').textContent).toContain('Normal');
-  expect($('.regional-roster-picker [data-act="regionalTeamConfirm"]').textContent).toContain('Confirmar equipo y combatir');
+  expect($('.regional-roster-picker [data-act="regionalTeamConfirm"]').textContent).toContain('Comenzar torneo');
   expect(document.querySelectorAll('.kanto-stage')).toHaveLength(13);
   expect(document.querySelectorAll('.kanto-gym-stages .kanto-stage')).toHaveLength(8);
   expect(document.querySelectorAll('.kanto-elite-stages .kanto-stage')).toHaveLength(5);
