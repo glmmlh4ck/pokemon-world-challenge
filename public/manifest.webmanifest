@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Pokémon World Challenge",
+  "short_name": "Pokémon World",
+  "description": "Desafía a entrenadores Pokémon de todas las regiones.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071329",
+  "theme_color": "#071329",
+  "icons": [
+    {
+      "src": "./pwc-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
