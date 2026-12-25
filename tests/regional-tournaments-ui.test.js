@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { it, expect, vi } from 'vitest';
-import { getRegionalTournamentProgress, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin } from '../src/game/account.js';
+import { getRegionalTournamentProgress, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, addPokemonToCollection } from '../src/game/account.js';
 import { KANTO_LEAGUE_STAGES, REGIONAL_LEAGUES } from '../src/game/regional-tournaments.js';
 
 it('muestra los nueve torneos regionales, desbloquea la campaña en orden y permite entrar en todas las regiones', async () => {
@@ -32,6 +32,8 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.regional-setup-difficulty')).toBeTruthy();
   expect(document.querySelectorAll('.regional-setup-difficulty .difficulty-choice')).toHaveLength(4);
   expect($('.regional-roster-picker')).toBeTruthy();
+  expect($('.regional-gift-notice').textContent).toContain('regalado seis Pokémon');
+  expect($('.regional-roster-picker [data-act="regionalTeamReset"]')).toBeTruthy();
   expect($('.regional-setup-team-heading').textContent).toContain('Tu equipo');
   expect($('.regional-setup-difficulty').compareDocumentPosition($('.regional-roster-picker')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   $('[data-act="tournamentDifficultyPick:2"]').click();
@@ -45,7 +47,11 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect(document.querySelector('.kanto-stage.is-current .kanto-stage-copy b').textContent).toBe('Brock');
   expect(document.querySelector('.kanto-stage.is-current img').getAttribute('src')).toContain('brock-gen1.png');
   expect(document.querySelectorAll('.regional-roster-slot.filled')).toHaveLength(6);
+  addPokemonToCollection('Pikachu', 'shop');
+  $('[data-act="regionalSlot:0"]').click();
+  $('[data-act="regionalPickPokemon:Pikachu"]').click();
   $('[data-act="regionalTeamConfirm"]').click();
+  expect(getRegionalTournamentProgress('kanto').selectedTeam[0]).toBe('Pikachu');
   expect($('.kanto-timeline')).toBeNull();
   expect($('.teams')).toBeNull();
   expect($('.trainer-top').textContent).toContain('Brock');
@@ -59,8 +65,12 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   $('[data-act="abandonTournamentPrompt"]').click();
   $('[data-act="abandonTournamentConfirm"]').click();
   $('[data-act="regionalEnter:kanto"]').click();
-  // Cada nueva edición de la liga vuelve a pedir una elección explícita.
+  // La segunda entrada conserva la selección del usuario y no repite el regalo.
   expect($('.regional-setup-difficulty')).toBeTruthy();
+  expect($('.regional-gift-notice')).toBeNull();
+  expect($('.regional-roster-picker [data-act="regionalTeamReset"]')).toBeNull();
+  expect($('.regional-roster-slot b').textContent).toBe('Pikachu');
+  expect(getRegionalTournamentProgress('kanto').selectedTeam[0]).toBe('Pikachu');
   $('[data-act="tournamentDifficultyPick:2"]').click();
   $('[data-act="regionalTeamConfirm"]').click();
   $('[data-act="abandonTournamentPrompt"]').click();
