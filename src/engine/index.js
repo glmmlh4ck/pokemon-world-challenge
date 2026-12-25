@@ -5,6 +5,8 @@ import { effectText } from './effects.js';
 Teams.setGeneratorFactory(TeamGenerators);
 export const FORMAT = 'gen9customgame';
 const dex = Dex.forGen(9);
+// Learnsets nacionales para especies ausentes de Escarlata/Púrpura.
+const nationalDex = Dex.mod('gen9nationaldex');
 const toID = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 /** Nombre de archivo de sprite (convención de Showdown): 'Aegislash-Blade' → 'aegislash-blade', 'Ho-Oh' → 'hooh'. */
 export const spriteKey = (name) => {
@@ -36,11 +38,15 @@ export const rawRandomTeam = (seed = null) => Teams.generate('gen9randombattle',
 /** Devuelve cuatro movimientos legales de Gen 9, elegidos según tipos y estadísticas del Pokémon. */
 export function buildSpeciesMoveset(speciesName) {
   const species = dex.species.get(speciesName);
+  const nationalSpecies = nationalDex.species.get(speciesName);
   if (!species.exists) throw new Error('No existe el Pokémon ' + speciesName + '.');
-  const pool = [...dex.species.getMovePool(species.id)]
-    .map((id) => dex.moves.get(id))
-    .filter((move) => move.exists && move.category !== 'Status' && move.basePower >= 30
-      && (move.accuracy === true || move.accuracy >= 75) && !move.isNonstandard);
+  const moveIds = new Set([
+    ...dex.species.getMovePool(species.id),
+    ...(nationalSpecies.exists ? nationalDex.species.getMovePool(nationalSpecies.id) : []),
+  ]);
+  const allMoves = [...moveIds].map((id) => dex.moves.get(id)).filter((move) => move.exists && !['Unobtainable', 'LGPE'].includes(move.isNonstandard));
+  const pool = allMoves.filter((move) => move.category !== 'Status' && move.basePower >= 30
+    && (move.accuracy === true || move.accuracy >= 75));
   const stats = species.baseStats || {};
   const bestAttack = Math.max(stats.atk || 0, stats.spa || 0, 1);
   const selected = [];
@@ -61,9 +67,7 @@ export function buildSpeciesMoveset(speciesName) {
     selected.push(remaining.shift());
   }
   if (selected.length < 4) {
-    const statusMoves = [...dex.species.getMovePool(species.id)]
-      .map((id) => dex.moves.get(id))
-      .filter((move) => move.exists && move.category === 'Status' && !move.isNonstandard);
+    const statusMoves = allMoves.filter((move) => move.category === 'Status');
     statusMoves.sort((a, b) => (b.basePower || 0) - (a.basePower || 0));
     for (const move of statusMoves) {
       if (selected.length === 4) break;
