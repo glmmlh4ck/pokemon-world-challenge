@@ -204,3 +204,18 @@ describe('compra y equipamiento de skins de entrenador', () => {
     expect(loadSave().collection.avatars).toHaveLength(0);
   });
 });
+
+
+describe('borrado de partida', () => {
+  it('elimina la partida, la copia de seguridad y el historial de resultados', () => {
+    localStorage.setItem('pwc.save', JSON.stringify({ profile: { username: 'Test' } }));
+    localStorage.setItem('pwc.save.backup', JSON.stringify({ profile: { username: 'Backup' } }));
+    localStorage.setItem('pwc.results', JSON.stringify([{ win: true }]));
+    const { deleteSave, loadSave } = await import('../src/game/account.js');
+    deleteSave();
+    expect(localStorage.getItem('pwc.save')).toBeNull();
+    expect(localStorage.getItem('pwc.save.backup')).toBeNull();
+    expect(localStorage.getItem('pwc.results')).toBeNull();
+    expect(loadSave().profile).toBeNull();
+  });
+});
