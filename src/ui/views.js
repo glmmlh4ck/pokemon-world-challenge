@@ -843,6 +843,7 @@ const ACTIONS = {
       buildRegionalGiftTeam(draft, S.level, S.tournamentRegion || 'kanto');
       S.selectedRegionalTeam = draft;
       S.team = attachCollectionItems(buildRegionalGiftTeam(draft, S.level, S.tournamentRegion || 'kanto'));
+      S.regionalGiftNotice = false;
       S.regionalRosterEditing = false; S.regionalRosterDraft = null; S.regionalTeamMessage = '';
     } catch (error) { S.regionalTeamMessage = error.message || 'No se pudo guardar el equipo.'; }
     render();
