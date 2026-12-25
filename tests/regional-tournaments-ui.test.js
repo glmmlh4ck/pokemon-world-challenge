@@ -52,8 +52,17 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   $('[data-act="regionalPickPokemon:Pikachu"]').click();
   $('[data-act="regionalTeamConfirm"]').click();
   expect(getRegionalTournamentProgress('kanto').selectedTeam[0]).toBe('Pikachu');
-  expect($('.kanto-timeline')).toBeNull();
-  expect($('.teams')).toBeNull();
+  expect($('.kanto-timeline')).toBeTruthy();
+  expect($('.regional-selected-difficulty').textContent).toContain('Normal');
+  expect($('.regional-tournament-teams')).toBeTruthy();
+  expect($('.regional-tournament-teams').textContent).toContain('Tu equipo');
+  expect($('.regional-tournament-teams').textContent).toContain('Equipo rival');
+  expect($('.trainer-top')).toBeNull();
+  const slots = document.querySelectorAll('.regional-tournament-teams [data-team-slot]');
+  expect(slots).toHaveLength(6);
+  slots[0].click(); slots[1].click();
+  expect(getRegionalTournamentProgress('kanto').selectedTeam[0]).not.toBe('Pikachu');
+  $('[data-act="tournamentFight"]').click();
   expect($('.trainer-top').textContent).toContain('Brock');
   expect($('.battle-difficulty').textContent).toContain('Normal');
   expect($('.field')).toBeTruthy();
@@ -90,6 +99,8 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   $('[data-act="tournamentDifficultyPick:1"]').click();
   $('[data-act="regionalTeamConfirm"]').click();
   expect(getRegionalTournamentProgress('kanto').currentStage).toBe(2);
+  expect($('.regional-selected-difficulty').textContent).toContain('Fácil');
+  $('[data-act="tournamentFight"]').click();
   expect($('.battle-difficulty').textContent).toContain('Fácil');
   $('[data-act="exitBattlePrompt"]').click();
   expect($('.battle-exit-modal')).toBeTruthy();
