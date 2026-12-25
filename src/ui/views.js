@@ -379,7 +379,7 @@ const VIEWS = {
   setup: () => {
     const x = S.trainer;
     const dailyIntro = S.dailyMode ? '<div class="shop-notice daily-rules"><b>Desafío global de hoy</b><br>Equipo temporal idéntico para todos · Dificultad difícil · 50 PB por la primera victoria.</div>' : '';
-    const tournamentIntro = S.tournamentMode ? regionalTimeline(S.tournamentRegion, getRegionalTournamentProgress(S.tournamentRegion), S.tournamentStage) : '';
+    const tournamentIntro = '';
     const difficultyProgress = getDifficultyProgress();
     const regionalRoster = S.tournamentMode ? (() => {
       const regionId = S.tournamentRegion || 'kanto';
