@@ -39,13 +39,7 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   $('[data-act="tournamentDifficultyPick:2"]').click();
   expect($('.tournament-difficulty-description').textContent).toContain('Normal');
   expect($('.regional-roster-picker [data-act="regionalTeamConfirm"]').textContent).toContain('Comenzar torneo');
-  expect(document.querySelectorAll('.kanto-stage')).toHaveLength(13);
-  expect(document.querySelectorAll('.kanto-gym-stages .kanto-stage')).toHaveLength(8);
-  expect(document.querySelectorAll('.kanto-elite-stages .kanto-stage')).toHaveLength(5);
-  expect($('.kanto-gym-stages h3').textContent).toContain('Líderes de Gimnasio');
-  expect($('.kanto-elite-stages h3').textContent).toContain('Alto Mando y Campeón');
-  expect(document.querySelector('.kanto-stage.is-current .kanto-stage-copy b').textContent).toBe('Brock');
-  expect(document.querySelector('.kanto-stage.is-current img').getAttribute('src')).toContain('brock-gen1.png');
+  expect($('.kanto-timeline')).toBeNull();
   expect(document.querySelectorAll('.regional-roster-slot.filled')).toHaveLength(6);
   addPokemonToCollection('Pikachu', 'shop');
   $('[data-act="regionalSlot:0"]').click();
@@ -57,6 +51,13 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.regional-tournament-teams')).toBeTruthy();
   expect($('.regional-tournament-teams').textContent).toContain('Tu equipo');
   expect($('.regional-tournament-teams').textContent).toContain('Equipo rival');
+  expect(document.querySelectorAll('.kanto-stage')).toHaveLength(13);
+  expect(document.querySelectorAll('.kanto-gym-stages .kanto-stage')).toHaveLength(8);
+  expect(document.querySelectorAll('.kanto-elite-stages .kanto-stage')).toHaveLength(5);
+  expect($('.kanto-gym-stages h3').textContent).toContain('Líderes de Gimnasio');
+  expect($('.kanto-elite-stages h3').textContent).toContain('Alto Mando y Campeón');
+  expect(document.querySelector('.kanto-stage.is-current .kanto-stage-copy b').textContent).toBe('Brock');
+  expect(document.querySelector('.kanto-stage.is-current img').getAttribute('src')).toContain('brock-gen1.png');
   expect($('.trainer-top')).toBeNull();
   expect(document.querySelectorAll('.regional-tournament-teams [data-team-slot]')).toHaveLength(6);
   document.querySelectorAll('.regional-tournament-teams [data-team-slot]')[0].click();
