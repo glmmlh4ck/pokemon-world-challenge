@@ -456,6 +456,15 @@ export function importSave(json) {
   return clone(parsed);
 }
 
+export function deleteSave() {
+  const store = storage();
+  if (!store) throw new Error('El almacenamiento local no está disponible.');
+  store.removeItem(SAVE_KEY);
+  store.removeItem(BACKUP_KEY);
+  store.removeItem('pwc.results');
+  return true;
+}
+
 export function readBackup() {
   const raw = readRaw(BACKUP_KEY);
   if (!raw) return null;

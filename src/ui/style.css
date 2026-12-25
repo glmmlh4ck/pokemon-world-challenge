@@ -1201,3 +1201,5 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
 .regional-setup-difficulty .difficulty-note{display:block;margin:.6rem 0;color:var(--mut);font-size:.75rem}
 .regional-setup-team-heading{margin:.75rem 0}
 @media(max-width:640px){.regional-setup-difficulty{padding:.9rem}.regional-setup-difficulty .tournament-difficulty-options{grid-template-columns:repeat(2,minmax(0,1fr))}.regional-setup-difficulty .difficulty-choice{min-height:86px}}
+
+.save-delete-button{display:block;margin-top:1rem}.save-delete-modal{max-width:520px}.save-delete-modal p{line-height:1.6}

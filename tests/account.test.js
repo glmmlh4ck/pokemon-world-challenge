@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, abandonRegionalTournament, getRegionalTournamentProgress, grantRegionalTournamentTeam, setRegionalTournamentTeam } from '../src/game/account.js';
+import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, abandonRegionalTournament, getRegionalTournamentProgress, grantRegionalTournamentTeam, setRegionalTournamentTeam, deleteSave } from '../src/game/account.js';
 import { getShopCatalog } from '../src/game/shop.js';
 
 beforeEach(() => localStorage.clear());
@@ -202,5 +202,19 @@ describe('compra y equipamiento de skins de entrenador', () => {
     creditPB(1000, 'Saldo de prueba', 'reward:skins-price');
     expect(() => purchaseTrainerSkin('skin-red', 1)).toThrow(/precio/i);
     expect(loadSave().collection.avatars).toHaveLength(0);
+  });
+});
+
+
+describe('borrado de partida', () => {
+  it('elimina la partida, la copia de seguridad y el historial de resultados', () => {
+    localStorage.setItem('pwc.save', JSON.stringify({ profile: { username: 'Test' } }));
+    localStorage.setItem('pwc.save.backup', JSON.stringify({ profile: { username: 'Backup' } }));
+    localStorage.setItem('pwc.results', JSON.stringify([{ win: true }]));
+    deleteSave();
+    expect(localStorage.getItem('pwc.save')).toBeNull();
+    expect(localStorage.getItem('pwc.save.backup')).toBeNull();
+    expect(localStorage.getItem('pwc.results')).toBeNull();
+    expect(loadSave().profile).toBeNull();
   });
 });
