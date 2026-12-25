@@ -5,6 +5,8 @@ import { effectText } from './effects.js';
 Teams.setGeneratorFactory(TeamGenerators);
 export const FORMAT = 'gen9customgame';
 const dex = Dex.forGen(9);
+// Learnsets nacionales para especies ausentes de Escarlata/Púrpura.
+const nationalDex = Dex.mod('gen9nationaldex');
 const toID = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 /** Nombre de archivo de sprite (convención de Showdown): 'Aegislash-Blade' → 'aegislash-blade', 'Ho-Oh' → 'hooh'. */
 export const spriteKey = (name) => {
@@ -32,6 +34,49 @@ export const allSpriteKeys = () => [...new Set(dex.species.all().filter((s) => s
 /** Catálogo completo de especies y formas presentes en la Pokédex de la generación 9. */
 export const allPokemonDex = () => dex.species.all().filter((s) => s.exists && s.num > 0 && !/-Totem$/i.test(s.name) && (!s.isNonstandard || ['Past', 'Future'].includes(s.isNonstandard))).map((s) => ({ name: s.name, num: s.num, types: [...s.types], sprite: spriteKey(s.name), baseSpecies: s.baseSpecies, forme: s.forme || '', gen: s.gen, nfe: !!s.nfe, baseStats: { ...s.baseStats } }));
 export const rawRandomTeam = (seed = null) => Teams.generate('gen9randombattle', seed ? { seed } : undefined);
+
+/** Devuelve cuatro movimientos legales de Gen 9, elegidos según tipos y estadísticas del Pokémon. */
+export function buildSpeciesMoveset(speciesName) {
+  const species = dex.species.get(speciesName);
+  const nationalSpecies = nationalDex.species.get(speciesName);
+  if (!species.exists) throw new Error('No existe el Pokémon ' + speciesName + '.');
+  const moveIds = new Set([
+    ...dex.species.getMovePool(species.id),
+    ...(nationalSpecies.exists ? nationalDex.species.getMovePool(nationalSpecies.id) : []),
+  ]);
+  const allMoves = [...moveIds].map((id) => dex.moves.get(id)).filter((move) => move.exists && !['Unobtainable', 'LGPE'].includes(move.isNonstandard));
+  const pool = allMoves.filter((move) => move.category !== 'Status' && move.basePower >= 30
+    && (move.accuracy === true || move.accuracy >= 75));
+  const stats = species.baseStats || {};
+  const bestAttack = Math.max(stats.atk || 0, stats.spa || 0, 1);
+  const selected = [];
+  const remaining = [...pool];
+  while (selected.length < 4 && remaining.length) {
+    remaining.sort((a, b) => {
+      const score = (move) => {
+        const offense = move.category === 'Physical' ? (stats.atk || 0) : (stats.spa || 0);
+        const accuracy = move.accuracy === true ? 1 : move.accuracy / 100;
+        const stab = species.types.includes(move.type) ? 1.5 : 1;
+        const repeatedType = selected.some((picked) => picked.type === move.type) ? 0.72 : 1;
+        const repeatedCategory = selected.some((picked) => picked.category === move.category) ? 0.96 : 1;
+        return move.basePower * stab * accuracy * (offense / bestAttack) * repeatedType * repeatedCategory
+          + (move.priority || 0) * 8;
+      };
+      return score(b) - score(a);
+    });
+    selected.push(remaining.shift());
+  }
+  if (selected.length < 4) {
+    const statusMoves = allMoves.filter((move) => move.category === 'Status');
+    statusMoves.sort((a, b) => (b.basePower || 0) - (a.basePower || 0));
+    for (const move of statusMoves) {
+      if (selected.length === 4) break;
+      selected.push(move);
+    }
+  }
+  if (selected.length < 4) throw new Error('No se han podido encontrar cuatro movimientos legales para ' + speciesName + '.');
+  return selected.map((move) => move.name);
+}
 
 /** Inmunidades a Tierra que dependen del objeto, habilidad o estado del objetivo. */
 export function hasGroundImmunity(target) {
