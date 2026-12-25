@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { KANTO_LEAGUE_STAGES, REGIONAL_LEAGUES } from '../src/game/regional-tournaments.js';
 import { trainerTeam } from '../src/data/trainers/index.js';
 import { newPlayerTeam, generateRegionalGiftTeam, buildRegionalGiftTeam, REGIONAL_GENERATIONS } from '../src/game/team.js';
-import { createBattle, allPokemonDex } from '../src/engine/index.js';
+import { createBattle, allPokemonDex, buildSpeciesMoveset } from '../src/engine/index.js';
 
 describe('Desafío regional de Kanto', () => {
   it('incluye los ocho líderes, los cuatro miembros del Alto Mando y al campeón en el orden correcto', () => {
@@ -65,7 +65,14 @@ describe('Equipos de regalo regionales', () => {
         expect(dex.get(name)?.gen, regionId + ' · ' + name).toBe(generation);
         expect(dex.get(name)?.nfe, regionId + ' · ' + name).toBe(false);
       }
-      expect(buildRegionalGiftTeam(names, 2, regionId)).toHaveLength(6);
+      const team = buildRegionalGiftTeam(names, 2, regionId);
+      expect(team).toHaveLength(6);
+      for (const set of team) {
+        const legalMoves = new Set(buildSpeciesMoveset(set.species));
+        expect(set.moves, regionId + ' · ' + set.species).toHaveLength(4);
+        expect(set.moves.every((move) => legalMoves.has(move))).toBe(true);
+        expect(set.moves).not.toEqual(['Tackle', 'Protect', 'Rest', 'Facade']);
+      }
     }
   });
 
