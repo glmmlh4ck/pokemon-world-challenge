@@ -77,10 +77,12 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect(document.querySelector('.kanto-stage.is-current .kanto-stage-copy b').textContent).toBe('Brock');
   expect(document.querySelector('.kanto-stage.is-current img').getAttribute('src')).toContain('brock-gen1.png');
   expect($('.trainer-top')).toBeNull();
-  expect(document.querySelectorAll('.regional-tournament-teams [data-team-slot]')).toHaveLength(6);
-  document.querySelectorAll('.regional-tournament-teams [data-team-slot]')[0].click();
-  document.querySelectorAll('.regional-tournament-teams [data-team-slot]')[1].click();
-  expect(getRegionalTournamentProgress('kanto').selectedTeam[0]).not.toBe('Pikachu');
+  expect($('.regional-selected-difficulty').textContent).toContain('Equipo bloqueado durante el torneo');
+  expect($('.regional-selected-difficulty [data-act="tournamentChangeTeam"]')).toBeNull();
+  expect($('.regional-tournament-teams [data-act="regionalRosterOpen"]')).toBeNull();
+  expect(document.querySelectorAll('.regional-tournament-teams [data-team-slot]')).toHaveLength(0);
+  const lockedTeam = [...getRegionalTournamentProgress('kanto').selectedTeam];
+  expect(lockedTeam).toHaveLength(6);
   $('[data-act="tournamentFight"]').click();
   expect($('.trainer-top').textContent).toContain('Brock');
   expect($('.battle-difficulty').textContent).toContain('Normal');
