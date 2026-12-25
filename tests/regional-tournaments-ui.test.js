@@ -31,16 +31,14 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   $('[data-act="regionalEnter:kanto"]').click();
   expect(document.querySelectorAll('.regional-gift-roster .regional-gift-pokemon')).toHaveLength(6);
   expect($('.regional-gift-team').textContent).toContain('Seis Pokémon gratuitos');
-  expect($('.regional-heading-title h1').textContent).toContain('Desafío de Kanto');
-  expect($('.tournament-difficulty-modal')).toBeTruthy();
-  expect(document.querySelectorAll('.tournament-difficulty-options .difficulty-choice')).toHaveLength(4);
-  expect($('.tournament-difficulty-confirm').disabled).toBe(true);
+  expect($('.regional-setup-difficulty')).toBeTruthy();
+  expect(document.querySelectorAll('.regional-setup-difficulty .difficulty-choice')).toHaveLength(4);
+  expect($('.regional-roster-picker')).toBeTruthy();
+  expect($('.regional-setup-team-heading').textContent).toContain('Tu equipo');
+  expect($('.regional-setup-difficulty').compareDocumentPosition($('.regional-roster-picker')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   $('[data-act="tournamentDifficultyPick:2"]').click();
   expect($('.tournament-difficulty-description').textContent).toContain('Normal');
-  expect($('.tournament-difficulty-confirm').disabled).toBe(false);
-  $('[data-act="tournamentDifficultyConfirm"]').click();
-  expect($('.tournament-difficulty-modal')).toBeNull();
-  expect($('.regional-selected-difficulty').textContent).toContain('Normal');
+  expect($('.regional-roster-picker [data-act="regionalTeamConfirm"]').textContent).toContain('Confirmar equipo y combatir');
   expect(document.querySelectorAll('.kanto-stage')).toHaveLength(13);
   expect(document.querySelectorAll('.kanto-gym-stages .kanto-stage')).toHaveLength(8);
   expect(document.querySelectorAll('.kanto-elite-stages .kanto-stage')).toHaveLength(5);
@@ -48,8 +46,6 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.kanto-elite-stages h3').textContent).toContain('Alto Mando y Campeón');
   expect(document.querySelector('.kanto-stage.is-current .kanto-stage-copy b').textContent).toBe('Brock');
   expect(document.querySelector('.kanto-stage.is-current img').getAttribute('src')).toContain('brock-gen1.png');
-  $('[data-act="tournamentFight"]').click();
-  expect($('.regional-roster-picker')).toBeTruthy();
   expect(document.querySelectorAll('.regional-roster-slot.filled')).toHaveLength(6);
   $('[data-act="regionalTeamConfirm"]').click();
   expect($('.kanto-timeline')).toBeNull();
@@ -66,11 +62,9 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   $('[data-act="abandonTournamentConfirm"]').click();
   $('[data-act="regionalEnter:kanto"]').click();
   // Cada nueva edición de la liga vuelve a pedir una elección explícita.
-  expect($('.tournament-difficulty-modal')).toBeTruthy();
-  expect($('.regional-selected-difficulty').textContent).toContain('Normal');
+  expect($('.regional-setup-difficulty')).toBeTruthy();
   $('[data-act="tournamentDifficultyPick:2"]').click();
-  $('[data-act="tournamentDifficultyConfirm"]').click();
-  expect($('.tournament-difficulty-modal')).toBeNull();
+  $('[data-act="regionalTeamConfirm"]').click();
   $('[data-act="abandonTournamentPrompt"]').click();
   $('[data-act="abandonTournamentConfirm"]').click();
   expect($('.regional-grid')).toBeTruthy();
@@ -84,10 +78,10 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   delete legacySave.progression.regions.kanto.difficulty;
   localStorage.setItem('pwc.save', JSON.stringify(legacySave));
   $('[data-act="regionalEnter:kanto"]').click();
-  expect($('.tournament-difficulty-modal')).toBeTruthy();
+  expect($('.regional-setup-difficulty')).toBeTruthy();
   expect($('.regional-abandon')).toBeTruthy();
   $('[data-act="tournamentDifficultyPick:1"]').click();
-  $('[data-act="tournamentDifficultyConfirm"]').click();
+  $('[data-act="regionalTeamConfirm"]').click();
   expect(getRegionalTournamentProgress('kanto').currentStage).toBe(2);
   expect($('.regional-abandon')).toBeTruthy();
   $('[data-act="tournamentFight"]').click();
