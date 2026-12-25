@@ -1,4 +1,4 @@
-import { rawRandomTeam, describeTeam, prepareTeamStats, allPokemonDex } from '../engine/index.js';
+import { rawRandomTeam, describeTeam, prepareTeamStats, allPokemonDex, buildSpeciesMoveset } from '../engine/index.js';
 import { getShopCatalog } from './shop.js';
 // Evoluciones finales, salvo Pokémon que sacan partido a Mineral Evolutivo (lista ampliable).
 export const EVIOLITE_EXCEPTIONS = ['Chansey', 'Dusclops', 'Clefairy', 'Porygon2', 'Rhydon', 'Doublade'];
@@ -47,7 +47,7 @@ export function buildRegionalGiftTeam(speciesNames, difficulty = 3, regionId = n
     }
     return {
       species: pokemon.name, level: 50, nature: 'Serious', item: '',
-      moves: ['Tackle', 'Protect', 'Rest', 'Facade'],
+      moves: buildSpeciesMoveset(pokemon.name),
     };
   });
   return prepareTeamStats(sets, difficulty, true);
