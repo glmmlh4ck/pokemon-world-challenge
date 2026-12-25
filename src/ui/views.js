@@ -759,7 +759,7 @@ const ACTIONS = {
   tournamentFight: () => {
     const regionId = S.tournamentRegion || 'kanto';
     const stages = getRegionalLeague(regionId) || [];
-    const progress = getRegionalTournamentProgress(regionId);
+    let progress = getRegionalTournamentProgress(regionId);
     if (progress.completed || progress.currentStage >= stages.length) { go('regionalTournament'); return; }
     const index = progress.currentStage, stage = stages[index];
     S.tournamentMode = true; S.tournamentStage = index; S.dailyMode = false; S.dailyDate = null; S.practice = false;
