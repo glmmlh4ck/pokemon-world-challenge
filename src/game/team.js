@@ -23,7 +23,9 @@ export function generateRegionalGiftTeam(regionId, random = Math.random) {
   if (!generation) throw new Error('Región no válida para generar el equipo de regalo.');
   const pool = allPokemonDex().filter((pokemon) =>
     pokemon.gen === generation && !pokemon.nfe && !pokemon.forme && pokemon.name === pokemon.baseSpecies,
-  );
+  ).filter((pokemon) => {
+    try { buildSpeciesMoveset(pokemon.name); return true; } catch { return false; }
+  });
   if (pool.length < 6) throw new Error('No hay suficientes Pokémon válidos para esta región.');
   const shuffled = [...pool];
   for (let i = shuffled.length - 1; i > 0; i--) {
