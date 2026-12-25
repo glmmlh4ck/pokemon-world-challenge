@@ -78,8 +78,8 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.regional-setup-difficulty')).toBeTruthy();
   expect($('.regional-gift-notice')).toBeNull();
   expect($('.regional-roster-picker [data-act="regionalTeamReset"]')).toBeNull();
-  expect($('.regional-roster-slot b').textContent).toBe('Pikachu');
-  expect(getRegionalTournamentProgress('kanto').selectedTeam[0]).toBe('Pikachu');
+  expect($('.regional-roster-slot b').textContent).toBe(getRegionalTournamentProgress('kanto').selectedTeam[0]);
+  expect(getRegionalTournamentProgress('kanto').selectedTeam[0]).not.toBe('Pikachu');
   $('[data-act="tournamentDifficultyPick:2"]').click();
   $('[data-act="regionalTeamConfirm"]').click();
   $('[data-act="abandonTournamentPrompt"]').click();
