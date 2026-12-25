@@ -734,15 +734,13 @@ const ACTIONS = {
     S.tournamentLevel = progress.difficulty || S.tournamentLevel || 3;
     S.level = S.tournamentLevel;
     S.showTournamentDifficulty = !progress.completed && (progress.currentStage === 0 || !progress.difficulty);
-    if (!S.showTournamentDifficulty) {
-      const stages = getRegionalLeague(regionId) || [];
-      S.tournamentStage = progress.currentStage;
-      S.trainer = stages[progress.currentStage]?.trainer || stages[stages.length - 1]?.trainer;
-      S.selectedRegionalTeam = [...(progress.selectedTeam?.length === 6 ? progress.selectedTeam : progress.giftedTeam)];
-      S.team = attachCollectionItems(buildRegionalGiftTeam(S.selectedRegionalTeam, S.level, regionId));
-      S.foeTeam = S.trainer ? trainerTeam(S.trainer, S.level) : [];
-      S.teamSelection = null;
-    }
+    const stages = getRegionalLeague(regionId) || [];
+    S.tournamentStage = progress.currentStage;
+    S.trainer = stages[progress.currentStage]?.trainer || stages[stages.length - 1]?.trainer;
+    S.selectedRegionalTeam = [...(progress.selectedTeam?.length === 6 ? progress.selectedTeam : progress.giftedTeam)];
+    S.team = attachCollectionItems(buildRegionalGiftTeam(S.selectedRegionalTeam, S.level, regionId));
+    S.foeTeam = S.trainer ? trainerTeam(S.trainer, S.level) : [];
+    S.teamSelection = null;
     S.selectedTournamentDifficulty = null;
     S.selectedRegionalTeam = [...(progress.selectedTeam?.length === 6 ? progress.selectedTeam : progress.giftedTeam)];
     S.selectedRegionalSlot = null; S.regionalTeamMessage = '';
