@@ -1243,3 +1243,13 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
  .regional-roster-pokemon b{font-size:.65rem}
  .regional-roster-pokemon small{font-size:.56rem}
 }
+
+/* Panel interno de pruebas: progreso y saldo separados de la partida real. */
+.admin-test-banner{display:flex;align-items:center;justify-content:center;gap:.7rem;flex-wrap:wrap;padding:.55rem 1rem;background:#3a2457;color:#fff;font-size:.82rem}
+.admin-test-banner b{color:#f6d64a}.admin-test-banner button{border:1px solid #ffffff70;border-radius:8px;background:#ffffff18;color:#fff;padding:.3rem .65rem;font-weight:700;cursor:pointer}
+.admin-test-panel{max-width:620px;margin:1rem auto;display:grid;gap:.8rem;padding:1.2rem}
+.admin-test-panel>label,.admin-test-pb label{display:grid;gap:.35rem;font-weight:700}
+.admin-test-panel select,.admin-test-panel input{width:100%;min-height:42px;border:1px solid #8e829f;border-radius:9px;padding:.55rem;background:var(--card,#fff);color:inherit;font:inherit}
+.admin-test-pb{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.6rem}
+.admin-test-warning{font-size:.78rem;line-height:1.5;color:var(--muted,#777);margin:.25rem 0 0}
+@media(max-width:640px){.admin-test-banner{gap:.35rem;padding:.45rem;font-size:.7rem}.admin-test-banner span{width:100%;text-align:center}.admin-test-panel{margin:.5rem;padding:.9rem}.admin-test-pb{grid-template-columns:1fr}.admin-test-pb .btn{width:100%}}
