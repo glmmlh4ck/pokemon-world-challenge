@@ -751,6 +751,7 @@ const ACTIONS = {
       progress = getRegionalTournamentProgress(regionId);
     }
     S.regionalGiftNotice = giftedNow;
+    S.regionalRosterEditing = false; S.regionalRosterDraft = null;
     S.tournamentRegion = regionId; S.tournamentMode = true; S.dailyMode = false; S.dailyDate = null; S.practice = false;
     S.tournamentLevel = progress.difficulty || S.tournamentLevel || 3;
     S.level = S.tournamentLevel;
