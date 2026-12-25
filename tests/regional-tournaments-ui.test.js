@@ -2,6 +2,7 @@
 import { it, expect, vi } from 'vitest';
 import { getRegionalTournamentProgress, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, addPokemonToCollection } from '../src/game/account.js';
 import { KANTO_LEAGUE_STAGES, REGIONAL_LEAGUES } from '../src/game/regional-tournaments.js';
+import { getShopCatalog } from '../src/game/shop.js';
 
 it('muestra los nueve torneos regionales, desbloquea la campaña en orden y permite entrar en todas las regiones', async () => {
   document.body.innerHTML = '<div id="app"></div>';
@@ -41,8 +42,8 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   $('[data-act="tournamentDifficultyPick:2"]').click();
   expect($('.tournament-difficulty-description').textContent).toContain('Normal');
   const gift = getRegionalTournamentProgress('kanto').giftedTeam;
-  const candidate = ['Pikachu', 'Eevee', 'Bulbasaur', 'Charmander', 'Squirtle', 'Pidgeot'].find((name) => !gift.includes(name));
-  addPokemonToCollection(candidate, 'shop');
+  const candidate = getShopCatalog().find((item) => item.regionGeneration === 1 && !gift.includes(item.name));
+  addPokemonToCollection(candidate.id, 'shop');
   $('[data-act="regionalRosterOpen"]').click();
   expect($('.regional-roster-picker')).toBeTruthy();
   expect(document.querySelectorAll('.regional-roster-grid .regional-roster-pokemon').length).toBeGreaterThan(6);
@@ -50,7 +51,7 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   const remove = document.querySelector('.regional-roster-pokemon.selected');
   remove.click();
   expect(document.querySelectorAll('.regional-roster-pokemon.selected')).toHaveLength(5);
-  const candidateButton = document.querySelector('[data-act="regionalRosterToggle:' + encodeURIComponent(candidate) + '"]');
+  const candidateButton = document.querySelector('[data-act="regionalRosterToggle:' + encodeURIComponent(candidate.id) + '"]');
   expect(candidateButton.disabled).toBe(false);
   candidateButton.click();
   expect(candidateButton.classList.contains('selected')).toBe(true);
@@ -62,7 +63,7 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   expect($('.kanto-timeline')).toBeNull();
   $('[data-act="regionalTeamConfirm"]').click();
   expect(getRegionalTournamentProgress('kanto').selectedTeam).toHaveLength(6);
-  expect(getRegionalTournamentProgress('kanto').selectedTeam).toContain(candidate);
+  expect(getRegionalTournamentProgress('kanto').selectedTeam).toContain(candidate.name);
   expect($('.kanto-timeline')).toBeTruthy();
   expect($('.regional-selected-difficulty').textContent).toContain('Normal');
   expect($('.regional-tournament-teams')).toBeTruthy();
