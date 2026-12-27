@@ -379,7 +379,8 @@ const VIEWS = {
   collection: () => {
     const save = loadSave();
     const catalog = new Map(getShopCatalog().map((item) => [toID(item.id), item]));
-    const query = toID(S.collectionSearch);\n    const editingPokemon = save.collection.pokemon.find((entry) => toID(entry.id) === toID(S.editingPokemonId));
+    const query = toID(S.collectionSearch);
+    const editingPokemon = save.collection.pokemon.find((entry) => toID(entry.id) === toID(S.editingPokemonId));
     const owned = save.collection.pokemon.map((entry) => {
       const item = catalog.get(toID(entry.id));
       return item ? { ...item, acquiredAt: entry.acquiredAt, source: entry.source } : { id: entry.id, name: entry.id, types: [], generation: 0, regionName: 'Colección', acquiredAt: entry.acquiredAt, source: entry.source };
