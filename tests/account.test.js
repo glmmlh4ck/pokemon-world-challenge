@@ -1,11 +1,29 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, abandonRegionalTournament, getRegionalTournamentProgress, grantRegionalTournamentTeam, setRegionalTournamentTeam, deleteSave } from '../src/game/account.js';
+import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, abandonRegionalTournament, getRegionalTournamentProgress, grantRegionalTournamentTeam, setRegionalTournamentTeam, updatePokemonConfiguration, deleteSave } from '../src/game/account.js';
 import { getShopCatalog } from '../src/game/shop.js';
 
 beforeEach(() => localStorage.clear());
 
 describe('partida local y perfil', () => {
+  it('guarda movimientos, naturaleza, IVs y EVs de un Pokémon de la colección', () => {
+    saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+    addPokemonToCollection('Pikachu', 'shop');
+    const config = {
+      moves: ['Thunderbolt', 'Volt Switch', 'Quick Attack', 'Protect'],
+      nature: 'Timid',
+      ivs: { hp: 31, atk: 0, def: 31, spa: 31, spd: 31, spe: 31 },
+      evs: { hp: 4, atk: 0, def: 0, spa: 252, spd: 0, spe: 252 },
+    };
+    updatePokemonConfiguration('Pikachu', config);
+    expect(loadSave().collection.pokemon.find((pokemon) => pokemon.id === 'Pikachu').pokemonConfig).toEqual(config);
+    expect(() => updatePokemonConfiguration('Pikachu', { ...config, evs: { ...config.evs, hp: 6 } })).not.toThrow();
+    expect(() => updatePokemonConfiguration('Pikachu', { ...config, evs: { ...config.evs, hp: 10 } })).toThrow(/510/i);
+    expect(() => updatePokemonConfiguration('Pikachu', { ...config, ivs: { ...config.ivs, hp: 32 } })).toThrow(/IVs/i);
+    expect(() => updatePokemonConfiguration('Pikachu', { ...config, moves: ['Thunderbolt','Thunderbolt','Quick Attack','Protect'] })).toThrow(/cuatro movimientos/i);
+    expect(() => updatePokemonConfiguration('Pikachu', { ...config, moves: ['Geomancy','Volt Switch','Quick Attack','Protect'] })).toThrow(/cuatro movimientos/i);
+  });
+
   it('abandona una liga reiniciando el avance sin perder dificultad ni victorias anteriores', () => {
     saveProfile({ username: 'Entrenador', avatarId: 'azul' });
     startRegionalTournament('kanto');

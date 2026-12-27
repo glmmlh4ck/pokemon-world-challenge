@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { KANTO_LEAGUE_STAGES, REGIONAL_LEAGUES } from '../src/game/regional-tournaments.js';
 import { trainerTeam } from '../src/data/trainers/index.js';
 import { newPlayerTeam, generateRegionalGiftTeam, buildRegionalGiftTeam, REGIONAL_GENERATIONS } from '../src/game/team.js';
-import { createBattle, allPokemonDex } from '../src/engine/index.js';
+import { createBattle, allPokemonDex, moveVisual } from '../src/engine/index.js';
 import { getShopCatalog } from '../src/game/shop.js';
 
 describe('Desafío regional de Kanto', () => {
@@ -69,6 +69,10 @@ describe('Equipos de regalo regionales', () => {
         expect(dex.get(name)?.nfe, regionId + ' · ' + name).toBe(false);
       }
       expect(buildRegionalGiftTeam(names, 2, regionId)).toHaveLength(6);
+      const giftSets = buildRegionalGiftTeam(names, 2, regionId);
+      expect(giftSets.every((pokemon) => pokemon.moves.length === 4)).toBe(true);
+      expect(giftSets.every((pokemon) => pokemon.moves.every((move) => moveVisual(move).exists))).toBe(true);
+      expect(giftSets.every((pokemon) => !['Tackle|Protect|Rest|Facade','Tackle|Facade|Protect|Rest'].includes(pokemon.moves.join('|')))).toBe(true);
     }
   });
 
@@ -76,5 +80,40 @@ describe('Equipos de regalo regionales', () => {
     expect(() => buildRegionalGiftTeam(['Pikachu'], 2)).toThrow(/seis Pokémon/i);
     expect(() => buildRegionalGiftTeam(['Pikachu','Pikachu','Charizard','Blastoise','Venusaur','Gengar'], 2)).toThrow(/seis Pokémon/i);
     expect(() => buildRegionalGiftTeam(['Bulbasaur','Charizard','Blastoise','Nidoking','Gengar','Dragonite'], 2, 'johto')).toThrow(/no válido/i);
+  });
+});
+
+
+describe('Orden inicial de los rivales regionales', () => {
+  it('permite que un líder regional abra con cualquiera de sus seis Pokémon sin alterar el equipo', () => {
+    const stage = KANTO_LEAGUE_STAGES[0];
+    const original = stage.trainer.gen9.normal.map((pokemon) => pokemon.species);
+    const regionalTrainer = { ...stage.trainer, id: stage.trainer.id + '-kanto' };
+    const first = trainerTeam(regionalTrainer, 3, null, () => 0);
+    const last = trainerTeam(regionalTrainer, 3, null, () => 0.999999);
+    expect(first.map((pokemon) => pokemon.species)).toHaveLength(6);
+    expect(first[0].species).toBe(original[0]);
+    expect(last[0].species).toBe(original[5]);
+    expect(new Set(first.map((pokemon) => pokemon.species))).toEqual(new Set(original));
+    expect(new Set(last.map((pokemon) => pokemon.species))).toEqual(new Set(original));
+  });
+
+
+  it('randomizes the opening Pokémon for all thirteen trainers in every regional league', () => {
+    const allLeagues = { kanto: KANTO_LEAGUE_STAGES, ...REGIONAL_LEAGUES };
+    for (const [regionId, stages] of Object.entries(allLeagues)) {
+      for (const stage of stages) {
+        const original = stage.trainer.gen9.normal.map((pokemon) => pokemon.species);
+        const randomized = trainerTeam({ ...stage.trainer, id: stage.trainer.id + '-' + regionId }, 3, null, () => 0.999999);
+        expect(randomized[0].species, regionId + ' · ' + stage.title).toBe(original[5]);
+        expect(new Set(randomized.map((pokemon) => pokemon.species))).toEqual(new Set(original));
+      }
+    }
+  });
+
+  it('mantiene el orden de los equipos de entrenadores que no pertenecen a una campaña regional', () => {
+    const trainer = { id: 'azul', gen9: { normal: KANTO_LEAGUE_STAGES[0].trainer.gen9.normal } };
+    const team = trainerTeam(trainer, 3, null, () => 0.999999);
+    expect(team[0].species).toBe(trainer.gen9.normal[0].species);
   });
 });
