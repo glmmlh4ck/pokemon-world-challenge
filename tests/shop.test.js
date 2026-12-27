@@ -15,7 +15,7 @@ describe('catálogo de la tienda Pokémon', () => {
 
   it('asigna la región por la especie original de la línea evolutiva', () => {
     const catalog = new Map(getShopCatalog().map((item) => [item.id, item]));
-    for (const id of ['Steelix','Scizor','Kingdra','Rhyperior','Marowak-Alola','Persian-Alola','Arcanine-Hisui','Tauros-Paldea-Combat-Breed']) {
+    for (const id of ['Steelix','Scizor','Kingdra','Rhyperior','Marowak-Alola','Persian-Alola','Arcanine-Hisui','Tauros-Paldea-Combat']) {
       expect(catalog.get(id)?.regionGeneration, id).toBe(1);
     }
     for (const id of ['Corsola-Galar','Typhlosion-Hisui','Overqwil','Cursola']) {
