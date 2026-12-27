@@ -1253,3 +1253,24 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
 .admin-test-pb{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.6rem}
 .admin-test-warning{font-size:.78rem;line-height:1.5;color:var(--muted,#777);margin:.25rem 0 0}
 @media(max-width:640px){.admin-test-banner{gap:.35rem;padding:.45rem;font-size:.7rem}.admin-test-banner span{width:100%;text-align:center}.admin-test-panel{margin:.5rem;padding:.9rem}.admin-test-pb{grid-template-columns:1fr}.admin-test-pb .btn{width:100%}}
+
+
+/* Editor permanente de Pokémon: configuración fuera del selector regional. */
+.pokemon-editor{max-width:980px;margin:1rem auto 1.4rem;padding:1rem;display:grid;gap:.85rem}
+.pokemon-editor .profile-section-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.pokemon-editor h2{margin:.2rem 0}.pokemon-editor h3{margin:.2rem 0 .5rem}
+.pokemon-editor-moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.pokemon-editor-moves h3{grid-column:1/-1}
+.pokemon-editor label{display:grid;gap:.3rem;font-size:.82rem;font-weight:700}
+.pokemon-editor select,.pokemon-editor input{width:100%;min-width:0;min-height:40px;border:1px solid var(--line,#bbb);border-radius:9px;padding:.45rem .55rem;background:var(--card,#fff);color:inherit;font:inherit}
+.pokemon-editor-nature{max-width:360px}
+.pokemon-editor-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.pokemon-editor-stats section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;padding:.7rem;border:1px solid var(--line,#bbb);border-radius:12px}
+.pokemon-editor-stats h3{grid-column:1/-1}
+.pokemon-editor-stats h3 small{font-size:.7rem;color:var(--muted,#777);font-weight:500}
+.pokemon-editor-stats label{font-size:.72rem}
+.pokemon-editor-stats input{min-height:36px}
+.pokemon-editor-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.pokemon-editor-message{margin:0;color:var(--muted,#777);font-size:.85rem}
+.pokemon-configure{width:100%;margin-top:.55rem}
+@media(max-width:640px){.pokemon-editor{padding:.75rem}.pokemon-editor-moves{grid-template-columns:1fr}.pokemon-editor-stats{grid-template-columns:1fr}.pokemon-editor-stats section{grid-template-columns:repeat(3,minmax(0,1fr))}.pokemon-editor .profile-section-intro{align-items:center}}
