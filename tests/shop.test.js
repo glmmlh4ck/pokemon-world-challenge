@@ -13,6 +13,24 @@ describe('catálogo de la tienda Pokémon', () => {
     expect(catalog.find((item) => item.baseSpecies === 'Pikachu')?.id).toBe('Pikachu');
   });
 
+  it('asigna la región por la especie original de la línea evolutiva', () => {
+    const catalog = new Map(getShopCatalog().map((item) => [item.id, item]));
+    for (const id of ['Steelix','Scizor','Kingdra','Rhyperior','Marowak-Alola','Persian-Alola','Arcanine-Hisui','Tauros-Paldea-Combat']) {
+      expect(catalog.get(id)?.regionGeneration, id).toBe(1);
+    }
+    for (const id of ['Corsola-Galar','Typhlosion-Hisui','Overqwil','Cursola']) {
+      expect(catalog.get(id)?.regionGeneration, id).toBe(2);
+    }
+    expect(catalog.get('Pikachu')?.regionGeneration).toBe(1);
+    expect(catalog.get('Hitmonchan')?.regionGeneration).toBe(1);
+    expect(catalog.get('Lucario')?.regionGeneration).not.toBe(1);
+    expect(catalog.get('Garchomp')?.regionGeneration).not.toBe(1);
+    expect(catalog.get('Sylveon')?.regionGeneration).toBe(1);
+    expect(catalog.get('Espeon')?.regionGeneration).toBe(1);
+    expect(catalog.get('Umbreon')?.regionGeneration).toBe(1);
+    expect(catalog.get('Mr. Mime-Galar')?.regionGeneration).not.toBe(2);
+  });
+
   it('mantiene Mewtwo normal como única entrada y lo asocia a Kanto', () => {
     const catalog = getShopCatalog();
     const mewtwo = catalog.filter((item) => item.name.startsWith('Mewtwo'));

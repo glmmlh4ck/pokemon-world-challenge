@@ -3,6 +3,7 @@ import { KANTO_LEAGUE_STAGES, REGIONAL_LEAGUES } from '../src/game/regional-tour
 import { trainerTeam } from '../src/data/trainers/index.js';
 import { newPlayerTeam, generateRegionalGiftTeam, buildRegionalGiftTeam, REGIONAL_GENERATIONS } from '../src/game/team.js';
 import { createBattle, allPokemonDex } from '../src/engine/index.js';
+import { getShopCatalog } from '../src/game/shop.js';
 
 describe('Desafío regional de Kanto', () => {
   it('incluye los ocho líderes, los cuatro miembros del Alto Mando y al campeón en el orden correcto', () => {
@@ -57,12 +58,14 @@ describe('Campaña de las nueve regiones', () => {
 describe('Equipos de regalo regionales', () => {
   it('genera seis Pokémon distintos, de la generación correcta y en fase evolutiva final', () => {
     const dex = new Map(allPokemonDex().map((pokemon) => [pokemon.name, pokemon]));
+    const catalog = new Map(getShopCatalog().map((pokemon) => [pokemon.name, pokemon]));
     for (const [regionId, generation] of Object.entries(REGIONAL_GENERATIONS)) {
       const names = generateRegionalGiftTeam(regionId, () => 0.37);
       expect(names).toHaveLength(6);
       expect(new Set(names).size).toBe(6);
+      expect(new Set(names.map((name) => catalog.get(name)?.baseSpecies)).size).toBe(6);
       for (const name of names) {
-        expect(dex.get(name)?.gen, regionId + ' · ' + name).toBe(generation);
+        expect(catalog.get(name)?.regionGeneration, regionId + ' · ' + name).toBe(generation);
         expect(dex.get(name)?.nfe, regionId + ' · ' + name).toBe(false);
       }
       expect(buildRegionalGiftTeam(names, 2, regionId)).toHaveLength(6);
