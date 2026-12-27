@@ -158,7 +158,7 @@ const attachCollectionItems = (team) => {
     return {
       ...pokemon,
       item: entry?.heldItem || pokemon.item || '',
-      ...(config ? { moves: [...config.moves], nature: config.nature, ivs: { ...config.ivs }, evs: { ...config.evs } } : {}),
+      ...(config ? { moves: [...config.moves], nature: config.nature, ...(S.level === 4 ? {} : { ivs: { ...config.ivs }, evs: { ...config.evs } }) } : {}),
     };
   });
 };
