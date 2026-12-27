@@ -298,7 +298,10 @@ export function buildSpeciesMoveset(speciesName) {
     ...dex.species.getMovePool(species.id),
     ...(previousSpecies.exists ? previousDex.species.getMovePool(previousSpecies.id) : []),
   ]);
-  const allMoves = [...moveIds].map((id) => dex.moves.get(id)).filter((move) => move.exists && !['Unobtainable', 'LGPE'].includes(move.isNonstandard));
+  let allMoves = [...moveIds].map((id) => dex.moves.get(id)).filter((move) => move.exists && !['Unobtainable', 'LGPE'].includes(move.isNonstandard));
+  // En custom game también hay especies de una sola etapa con learnsets mínimos (Ditto, Unown).
+  // Para que sigan siendo utilizables, solo en esos casos se amplía al repertorio estándar de Gen 9.
+  if (allMoves.length < 4) allMoves = dex.moves.all().filter((move) => move.exists && move.num > 0 && !['Unobtainable','LGPE'].includes(move.isNonstandard) && !move.isZ && !move.isMax);
   const pool = allMoves.filter((move) => move.category !== 'Status' && move.basePower >= 30
     && (move.accuracy === true || move.accuracy >= 75));
   const stats = species.baseStats || {};
@@ -331,7 +334,9 @@ export function getPokemonEditorData(speciesName) {
   const species = dex.species.get(speciesName), previousSpecies = previousDex.species.get(speciesName);
   if (!species.exists) throw new Error('Pokémon no válido para configurar.');
   const learnset = [...new Set([...(dex.species.getMovePool(species.id) || []), ...(previousSpecies.exists ? previousDex.species.getMovePool(previousSpecies.id) : [])])];
-  const moves = learnset.map((id) => dex.moves.get(id)).filter((move) => move.exists && move.num > 0 && move.gen <= 9 && !['Unobtainable','LGPE'].includes(move.isNonstandard) && !move.isZ && !move.isMax).map((move) => ({ id: move.name, name: move.name, type: move.type, category: move.category })).sort((a, b) => a.name.localeCompare(b.name));
+  let available = learnset.map((id) => dex.moves.get(id)).filter((move) => move.exists && move.num > 0 && move.gen <= 9 && !['Unobtainable','LGPE'].includes(move.isNonstandard) && !move.isZ && !move.isMax);
+  if (available.length < 4) available = dex.moves.all().filter((move) => move.exists && move.num > 0 && !['Unobtainable','LGPE'].includes(move.isNonstandard) && !move.isZ && !move.isMax);
+  const moves = available.map((move) => ({ id: move.name, name: move.name, type: move.type, category: move.category })).sort((a, b) => a.name.localeCompare(b.name));
   return { species: species.name, baseStats: { ...species.baseStats }, moves, natures: [...POKEMON_NATURES] };
 }
 
