@@ -63,6 +63,7 @@ describe('Equipos de regalo regionales', () => {
       const names = generateRegionalGiftTeam(regionId, () => 0.37);
       expect(names).toHaveLength(6);
       expect(new Set(names).size).toBe(6);
+      expect(new Set(names.map((name) => catalog.get(name)?.baseSpecies)).size).toBe(6);
       for (const name of names) {
         expect(catalog.get(name)?.regionGeneration, regionId + ' · ' + name).toBe(generation);
         expect(dex.get(name)?.nfe, regionId + ' · ' + name).toBe(false);
