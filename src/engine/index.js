@@ -5,7 +5,7 @@ import { effectText } from './effects.js';
 Teams.setGeneratorFactory(TeamGenerators);
 export const FORMAT = 'gen9customgame';
 const dex = Dex.forGen(9);
-const nationalDex = Dex.mod('gen9nationaldex');
+const previousDex = Dex.forGen(8);
 const toID = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 /** Nombre de archivo de sprite (convención de Showdown): 'Aegislash-Blade' → 'aegislash-blade', 'Ho-Oh' → 'hooh'. */
 export const spriteKey = (name) => {
@@ -292,11 +292,11 @@ export const POKEMON_NATURES = ['Hardy','Lonely','Brave','Adamant','Naughty','Bo
 /** Devuelve cuatro movimientos de la learnset Gen 9, priorizando STAB, potencia y cobertura. */
 export function buildSpeciesMoveset(speciesName) {
   const species = dex.species.get(speciesName);
-  const nationalSpecies = nationalDex.species.get(speciesName);
+  const previousSpecies = previousDex.species.get(speciesName);
   if (!species.exists) throw new Error('No existe el Pokémon ' + speciesName + '.');
   const moveIds = new Set([
     ...dex.species.getMovePool(species.id),
-    ...(nationalSpecies.exists ? nationalDex.species.getMovePool(nationalSpecies.id) : []),
+    ...(previousSpecies.exists ? previousDex.species.getMovePool(previousSpecies.id) : []),
   ]);
   const allMoves = [...moveIds].map((id) => dex.moves.get(id)).filter((move) => move.exists && !['Unobtainable', 'LGPE'].includes(move.isNonstandard));
   const pool = allMoves.filter((move) => move.category !== 'Status' && move.basePower >= 30
@@ -328,9 +328,9 @@ export function buildSpeciesMoveset(speciesName) {
 
 /** Datos válidos para el editor persistente de la colección. */
 export function getPokemonEditorData(speciesName) {
-  const species = dex.species.get(speciesName), nationalSpecies = nationalDex.species.get(speciesName);
+  const species = dex.species.get(speciesName), previousSpecies = previousDex.species.get(speciesName);
   if (!species.exists) throw new Error('Pokémon no válido para configurar.');
-  const learnset = [...new Set([...(dex.species.getMovePool(species.id) || []), ...(nationalSpecies.exists ? nationalDex.species.getMovePool(nationalSpecies.id) : [])])];
+  const learnset = [...new Set([...(dex.species.getMovePool(species.id) || []), ...(previousSpecies.exists ? previousDex.species.getMovePool(previousSpecies.id) : [])])];
   const moves = learnset.map((id) => dex.moves.get(id)).filter((move) => move.exists && move.num > 0 && move.gen <= 9 && !['Unobtainable','LGPE'].includes(move.isNonstandard) && !move.isZ && !move.isMax).map((move) => ({ id: move.name, name: move.name, type: move.type, category: move.category })).sort((a, b) => a.name.localeCompare(b.name));
   return { species: species.name, baseStats: { ...species.baseStats }, moves, natures: [...POKEMON_NATURES] };
 }
