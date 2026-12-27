@@ -2,11 +2,11 @@ import { t, nm } from '../i18n/index.js';
 import { TRAINERS, trainerTeam } from '../data/trainers/index.js';
 import { LEVELS, decide } from '../ai/index.js';
 import { newPlayerTeam, generateRegionalGiftTeam, buildRegionalGiftTeam, REGIONAL_GENERATIONS } from '../game/team.js';
-import { describeTeam, createBattle, spriteKey, allSpriteKeys, allPokemonDex, moveVisual, prepareTeamStats } from '../engine/index.js';
+import { describeTeam, createBattle, spriteKey, allSpriteKeys, allPokemonDex, moveVisual, prepareTeamStats, getPokemonEditorData } from '../engine/index.js';
 import { BASE, idOf } from '../services/sprites.js';
 import { translate } from '../engine/log.js';
 import { saveResult, loadResults } from '../game/storage.js';
-import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave, importSave as importPlayerSave, deleteSave as deletePlayerSave, validateSave, getSaveSummary, getDifficultyProgress, abandonRegionalTournament, purchasePokemon, purchaseHeldItem, purchaseTrainerSkin, equipHeldItem, creditPB, recordBattleResult, syncAchievementRewards } from '../game/account.js';
+import { loadSave, saveProfile as persistProfile, exportSave as exportPlayerSave, importSave as importPlayerSave, deleteSave as deletePlayerSave, validateSave, getSaveSummary, getDifficultyProgress, abandonRegionalTournament, purchasePokemon, purchaseHeldItem, purchaseTrainerSkin, equipHeldItem, updatePokemonConfiguration, creditPB, recordBattleResult, syncAchievementRewards } from '../game/account.js';
 import { getDailyChallenge, millisecondsUntilMadridReset } from '../game/daily.js';
 import { STANDARD_BATTLE_WIN_PB, DAILY_CHALLENGE_WIN_PB } from '../game/rewards.js';
 import { getAchievementStates } from '../game/achievements.js';
@@ -27,7 +27,7 @@ const TC = { Normal: '#a8a77a', Fire: '#ee8130', Water: '#6390f0', Electric: '#d
 const TES = { Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Electric: 'Eléctrico', Grass: 'Planta', Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador', Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón', Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada' };
 const STN = { atk: 'Ataque', def: 'Defensa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocidad', accuracy: 'Precisión', evasion: 'Evasión' };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const S = { route: 'home', profileTab: 'general', selectedAchievement: null, tournamentMode: false, tournamentStage: 0, tournamentRegion: 'kanto', dailyMode: false, dailyDate: null, profile: null, profileName: '', avatarSelection: null, pendingImport: null, showDeleteSave: false, dexSearch: '', shopSearch: '', collectionSearch: '', shopGeneration: 'all', shopFilter: 'all', shopPage: 0, shopTab: 'pokemon', shopSkinSearch: '', shopItemSearch: '', shopItemCategory: 'all', shopItemPage: 0, shopMessage: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, selectedRegionalTeam: null, selectedRegionalSlot: null, regionalTeamMessage: '', showTournamentDifficulty: false, selectedTournamentDifficulty: null, regionalRosterEditing: false, regionalRosterDraft: null, showAbandonTournament: false, showExitBattle: false, tournamentLevel: 3, trainer: null, level: 1, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
+const S = { route: 'home', profileTab: 'general', selectedAchievement: null, tournamentMode: false, tournamentStage: 0, tournamentRegion: 'kanto', dailyMode: false, dailyDate: null, profile: null, profileName: '', avatarSelection: null, pendingImport: null, showDeleteSave: false, dexSearch: '', shopSearch: '', collectionSearch: '', editingPokemonId: null, shopGeneration: 'all', shopFilter: 'all', shopPage: 0, shopTab: 'pokemon', shopSkinSearch: '', shopItemSearch: '', shopItemCategory: 'all', shopItemPage: 0, shopMessage: '', practiceSearch: '', practice: false, practiceMove: '', teamSelection: null, selectedRegionalTeam: null, selectedRegionalSlot: null, regionalTeamMessage: '', showTournamentDifficulty: false, selectedTournamentDifficulty: null, regionalRosterEditing: false, regionalRosterDraft: null, showAbandonTournament: false, showExitBattle: false, tournamentLevel: 3, trainer: null, level: 1, team: null, foeTeam: null, battle: null, log: [], result: null, peek: null, inspect: null, foeMovesUsed: {}, ashBond: { me: null, foe: null }, anim: null, fainting: null, play: null, cfg: loadSettings(), showCfg: false, animationCatalog: [], stopAnimationAudio: null, stopAnimationVisual: null, renderedAnimationKey: null, activeMoveAnimation: null, battleAudio: createBattleAudio({ baseUrl: import.meta.env.BASE_URL }) };
 const toID = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const POKEMON_CRY_NUMBERS = new Map(allPokemonDex().map((p) => [toID(p.name), p.num]));
 const cryNumber = (species) => POKEMON_CRY_NUMBERS.get(toID(species)) || POKEMON_CRY_NUMBERS.get(toID(String(species).split('-')[0])) || 0;
@@ -152,8 +152,32 @@ const heldEquipmentPanel = (save) => {
     (!unlocked.length ? '<p class="held-empty">Todavía no has desbloqueado objetos. <button class="lnk" data-act="itemsShop">Visita la tienda de objetos →</button></p>' : '') + '</section>';
 };
 const attachCollectionItems = (team) => {
-  const owned = new Map(loadSave().collection.pokemon.filter((entry) => entry.heldItem).map((entry) => [toID(entry.id), entry.heldItem]));
-  return team.map((pokemon) => ({ ...pokemon, item: owned.get(toID(pokemon.species)) || pokemon.item || '' }));
+  const owned = new Map(loadSave().collection.pokemon.map((entry) => [toID(entry.id), entry]));
+  return team.map((pokemon) => {
+    const entry = owned.get(toID(pokemon.species)), config = entry?.pokemonConfig;
+    return {
+      ...pokemon,
+      item: entry?.heldItem || pokemon.item || '',
+      ...(config ? { moves: [...config.moves], nature: config.nature, ivs: { ...config.ivs }, evs: { ...config.evs } } : {}),
+    };
+  });
+};
+const pokemonEditorPanel = (pokemon) => {
+  if (!pokemon) return '';
+  const data = getPokemonEditorData(pokemon.id);
+  const config = pokemon.pokemonConfig || {
+    moves: data.moves.slice(0, 4).map((move) => move.name),
+    nature: 'Serious',
+    ivs: { hp:31, atk:31, def:31, spa:31, spd:31, spe:31 },
+    evs: { hp:0, atk:0, def:0, spa:0, spd:0, spe:0 },
+  };
+  const stats = [['hp','PS'],['atk','Ataque'],['def','Defensa'],['spa','At. Esp.'],['spd','Def. Esp.'],['spe','Velocidad']];
+  const moveOptions = (selected) => data.moves.map((move) => '<option value="'+esc(move.name)+'"'+(move.name===selected?' selected':'')+'>'+esc(nm('moves',move.name)||move.name)+' · '+esc(TES[move.type]||move.type)+' · '+esc(move.category)+'</option>').join('');
+  return '<section class="pokemon-editor card"><div class="profile-section-intro"><div><span class="regional-kicker">PREPARACIÓN DEL EQUIPO</span><h2>Configurar '+esc(nm('species',pokemon.id)||pokemon.id)+'</h2><p>Los cambios se guardan en tu colección y se aplican al elegirlo en el Torneo Regional.</p></div><button class="btn sec" data-act="pokemonEditorCancel">Cerrar</button></div>'+
+    '<div class="pokemon-editor-moves"><h3>Movimientos</h3>'+[0,1,2,3].map((index)=>'<label>Movimiento '+(index+1)+'<select id="pokemon-config-move-'+index+'">'+moveOptions(config.moves[index])+'</select></label>').join('')+'</div>'+
+    '<label class="pokemon-editor-nature">Naturaleza<select id="pokemon-config-nature">'+data.natures.map((nature)=>'<option value="'+nature+'"'+(nature===config.nature?' selected':'')+'>'+nature+'</option>').join('')+'</select></label>'+
+    '<div class="pokemon-editor-stats"><section><h3>IVs <small>0–31</small></h3>'+stats.map(([key,label])=>'<label>'+label+'<input type="number" min="0" max="31" step="1" id="pokemon-config-iv-'+key+'" value="'+config.ivs[key]+'"></label>').join('')+'</section><section><h3>EVs <small>0–252 · máximo 510</small></h3>'+stats.map(([key,label])=>'<label>'+label+'<input type="number" min="0" max="252" step="1" id="pokemon-config-ev-'+key+'" value="'+config.evs[key]+'"></label>').join('')+'</section></div>'+
+    '<p class="pokemon-editor-message" role="status">'+esc(S.pokemonEditorMessage||'')+'</p><div class="pokemon-editor-actions"><button class="btn" data-act="pokemonEditorSave">Guardar configuración</button><button class="btn sec" data-act="pokemonEditorCancel">Cancelar</button></div></section>';
 };
 
 const VIEWS = {
@@ -355,14 +379,14 @@ const VIEWS = {
   collection: () => {
     const save = loadSave();
     const catalog = new Map(getShopCatalog().map((item) => [toID(item.id), item]));
-    const query = toID(S.collectionSearch);
+    const query = toID(S.collectionSearch);\n    const editingPokemon = save.collection.pokemon.find((entry) => toID(entry.id) === toID(S.editingPokemonId));
     const owned = save.collection.pokemon.map((entry) => {
       const item = catalog.get(toID(entry.id));
       return item ? { ...item, acquiredAt: entry.acquiredAt, source: entry.source } : { id: entry.id, name: entry.id, types: [], generation: 0, regionName: 'Colección', acquiredAt: entry.acquiredAt, source: entry.source };
     }).filter((item) => !query || toID(item.name + ' ' + item.regionName + ' ' + item.types.join(' ')).includes(query));
-    return `<section class="shop-heading"><div><span class="regional-kicker">TUS COMPAÑEROS</span><h1>📦 Mi colección</h1><p>Todos los Pokémon que has conseguido quedan guardados en tu partida.</p></div><div class="shop-balance"><small>POKÉMON</small><b>${save.collection.pokemon.length}</b></div></section>
+    return `${pokemonEditorPanel(editingPokemon)}<section class="shop-heading"><div><span class="regional-kicker">TUS COMPAÑEROS</span><h1>📦 Mi colección</h1><p>Todos los Pokémon que has conseguido quedan guardados en tu partida.</p></div><div class="shop-balance"><small>POKÉMON</small><b>${save.collection.pokemon.length}</b></div></section>
     <div class="collection-toolbar"><input id="collection-filter" class="dex-filter" type="search" placeholder="Buscar en tu colección…" value="${esc(S.collectionSearch)}" autocomplete="off"><button class="btn sec" data-act="go:shop">Ir a la tienda</button></div>
-    ${owned.length ? `<div class="shop-grid collection-grid">${owned.map((item) => `<article class="shop-card is-owned"><div class="shop-card-top"><span>${item.generation ? `GEN ${item.generation}` : 'POKÉMON'}</span><b class="collection-owned">✓ ADQUIRIDO</b></div><div class="shop-mon">${pk(item.name, item.types, 'minis')}</div><h3>${esc(nm('species', item.name) || item.name)}</h3><small class="shop-species-name">${esc(item.name)}</small><div class="shop-types">${tags(item.types)}</div><div class="shop-region">${esc(item.regionName)}</div></article>`).join('')}</div>` : `<div class="collection-empty card"><span>📦</span><h2>Tu colección está vacía</h2><p>Cuando compres Pokémon en la tienda, aparecerán aquí y permanecerán guardados en tu partida.</p><button class="btn" data-act="go:shop">Explorar la tienda</button></div>`}
+    ${owned.length ? `<div class="shop-grid collection-grid">${owned.map((item) => `<article class="shop-card is-owned"><div class="shop-card-top"><span>${item.generation ? `GEN ${item.generation}` : 'POKÉMON'}</span><b class="collection-owned">✓ ADQUIRIDO</b></div><div class="shop-mon">${pk(item.name, item.types, 'minis')}</div><h3>${esc(nm('species', item.name) || item.name)}</h3><small class="shop-species-name">${esc(item.name)}</small><div class="shop-types">${tags(item.types)}</div><div class="shop-region">${esc(item.regionName)}</div><button class="btn sec pokemon-configure" data-act="pokemonEditorOpen:${encodeURIComponent(item.id)}">⚙️ Configurar</button></article>`).join('')}</div>` : `<div class="collection-empty card"><span>📦</span><h2>Tu colección está vacía</h2><p>Cuando compres Pokémon en la tienda, aparecerán aquí y permanecerán guardados en tu partida.</p><button class="btn" data-act="go:shop">Explorar la tienda</button></div>`}
     <p class="shop-count">Mostrando ${owned.length} Pokémon de ${save.collection.pokemon.length} en tu colección.</p>` + heldEquipmentPanel(save);
   },
   dex: () => {
@@ -723,6 +747,25 @@ const ACTIONS = {
   deleteSaveConfirm: () => { try { deletePlayerSave(); S.showDeleteSave = false; S.profile = null; S.profileName = ''; S.avatarSelection = null; S.pendingImport = null; S.importError = ''; S.profileError = ''; go('profile'); } catch (error) { S.importError = error.message; S.showDeleteSave = false; render(); } },
   confirmImport: () => { try { importPlayerSave(S.pendingImport.json); S.profile = loadSave().profile; S.profileName = S.profile.username; S.avatarSelection = S.profile.avatarId; S.pendingImport = null; S.importError = ''; go('home'); } catch (error) { S.importError = error.message; render(); } },
   cancelImport: () => { S.pendingImport = null; S.importError = ''; render(); },
+  pokemonEditorOpen: (encodedId) => { const id = decodeURIComponent(encodedId); if (!loadSave().collection.pokemon.some((entry) => toID(entry.id) === toID(id))) return; S.editingPokemonId = id; S.pokemonEditorMessage = ''; go('collection'); },
+  pokemonEditorCancel: () => { S.editingPokemonId = null; S.pokemonEditorMessage = ''; render(); },
+  pokemonEditorSave: () => {
+    try {
+      const id = S.editingPokemonId;
+      if (!id) throw new Error('Selecciona un Pokémon de tu colección.');
+      const statKeys = ['hp','atk','def','spa','spd','spe'];
+      const moves = [0,1,2,3].map((index) => root.querySelector('#pokemon-config-move-'+index)?.value || '');
+      const ivs = {}, evs = {};
+      for (const key of statKeys) {
+        ivs[key] = Number(root.querySelector('#pokemon-config-iv-'+key)?.value);
+        evs[key] = Number(root.querySelector('#pokemon-config-ev-'+key)?.value);
+      }
+      updatePokemonConfiguration(id, { moves, nature: root.querySelector('#pokemon-config-nature')?.value, ivs, evs });
+      S.pokemonEditorMessage = 'Configuración guardada correctamente.';
+      S.editingPokemonId = null;
+    } catch (error) { S.pokemonEditorMessage = error.message || 'No se pudo guardar la configuración.'; }
+    render();
+  },
   itemsShop: () => { S.shopTab = 'items'; go('shop'); },
   shopTab: (tab) => { S.shopTab = ['items','skins'].includes(tab) ? tab : 'pokemon'; S.shopMessage = ''; render(); },
   shopItemCategory: (category) => { S.shopItemCategory = ['all','mega','berries','competitive','other'].includes(category) ? category : 'all'; S.shopItemPage = 0; render(); },
