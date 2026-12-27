@@ -946,7 +946,7 @@ const ACTIONS = {
       setRegionalTournamentTeam(regionId, S.selectedRegionalTeam);
       S.regionalGiftNotice = false;
       S.team = attachCollectionItems(buildRegionalGiftTeam(S.selectedRegionalTeam, S.level, regionId));
-      S.foeTeam = trainerTeam(S.trainer, S.level);
+      S.foeTeam = regionalTrainerTeam(S.trainer, S.level, regionId);
       S.teamSelection = null; S.regionalTeamMessage = '';
       go('regionalTournament');
     } catch (error) { S.regionalTeamMessage = error.message || 'No se pudo guardar el equipo.'; render(); }
@@ -963,7 +963,7 @@ const ACTIONS = {
     S.tournamentStage = 0; S.trainer = stages[0]?.trainer;
     S.level = S.tournamentLevel || 3;
     S.team = attachCollectionItems(buildRegionalGiftTeam(S.selectedRegionalTeam, S.level, regionId));
-    S.foeTeam = trainerTeam(S.trainer, S.level);
+    S.foeTeam = regionalTrainerTeam(S.trainer, S.level, regionId);
     go('setup');
   },
   practice: () => { S.practice = false; S.practiceSearch = ''; go('practice'); },
@@ -983,7 +983,7 @@ const ACTIONS = {
     act('move 1');
   },
   choosePractice: () => go('practice'),
-  pick: (id) => { S.tournamentMode = false; S.dailyMode = false; S.dailyDate = null; S.trainer = TRAINERS.find((x) => x.id === id); S.team = attachCollectionItems(newPlayerTeam(S.level)); S.foeTeam = trainerTeam(S.trainer, S.level); S.teamSelection = null; go('setup'); },
+  pick: (id) => { S.tournamentMode = false; S.dailyMode = false; S.dailyDate = null; S.trainer = TRAINERS.find((x) => x.id === id); S.team = attachCollectionItems(newPlayerTeam(S.level)); S.foeTeam = regionalTrainerTeam(S.trainer, S.level, regionId); S.teamSelection = null; go('setup'); },
   daily: () => { const challenge = getDailyChallenge(); S.tournamentMode = false; S.dailyMode = true; S.dailyDate = challenge.dateKey; S.level = 3; S.trainer = challenge.trainer; S.team = newPlayerTeam(3, challenge.teamSeed); S.foeTeam = trainerTeam(S.trainer, 3); S.teamSelection = null; go('setup'); },
   lvl: (n) => { if (S.dailyMode) return; if (+n === 4 && !getDifficultyProgress().infernalUnlocked) return; S.level = +n; S.team = prepareTeamStats(S.team, S.level, true); S.foeTeam = trainerTeam(S.trainer, S.level, S.foeTeam); S.teamSelection = null; render(); }, reroll: () => { if (S.dailyMode || S.tournamentMode) return; S.team = attachCollectionItems(newPlayerTeam(S.level)); S.teamSelection = null; render(); },
   start: () => {
@@ -999,7 +999,7 @@ const ACTIONS = {
   forfeit: () => finish(false), skip, cfg: () => { S.showCfg = !S.showCfg; render(); },
   speed: (n) => { S.cfg.speed = +n; saveSettings(S.cfg); render(); }, theme: (k) => { S.cfg.theme = k; saveSettings(S.cfg); applyTheme(k); render(); },
   result: () => { const s = S.battle.state(); finish(s.winner !== S.trainer.nombre); },
-  again: () => { if (S.tournamentMode) { ACTIONS.tournamentRetry(); return; } if (S.dailyMode) { const challenge = getDailyChallenge(); if (challenge.dateKey !== S.dailyDate) { ACTIONS.daily(); return; } S.team = newPlayerTeam(3, challenge.teamSeed); S.foeTeam = trainerTeam(challenge.trainer, 3); S.trainer = challenge.trainer; S.level = 3; S.teamSelection = null; go('setup'); return; } S.team = attachCollectionItems(newPlayerTeam(S.level)); S.foeTeam = trainerTeam(S.trainer, S.level); S.teamSelection = null; go('setup'); },
+  again: () => { if (S.tournamentMode) { ACTIONS.tournamentRetry(); return; } if (S.dailyMode) { const challenge = getDailyChallenge(); if (challenge.dateKey !== S.dailyDate) { ACTIONS.daily(); return; } S.team = newPlayerTeam(3, challenge.teamSeed); S.foeTeam = trainerTeam(challenge.trainer, 3); S.trainer = challenge.trainer; S.level = 3; S.teamSelection = null; go('setup'); return; } S.team = attachCollectionItems(newPlayerTeam(S.level)); S.foeTeam = regionalTrainerTeam(S.trainer, S.level, regionId); S.teamSelection = null; go('setup'); },
 };
 function finish(win) {
   const s = S.battle.state();
