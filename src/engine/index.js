@@ -289,11 +289,49 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
 const MOVE_FX_COLORS = { Normal: '#d8d2bd', Fire: '#ff7138', Water: '#48b9ff', Electric: '#ffe34d', Grass: '#68d66b', Ice: '#9af4f1', Fighting: '#f05b50', Poison: '#c36be8', Ground: '#d9a34a', Flying: '#a9c5ff', Psychic: '#ff78b7', Bug: '#b7c943', Rock: '#c4ae72', Ghost: '#9a82df', Dragon: '#8b75ff', Dark: '#8b8290', Steel: '#b8c6d8', Fairy: '#ff9fd0' };
 export const POKEMON_NATURES = ['Hardy','Lonely','Brave','Adamant','Naughty','Bold','Docile','Relaxed','Impish','Lax','Timid','Hasty','Serious','Jolly','Naive','Modest','Mild','Quiet','Bashful','Rash','Calm','Gentle','Sassy','Careful','Quirky'];
 /** Datos válidos para el editor persistente de la colección. */
-export function getPokemonEditorData(speciesName) {
+/** Devuelve cuatro movimientos de la learnset Gen 9, priorizando STAB, potencia y cobertura. */
+export function buildSpeciesMoveset(speciesName) {
   const species = dex.species.get(speciesName);
+  const nationalSpecies = nationalDex.species.get(speciesName);
+  if (!species.exists) throw new Error('No existe el Pokémon ' + speciesName + '.');
+  const moveIds = new Set([
+    ...dex.species.getMovePool(species.id),
+    ...(nationalSpecies.exists ? nationalDex.species.getMovePool(nationalSpecies.id) : []),
+  ]);
+  const allMoves = [...moveIds].map((id) => dex.moves.get(id)).filter((move) => move.exists && !['Unobtainable', 'LGPE'].includes(move.isNonstandard));
+  const pool = allMoves.filter((move) => move.category !== 'Status' && move.basePower >= 30
+    && (move.accuracy === true || move.accuracy >= 75));
+  const stats = species.baseStats || {};
+  const bestAttack = Math.max(stats.atk || 0, stats.spa || 0, 1);
+  const selected = [], remaining = [...pool];
+  while (selected.length < 4 && remaining.length) {
+    remaining.sort((a, b) => {
+      const score = (move) => {
+        const offense = move.category === 'Physical' ? (stats.atk || 0) : (stats.spa || 0);
+        const accuracy = move.accuracy === true ? 1 : move.accuracy / 100;
+        const stab = species.types.includes(move.type) ? 1.5 : 1;
+        const repeatedType = selected.some((picked) => picked.type === move.type) ? 0.72 : 1;
+        const repeatedCategory = selected.some((picked) => picked.category === move.category) ? 0.96 : 1;
+        return move.basePower * stab * accuracy * (offense / bestAttack) * repeatedType * repeatedCategory + (move.priority || 0) * 8;
+      };
+      return score(b) - score(a);
+    });
+    selected.push(remaining.shift());
+  }
+  if (selected.length < 4) {
+    const statusMoves = allMoves.filter((move) => move.category === 'Status').sort((a, b) => (b.basePower || 0) - (a.basePower || 0));
+    for (const move of statusMoves) { if (selected.length === 4) break; selected.push(move); }
+  }
+  if (selected.length < 4) throw new Error('No se han podido encontrar cuatro movimientos legales para ' + speciesName + '.');
+  return selected.map((move) => move.name);
+}
+
+/** Datos válidos para el editor persistente de la colección. */
+export function getPokemonEditorData(speciesName) {
+  const species = dex.species.get(speciesName), nationalSpecies = nationalDex.species.get(speciesName);
   if (!species.exists) throw new Error('Pokémon no válido para configurar.');
-  const learnset = [...new Set([...(dex.species.getMovePool(species.id) || []), ...(nationalDex.species.getMovePool(species.id) || [])])];
-  const moves = learnset.map((id) => dex.moves.get(id)).filter((move) => move.exists && move.num > 0 && move.gen <= 9 && (!move.isNonstandard || move.isNonstandard === 'Past') && !move.isZ && !move.isMax).map((move) => ({ id: move.name, name: move.name, type: move.type, category: move.category })).sort((a, b) => a.name.localeCompare(b.name));
+  const learnset = [...new Set([...(dex.species.getMovePool(species.id) || []), ...(nationalSpecies.exists ? nationalDex.species.getMovePool(nationalSpecies.id) : [])])];
+  const moves = learnset.map((id) => dex.moves.get(id)).filter((move) => move.exists && move.num > 0 && move.gen <= 9 && !['Unobtainable','LGPE'].includes(move.isNonstandard) && !move.isZ && !move.isMax).map((move) => ({ id: move.name, name: move.name, type: move.type, category: move.category })).sort((a, b) => a.name.localeCompare(b.name));
   return { species: species.name, baseStats: { ...species.baseStats }, moves, natures: [...POKEMON_NATURES] };
 }
 
