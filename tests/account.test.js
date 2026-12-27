@@ -33,6 +33,22 @@ describe('partida local y perfil', () => {
     expect(loadSave().collection.pokemon.filter((pokemon) => pokemon.source === 'regional-tournament:kanto')).toHaveLength(6);
     expect(() => grantRegionalTournamentTeam('johto', team)).toThrow(/no pertenece/i);
   });
+  it('acepta evoluciones posteriores y formas regionales cuya línea original pertenece a Kanto', () => {
+    saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+    const team = ['Steelix','Scizor','Kingdra','Rhyperior','Marowak-Alola','Arcanine-Hisui'];
+    expect(grantRegionalTournamentTeam('kanto', team).team).toEqual(team);
+    expect(() => grantRegionalTournamentTeam('johto', team)).toThrow(/no pertenece/i);
+  });
+
+  it('permite formas regionales de líneas de Johto y rechaza líneas de otras generaciones', () => {
+    saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+    const team = ['Corsola-Galar','Typhlosion-Hisui','Overqwil','Espeon','Ampharos','Skarmory'];
+    team.forEach((id) => addPokemonToCollection(id, 'shop'));
+    expect(setRegionalTournamentTeam('johto', team).team).toEqual(team);
+    addPokemonToCollection('Mr. Mime-Galar', 'shop');
+    expect(() => setRegionalTournamentTeam('johto', ['Mr. Mime-Galar', ...team.slice(1)])).toThrow(/pertenecer a la región/i);
+  });
+
   it('permite mezclar los Pokémon regalados con Pokémon propios de la región y bloquea otras regiones', () => {
     saveProfile({ username: 'Entrenador', avatarId: 'azul' });
     const gifted = ['Venusaur', 'Charizard', 'Blastoise', 'Nidoking', 'Gengar', 'Dragonite'];
