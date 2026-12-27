@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { KANTO_LEAGUE_STAGES, REGIONAL_LEAGUES } from '../src/game/regional-tournaments.js';
 import { trainerTeam } from '../src/data/trainers/index.js';
 import { newPlayerTeam, generateRegionalGiftTeam, buildRegionalGiftTeam, REGIONAL_GENERATIONS } from '../src/game/team.js';
-import { createBattle, allPokemonDex } from '../src/engine/index.js';
+import { createBattle, allPokemonDex, checkSets } from '../src/engine/index.js';
 import { getShopCatalog } from '../src/game/shop.js';
 
 describe('Desafío regional de Kanto', () => {
@@ -69,6 +69,10 @@ describe('Equipos de regalo regionales', () => {
         expect(dex.get(name)?.nfe, regionId + ' · ' + name).toBe(false);
       }
       expect(buildRegionalGiftTeam(names, 2, regionId)).toHaveLength(6);
+      const giftSets = buildRegionalGiftTeam(names, 2, regionId);
+      expect(giftSets.every((pokemon) => pokemon.moves.length === 4)).toBe(true);
+      expect(checkSets(giftSets)).toEqual([]);
+      expect(giftSets.every((pokemon) => !['Tackle|Protect|Rest|Facade','Tackle|Facade|Protect|Rest'].includes(pokemon.moves.join('|')))).toBe(true);
     }
   });
 
