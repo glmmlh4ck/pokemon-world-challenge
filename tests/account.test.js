@@ -21,6 +21,7 @@ describe('partida local y perfil', () => {
     expect(() => updatePokemonConfiguration('Pikachu', { ...config, evs: { ...config.evs, hp: 10 } })).toThrow(/510/i);
     expect(() => updatePokemonConfiguration('Pikachu', { ...config, ivs: { ...config.ivs, hp: 32 } })).toThrow(/IVs/i);
     expect(() => updatePokemonConfiguration('Pikachu', { ...config, moves: ['Thunderbolt','Thunderbolt','Quick Attack','Protect'] })).toThrow(/cuatro movimientos/i);
+    expect(() => updatePokemonConfiguration('Pikachu', { ...config, moves: ['Geomancy','Volt Switch','Quick Attack','Protect'] })).toThrow(/cuatro movimientos/i);
   });
 
   it('abandona una liga reiniciando el avance sin perder dificultad ni victorias anteriores', () => {
