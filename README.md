@@ -13,4 +13,6 @@ Colócalos en `public/sprites/` (cada subcarpeta tiene un `LEEME.txt` con los no
 `jugar.html` debe quedarse en la raíz del proyecto, junto a la carpeta `public`. Para ver cuántos sprites detecta: pie de página → **Comprobar sprites**.
 
 ## Documentación
-`ARCHITECTURE.md` (arquitectura y decisiones) y `docs/AUDITORIA.md` (auditoría del repositorio original).
+- `docs/REGLAS_OFICIALES.md`: reglas oficiales del juego aprobadas por el propietario.
+- `ARCHITECTURE.md`: arquitectura y registro técnico de decisiones.
+- `docs/AUDITORIA.md`: auditoría del repositorio original.
