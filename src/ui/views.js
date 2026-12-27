@@ -162,6 +162,7 @@ const attachCollectionItems = (team) => {
     };
   });
 };
+const regionalTrainerTeam = (trainer, difficulty, regionId = S.tournamentRegion || 'kanto') => trainer ? trainerTeam({ ...trainer, id: `${trainer.id}-${regionId}` }, difficulty) : [];
 const pokemonEditorPanel = (pokemon) => {
   if (!pokemon) return '';
   const data = getPokemonEditorData(pokemon.id);
@@ -261,7 +262,7 @@ const VIEWS = {
     const finalTrainer = stages[stages.length - 1]?.trainer;
     const selectedTeam = progress.selectedTeam?.length === 6 ? progress.selectedTeam : progress.giftedTeam;
     const tournamentTeam = selectedTeam?.length === 6 ? attachCollectionItems(buildRegionalGiftTeam(selectedTeam, progress.difficulty || 3, regionId)) : [];
-    const opponentTeam = stageTrainer ? trainerTeam(stageTrainer, progress.difficulty || 3) : [];
+    const opponentTeam = stageTrainer ? regionalTrainerTeam(stageTrainer, progress.difficulty || 3, regionId) : [];
     return `<section class="regional-heading">
       <button class="regional-back" data-act="go:regional" aria-label="Volver a torneos regionales">← <span>Torneos</span></button>
       <div class="regional-heading-title"><span class="regional-kicker">REGIÓN DE ${region.name.toUpperCase()} · DESAFÍO REGIONAL</span><h1>🏆 Desafío de ${region.name}</h1><p>Supera todos los combates de la región y conquista su título de campeón.</p></div>
@@ -840,7 +841,7 @@ const ACTIONS = {
     S.trainer = stages[progress.currentStage]?.trainer || stages[stages.length - 1]?.trainer;
     S.selectedRegionalTeam = [...(progress.selectedTeam?.length === 6 ? progress.selectedTeam : progress.giftedTeam)];
     S.team = attachCollectionItems(buildRegionalGiftTeam(S.selectedRegionalTeam, S.level, regionId));
-    S.foeTeam = S.trainer ? trainerTeam(S.trainer, S.level) : [];
+    S.foeTeam = regionalTrainerTeam(S.trainer, S.level, regionId);
     S.teamSelection = null;
     S.selectedTournamentDifficulty = null;
     S.selectedRegionalTeam = [...(progress.selectedTeam?.length === 6 ? progress.selectedTeam : progress.giftedTeam)];
@@ -851,7 +852,7 @@ const ACTIONS = {
       S.trainer = stages[progress.currentStage]?.trainer;
       if (!S.trainer) return;
       S.team = attachCollectionItems(buildRegionalGiftTeam(S.selectedRegionalTeam, S.level, regionId));
-      S.foeTeam = trainerTeam(S.trainer, S.level);
+      S.foeTeam = regionalTrainerTeam(S.trainer, S.level, regionId);
       S.teamSelection = null;
       go('setup');
     } else go('regionalTournament');
@@ -887,7 +888,7 @@ const ACTIONS = {
     if (!selected || selected.length !== 6) { S.regionalTeamMessage = 'Primero debes elegir tus seis Pokémon.'; go('regionalTournament'); return; }
     S.selectedRegionalTeam = [...selected];
     S.team = attachCollectionItems(buildRegionalGiftTeam(S.selectedRegionalTeam, S.level, regionId));
-    S.foeTeam = trainerTeam(stage.trainer, S.level); S.teamSelection = null;
+    S.foeTeam = regionalTrainerTeam(stage.trainer, S.level, regionId); S.teamSelection = null;
     ACTIONS.start();
   },
   regionalRosterOpen: () => {
