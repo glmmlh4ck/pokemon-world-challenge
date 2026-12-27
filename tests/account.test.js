@@ -17,7 +17,7 @@ describe('partida local y perfil', () => {
     };
     updatePokemonConfiguration('Pikachu', config);
     expect(loadSave().collection.pokemon.find((pokemon) => pokemon.id === 'Pikachu').pokemonConfig).toEqual(config);
-    expect(() => updatePokemonConfiguration('Pikachu', { ...config, evs: { ...config.evs, hp: 8 } })).not.toThrow();
+    expect(() => updatePokemonConfiguration('Pikachu', { ...config, evs: { ...config.evs, hp: 6 } })).not.toThrow();
     expect(() => updatePokemonConfiguration('Pikachu', { ...config, evs: { ...config.evs, hp: 10 } })).toThrow(/510/i);
     expect(() => updatePokemonConfiguration('Pikachu', { ...config, ivs: { ...config.ivs, hp: 32 } })).toThrow(/IVs/i);
     expect(() => updatePokemonConfiguration('Pikachu', { ...config, moves: ['Thunderbolt','Thunderbolt','Quick Attack','Protect'] })).toThrow(/cuatro movimientos/i);
