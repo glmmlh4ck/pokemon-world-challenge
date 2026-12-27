@@ -21,9 +21,14 @@ export const REGIONAL_GENERATIONS = Object.freeze({
 export function generateRegionalGiftTeam(regionId, random = Math.random) {
   const generation = REGIONAL_GENERATIONS[regionId];
   if (!generation) throw new Error('Región no válida para generar el equipo de regalo.');
-  const pool = allPokemonDex().filter((pokemon) =>
-    pokemon.gen === generation && !pokemon.nfe && !pokemon.forme && pokemon.name === pokemon.baseSpecies,
+  const eligible = getShopCatalog().filter((pokemon) =>
+    pokemon.regionGeneration === generation && !pokemon.nfe
+      && (!pokemon.forme || /^(?:alola|galar|hisui|paldea)(?:-|$)/i.test(pokemon.forme)),
   );
+  // No se repiten dos formas de una misma especie base en el equipo de regalo.
+  const families = new Map();
+  for (const pokemon of eligible) if (!families.has(pokemon.baseSpecies)) families.set(pokemon.baseSpecies, pokemon);
+  const pool = [...families.values()];
   if (pool.length < 6) throw new Error('No hay suficientes Pokémon válidos para esta región.');
   const shuffled = [...pool];
   for (let i = shuffled.length - 1; i > 0; i--) {
