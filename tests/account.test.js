@@ -42,7 +42,7 @@ describe('partida local y perfil', () => {
 
   it('permite formas regionales de líneas de Johto y rechaza líneas de otras generaciones', () => {
     saveProfile({ username: 'Entrenador', avatarId: 'azul' });
-    const team = ['Corsola-Galar','Typhlosion-Hisui','Overqwil','Espeon','Ampharos','Skarmory'];
+    const team = ['Corsola-Galar','Typhlosion-Hisui','Overqwil','Houndoom','Ampharos','Skarmory'];
     team.forEach((id) => addPokemonToCollection(id, 'shop'));
     expect(setRegionalTournamentTeam('johto', team).team).toEqual(team);
     addPokemonToCollection('Mr. Mime-Galar', 'shop');
