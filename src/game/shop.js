@@ -50,10 +50,27 @@ export function priceForPokemon(pokemon) {
 
 export function getShopCatalog() {
   const dex = allPokemonDex();
-  const baseGeneration = new Map(dex.filter((pokemon) => pokemon.name === pokemon.baseSpecies).map((pokemon) => [pokemon.name, Number(pokemon.gen) || 9]));
+  const speciesByName = new Map(dex.map((pokemon) => [pokemon.name, pokemon]));
+  const originalGeneration = (pokemon) => {
+    // Recorre la cadena de preevoluciones. La generación válida es la más antigua
+    // de la cadena: así una evolución añadida después hereda la región de su línea,
+    // pero una preevolución añadida más tarde no cambia la generación de la especie.
+    let current = speciesByName.get(pokemon.baseSpecies) || pokemon;
+    let generation = Number(pokemon.gen) || 9;
+    const visited = new Set();
+    while (current) {
+      generation = Math.min(generation, Number(current.gen) || generation);
+      if (!current.prevo || visited.has(current.name)) break;
+      visited.add(current.name);
+      const previous = speciesByName.get(current.prevo);
+      if (!previous) break;
+      current = speciesByName.get(previous.baseSpecies) || previous;
+    }
+    return generation;
+  };
   return dex.filter(isShopEligiblePokemon).map((pokemon) => {
     const generation = Number(pokemon.gen) || 9;
-    const regionGeneration = baseGeneration.get(pokemon.baseSpecies) || generation;
+    const regionGeneration = originalGeneration(pokemon);
     const region = REGION_BY_GENERATION[regionGeneration] || REGION_BY_GENERATION[9];
     const legendary = isLegendaryFamily(pokemon);
     return {
