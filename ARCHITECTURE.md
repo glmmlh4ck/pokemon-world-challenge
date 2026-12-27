@@ -210,7 +210,7 @@ Detalle en `AUDITORIA.md` §8.2 y Anexo A.
 | D-20 | El jugador elige un entrenador como avatar; podrá desbloquear más avatares/skins en la tienda. | **Aprobada** |
 | D-21 | Moneda persistente: PB (Puntos de Batalla), obtenidos por victorias y recompensas de modos. | **Aprobada** |
 | D-22 | Campaña regional secuencial: Kanto → Johto → Hoenn → Sinnoh → Teselia → Kalos → Alola → Galar → Paldea. Cada región se desbloquea al completar la anterior. | **Aprobada** |
-| D-23 | En una campaña regional, jugador y rivales solo pueden usar Pokémon cuya generación de debut corresponda a esa región. | **Aprobada** |
+| D-23 | En una campaña regional, jugador y rivales solo pueden usar Pokémon cuya **especie base original** pertenezca a la generación de esa región; se permiten evoluciones posteriores y formas regionales de esa misma línea. | **Aprobada (regla oficial; implementación en PR #63)** |
 | D-24 | La colección inicial y el acceso a Pokémon de campaña están limitados por progreso; no se entrega desde el inicio todo el catálogo regional. | **Aprobada** |
 | D-25 | Entre combates de campaña habrá una etapa de preparación con curación y uso/gestión de objetos y recompensas. | **Aprobada** |
 | D-26 | Tras completar todas las regiones se desbloquea el PWT. Antes de su cuadro principal habrá una fase clasificatoria. | **Aprobada** |
@@ -517,3 +517,48 @@ El perfil dispone de una vitrina de logros calculados a partir de la partida loc
 - Victorioso: Bronce (1), Plata (10), Oro (25), Platino (50), Diamante (100) y Maestro (250) victorias.
 
 Los resultados de combates finalizados se guardan en `history.battles` dentro de `pwc.save`, por lo que las victorias cuentan entre sesiones y se incluyen en exportaciones/importaciones. Los combates de práctica no cuentan. Los rangos son visuales y no otorgan PB.
+
+
+## 16 · Regla oficial de elegibilidad de Pokémon en torneos regionales (27/12/2026)
+
+<badge>Regla oficial aprobada por el propietario</badge>
+
+### 16.1 Principio
+
+En cada torneo regional, tanto el equipo del jugador como los equipos rivales solo pueden incluir Pokémon cuya **especie base original** pertenezca a la generación correspondiente a esa región.
+
+La generación se determina siguiendo la línea evolutiva hasta su especie base original. **No** se determina por la generación en la que apareció una evolución posterior ni por la generación en la que se introdujo una forma regional.
+
+### 16.2 Qué está permitido
+
+- Evoluciones añadidas en generaciones posteriores, siempre que evolucionen de una especie base de la generación del torneo.
+- Formas regionales de especies cuya especie base original pertenezca a esa generación.
+- Evoluciones de formas regionales, si la línea evolutiva original se remonta a una especie base de la generación del torneo.
+- Se aplica el mismo criterio a los equipos iniciales/regalados, Pokémon comprados, equipos seleccionados por el jugador y equipos de los entrenadores rivales.
+
+### 16.3 Ejemplos oficiales
+
+| Torneo | Permitidos | Motivo |
+|---|---|---|
+| Kanto (Gen 1) | Steelix, Scizor, Kingdra, Rhyperior | Onix, Scyther, Horsea y Rhyhorn son especies base de Gen 1. |
+| Kanto (Gen 1) | Marowak de Alola, Persian de Alola, Arcanine de Hisui, Tauros de Paldea | Marowak, Meowth, Growlithe y Tauros son especies base de Gen 1. |
+| Kanto (Gen 1) | Espeon, Umbreon, Sylveon | Eevee es una especie base de Gen 1. |
+| Johto (Gen 2) | Corsola de Galar, Typhlosion de Hisui, Overqwil | Corsola, Cyndaquil y Qwilfish son especies base de Gen 2. |
+
+### 16.4 Ejemplos excluidos
+
+- Kanto: Lucario, Garchomp y Zoroark no son válidos porque sus especies base son de generaciones posteriores.
+- Johto: Mr. Mime de Galar no es válido porque Mr. Mime es una especie base de Gen 1, no de Gen 2.
+- Una forma regional no cambia la generación de origen de su especie base.
+
+### 16.5 Aplicación técnica y prioridad
+
+Esta regla debe aplicarse de forma uniforme en toda vía que pueda introducir un Pokémon en un equipo regional: generación del equipo inicial, selección/cambio de equipo, compras/colección cuando se comprueba la elegibilidad, validación al guardar y validación inmediatamente antes de iniciar un combate. No basta con filtrar la interfaz.
+
+Si una regla, documento o implementación anterior contradice este apartado, prevalece esta regla oficial. El código de elegibilidad se implementó en [PR #63](https://github.com/glmmlh4ck/pokemon-world-challenge/pull/63); los tests de regresión de ese cambio cubren ejemplos válidos y excluidos de Kanto y Johto.
+
+### 16.6 Registro
+
+| Fecha | Cambio |
+|---|---|
+| 27/12/2026 | Aprobada por el propietario la regla de generación de la especie base original; sustituye el criterio anterior de generación de debut de la forma/evolución. |
