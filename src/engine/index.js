@@ -5,6 +5,7 @@ import { effectText } from './effects.js';
 Teams.setGeneratorFactory(TeamGenerators);
 export const FORMAT = 'gen9customgame';
 const dex = Dex.forGen(9);
+const nationalDex = Dex.mod('gen9nationaldex');
 const toID = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 /** Nombre de archivo de sprite (convención de Showdown): 'Aegislash-Blade' → 'aegislash-blade', 'Ho-Oh' → 'hooh'. */
 export const spriteKey = (name) => {
@@ -291,8 +292,8 @@ export const POKEMON_NATURES = ['Hardy','Lonely','Brave','Adamant','Naughty','Bo
 export function getPokemonEditorData(speciesName) {
   const species = dex.species.get(speciesName);
   if (!species.exists) throw new Error('Pokémon no válido para configurar.');
-  const learnset = dex.species.getMovePool(species.id) || [];
-  const moves = [...new Set(learnset)].map((id) => dex.moves.get(id)).filter((move) => move.exists && move.num > 0 && move.gen <= 9 && (!move.isNonstandard || move.isNonstandard === 'Past') && !move.isZ && !move.isMax).map((move) => ({ id: move.name, name: move.name, type: move.type, category: move.category })).sort((a, b) => a.name.localeCompare(b.name));
+  const learnset = [...new Set([...(dex.species.getMovePool(species.id) || []), ...(nationalDex.species.getMovePool(species.id) || [])])];
+  const moves = learnset.map((id) => dex.moves.get(id)).filter((move) => move.exists && move.num > 0 && move.gen <= 9 && (!move.isNonstandard || move.isNonstandard === 'Past') && !move.isZ && !move.isMax).map((move) => ({ id: move.name, name: move.name, type: move.type, category: move.category })).sort((a, b) => a.name.localeCompare(b.name));
   return { species: species.name, baseStats: { ...species.baseStats }, moves, natures: [...POKEMON_NATURES] };
 }
 
