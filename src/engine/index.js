@@ -291,7 +291,8 @@ export const POKEMON_NATURES = ['Hardy','Lonely','Brave','Adamant','Naughty','Bo
 export function getPokemonEditorData(speciesName) {
   const species = dex.species.get(speciesName);
   if (!species.exists) throw new Error('Pokémon no válido para configurar.');
-  const moves = dex.moves.all().filter((move) => move.exists && move.num > 0 && move.gen <= 9 && (!move.isNonstandard || move.isNonstandard === 'Past') && !move.isZ && !move.isMax).map((move) => ({ id: move.name, name: move.name, type: move.type, category: move.category })).sort((a, b) => a.name.localeCompare(b.name));
+  const learnset = dex.species.getMovePool(species.id) || [];
+  const moves = [...new Set(learnset)].map((id) => dex.moves.get(id)).filter((move) => move.exists && move.num > 0 && move.gen <= 9 && (!move.isNonstandard || move.isNonstandard === 'Past') && !move.isZ && !move.isMax).map((move) => ({ id: move.name, name: move.name, type: move.type, category: move.category })).sort((a, b) => a.name.localeCompare(b.name));
   return { species: species.name, baseStats: { ...species.baseStats }, moves, natures: [...POKEMON_NATURES] };
 }
 
