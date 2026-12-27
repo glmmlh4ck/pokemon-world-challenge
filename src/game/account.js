@@ -75,9 +75,10 @@ export function validateSave(value) {
     if (item.pokemonConfig !== undefined) {
       const config = item.pokemonConfig;
       const stats = ['hp','atk','def','spa','spd','spe'];
+      const allowedMoves = new Set(getPokemonEditorData(item.id).moves.map((move) => move.name.toLowerCase()));
       if (!config || typeof config !== 'object' || !Array.isArray(config.moves) || config.moves.length !== 4
         || new Set(config.moves.map((move) => String(move).toLowerCase())).size !== 4
-        || config.moves.some((move) => !getPokemonEditorData(item.id).moves.some((entry) => entry.name.toLowerCase() === String(move).toLowerCase()))
+        || config.moves.some((move) => !allowedMoves.has(String(move).toLowerCase()))
         || !POKEMON_NATURES.includes(config.nature)
         || !config.ivs || !config.evs
         || stats.some((stat) => !Number.isInteger(config.ivs[stat]) || config.ivs[stat] < 0 || config.ivs[stat] > 31
