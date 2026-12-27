@@ -4,7 +4,7 @@ import { getHeldItemById, getHeldItemState } from './items.js';
 import { getTrainerSkinById, getTrainerSkinState, isTrainerAvatarUnlocked } from './trainer-skins.js';
 import { REGIONAL_TOURNAMENT_REWARD } from './regional-tournaments.js';
 import { REGIONAL_GENERATIONS } from './team.js';
-import { moveVisual, POKEMON_NATURES } from '../engine/index.js';
+import { moveVisual, getPokemonEditorData, POKEMON_NATURES } from '../engine/index.js';
 const SAVE_KEY = 'pwc.save';
 const BACKUP_KEY = 'pwc.save.backup';
 export const SAVE_VERSION = 1;
@@ -77,7 +77,7 @@ export function validateSave(value) {
       const stats = ['hp','atk','def','spa','spd','spe'];
       if (!config || typeof config !== 'object' || !Array.isArray(config.moves) || config.moves.length !== 4
         || new Set(config.moves.map((move) => String(move).toLowerCase())).size !== 4
-        || config.moves.some((move) => !moveVisual(move).exists)
+        || config.moves.some((move) => !getPokemonEditorData(item.id).moves.some((entry) => entry.name.toLowerCase() === String(move).toLowerCase()))
         || !POKEMON_NATURES.includes(config.nature)
         || !config.ivs || !config.evs
         || stats.some((stat) => !Number.isInteger(config.ivs[stat]) || config.ivs[stat] < 0 || config.ivs[stat] > 31
@@ -261,7 +261,8 @@ export function updatePokemonConfiguration(pokemonId, configuration) {
   const stats = ['hp','atk','def','spa','spd','spe'];
   if (!configuration || typeof configuration !== 'object') throw new Error('Configuración no válida.');
   const moves = Array.isArray(configuration.moves) ? configuration.moves.map((move) => String(move || '').trim()) : [];
-  if (moves.length !== 4 || moves.some((move) => !moveVisual(move).exists) || new Set(moves.map((move) => move.toLowerCase())).size !== 4) {
+  const allowedMoves = new Set(getPokemonEditorData(pokemon.id).moves.map((move) => move.name.toLowerCase()));
+  if (moves.length !== 4 || moves.some((move) => !moveVisual(move).exists || !allowedMoves.has(move.toLowerCase())) || new Set(moves.map((move) => move.toLowerCase())).size !== 4) {
     throw new Error('Selecciona cuatro movimientos distintos y válidos.');
   }
   const nature = String(configuration.nature || '');
