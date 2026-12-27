@@ -4,6 +4,7 @@ import { getHeldItemById, getHeldItemState } from './items.js';
 import { getTrainerSkinById, getTrainerSkinState, isTrainerAvatarUnlocked } from './trainer-skins.js';
 import { REGIONAL_TOURNAMENT_REWARD } from './regional-tournaments.js';
 import { REGIONAL_GENERATIONS } from './team.js';
+import { moveVisual, POKEMON_NATURES } from '../engine/index.js';
 const SAVE_KEY = 'pwc.save';
 const BACKUP_KEY = 'pwc.save.backup';
 export const SAVE_VERSION = 1;
@@ -71,6 +72,18 @@ export function validateSave(value) {
     if (!item || typeof item.id !== 'string' || !item.id.trim() || ids.has(key)) throw new Error('La colección contiene Pokémon duplicados o inválidos.');
     ids.add(key);
     if (item.heldItem !== undefined && typeof item.heldItem !== 'string') throw new Error('El objeto equipado no es válido.');
+    if (item.pokemonConfig !== undefined) {
+      const config = item.pokemonConfig;
+      const stats = ['hp','atk','def','spa','spd','spe'];
+      if (!config || typeof config !== 'object' || !Array.isArray(config.moves) || config.moves.length !== 4
+        || new Set(config.moves.map((move) => String(move).toLowerCase())).size !== 4
+        || config.moves.some((move) => !moveVisual(move).exists)
+        || !POKEMON_NATURES.includes(config.nature)
+        || !config.ivs || !config.evs
+        || stats.some((stat) => !Number.isInteger(config.ivs[stat]) || config.ivs[stat] < 0 || config.ivs[stat] > 31
+          || !Number.isInteger(config.evs[stat]) || config.evs[stat] < 0 || config.evs[stat] > 252)
+        || stats.reduce((sum, stat) => sum + config.evs[stat], 0) > 510) throw new Error('La configuración de un Pokémon no es válida.');
+    }
   }
   const txIds = new Set();
   const references = new Set();
@@ -235,6 +248,34 @@ export function purchaseTrainerSkin(id, price, reference = 'shop:skin:' + id) {
   save.wallet.balance -= price;
   save.collection.avatars ||= [];
   save.collection.avatars.push({ id: skin.id, acquiredAt: now() });
+  save.updatedAt = now();
+  writeRaw(save);
+  return clone(save);
+}
+
+export function updatePokemonConfiguration(pokemonId, configuration) {
+  const save = writableSave();
+  const key = String(pokemonId || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const pokemon = save.collection.pokemon.find((entry) => String(entry.id).toLowerCase().replace(/[^a-z0-9]/g, '') === key);
+  if (!pokemon) throw new Error('Ese Pokémon no está en tu colección.');
+  const stats = ['hp','atk','def','spa','spd','spe'];
+  if (!configuration || typeof configuration !== 'object') throw new Error('Configuración no válida.');
+  const moves = Array.isArray(configuration.moves) ? configuration.moves.map((move) => String(move || '').trim()) : [];
+  if (moves.length !== 4 || moves.some((move) => !moveVisual(move).exists) || new Set(moves.map((move) => move.toLowerCase())).size !== 4) {
+    throw new Error('Selecciona cuatro movimientos distintos y válidos.');
+  }
+  const nature = String(configuration.nature || '');
+  if (!POKEMON_NATURES.includes(nature)) throw new Error('Selecciona una naturaleza válida.');
+  const ivs = {}, evs = {};
+  for (const stat of stats) {
+    const iv = Number(configuration.ivs?.[stat]), ev = Number(configuration.evs?.[stat]);
+    if (!Number.isInteger(iv) || iv < 0 || iv > 31 || !Number.isInteger(ev) || ev < 0 || ev > 252) {
+      throw new Error('Los IVs deben estar entre 0 y 31 y los EVs entre 0 y 252.');
+    }
+    ivs[stat] = iv; evs[stat] = ev;
+  }
+  if (stats.reduce((sum, stat) => sum + evs[stat], 0) > 510) throw new Error('El total de EVs no puede superar 510.');
+  pokemon.pokemonConfig = { moves, nature, ivs, evs };
   save.updatedAt = now();
   writeRaw(save);
   return clone(save);
