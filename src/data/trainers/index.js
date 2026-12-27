@@ -20,7 +20,17 @@ export const TRAINERS = [
 ];
 
 /** Equipos de seis Pokémon al nivel 50, con IVs/EVs adaptados a la dificultad. */
-export const trainerTeam = (t, difficulty = 3, previousTeam = null) => {
+const REGIONAL_TRAINER_ID = /-(?:kanto|johto|hoenn|sinnoh|teselia|kalos|alola|galar|paldea)$/i;
+
+/** Los rivales regionales pueden abrir con cualquiera de sus seis Pokémon.
+ * Solo se cambia la posición inicial; el equipo y los sets canónicos permanecen intactos.
+ */
+export const trainerTeam = (t, difficulty = 3, previousTeam = null, random = Math.random) => {
   const source = previousTeam || (t.id === 'prueba-animaciones' ? rawRandomTeam() : t.gen9.normal);
-  return prepareTeamStats(JSON.parse(JSON.stringify(source)).map((p) => ({ ...p, level: 50 })), difficulty, false);
+  const team = JSON.parse(JSON.stringify(source)).map((p) => ({ ...p, level: 50 }));
+  if (!previousTeam && REGIONAL_TRAINER_ID.test(t.id || '') && team.length > 1) {
+    const leadIndex = Math.min(team.length - 1, Math.floor(random() * team.length));
+    [team[0], team[leadIndex]] = [team[leadIndex], team[0]];
+  }
+  return prepareTeamStats(team, difficulty, false);
 };
