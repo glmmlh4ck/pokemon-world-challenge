@@ -88,13 +88,27 @@ describe('Orden inicial de los rivales regionales', () => {
   it('permite que un líder regional abra con cualquiera de sus seis Pokémon sin alterar el equipo', () => {
     const stage = KANTO_LEAGUE_STAGES[0];
     const original = stage.trainer.gen9.normal.map((pokemon) => pokemon.species);
-    const first = trainerTeam(stage.trainer, 3, null, () => 0);
-    const last = trainerTeam(stage.trainer, 3, null, () => 0.999999);
+    const regionalTrainer = { ...stage.trainer, id: stage.trainer.id + '-kanto' };
+    const first = trainerTeam(regionalTrainer, 3, null, () => 0);
+    const last = trainerTeam(regionalTrainer, 3, null, () => 0.999999);
     expect(first.map((pokemon) => pokemon.species)).toHaveLength(6);
     expect(first[0].species).toBe(original[0]);
     expect(last[0].species).toBe(original[5]);
     expect(new Set(first.map((pokemon) => pokemon.species))).toEqual(new Set(original));
     expect(new Set(last.map((pokemon) => pokemon.species))).toEqual(new Set(original));
+  });
+
+
+  it('randomizes the opening Pokémon for all thirteen trainers in every regional league', () => {
+    const allLeagues = { kanto: KANTO_LEAGUE_STAGES, ...REGIONAL_LEAGUES };
+    for (const [regionId, stages] of Object.entries(allLeagues)) {
+      for (const stage of stages) {
+        const original = stage.trainer.gen9.normal.map((pokemon) => pokemon.species);
+        const randomized = trainerTeam({ ...stage.trainer, id: stage.trainer.id + '-' + regionId }, 3, null, () => 0.999999);
+        expect(randomized[0].species, regionId + ' · ' + stage.title).toBe(original[5]);
+        expect(new Set(randomized.map((pokemon) => pokemon.species))).toEqual(new Set(original));
+      }
+    }
   });
 
   it('mantiene el orden de los equipos de entrenadores que no pertenecen a una campaña regional', () => {
