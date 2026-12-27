@@ -2,7 +2,7 @@ import { t, nm } from '../i18n/index.js';
 import { TRAINERS, trainerTeam } from '../data/trainers/index.js';
 import { LEVELS, decide } from '../ai/index.js';
 import { newPlayerTeam, generateRegionalGiftTeam, buildRegionalGiftTeam, REGIONAL_GENERATIONS } from '../game/team.js';
-import { describeTeam, createBattle, spriteKey, allSpriteKeys, allPokemonDex, moveVisual, prepareTeamStats, getPokemonEditorData } from '../engine/index.js';
+import { describeTeam, createBattle, spriteKey, allSpriteKeys, allPokemonDex, moveVisual, prepareTeamStats, getPokemonEditorData, buildSpeciesMoveset } from '../engine/index.js';
 import { BASE, idOf } from '../services/sprites.js';
 import { translate } from '../engine/log.js';
 import { saveResult, loadResults } from '../game/storage.js';
@@ -167,7 +167,7 @@ const pokemonEditorPanel = (pokemon) => {
   if (!pokemon) return '';
   const data = getPokemonEditorData(pokemon.id);
   const config = pokemon.pokemonConfig || {
-    moves: data.moves.slice(0, 4).map((move) => move.name),
+    moves: buildSpeciesMoveset(pokemon.id),
     nature: 'Serious',
     ivs: { hp:31, atk:31, def:31, spa:31, spd:31, spe:31 },
     evs: { hp:0, atk:0, def:0, spa:0, spd:0, spe:0 },
