@@ -999,7 +999,7 @@ const ACTIONS = {
   forfeit: () => finish(false), skip, cfg: () => { S.showCfg = !S.showCfg; render(); },
   speed: (n) => { S.cfg.speed = +n; saveSettings(S.cfg); render(); }, theme: (k) => { S.cfg.theme = k; saveSettings(S.cfg); applyTheme(k); render(); },
   result: () => { const s = S.battle.state(); finish(s.winner !== S.trainer.nombre); },
-  again: () => { if (S.tournamentMode) { ACTIONS.tournamentRetry(); return; } if (S.dailyMode) { const challenge = getDailyChallenge(); if (challenge.dateKey !== S.dailyDate) { ACTIONS.daily(); return; } S.team = newPlayerTeam(3, challenge.teamSeed); S.foeTeam = trainerTeam(challenge.trainer, 3); S.trainer = challenge.trainer; S.level = 3; S.teamSelection = null; go('setup'); return; } S.team = attachCollectionItems(newPlayerTeam(S.level)); S.foeTeam = regionalTrainerTeam(S.trainer, S.level, regionId); S.teamSelection = null; go('setup'); },
+  again: () => { if (S.tournamentMode) { ACTIONS.tournamentRetry(); return; } if (S.dailyMode) { const challenge = getDailyChallenge(); if (challenge.dateKey !== S.dailyDate) { ACTIONS.daily(); return; } S.team = newPlayerTeam(3, challenge.teamSeed); S.foeTeam = trainerTeam(challenge.trainer, 3); S.trainer = challenge.trainer; S.level = 3; S.teamSelection = null; go('setup'); return; } S.team = attachCollectionItems(newPlayerTeam(S.level)); S.foeTeam = trainerTeam(S.trainer, S.level); S.teamSelection = null; go('setup'); },
 };
 function finish(win) {
   const s = S.battle.state();
