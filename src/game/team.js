@@ -27,7 +27,11 @@ export function generateRegionalGiftTeam(regionId, random = Math.random) {
   );
   // No se repiten dos formas de una misma especie base en el equipo de regalo.
   const families = new Map();
-  for (const pokemon of eligible) if (!families.has(pokemon.baseSpecies)) families.set(pokemon.baseSpecies, pokemon);
+  for (const pokemon of eligible) {
+    const variants = families.get(pokemon.baseSpecies) || [];
+    variants.push(pokemon);
+    families.set(pokemon.baseSpecies, variants);
+  }
   const pool = [...families.values()];
   if (pool.length < 6) throw new Error('No hay suficientes Pokémon válidos para esta región.');
   const shuffled = [...pool];
@@ -35,7 +39,7 @@ export function generateRegionalGiftTeam(regionId, random = Math.random) {
     const j = Math.floor(random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  return shuffled.slice(0, 6).map((pokemon) => pokemon.name);
+  return shuffled.slice(0, 6).map((variants) => variants[Math.floor(random() * variants.length)].name);
 }
 
 /** Construye el equipo fijo del torneo; no depende del equipo habitual ni permite mezclar regiones. */
