@@ -286,6 +286,15 @@ export function createBattle({ playerTeam, foeTeam, decide, level, names = ['Tú
 
 // Datos visuales para el motor 2D: cada movimiento hereda el color de su tipo y su categoría.
 const MOVE_FX_COLORS = { Normal: '#d8d2bd', Fire: '#ff7138', Water: '#48b9ff', Electric: '#ffe34d', Grass: '#68d66b', Ice: '#9af4f1', Fighting: '#f05b50', Poison: '#c36be8', Ground: '#d9a34a', Flying: '#a9c5ff', Psychic: '#ff78b7', Bug: '#b7c943', Rock: '#c4ae72', Ghost: '#9a82df', Dragon: '#8b75ff', Dark: '#8b8290', Steel: '#b8c6d8', Fairy: '#ff9fd0' };
+export const POKEMON_NATURES = ['Hardy','Lonely','Brave','Adamant','Naughty','Bold','Docile','Relaxed','Impish','Lax','Timid','Hasty','Serious','Jolly','Naive','Modest','Mild','Quiet','Bashful','Rash','Calm','Gentle','Sassy','Careful','Quirky'];
+/** Datos válidos para el editor persistente de la colección. */
+export function getPokemonEditorData(speciesName) {
+  const species = dex.species.get(speciesName);
+  if (!species.exists) throw new Error('Pokémon no válido para configurar.');
+  const moves = dex.moves.all().filter((move) => move.exists && move.num > 0 && move.gen <= 9 && (!move.isNonstandard || move.isNonstandard === 'Past') && !move.isZ && !move.isMax).map((move) => ({ id: move.name, name: move.name, type: move.type, category: move.category })).sort((a, b) => a.name.localeCompare(b.name));
+  return { species: species.name, baseStats: { ...species.baseStats }, moves, natures: [...POKEMON_NATURES] };
+}
+
 export function moveVisual(name) {
   const move = dex.moves.get(name);
   const type = move.exists ? move.type : 'Normal';
