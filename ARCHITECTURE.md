@@ -562,3 +562,20 @@ Si una regla, documento o implementación anterior contradice este apartado, pre
 | Fecha | Cambio |
 |---|---|
 | 27/12/2026 | Aprobada por el propietario la regla de generación de la especie base original; sustituye el criterio anterior de generación de debut de la forma/evolución. |
+
+
+## 17 · Preparación de equipos regionales y orden de salida de rivales (27/12/2026)
+
+### 17.1 Selección del equipo del jugador
+
+Antes de comenzar o reiniciar una campaña regional, el jugador elige exactamente seis Pokémon de entre los permitidos por la regla oficial de especie base original (§16). El catálogo muestra en color los Pokémon que ya posee y en gris/bloqueados los que aún no ha adquirido. La pantalla de selección solo sirve para elegir esos seis integrantes: no permite editar movimientos, objetos, habilidades, naturaleza, IVs ni EVs.
+
+La configuración individual se realiza fuera del flujo de entrada al torneo, desde la colección/gestión de Pokémon. Los cambios se guardan en la partida y deben aplicarse al equipo regional al prepararlo para combatir. No se permite reconfigurar Pokémon desde la pantalla de selección de los seis ni durante la campaña.
+
+### 17.2 Pokémon inicial de los rivales
+
+En cada combate regional, el Pokémon que el entrenador rival envía primero se elige aleatoriamente entre los seis integrantes de su equipo. La selección solo altera el orden de salida de ese combate: no cambia los seis integrantes, sus movimientos, objetos, habilidades ni estadísticas. El equipo canónico de cada entrenador se mantiene intacto.
+
+| Fecha | Cambio |
+|---|---|
+| 27/12/2026 | Aprobada la selección visual de seis Pokémon, la edición de sets fuera del selector regional y la variación aleatoria del Pokémon inicial rival. |
