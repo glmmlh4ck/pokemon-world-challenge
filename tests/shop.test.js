@@ -26,6 +26,8 @@ describe('catálogo de la tienda Pokémon', () => {
     expect(catalog.get('Lucario')?.regionGeneration).not.toBe(1);
     expect(catalog.get('Garchomp')?.regionGeneration).not.toBe(1);
     expect(catalog.get('Sylveon')?.regionGeneration).toBe(1);
+    expect(catalog.get('Espeon')?.regionGeneration).toBe(1);
+    expect(catalog.get('Umbreon')?.regionGeneration).toBe(1);
     expect(catalog.get('Mr. Mime-Galar')?.regionGeneration).not.toBe(2);
   });
 
