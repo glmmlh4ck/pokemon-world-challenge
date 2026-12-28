@@ -57,7 +57,7 @@ it('muestra las pestañas General, Colección y Logros, ordena la colección y e
   expect($('.profile-tabs').textContent).toContain('Colección');
   expect($('.profile-tabs').textContent).toContain('Logros');
   $('[data-act="profileTab:collection"]').click();
-  expect([...document.querySelectorAll('[data-profile-pokemon] h3')].map(n => n.textContent)).toEqual(['Bulbasaur','Pikachu']);
+  expect([...document.querySelectorAll('[data-profile-pokemon]')].map(n => n.getAttribute('title'))).toEqual(['Bulbasaur','Pikachu']);
   $('[data-act="profileTab:achievements"]').click();
   expect($('.achievement-card.is-earned').textContent).toContain('Nuevo entrenador');
   $('[data-act="achievement:daily-1"]').click();
