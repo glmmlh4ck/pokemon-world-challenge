@@ -131,6 +131,10 @@ it('muestra los nueve torneos regionales, desbloquea la campaña en orden y perm
   $('[data-act="exitBattlePrompt"]').click();
   $('[data-act="exitBattleConfirm"]').click();
   expect(document.querySelector('.res h1.lose')).toBeTruthy();
+  expect(getRegionalTournamentProgress('kanto').currentStage).toBe(0);
+  expect(getRegionalTournamentProgress('kanto').completedStages).toEqual([]);
+  expect($('.kanto-result-progress').textContent).toContain('eliminado del torneo');
+  expect($('.kanto-result-progress').textContent).toContain('primer combate');
 });
 
 it('mantiene desbloqueadas las regiones anteriores al repetir una liga', async () => {
