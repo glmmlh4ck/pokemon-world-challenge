@@ -252,3 +252,19 @@ describe('borrado de partida', () => {
     expect(loadSave().profile).toBeNull();
   });
 });
+
+it('desbloquea hasta diez equipos con PB y guarda equipos de hasta seis Pokémon propios', () => {
+  const { addPokemonToCollection, purchaseTeamSlot, savePlayerTeam, getPlayerTeams, TEAM_SLOT_PRICE } = require('../src/game/account.js');
+  saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+  ['Pikachu','Bulbasaur','Charmander','Squirtle','Eevee','Gengar','Dragonite'].forEach(id=>addPokemonToCollection(id,'test'));
+  expect(getPlayerTeams().slots).toBe(3);
+  expect(getPlayerTeams().teams).toHaveLength(3);
+  expect(()=>savePlayerTeam(0,['Pikachu','Pikachu'])).toThrow();
+  expect(()=>savePlayerTeam(0,['Mewtwo'])).toThrow(/colección/i);
+  savePlayerTeam(0,['Pikachu','Bulbasaur','Charmander','Squirtle','Eevee','Gengar']);
+  expect(getPlayerTeams().teams[0].pokemonIds).toHaveLength(6);
+  creditPB(TEAM_SLOT_PRICE*7,'PB de prueba','teams:test-credit');
+  for(let i=0;i<7;i++) purchaseTeamSlot();
+  expect(getPlayerTeams().slots).toBe(10);
+  expect(()=>purchaseTeamSlot()).toThrow(/máximo/i);
+});
