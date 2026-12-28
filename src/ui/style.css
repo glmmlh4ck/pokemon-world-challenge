@@ -1341,3 +1341,28 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
   body:has(.top) .sl .bar { height:6px; }
   body:has(.top) .cfg { top:58px; background:#211629; color:#fff; border:1px solid #544260; }
 }
+
+/* Pokémon Manager: colección compacta y equipos guardados */
+.manager-heading,.manager-teams-title{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.5rem 0 1rem}
+.manager-heading h2,.manager-teams-title h2{margin:0}.manager-heading p,.manager-teams-title p{margin:.25rem 0;color:var(--muted)}
+.manager-dex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:.5rem}
+.manager-dex-mon{display:grid;place-items:center;gap:.2rem;min-width:0;min-height:88px;padding:.3rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);cursor:pointer}
+.manager-dex-mon .av,.manager-dex-mon img{width:54px;height:54px;object-fit:contain;image-rendering:pixelated}
+.manager-dex-mon small{font-size:.67rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.manager-teams{margin-top:1.3rem;padding:1rem;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.manager-teams-title>b{padding:.35rem .7rem;border-radius:10px;background:var(--acc);color:white}
+.manager-team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.65rem}
+.manager-team{min-width:0;padding:.65rem;border:1px dashed var(--line);border-radius:13px;background:color-mix(in srgb,var(--card) 75%,var(--bg))}
+.manager-team.editing{border:2px solid var(--acc)}
+.manager-team-head{display:flex;justify-content:space-between;gap:.3rem}.manager-team-head small{color:var(--muted)}
+.manager-team-sprites{display:flex;align-items:center;justify-content:center;gap:.2rem;min-height:64px;margin:.4rem 0}
+.manager-team-sprites img{width:38px;height:38px;object-fit:contain;image-rendering:pixelated}
+.manager-team-empty{font-size:2rem;color:var(--muted)}
+.manager-team .btn{width:100%;padding:.5rem;font-size:.8rem}
+.manager-team-actions{margin-top:.7rem}.manager-team-actions .btn{width:100%}
+.manager-team-editor{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.manager-team-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:.4rem;margin:.8rem 0}
+.manager-picker-mon{display:grid;place-items:center;gap:.2rem;padding:.35rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:inherit;font-size:.7rem;cursor:pointer}
+.manager-picker-mon.selected{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--card))}
+.manager-picker-mon img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated}
+@media(max-width:640px){.manager-dex-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem}.manager-dex-mon{min-height:70px}.manager-dex-mon img{width:44px;height:44px}.manager-teams{padding:.7rem}.manager-team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
