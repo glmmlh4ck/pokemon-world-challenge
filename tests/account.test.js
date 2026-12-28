@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, abandonRegionalTournament, getRegionalTournamentProgress, grantRegionalTournamentTeam, setRegionalTournamentTeam, updatePokemonConfiguration, deleteSave } from '../src/game/account.js';
+import { addPokemonToCollection, creditPB, getPlayerTeams, purchaseTeamSlot, savePlayerTeam, TEAM_SLOT_PRICE, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, abandonRegionalTournament, getRegionalTournamentProgress, grantRegionalTournamentTeam, setRegionalTournamentTeam, updatePokemonConfiguration, deleteSave } from '../src/game/account.js';
 import { getShopCatalog } from '../src/game/shop.js';
 
 beforeEach(() => localStorage.clear());
@@ -251,4 +251,19 @@ describe('borrado de partida', () => {
     expect(localStorage.getItem('pwc.results')).toBeNull();
     expect(loadSave().profile).toBeNull();
   });
+});
+
+it('desbloquea hasta diez equipos con PB y guarda equipos de hasta seis Pokémon propios', () => {
+  saveProfile({ username: 'Entrenador', avatarId: 'azul' });
+  ['Pikachu','Bulbasaur','Charmander','Squirtle','Eevee','Gengar','Dragonite'].forEach(id=>addPokemonToCollection(id,'test'));
+  expect(getPlayerTeams().slots).toBe(3);
+  expect(getPlayerTeams().teams).toHaveLength(3);
+  expect(()=>savePlayerTeam(0,['Pikachu','Pikachu'])).toThrow();
+  expect(()=>savePlayerTeam(0,['Mewtwo'])).toThrow(/colección/i);
+  savePlayerTeam(0,['Pikachu','Bulbasaur','Charmander','Squirtle','Eevee','Gengar']);
+  expect(getPlayerTeams().teams[0].pokemonIds).toHaveLength(6);
+  creditPB(TEAM_SLOT_PRICE*7,'PB de prueba','teams:test-credit');
+  for(let i=0;i<7;i++) purchaseTeamSlot();
+  expect(getPlayerTeams().slots).toBe(10);
+  expect(()=>purchaseTeamSlot()).toThrow(/máximo/i);
 });
