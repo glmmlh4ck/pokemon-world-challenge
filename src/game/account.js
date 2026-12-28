@@ -49,6 +49,8 @@ const writableSave = () => {
   try { value = JSON.parse(raw); } catch { throw new Error('La partida guardada está dañada; no se sobrescribirá. Restaura una copia válida.'); }
   try { validateSave(value); } catch { throw new Error('La partida guardada no supera la validación; no se sobrescribirá.'); }
   value.collection.items ||= [];
+  value.collection.teams ||= [];
+  value.collection.teamSlots = Math.max(3, Math.min(10, Number(value.collection.teamSlots) || 3));
   value.progression.difficulties ||= { easy: false, normal: false, hard: false };
   return clone(value);
 };
@@ -106,6 +108,8 @@ export function loadSave() {
     const value = JSON.parse(raw);
     validateSave(value);
     value.collection.items ||= [];
+    value.collection.teams ||= [];
+    value.collection.teamSlots = Math.max(3, Math.min(10, Number(value.collection.teamSlots) || 3));
     value.progression.difficulties ||= { easy: false, normal: false, hard: false };
     return clone(value);
   } catch {
@@ -252,6 +256,45 @@ export function purchaseTrainerSkin(id, price, reference = 'shop:skin:' + id) {
   save.updatedAt = now();
   writeRaw(save);
   return clone(save);
+}
+
+
+export const TEAM_SLOT_PRICE = 250;
+export const MAX_TEAM_SLOTS = 10;
+export function getPlayerTeams() {
+  const save = loadSave();
+  const slots = Math.max(3, Math.min(MAX_TEAM_SLOTS, Number(save.collection.teamSlots) || 3));
+  const teams = Array.isArray(save.collection.teams) ? save.collection.teams : [];
+  return { slots, teams: Array.from({ length: slots }, (_, index) => {
+    const team = teams[index];
+    return team && typeof team === 'object' ? { name: String(team.name || 'Equipo ' + (index + 1)), pokemonIds: Array.isArray(team.pokemonIds) ? team.pokemonIds.slice(0, 6) : [] } : { name: 'Equipo ' + (index + 1), pokemonIds: [] };
+  }) };
+}
+export function savePlayerTeam(index, pokemonIds) {
+  const slot = Number(index);
+  if (!Number.isInteger(slot) || slot < 0 || slot >= getPlayerTeams().slots) throw new Error('Ese espacio de equipo no está desbloqueado.');
+  if (!Array.isArray(pokemonIds) || pokemonIds.length > 6 || new Set(pokemonIds.map((id) => String(id).toLowerCase().replace(/[^a-z0-9]/g, ''))).size !== pokemonIds.length) throw new Error('Un equipo puede contener hasta seis Pokémon distintos.');
+  const save = writableSave();
+  const owned = new Set(save.collection.pokemon.map((entry) => entry.id.toLowerCase().replace(/[^a-z0-9]/g, '')));
+  if (pokemonIds.some((id) => !owned.has(String(id).toLowerCase().replace(/[^a-z0-9]/g, '')))) throw new Error('Solo puedes incluir Pokémon de tu colección.');
+  save.collection.teams ||= [];
+  while (save.collection.teams.length <= slot) save.collection.teams.push({ name: 'Equipo ' + (save.collection.teams.length + 1), pokemonIds: [] });
+  save.collection.teams[slot] = { name: 'Equipo ' + (slot + 1), pokemonIds: [...pokemonIds] };
+  save.updatedAt = now(); writeRaw(save); return clone(save);
+}
+export function purchaseTeamSlot() {
+  const save = writableSave();
+  save.collection.teams ||= [];
+  const slots = Math.max(3, Math.min(MAX_TEAM_SLOTS, Number(save.collection.teamSlots) || 3));
+  if (slots >= MAX_TEAM_SLOTS) throw new Error('Ya has desbloqueado el máximo de diez equipos.');
+  if (save.wallet.balance < TEAM_SLOT_PRICE) throw new Error('Necesitas ' + TEAM_SLOT_PRICE + ' PB para desbloquear otro equipo.');
+  const reference = 'team-slot:' + (slots + 1);
+  if (save.wallet.transactions.some((tx) => tx.reference === reference)) throw new Error('Este espacio ya se ha comprado.');
+  save.wallet.transactions.push({ id: 'debit:' + reference, type: 'debit', amount: TEAM_SLOT_PRICE, reason: 'Desbloquear espacio de equipo', reference, createdAt: now() });
+  save.wallet.balance -= TEAM_SLOT_PRICE;
+  save.collection.teamSlots = slots + 1;
+  save.collection.teams[slots] = { name: 'Equipo ' + (slots + 1), pokemonIds: [] };
+  save.updatedAt = now(); writeRaw(save); return clone(save);
 }
 
 export function updatePokemonConfiguration(pokemonId, configuration) {
