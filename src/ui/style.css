@@ -1366,3 +1366,12 @@ main{max-width:720px;padding:1.2rem 1.05rem 2rem}
 .manager-picker-mon.selected{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--card))}
 .manager-picker-mon img{width:48px;height:48px;object-fit:contain;image-rendering:pixelated}
 @media(max-width:640px){.manager-dex-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem}.manager-dex-mon{min-height:70px}.manager-dex-mon img{width:44px;height:44px}.manager-teams{padding:.7rem}.manager-team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Pokémon editor modal overlay */
+.pokemon-editor-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:clamp(.65rem,3vw,2rem);background:rgba(5,8,18,.78);backdrop-filter:blur(5px);overflow-y:auto}
+.pokemon-editor-backdrop .pokemon-editor{position:relative;width:min(760px,100%);max-height:min(90dvh,900px);overflow-y:auto;margin:auto;padding:clamp(1rem,3vw,1.6rem);border:1px solid var(--line);box-shadow:0 24px 90px rgba(0,0,0,.55);background:var(--card)}
+.pokemon-editor-backdrop .profile-section-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.pokemon-editor-backdrop .profile-section-intro>div{min-width:0}
+.pokemon-editor-backdrop .profile-section-intro h2{margin-top:.25rem}
+.pokemon-editor-backdrop .pokemon-editor-actions{position:sticky;bottom:-1px;padding-top:.8rem;background:var(--card)}
+@media(max-width:640px){.pokemon-editor-backdrop{align-items:end;padding:.45rem}.pokemon-editor-backdrop .pokemon-editor{width:100%;max-height:92dvh;border-radius:18px 18px 12px 12px;padding:1rem}.pokemon-editor-backdrop .profile-section-intro{gap:.5rem}.pokemon-editor-backdrop .profile-section-intro .btn{flex:none}}
