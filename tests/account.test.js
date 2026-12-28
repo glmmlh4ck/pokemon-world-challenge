@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { addPokemonToCollection, creditPB, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, abandonRegionalTournament, getRegionalTournamentProgress, grantRegionalTournamentTeam, setRegionalTournamentTeam, updatePokemonConfiguration, deleteSave } from '../src/game/account.js';
+import { addPokemonToCollection, creditPB, getPlayerTeams, purchaseTeamSlot, savePlayerTeam, TEAM_SLOT_PRICE, exportSave, getSaveSummary, importSave, loadSave, purchasePokemon, purchaseTrainerSkin, readBackup, saveProfile, recordBattleResult, getDifficultyProgress, spendPB, validateSave, startRegionalTournament, setRegionalTournamentDifficulty, recordRegionalTournamentWin, abandonRegionalTournament, getRegionalTournamentProgress, grantRegionalTournamentTeam, setRegionalTournamentTeam, updatePokemonConfiguration, deleteSave } from '../src/game/account.js';
 import { getShopCatalog } from '../src/game/shop.js';
 
 beforeEach(() => localStorage.clear());
@@ -254,7 +254,6 @@ describe('borrado de partida', () => {
 });
 
 it('desbloquea hasta diez equipos con PB y guarda equipos de hasta seis Pokémon propios', () => {
-  const { addPokemonToCollection, purchaseTeamSlot, savePlayerTeam, getPlayerTeams, TEAM_SLOT_PRICE } = require('../src/game/account.js');
   saveProfile({ username: 'Entrenador', avatarId: 'azul' });
   ['Pikachu','Bulbasaur','Charmander','Squirtle','Eevee','Gengar','Dragonite'].forEach(id=>addPokemonToCollection(id,'test'));
   expect(getPlayerTeams().slots).toBe(3);
