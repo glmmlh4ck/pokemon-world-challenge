@@ -7,6 +7,7 @@ it('recorrido completo de la interfaz: inicio → rival → configuración → c
   await import('../src/main.js');
   const $ = (s) => document.querySelector(s), click = (s) => { const el = $(s); expect(el, s).toBeTruthy(); el.click(); };
   expect($('.app-header .logo').textContent).toContain('Pokémon World Challenge');
+  expect(document.querySelector('.top')).toBeTruthy();
   click('[data-act="go:settings"]');
   click('[data-act="go:dex"]');
   expect(document.querySelectorAll('.dex-row').length).toBeGreaterThan(1000);
