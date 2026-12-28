@@ -1155,7 +1155,7 @@ export function mountApp(el) {
     if (handleTeamSlot(e)) return;
     const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
     if (b.hasAttribute('data-admin-tap')) { ACTIONS.adminTap(); return; }
-    const [k, v] = b.dataset.act.split(':'); ACTIONS[k]?.(v);
+    const separator = b.dataset.act.indexOf(':'); const k = separator < 0 ? b.dataset.act : b.dataset.act.slice(0, separator); const value = separator < 0 ? undefined : b.dataset.act.slice(separator + 1); ACTIONS[k]?.(value);
   });
   render();
 }
